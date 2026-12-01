@@ -4,8 +4,8 @@ status: RUNNING        # RUNNING | BLOCKED_MANUAL | AT_GATE | DONE
 gate: B                # current target gate
 plan: docs/plans/gate-b.md
 spec: docs/specs/design.md
-last_done: Task 2
-next: Task 3
+last_done: Task 3
+next: Task 4
 updated: 2026-12-01
 
 ## Blockers / manual steps for Idan
@@ -17,6 +17,7 @@ updated: 2026-12-01
 - 2026-12-01 Task 1: sandbox has Node 22, so engines ">=22". pgvector for PGlite 0.6 is the separate package @electric-sql/pglite-pgvector; in-memory db uses "memory://". TODO at Task 11: move pglite packages to dependencies.
 - 2026-12-01 Key env name is CHATBOT_ANTHROPIC_API_KEY (ANTHROPIC_API_KEY would override Claude Code auth in the cloud). Network Limited + api.voyageai.com; Playwright uses CHROME_PATH.
 - 2026-12-01 Task 2: placeholder tenants `bike` (local) / `saas` (saas) until Task 6. Run ended after 2 tasks per the 5h/2-task routine cap. Parked review minors: validate allowedOrigins/allowedLinkDomains format (consider in Task 8).
+- 2026-12-01 Task 3: Voyage defaults verified with one live call (voyage-3.5-lite, output_dimension 1024 -> 1024 dims); docs site is blocked by network policy. Chunker fixed to split sentences losslessly (prices/URLs kept). Parked minors: fake stemmer bikes/bike, json-timeout not retryable, no response-dim check, hardSplit may cut mid-token.
 
 ## Scores log
 - (none yet)
