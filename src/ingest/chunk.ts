@@ -18,7 +18,8 @@ function toUnits(text: string, max: number): Unit[] {
   const units: Unit[] = [];
   const paragraphs = text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
   paragraphs.forEach((para, pi) => {
-    const sentences = (para.match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)|[.!?]+/g) ?? [para])
+    const sentences = para
+      .split(/(?<=[.!?])\s+/)
       .map((s) => s.replace(/\s+/g, ' ').trim())
       .filter(Boolean);
     sentences.forEach((s, si) => {
