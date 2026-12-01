@@ -4,8 +4,8 @@ status: RUNNING        # RUNNING | BLOCKED_MANUAL | PAUSED_USAGE | AT_GATE | DON
 gate: B                # current target gate
 plan: docs/plans/gate-b.md
 spec: docs/specs/design.md
-last_done: Task 4
-next: Task 5
+last_done: Task 5
+next: Task 6
 updated: 2026-12-01
 
 ## Blockers / manual steps for Idan
@@ -20,6 +20,7 @@ updated: 2026-12-01
 - 2026-12-01 Task 3: Voyage defaults verified with one live call (voyage-3.5-lite, output_dimension 1024 -> 1024 dims); docs site is blocked by network policy. Chunker fixed to split sentences losslessly (prices/URLs kept). Parked minors: fake stemmer bikes/bike, json-timeout not retryable, no response-dim check, hardSplit may cut mid-token.
 - 2026-12-01 Task 4: crawler (cheerio, unpdf as runtime deps; PDF fixture committed as binary). Same-origin redirects only, 5 MB cap, 20s timeout, robots `User-agent: *` Disallow prefixes only. Block elements now separated by whitespace. CARRY TO TASK 16: crawler has no SSRF guard; the prospect script must reject hosts resolving to private/loopback/link-local IPs. Parked minors: robots 5xx treated as allow-all, bodies not cancelled on non-2xx, per-hop timeout, UTF-8 only, robots wildcards/Allow unsupported. Run ended after 2 tasks per cap.
 - 2026-12-01 Idan's rule: unattended runs never take his Claude weekly usage past 95% (last 5% is his). At >=95% or on a weekly-limit message: commit, push, set PAUSED_USAGE, notify, stop. Idan resets to RUNNING after the weekly reset.
+- 2026-12-01 Task 5: ingest + tenant-scoped retrieve; `npm run ingest <tenant>` (DEMO_FAKE_AI=1 uses the fake embedder). Tenant PDFs must be same-origin as the sitemap (crawler drops other origins). Parked: all-fetches-fail wipes tenant chunks; begin/commit on the shared PGlite connection (revisit in Task 11).
 
 ## Scores log
 - (none yet)
