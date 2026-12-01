@@ -20,6 +20,11 @@ You are continuing an unattended build in the secure-support-bot repo.
    "Blockers / manual steps for Idan", commit, push, and stop.
 6. When Task 17 is done, status is AT_GATE and a PR to main exists. Stop.
 
+7. Whenever you set BLOCKED_MANUAL or AT_GATE, or a run fails in a way Idan must see, call the
+   PushNotification tool (if available) with one line under 200 characters that leads with
+   what he must do, e.g. "Blocked: renew Voyage key, see STATE.md" or "Gate B ready: review
+   PR". Never notify for routine progress. Never put secrets or code in it.
+
 Never push to main, deploy, touch AWS, create accounts, buy anything, print secrets, or change
 repo visibility.
 ```
