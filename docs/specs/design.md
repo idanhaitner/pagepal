@@ -111,8 +111,8 @@ Why not the alternatives: Vercel or Cloudflare would mean leaving Idan's AWS/Ter
    - Create one workspace with a $10/month spend limit, and create an API key in it.
 4. Voyage AI: create an API key.
 5. In the claude.ai cloud environment for the routine:
-   - Add `ANTHROPIC_API_KEY` (the workspace key) and `VOYAGE_API_KEY` as environment secrets.
-   - Set network access to **full**. Crawling, Playwright browser downloads, gitleaks and GitHub all need more hosts than a short allowlist covers.
+   - Add `CHATBOT_ANTHROPIC_API_KEY` (the workspace key) and `VOYAGE_API_KEY` as environment variables. Not `ANTHROPIC_API_KEY`: that name would override Claude Code's own login in the routine. The environment is personal; the $10 cap bounds a leak.
+   - Network access **Limited** with package managers allowed, plus `api.voyageai.com`. Chrome is preinstalled (`CHROME_PATH`), so Playwright needs no download; Gate B crawls only the local demo sites.
 6. Claude then creates the 4-hourly routine (via `/schedule`) and runs it once to confirm it works.
 
 Later, at Gate C: an AWS account with an IAM user/role for Terraform, a Neon project, the domain purchase, and Terraform + AWS CLI installed if deploying from the Mac.

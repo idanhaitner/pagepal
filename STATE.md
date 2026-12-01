@@ -14,6 +14,7 @@ updated: 2026-12-01
 ## Decisions log
 - 2026-12-01 Gate A passed: design and Gate B plan approved by Idan. Cloud routine every 4h on branch build/chatbot.
 - 2026-12-01 Moved to dedicated repo secure-support-bot; one Anthropic workspace capped at $10/month.
+- 2026-12-01 Key env name is CHATBOT_ANTHROPIC_API_KEY (ANTHROPIC_API_KEY would override Claude Code auth in the cloud). Network Limited + api.voyageai.com; Playwright uses CHROME_PATH.
 
 ## Scores log
 - (none yet)

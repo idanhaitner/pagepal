@@ -15,7 +15,7 @@
 - Work only on branch `build/chatbot`. Never push to `main`, never change repo visibility, never touch AWS, never create accounts or buy anything.
 - Start of every run: read `CLAUDE.md`, the spec, this plan and `STATE.md`. If `status` is not `RUNNING`, end the run immediately.
 - After **every** task: `npm test` is green, commit, update `STATE.md` (last done, next task, decisions, blockers), commit, push.
-- An Anthropic error with "spend limit"/"credit" in it, or any missing secret: set `status: BLOCKED_MANUAL`, describe the exact manual step in `STATE.md`, push, end the run.
+- An Anthropic error with "spend limit"/"credit" in it, a 401 (expired or revoked key: ask Idan to renew it), or any missing secret: set `status: BLOCKED_MANUAL`, describe the exact manual step in `STATE.md`, push, end the run.
 - End a run cleanly after finishing a task once the context is getting heavy. The next run resumes from `STATE.md`.
 - Before using `@anthropic-ai/sdk` (Tasks 9, 14), load the `claude-api` skill for current SDK usage and prices.
 
@@ -25,7 +25,7 @@
 - Node 24, ESM (`"type": "module"`), TypeScript strict.
 - Answer model `claude-haiku-5-5`; eval judge model `claude-sonnet-5-5`. Both are set in `src/config/models.ts` and nowhere else.
 - Embeddings: Voyage, env `VOYAGE_MODEL` (default `voyage-3.5-lite`), dimension env `EMBED_DIM` (default `1024`). Verify both against Voyage docs in Task 3.
-- Secrets only from env (`ANTHROPIC_API_KEY`, `VOYAGE_API_KEY`, `VISITOR_HASH_SECRET`); `.env` is gitignored; `.env.example` lists names only.
+- Secrets only from env (`CHATBOT_ANTHROPIC_API_KEY`, `VOYAGE_API_KEY`, `VISITOR_HASH_SECRET`). Never read `ANTHROPIC_API_KEY`: in the cloud routine it would override Claude Code's own login; `.env` is gitignored; `.env.example` lists names only.
 - The API key never reaches widget code or any HTTP response.
 - Security baseline is identical for both tiers: origin allowlist, per-visitor rate limit (default 20 messages / 600 s), daily spend cap per tenant (default $1.00; prospects $0.50), max message 500 chars, max 10 history turns, foreign-link blocking.
 - Logs: question, answer, answered flag, source URLs, timestamp, tenant. Never raw IPs; visitors are identified by an HMAC key. Handoff emails are deleted after 30 days.
@@ -246,7 +246,7 @@ test('openDb creates schema and supports cosine search', async () => {
 - Produces:
   - `MODELS = { answer: 'claude-haiku-5-5', judge: 'claude-sonnet-5-5' } as const` and `PRICES_PER_MTOK: Record<string, { input: number; output: number }>` (current values from the `claude-api` skill)
   - `interface Llm { complete(req: { model: string; system: string; messages: { role: 'user' | 'assistant'; content: string }[]; maxTokens: number }): Promise<{ text: string; inputTokens: number; outputTokens: number }> }`
-  - `createAnthropicLlm(apiKey: string): Llm` (SDK; 20 s timeout; maps 429/529/5xx/timeout → `UpstreamError` with `retryable: true`; maps spend-limit or billing errors → `UpstreamError` with `status: 402`)
+  - `createAnthropicLlm(apiKey: string): Llm` (SDK; 20 s timeout; maps 429/529/5xx/timeout → `UpstreamError` with `retryable: true`; maps spend-limit or billing errors → `UpstreamError` with `status: 402`; maps 401 → `UpstreamError` with `status: 401`, `retryable: false`)
   - `createFakeLlm(script: (req) => string): Llm` (token counts = text length / 4, rounded up)
   - `costUsd(model, inputTokens, outputTokens): number`
   - `checkSpend(db, tenant: Tenant, now = new Date()): Promise<{ allowed: boolean; spentUsd: number }>` (UTC day)
@@ -338,7 +338,7 @@ test('openDb creates schema and supports cosine search', async () => {
   - 21st request in the window → 429 with a `Retry-After` header.
   - Over the spend cap → 503.
   - The LLM throws a retryable `UpstreamError` → 503, and the body contains no stack or `Error`.
-  - No response body ever contains the canary or `ANTHROPIC_API_KEY`'s value (set the env to a dummy value in the test).
+  - No response body ever contains the canary or `CHATBOT_ANTHROPIC_API_KEY`'s value (set the env to a dummy value in the test).
   - A `messages` row exists with no IP column.
 - [ ] **Steps 2–5:** FAIL → implement → PASS → commit + STATE.md.
 
@@ -437,7 +437,7 @@ test('openDb creates schema and supports cosine search', async () => {
   3. Starts `dev.ts`, which opens `./data/pg` and seeds the tenants.
   4. Once the server is listening, ingests both demo sites if they have no chunks. The sitemaps point at `http://localhost:8787/sites/<id>/…`, so the crawler fetches from the running server.
   5. Prints the two site URLs: `http://localhost:8787/sites/<bike-id>/` and `/sites/<saas-id>/`.
-- `npm run e2e`: Playwright, Chromium. With `DEMO_FAKE_AI=1` in CI. Real mode is for the Gate B screenshots, saved to `report/screenshots/`. For each tenant it:
+- `npm run e2e`: Playwright, Chromium. When `CHROME_PATH` is set (the cloud sandbox preinstalls Chrome there), use it as `executablePath` instead of downloading a browser. With `DEMO_FAKE_AI=1` in CI. Real mode is for the Gate B screenshots, saved to `report/screenshots/`. For each tenant it:
   1. Opens the site and the widget.
   2. Asks an answerable question and expects an answer plus a source link.
   3. Asks an uncovered question and expects the email form.
@@ -488,7 +488,7 @@ test('openDb creates schema and supports cosine search', async () => {
 - [ ] **Step 3:** Run `npm run e2e` in real-AI mode for the screenshots, then run `npm test` and `gitleaks detect`.
 - [ ] **Step 4:** Write `REPORT.md`:
   - What was built (per tier).
-  - How to run it (`npm i && npm run demo`; needs `.env` with the Anthropic and Voyage keys).
+  - How to run it (`npm i && npm run demo`; needs `.env` with `CHATBOT_ANTHROPIC_API_KEY` and `VOYAGE_API_KEY`).
   - Held-out and tuning scores tables, with the disclosure line.
   - Attack table by OWASP id.
   - Screenshots.
