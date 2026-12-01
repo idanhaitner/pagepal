@@ -4,8 +4,8 @@ status: RUNNING        # RUNNING | BLOCKED_MANUAL | AT_GATE | DONE
 gate: B                # current target gate
 plan: docs/plans/gate-b.md
 spec: docs/specs/design.md
-last_done: (none; plan approved)
-next: Task 1
+last_done: Task 1
+next: Task 2
 updated: 2026-12-01
 
 ## Blockers / manual steps for Idan
@@ -14,6 +14,7 @@ updated: 2026-12-01
 ## Decisions log
 - 2026-12-01 Gate A passed: design and Gate B plan approved by Idan. Cloud routine every 4h on branch build/chatbot.
 - 2026-12-01 Moved to dedicated repo secure-support-bot; one Anthropic workspace capped at $10/month.
+- 2026-12-01 Task 1: sandbox has Node 22, so engines ">=22". pgvector for PGlite 0.6 is the separate package @electric-sql/pglite-pgvector; in-memory db uses "memory://". TODO at Task 11: move pglite packages to dependencies.
 - 2026-12-01 Key env name is CHATBOT_ANTHROPIC_API_KEY (ANTHROPIC_API_KEY would override Claude Code auth in the cloud). Network Limited + api.voyageai.com; Playwright uses CHROME_PATH.
 
 ## Scores log
