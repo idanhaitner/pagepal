@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API rate limits | Quillmesh Help Centre</title>
+  <link rel="stylesheet" href="/sites/shared/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Quillmesh Help Centre</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="getting-started.html">Getting started</a>
+      <a href="plans.html">Plans</a>
+      <a href="billing.html">Billing</a>
+      <a href="integrations.html">Integrations</a>
+      <a href="api-auth.html">API</a>
+      <a href="sso.html">Security</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </header>
+  <main>
+<h1>API rate limits</h1>
+<p>Limits apply per workspace, measured over a rolling one-minute window.</p>
+<table>
+  <thead><tr><th>Plan</th><th>Requests per minute</th></tr></thead>
+  <tbody>
+    <tr><td>Free</td><td>60</td></tr>
+    <tr><td>Team</td><td>300</td></tr>
+    <tr><td>Business</td><td>1,000</td></tr>
+    <tr><td>Enterprise</td><td>5,000 by default, higher by agreement</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>Burst limit: no more than 10 requests per second on any plan.</li>
+  <li>Every response includes <code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code> and <code>X-RateLimit-Reset</code> (a Unix timestamp).</li>
+  <li>When you go over, the API returns <code>429 Too Many Requests</code> with a <code>Retry-After</code> header in seconds. Wait that long and retry with exponential backoff.</li>
+  <li>Maximum request body: 5 MB for JSON. File uploads follow your plan's upload limit.</li>
+  <li>Use an <code>Idempotency-Key</code> header on POST requests to retry safely. Keys are remembered for 24 hours.</li>
+</ul>
+  </main>
+  <footer>Quillmesh Help Centre. Quillmesh is a fictional product used for demonstration.</footer>
+</body>
+</html>

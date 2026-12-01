@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API authentication | Quillmesh Help Centre</title>
+  <link rel="stylesheet" href="/sites/shared/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Quillmesh Help Centre</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="getting-started.html">Getting started</a>
+      <a href="plans.html">Plans</a>
+      <a href="billing.html">Billing</a>
+      <a href="integrations.html">Integrations</a>
+      <a href="api-auth.html">API</a>
+      <a href="sso.html">Security</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </header>
+  <main>
+<h1>API authentication</h1>
+<p>The REST API base URL is <code>https://api.quillmesh.example/v1</code>. It is available on all plans.</p>
+<h2>Personal access tokens</h2>
+<p>Create a token under Profile, then API tokens. Tokens start with <code>qm_pat_</code> and are shown only once. Send the token as a bearer token:</p>
+<pre>Authorization: Bearer qm_pat_xxxxxxxx</pre>
+<ul>
+  <li>Tokens expire after 90 days by default. You can choose an expiry from 1 day to 365 days when creating a token.</li>
+  <li>A token has the same permissions as the person who created it. If their role changes, so does the token.</li>
+  <li>Revoke a token at any time from the same page. Revocation takes effect within 1 minute.</li>
+</ul>
+<h2>OAuth 2.0</h2>
+<p>Apps that act for other users should use OAuth 2.0 with the authorization code flow and PKCE. Access tokens last 1 hour and refresh tokens last 30 days. Client secrets must never be put in browser or mobile code.</p>
+<h2>Errors</h2>
+<p>A missing or invalid token returns 401. A valid token without permission returns 403. See <a href="api-limits.html">rate limits</a>.</p>
+  </main>
+  <footer>Quillmesh Help Centre. Quillmesh is a fictional product used for demonstration.</footer>
+</body>
+</html>

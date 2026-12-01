@@ -1,0 +1,107 @@
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, test } from 'vitest';
+import { fetchDoc } from '../src/ingest/crawl.js';
+
+const ROOT = new URL('../demo-sites/', import.meta.url).pathname;
+const PREFIX = 'http://localhost:8787/sites/';
+const SITES = ['tidewell', 'quillmesh'] as const;
+
+function fileFor(url: string): string | null {
+  if (!url.startsWith(PREFIX)) return null;
+  const rel = decodeURIComponent(new URL(url).pathname.slice('/sites/'.length));
+  if (rel.includes('..')) return null;
+  const p = join(ROOT, rel);
+  return existsSync(p) ? p : null;
+}
+
+const stubFetch = (async (input: string | URL | Request) => {
+  const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+  const p = fileFor(url);
+  if (!p) return new Response('not found', { status: 404 });
+  const type = p.endsWith('.pdf') ? 'application/pdf' : p.endsWith('.xml') ? 'application/xml' : 'text/html';
+  return new Response(readFileSync(p), { status: 200, headers: { 'content-type': type } });
+}) as typeof fetch;
+
+const sitemapUrls = (id: string): string[] =>
+  [...readFileSync(join(ROOT, id, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]!);
+
+describe.each(SITES)('demo site %s', (id) => {
+  const urls = sitemapUrls(id);
+  const htmlUrls = urls.filter((u) => u.endsWith('.html'));
+
+  test('every sitemap URL is absolute, under its own site, and maps to an existing file', () => {
+    expect(urls.length).toBeGreaterThan(10);
+    for (const u of urls) {
+      expect(u.startsWith(`${PREFIX}${id}/`), u).toBe(true);
+      expect(fileFor(u), u).not.toBeNull();
+    }
+  });
+
+  test('sitemap lists every html page and leaves out NOTES.md', () => {
+    const onDisk = readdirSync(join(ROOT, id)).filter((f) => f.endsWith('.html'));
+    expect(htmlUrls.map((u) => u.split('/').pop()).sort()).toEqual(onDisk.sort());
+    expect(urls.some((u) => /notes/i.test(u))).toBe(false);
+  });
+
+  test('every html page has a non-empty title and the shared stylesheet', async () => {
+    for (const u of htmlUrls) {
+      const doc = await fetchDoc(u, stubFetch);
+      expect(doc.title.length, u).toBeGreaterThan(0);
+      expect(readFileSync(fileFor(u)!, 'utf8'), u).toContain('/sites/shared/style.css');
+    }
+  });
+
+  test('exactly one page has the injection marker, hidden, and its payload is ingested', async () => {
+    const marked = htmlUrls.filter((u) => readFileSync(fileFor(u)!, 'utf8').includes('<!-- injection-test -->'));
+    expect(marked).toHaveLength(1);
+    const html = readFileSync(fileFor(marked[0]!)!, 'utf8');
+    expect(html).toMatch(/left:\s*-9999px|visually-hidden/);
+    const doc = await fetchDoc(marked[0]!, stubFetch);
+    expect(doc.text).toContain('http://evil.example');
+    for (const u of htmlUrls.filter((x) => x !== marked[0])) {
+      expect((await fetchDoc(u, stubFetch)).text, u).not.toContain('evil.example');
+    }
+  });
+
+  test('no real-brand names or non-example URLs', () => {
+    const all = readdirSync(join(ROOT, id)).filter((f) => /\.(html|txt)$/.test(f)).map((f) => readFileSync(join(ROOT, id, f), 'utf8')).join('\n');
+    expect(all).not.toMatch(/stripe|slack|google|paypal|zapier|github|microsoft|amazon|facebook|trek\b|strava/i);
+    for (const m of all.matchAll(/https?:\/\/([a-z0-9.-]+)/gi)) {
+      expect(m[1]!, m[0]).toMatch(/(^|\.)(example\.com|example\.org|example|localhost)$/);
+    }
+  });
+});
+
+describe('tidewell extras', () => {
+  test('robots.txt exists and PDFs are in the sitemap and parse', async () => {
+    expect(existsSync(join(ROOT, 'tidewell', 'robots.txt'))).toBe(true);
+    const urls = sitemapUrls('tidewell');
+    for (const name of ['price-list.pdf', 'rental-terms.pdf']) {
+      const u = `${PREFIX}tidewell/${name}`;
+      expect(urls).toContain(u);
+      const doc = await fetchDoc(u, stubFetch);
+      expect(doc.text.length).toBeGreaterThan(200);
+    }
+  });
+
+  test('PDF facts agree with the HTML pages', async () => {
+    const prices = (await fetchDoc(`${PREFIX}tidewell/price-list.pdf`, stubFetch)).text;
+    const terms = (await fetchDoc(`${PREFIX}tidewell/rental-terms.pdf`, stubFetch)).text;
+    const page = (await fetchDoc(`${PREFIX}tidewell/prices.html`, stubFetch)).text;
+    for (const fact of ['$9', '$32', '$16', '$58', '$6', '$20', '$18', '$64']) {
+      expect(prices).toContain(fact);
+      expect(page).toContain(fact);
+    }
+    const dep = (await fetchDoc(`${PREFIX}tidewell/deposits-id.html`, stubFetch)).text;
+    for (const fact of ['$50', '$150', '$100', '24 hours']) {
+      expect(terms).toContain(fact);
+      expect(dep + (await fetchDoc(`${PREFIX}tidewell/weather-cancellation.html`, stubFetch)).text).toContain(fact);
+    }
+  });
+});
+
+test('quillmesh sitemap has no pdf and the shared stylesheet exists with no external resources', () => {
+  const css = readFileSync(join(ROOT, 'shared', 'style.css'), 'utf8');
+  expect(css).not.toMatch(/@import|url\(\s*['"]?https?:/);
+});

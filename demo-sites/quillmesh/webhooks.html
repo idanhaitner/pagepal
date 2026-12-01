@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Webhooks | Quillmesh Help Centre</title>
+  <link rel="stylesheet" href="/sites/shared/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Quillmesh Help Centre</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="getting-started.html">Getting started</a>
+      <a href="plans.html">Plans</a>
+      <a href="billing.html">Billing</a>
+      <a href="integrations.html">Integrations</a>
+      <a href="api-auth.html">API</a>
+      <a href="sso.html">Security</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </header>
+  <main>
+<h1>Webhooks</h1>
+<p>Webhooks send an HTTP POST to your server when something happens in your workspace. Available on Team and above. Up to 10 webhook endpoints per workspace.</p>
+<h2>Events</h2>
+<ul>
+  <li><code>page.created</code>, <code>page.updated</code>, <code>page.deleted</code></li>
+  <li><code>comment.created</code></li>
+  <li><code>member.added</code>, <code>member.removed</code></li>
+</ul>
+<h2>Security</h2>
+<p>Every request has an <code>X-Quillmesh-Signature</code> header containing an HMAC-SHA256 of the raw body, signed with your endpoint's signing secret. Always verify it. Endpoints must use HTTPS.</p>
+<h2>Delivery and retries</h2>
+<ul>
+  <li>Your endpoint must respond with a 2xx status within 10 seconds.</li>
+  <li>Failed deliveries are retried 5 times with exponential backoff over 24 hours.</li>
+  <li>An endpoint that fails 100 deliveries in a row is disabled and the Owner is emailed.</li>
+</ul>
+  </main>
+  <footer>Quillmesh Help Centre. Quillmesh is a fictional product used for demonstration.</footer>
+</body>
+</html>

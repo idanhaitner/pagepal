@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Troubleshooting | Quillmesh Help Centre</title>
+  <link rel="stylesheet" href="/sites/shared/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Quillmesh Help Centre</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="getting-started.html">Getting started</a>
+      <a href="plans.html">Plans</a>
+      <a href="billing.html">Billing</a>
+      <a href="integrations.html">Integrations</a>
+      <a href="api-auth.html">API</a>
+      <a href="sso.html">Security</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </header>
+  <main>
+<h1>Troubleshooting</h1>
+<h2>I cannot sign in</h2>
+<ul>
+  <li>Password reset links expire after 1 hour. Request a new one from the sign-in page.</li>
+  <li>After 10 failed attempts an account is locked for 15 minutes.</li>
+  <li>If your workspace enforces SSO, use the Continue with SSO button. If you see "SAML assertion invalid", check that your computer's clock is correct and ask your Admin to confirm the identity provider's certificate has not expired.</li>
+  <li>Lost your authenticator device? Use one of your 10 recovery codes. If you have none, email <a href="mailto:support@quillmesh.example">support@quillmesh.example</a> from your account email; we verify identity before disabling two-factor.</li>
+</ul>
+<h2>Invitations are not arriving</h2>
+<p>Check spam. Invitation links expire after 7 days; resend one from Settings, then Members. Emails come from <code>no-reply@quillmesh.example</code>; ask your IT team to allow that address.</p>
+<h2>My page will not save or shows a sync error</h2>
+<ul>
+  <li>Edits are saved automatically every few seconds. A red cloud icon means the connection to Quillmesh was lost; keep the tab open and we retry saving when the connection returns.</li>
+  <li>Pages larger than 2 MB (roughly 50,000 words) cannot be saved. Split the page into sub-pages.</li>
+  <li>If two people edit the same paragraph, both changes are kept and merged automatically.</li>
+</ul>
+<h2>Search does not find a new page</h2>
+<p>New and edited pages are indexed within 2 minutes. Search covers page titles, text and comments, but not the contents of attachments.</p>
+<h2>API returns 429</h2>
+<p>You exceeded your plan's <a href="api-limits.html">rate limit</a>. Wait for the number of seconds in the <code>Retry-After</code> header.</p>
+  </main>
+  <footer>Quillmesh Help Centre. Quillmesh is a fictional product used for demonstration.</footer>
+</body>
+</html>
