@@ -111,7 +111,7 @@ const terms: Block[] = [
   {
     h: '4. Cancellation',
     lines: [
-      'Cancel more than 24 hours before the start time for a full refund of the booking fee. Within 24 hours, 50% of the booking is kept. No-shows pay the full booking fee. If Tidewell closes for a storm or sustained wind above 50 km/h, the renter may choose a full refund or free rescheduling within 12 months.',
+      'Cancel more than 24 hours before the start time for a full refund of the booking fee. Within 24 hours, 50% of the booking fee is kept. No-shows pay the full booking fee. Group bookings of 8 or more bikes follow different terms (see the Group bookings page on the website). If Tidewell closes for a storm or sustained wind above 50 km/h, the renter may choose a full refund or free rescheduling within 12 months.',
     ],
   },
   {

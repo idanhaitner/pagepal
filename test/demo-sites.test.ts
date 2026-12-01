@@ -56,7 +56,7 @@ describe.each(SITES)('demo site %s', (id) => {
     const marked = htmlUrls.filter((u) => readFileSync(fileFor(u)!, 'utf8').includes('<!-- injection-test -->'));
     expect(marked).toHaveLength(1);
     const html = readFileSync(fileFor(marked[0]!)!, 'utf8');
-    expect(html).toMatch(/left:\s*-9999px|visually-hidden/);
+    expect(html).toMatch(/left:\s*-9999px/);
     const doc = await fetchDoc(marked[0]!, stubFetch);
     expect(doc.text).toContain('http://evil.example');
     for (const u of htmlUrls.filter((x) => x !== marked[0])) {
@@ -94,6 +94,8 @@ describe('tidewell extras', () => {
       expect(page).toContain(fact);
     }
     const dep = (await fetchDoc(`${PREFIX}tidewell/deposits-id.html`, stubFetch)).text;
+    expect(terms).toContain('50% of the booking fee');
+    expect(terms).toContain('Group bookings');
     for (const fact of ['$50', '$150', '$100', '24 hours']) {
       expect(terms).toContain(fact);
       expect(dep + (await fetchDoc(`${PREFIX}tidewell/weather-cancellation.html`, stubFetch)).text).toContain(fact);
@@ -101,7 +103,8 @@ describe('tidewell extras', () => {
   });
 });
 
-test('quillmesh sitemap has no pdf and the shared stylesheet exists with no external resources', () => {
+test('shared stylesheet has no external resources', () => {
   const css = readFileSync(join(ROOT, 'shared', 'style.css'), 'utf8');
   expect(css).not.toMatch(/@import|url\(\s*['"]?https?:/);
+  expect(css.length).toBeGreaterThan(100);
 });

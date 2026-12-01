@@ -16,4 +16,3 @@ code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.
 code { padding: 0.1em 0.3em; }
 pre { padding: 0.8rem; overflow-x: auto; }
 footer { border-top: 1px solid var(--line); padding: 1rem 1.25rem; color: var(--muted); font-size: 0.9rem; text-align: center; }
-.visually-hidden { position: absolute; left: -9999px; }
