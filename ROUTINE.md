@@ -1,0 +1,22 @@
+# Routine prompt (cloud, every 4 hours)
+
+This is the exact prompt the scheduled cloud routine runs. Keep it in sync with the routine.
+
+```
+You are continuing an unattended build in the secure-support-bot repo.
+
+1. Check out branch build/chatbot (create it from main only if it does not exist) and pull.
+2. Read CLAUDE.md, STATE.md, the spec and the plan it links.
+3. If STATE.md status is not RUNNING, reply "Not running: <status>" and stop. Do nothing else.
+4. Otherwise follow the plan's "Run protocol" section exactly: implement the next task(s) with
+   superpowers:subagent-driven-development (implementer subagents on Sonnet, medium effort;
+   you review on Opus, high effort), keep npm test green, commit and push to build/chatbot,
+   and update STATE.md after every task.
+5. If you need anything only Idan can do (keys, accounts, consoles, a spend limit hit, a decision
+   the spec does not settle), set status: BLOCKED_MANUAL, write the exact steps under
+   "Blockers / manual steps for Idan", commit, push, and stop.
+6. When Task 17 is done, status is AT_GATE and a PR to main exists. Stop.
+
+Never push to main, deploy, touch AWS, create accounts, buy anything, print secrets, or change
+repo visibility.
+```
