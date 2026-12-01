@@ -4,8 +4,8 @@ status: RUNNING        # RUNNING | BLOCKED_MANUAL | PAUSED_USAGE | AT_GATE | DON
 gate: B                # current target gate
 plan: docs/plans/gate-b.md
 spec: docs/specs/design.md
-last_done: Task 5
-next: Task 6
+last_done: Task 6
+next: Task 7
 updated: 2026-12-01
 
 ## Blockers / manual steps for Idan
@@ -21,6 +21,7 @@ updated: 2026-12-01
 - 2026-12-01 Task 4: crawler (cheerio, unpdf as runtime deps; PDF fixture committed as binary). Same-origin redirects only, 5 MB cap, 20s timeout, robots `User-agent: *` Disallow prefixes only. Block elements now separated by whitespace. CARRY TO TASK 16: crawler has no SSRF guard; the prospect script must reject hosts resolving to private/loopback/link-local IPs. Parked minors: robots 5xx treated as allow-all, bodies not cancelled on non-2xx, per-hop timeout, UTF-8 only, robots wildcards/Allow unsupported. Run ended after 2 tasks per cap.
 - 2026-12-01 Idan's rule: unattended runs never take his Claude weekly usage past 95% (last 5% is his). At >=95% or on a weekly-limit message: commit, push, set PAUSED_USAGE, notify, stop. Idan resets to RUNNING after the weekly reset.
 - 2026-12-01 Task 5: ingest + tenant-scoped retrieve; `npm run ingest <tenant>` (DEMO_FAKE_AI=1 uses the fake embedder). Tenant PDFs must be same-origin as the sitemap (crawler drops other origins). Parked: all-fetches-fail wipes tenant chunks; begin/commit on the shared PGlite connection (revisit in Task 11).
+- 2026-12-01 Task 6: tenant ids `tidewell` (Tidewell Bike Rentals, local) and `quillmesh` (Quillmesh, saas); names web-checked, `Shipnote` rejected (real apps). Sites in demo-sites/, served later at http://localhost:8787/sites/<id>/. Injection pages: tidewell/routes.html, quillmesh/calendar-integration.html. Uncovered topics listed in demo-sites/NOTES.md (Task 11: do not serve NOTES.md). Fixed cross-page fact contradictions. Task 7: avoid eval questions on tour cancellation under 24h and on whether the weather reschedule is extra to the one free change (still ambiguous).
 
 ## Scores log
 - (none yet)
