@@ -4,6 +4,171 @@ An AI support chat widget that answers website visitors from a business's own pa
 
 Status: in development. See `STATE.md` for progress and `docs/specs/design.md` for the design.
 
+## Architecture
+
+The diagrams below show what runs where, which services talk to each other, and which outside APIs are used. They render on GitHub. For customers: everything inside **"Your website"** is the only change you make. Everything else is run for you, either in our hosted AWS setup or, if you prefer to own it, deployed into your own AWS account with the same Terraform.
+
+### Components and connections
+
+```mermaid
+flowchart LR
+  subgraph CUST["Your website (customer environment)"]
+    V["Visitor's browser"]
+    W["Chat widget<br/>one script tag, Shadow DOM"]
+    P["Your pages, help centre,<br/>sitemap.xml, robots.txt, PDFs"]
+    V --- W
+  end
+
+  subgraph HOST["Support bot service (AWS)"]
+    GW["API Gateway<br/>HTTPS endpoint"]
+    API["Chat API on Lambda (Hono)<br/>origin check, rate limit,<br/>spend cap, input limits,<br/>link filter, answer pipeline"]
+    ING["Ingest and re-sync job<br/>crawl, chunk, embed"]
+    DIG["Weekly digest job<br/>(SaaS tier)"]
+    SSM["SSM Parameter Store<br/>API keys and secrets"]
+    CDN["widget.js bundle"]
+  end
+
+  subgraph DATA["Database (Neon Postgres + pgvector)"]
+    DB[("tenants, chunks + vectors,<br/>usage, rate limits,<br/>messages, handoffs, outbox")]
+  end
+
+  subgraph EXT["Third-party APIs"]
+    ANT["Anthropic API<br/>Claude Haiku: answers"]
+    VOY["Voyage AI API<br/>embeddings"]
+    SES["Amazon SES<br/>email"]
+    SLK["Slack incoming webhook<br/>(SaaS tier)"]
+  end
+
+  subgraph TEAM["Your support team"]
+    INBOX["Support inbox"]
+    SLACK["Slack channel"]
+  end
+
+  W -- "GET /widget.js" --> CDN
+  W -- "POST /v1/chat<br/>POST /v1/handoff" --> GW
+  GW --> API
+  API -- "SQL" --> DB
+  API -- "embed question" --> VOY
+  API -- "generate answer" --> ANT
+  API -- "handoff email" --> SES
+  API -- "handoff alert" --> SLK
+  ING -- "fetch pages (read-only)" --> P
+  ING -- "embed chunks" --> VOY
+  ING -- "store chunks" --> DB
+  DIG -- "unanswered questions" --> DB
+  DIG --> SES
+  SSM -. "keys at start-up" .-> API
+  SSM -.-> ING
+  SES --> INBOX
+  SLK --> SLACK
+```
+
+Key points for a security review:
+
+- **The browser never sees an API key.** The widget only talks to our own endpoint. Only the server-side Lambda holds the Anthropic and Voyage keys, loaded from SSM.
+- **The widget can only be used from your site.** Requests from other origins are refused (403).
+- **Nothing is installed on your servers.** We read your public pages the way a search engine does, obeying `robots.txt`.
+- **Your data stays in one place:** a single Postgres database, separated per customer (every query is scoped to your tenant ID).
+
+### What happens when a visitor asks a question
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Visitor
+  participant W as Widget (your site)
+  participant API as Chat API (Lambda)
+  participant DB as Postgres + pgvector
+  participant VOY as Voyage AI
+  participant ANT as Anthropic (Claude)
+
+  Visitor->>W: types a question
+  W->>API: POST /v1/chat {tenantId, message, history}
+  API->>API: check JSON, tenant, Origin, length (else 400/403/404)
+  API->>DB: rate limit per hashed visitor (else 429)
+  API->>DB: daily spend cap (else friendly 503 + handoff offer)
+  API->>VOY: embed the question
+  VOY-->>API: vector
+  API->>DB: find the closest chunks of YOUR content
+  DB-->>API: top 5 chunks with scores
+  alt nothing relevant found
+    API-->>W: "I'm not sure" + offer to contact a human (no AI call)
+  else relevant content found
+    API->>ANT: system prompt + your documents + question
+    ANT-->>API: answer with [n] citations
+    API->>API: leak check, keep only links to your domains
+    API->>DB: record usage and a minimal log (no IP)
+    API-->>W: answer + source links
+  end
+  W-->>Visitor: text-only answer with clickable sources
+```
+
+### Human handoff
+
+```mermaid
+sequenceDiagram
+  actor Visitor
+  participant W as Widget
+  participant API as Chat API
+  participant DB as Postgres
+  participant SES as Amazon SES
+  participant SLK as Slack webhook
+  Visitor->>W: leaves email after "I'm not sure"
+  W->>API: POST /v1/handoff {tenantId, email, question}
+  API->>DB: store handoff (auto-deleted after 30 days)
+  API->>SES: email your support inbox
+  opt SaaS tier
+    API->>SLK: post to your Slack channel
+  end
+  API-->>W: 202 Accepted
+```
+
+### How your content gets in
+
+```mermaid
+flowchart LR
+  S["sitemap.xml or URL list"] --> R{"robots.txt allows?<br/>same site?"}
+  R -- yes --> F["Fetch page or PDF<br/>(20s timeout, 5 MB max)"]
+  R -- no --> X["skipped"]
+  F --> T["Extract text<br/>(drop menus, scripts, forms)"]
+  T --> C["Split into ~1,200-char chunks"]
+  C --> H{"Chunk changed?<br/>(sha256 hash)"}
+  H -- new or changed --> E["Embed with Voyage AI"] --> D[("Postgres + pgvector")]
+  H -- unchanged --> K["keep, no cost"]
+  D -. "pages removed from site" .-> DEL["old chunks deleted"]
+```
+
+SaaS-tier customers get this re-sync on a schedule, so the bot follows changes to their docs.
+
+### APIs
+
+**Our API** (called only by the widget):
+
+| Method and path | Body | Responses |
+| --- | --- | --- |
+| `GET /widget.js` | none | The widget bundle (under 20 KB) |
+| `POST /v1/chat` | `{ tenantId, message, history? }` | `200 { status: "answered" \| "not_sure", text, sources[] }`. Errors: `400` bad input, `403` origin not allowed, `404` unknown tenant, `429` too many messages (with `Retry-After`), `503` temporarily unavailable |
+| `POST /v1/handoff` | `{ tenantId, email, question }` | `202` accepted, `400` invalid email |
+
+Every response carries `Cache-Control: no-store` and `X-Content-Type-Options: nosniff`. CORS allows only your listed origins.
+
+**Outside APIs** (called only from the server):
+
+| Service | Endpoint | Used for | Data sent |
+| --- | --- | --- | --- |
+| Anthropic | `POST https://api.anthropic.com/v1/messages` | Writing the answer (Claude Haiku 5.5) | The question, short history and the retrieved excerpts of your content |
+| Voyage AI | `POST https://api.voyageai.com/v1/embeddings` | Turning text into vectors for search | Your content chunks (at ingest) and the visitor's question |
+| Amazon SES | AWS SDK `SendEmail` | Handoff emails and the weekly digest | Visitor email, question |
+| Slack | Your incoming-webhook URL | Handoff alerts (SaaS tier) | Visitor email, question |
+| Your website | `GET` your pages, `sitemap.xml`, `robots.txt` | Reading your content | Nothing; read-only |
+
+### What you, the customer, provide
+
+1. One line on your site: `<script src="https://<bot-host>/widget.js" data-tenant="<your-id>" defer></script>`
+2. Your site URL or sitemap, plus any PDFs.
+3. The domains the widget may run on, and the domains answers may link to.
+4. A support email address for handoffs (and, for the SaaS tier, a Slack webhook URL).
+
 ## Tech stack
 
 The stack is chosen to cost under about $10 a month for the demo, to run fully on a laptop without Docker, and to deploy to AWS later without a rewrite. Each item is marked:
