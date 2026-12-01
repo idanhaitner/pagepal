@@ -1,0 +1,28 @@
+export type Tier = 'local' | 'saas';
+
+export type Tenant = {
+  id: string;
+  name: string;
+  tier: Tier;
+  allowedOrigins: string[];
+  allowedLinkDomains: string[];
+  sources: { sitemapUrl?: string; urls?: string[]; pdfs?: string[] };
+  rateLimit: { max: number; windowSec: number };
+  dailySpendCapUsd: number;
+  handoff: { email?: string; slackWebhookEnv?: string };
+  expiresAt?: string;
+};
+
+export type Features = {
+  docsIngest: boolean;
+  slackHandoff: boolean;
+  digest: boolean;
+  evalReport: boolean;
+  attackReport: boolean;
+};
+
+/** Tier feature flags. The security baseline is the same for both tiers; only extras differ. */
+export function features(tier: Tier): Features {
+  const on = tier === 'saas';
+  return { docsIngest: on, slackHandoff: on, digest: on, evalReport: on, attackReport: on };
+}

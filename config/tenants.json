@@ -1,0 +1,24 @@
+[
+  {
+    "id": "bike",
+    "name": "Placeholder Local Shop",
+    "tier": "local",
+    "allowedOrigins": ["http://localhost:8787"],
+    "allowedLinkDomains": ["localhost"],
+    "sources": { "urls": [] },
+    "rateLimit": { "max": 20, "windowSec": 600 },
+    "dailySpendCapUsd": 1.0,
+    "handoff": { "email": "owner@example.com" }
+  },
+  {
+    "id": "saas",
+    "name": "Placeholder SaaS Co",
+    "tier": "saas",
+    "allowedOrigins": ["http://localhost:8787"],
+    "allowedLinkDomains": ["localhost"],
+    "sources": { "urls": [] },
+    "rateLimit": { "max": 20, "windowSec": 600 },
+    "dailySpendCapUsd": 1.0,
+    "handoff": { "email": "support@example.com", "slackWebhookEnv": "SAAS_SLACK_WEBHOOK_URL" }
+  }
+]
