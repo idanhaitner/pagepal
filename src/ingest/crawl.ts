@@ -141,6 +141,9 @@ export async function discoverUrls(
   return out;
 }
 
+const BLOCKS =
+  'p, div, section, article, aside, main, h1, h2, h3, h4, h5, h6, ul, ol, li, dl, dt, dd, table, thead, tbody, tfoot, tr, td, th, blockquote, pre, figure, figcaption, address, details, summary, hr';
+
 const collapse = (s: string) => s.replace(/\s+/g, ' ').trim();
 
 export async function fetchDoc(url: string, fetchFn: typeof fetch = fetch): Promise<Doc> {
@@ -158,5 +161,8 @@ export async function fetchDoc(url: string, fetchFn: typeof fetch = fetch): Prom
   const $ = cheerio.load(Buffer.from(body).toString('utf8'));
   const title = collapse($('title').first().text());
   $('script, style, nav, footer, header, form').remove();
+  // Block boundaries and <br> must not glue neighbouring text together.
+  $('br').replaceWith(' ');
+  $(BLOCKS).append(' ').prepend(' ');
   return { url, title, text: collapse($('body').text()) };
 }

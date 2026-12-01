@@ -75,6 +75,13 @@ describe('fetchDoc', () => {
     expect(doc.text).not.toContain('Footer stuff');
   });
 
+  it('separates adjacent block elements and br with whitespace', async () => {
+    const html = '<html><head><title>T</title></head><body><h1>Pricing</h1><p>Plans start</p><ul><li>One</li><li>Two</li></ul><table><tr><td>A</td><td>B</td></tr></table><div>x<br>y</div></body></html>';
+    const f = stubFetch({ [`${ORIGIN}/blocks.html`]: () => new Response(html, { status: 200, headers: { 'content-type': 'text/html' } }) });
+    const doc = await fetchDoc(`${ORIGIN}/blocks.html`, f);
+    expect(doc.text).toBe('Pricing Plans start One Two A B x y');
+  });
+
   it('extracts PDF text', async () => {
     const doc = await fetchDoc(`${ORIGIN}/guide.pdf`, stubFetch());
     expect(doc.text).toContain('Refunds are processed within fourteen days of request.');
