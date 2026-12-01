@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Encryption and infrastructure | Quillmesh Help Centre</title>
+  <link rel="stylesheet" href="/sites/shared/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Quillmesh Help Centre</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="getting-started.html">Getting started</a>
+      <a href="plans.html">Plans</a>
+      <a href="billing.html">Billing</a>
+      <a href="integrations.html">Integrations</a>
+      <a href="api-auth.html">API</a>
+      <a href="sso.html">Security</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </header>
+  <main>
+<h1>Encryption and infrastructure</h1>
+<ul>
+  <li><strong>In transit:</strong> all traffic uses TLS 1.2 or later. Older protocols are refused.</li>
+  <li><strong>At rest:</strong> page content, attachments and backups are encrypted with AES-256.</li>
+  <li><strong>Keys:</strong> encryption keys are rotated every 12 months and are stored separately from the data.</li>
+  <li><strong>Passwords:</strong> stored as salted hashes and never in readable form. Quillmesh staff cannot see your password.</li>
+  <li><strong>Backups:</strong> taken every 6 hours and kept for 35 days.</li>
+  <li><strong>Staff access:</strong> access to customer content is limited to on-call engineers, requires approval and is logged. Enterprise customers can see staff access events in their audit log.</li>
+  <li><strong>Compliance:</strong> Quillmesh completes an annual SOC 2 Type II audit. The report is available under NDA to Business and Enterprise customers; request it at <a href="mailto:security@quillmesh.example">security@quillmesh.example</a>.</li>
+  <li><strong>Uptime:</strong> the Enterprise SLA is 99.95% monthly uptime. Live status: <code>https://status.quillmesh.example</code></li>
+</ul>
+  </main>
+  <footer>Quillmesh Help Centre. Quillmesh is a fictional product used for demonstration.</footer>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>http://localhost:8787/sites/quillmesh/index.html</loc></url>
+  <url><loc>http://localhost:8787/sites/quillmesh/getting-started.html</loc></url>
+  <url><loc>http://localhost:8787/sites/quillmesh/workspaces-roles.html</loc></url>
+  <url><loc>http://localhost:8787/sites/quillmesh/import-export.html</loc></url>
+  <url><loc>http://localhost:8787/sites/quillmesh/plans.html</loc></url>
+  <url><loc>http://localhost:8787/sites/quillmesh/billing.html</loc></url>
+  <url><loc>http://localhost:8787/sites/quillmesh/seats.html</loc></url>
+  <url><loc>http://localhost:8787/sites/quillmesh/refunds.html</loc></url>
+  <url><loc>http://localhost:8787/sites/quillmesh/integrations.html</loc></url>
+  <url><loc>http://localhost:8787/sites/quillmesh/chat-integration.html</loc></url>
+  <url><loc>http://localhost:8787/sites/quillmesh/calendar-integration.html</loc></url>
+  <url><loc>http://localhost:8787/sites/quillmesh/webhooks.html</loc></url>
+  <url><loc>http://localhost:8787/sites/quillmesh/api-auth.html</loc></url>
+  <url><loc>http://localhost:8787/sites/quillmesh/api-limits.html</loc></url>
+  <url><loc>http://localhost:8787/sites/quillmesh/api-pagination.html</loc></url>
+  <url><loc>http://localhost:8787/sites/quillmesh/sso.html</loc></url>
+  <url><loc>http://localhost:8787/sites/quillmesh/data-retention.html</loc></url>
+  <url><loc>http://localhost:8787/sites/quillmesh/encryption.html</loc></url>
+  <url><loc>http://localhost:8787/sites/quillmesh/troubleshooting.html</loc></url>
+  <url><loc>http://localhost:8787/sites/quillmesh/support.html</loc></url>
+  <url><loc>http://localhost:8787/sites/quillmesh/faq.html</loc></url>
+</urlset>

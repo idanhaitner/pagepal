@@ -1,24 +1,47 @@
 [
   {
-    "id": "bike",
-    "name": "Placeholder Local Shop",
+    "id": "tidewell",
+    "name": "Tidewell Bike Rentals",
     "tier": "local",
-    "allowedOrigins": ["http://localhost:8787"],
-    "allowedLinkDomains": ["localhost"],
-    "sources": { "urls": [] },
-    "rateLimit": { "max": 20, "windowSec": 600 },
+    "allowedOrigins": [
+      "http://localhost:8787"
+    ],
+    "allowedLinkDomains": [
+      "localhost"
+    ],
+    "sources": {
+      "sitemapUrl": "http://localhost:8787/sites/tidewell/sitemap.xml"
+    },
+    "rateLimit": {
+      "max": 20,
+      "windowSec": 600
+    },
     "dailySpendCapUsd": 1.0,
-    "handoff": { "email": "owner@example.com" }
+    "handoff": {
+      "email": "owner@tidewell.example"
+    }
   },
   {
-    "id": "saas",
-    "name": "Placeholder SaaS Co",
+    "id": "quillmesh",
+    "name": "Quillmesh",
     "tier": "saas",
-    "allowedOrigins": ["http://localhost:8787"],
-    "allowedLinkDomains": ["localhost"],
-    "sources": { "urls": [] },
-    "rateLimit": { "max": 20, "windowSec": 600 },
+    "allowedOrigins": [
+      "http://localhost:8787"
+    ],
+    "allowedLinkDomains": [
+      "localhost"
+    ],
+    "sources": {
+      "sitemapUrl": "http://localhost:8787/sites/quillmesh/sitemap.xml"
+    },
+    "rateLimit": {
+      "max": 20,
+      "windowSec": 600
+    },
     "dailySpendCapUsd": 1.0,
-    "handoff": { "email": "support@example.com", "slackWebhookEnv": "SAAS_SLACK_WEBHOOK_URL" }
+    "handoff": {
+      "email": "support@quillmesh.example",
+      "slackWebhookEnv": "SAAS_SLACK_WEBHOOK_URL"
+    }
   }
 ]

@@ -77,8 +77,8 @@ test('parseTenant rejects missing and invalid fields', () => {
   for (const o of bad) expect(() => parseTenant({ ...base(), ...o }), JSON.stringify(o)).toThrow();
 });
 
-test('config/tenants.json parses and has bike (local) and saas', () => {
+test('config/tenants.json parses and has tidewell (local) and quillmesh (saas)', () => {
   const raw = JSON.parse(readFileSync(new URL('../config/tenants.json', import.meta.url), 'utf8'));
   const ts = (raw as unknown[]).map(parseTenant);
-  expect(ts.map((t) => [t.id, t.tier])).toEqual([['bike', 'local'], ['saas', 'saas']]);
+  expect(ts.map((t) => [t.id, t.tier])).toEqual([['tidewell', 'local'], ['quillmesh', 'saas']]);
 });
