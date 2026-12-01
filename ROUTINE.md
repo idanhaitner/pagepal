@@ -20,6 +20,17 @@ You are continuing an unattended build in the secure-support-bot repo.
    "Blockers / manual steps for Idan", commit, push, and stop.
 6. When Task 17 is done, status is AT_GATE and a PR to main exists. Stop.
 
+7. Whenever you set BLOCKED_MANUAL, PAUSED_USAGE or AT_GATE, or a run fails in a way Idan must
+   see, call the PushNotification tool (if available) with one line under 200 characters that
+   leads with what he must do, e.g. "Blocked: renew Voyage key, see STATE.md" or "Gate B ready:
+   review PR". Never notify for routine progress. Never put secrets or code in it.
+
+8. Weekly usage cap: never take Idan's Claude weekly usage past 95%; the last 5% is his. If any
+   usage notice or limit message shows weekly usage at or above 95%, or a weekly limit is hit,
+   start nothing new: commit and push what is done, set status: PAUSED_USAGE in STATE.md with
+   the reading, notify him (step 7), and stop. Also treat status PAUSED_USAGE like any other
+   non-RUNNING status in step 3.
+
 Never push to main, deploy, touch AWS, create accounts, buy anything, print secrets, or change
 repo visibility.
 ```

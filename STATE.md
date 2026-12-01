@@ -1,6 +1,6 @@
 # Build state: AI support chatbot
 
-status: RUNNING        # RUNNING | BLOCKED_MANUAL | AT_GATE | DONE
+status: RUNNING        # RUNNING | BLOCKED_MANUAL | PAUSED_USAGE | AT_GATE | DONE
 gate: B                # current target gate
 plan: docs/plans/gate-b.md
 spec: docs/specs/design.md
@@ -19,6 +19,7 @@ updated: 2026-12-01
 - 2026-12-01 Task 2: placeholder tenants `bike` (local) / `saas` (saas) until Task 6. Run ended after 2 tasks per the 5h/2-task routine cap. Parked review minors: validate allowedOrigins/allowedLinkDomains format (consider in Task 8).
 - 2026-12-01 Task 3: Voyage defaults verified with one live call (voyage-3.5-lite, output_dimension 1024 -> 1024 dims); docs site is blocked by network policy. Chunker fixed to split sentences losslessly (prices/URLs kept). Parked minors: fake stemmer bikes/bike, json-timeout not retryable, no response-dim check, hardSplit may cut mid-token.
 - 2026-12-01 Task 4: crawler (cheerio, unpdf as runtime deps; PDF fixture committed as binary). Same-origin redirects only, 5 MB cap, 20s timeout, robots `User-agent: *` Disallow prefixes only. Block elements now separated by whitespace. CARRY TO TASK 16: crawler has no SSRF guard; the prospect script must reject hosts resolving to private/loopback/link-local IPs. Parked minors: robots 5xx treated as allow-all, bodies not cancelled on non-2xx, per-hop timeout, UTF-8 only, robots wildcards/Allow unsupported. Run ended after 2 tasks per cap.
+- 2026-12-01 Idan's rule: unattended runs never take his Claude weekly usage past 95% (last 5% is his). At >=95% or on a weekly-limit message: commit, push, set PAUSED_USAGE, notify, stop. Idan resets to RUNNING after the weekly reset.
 
 ## Scores log
 - (none yet)

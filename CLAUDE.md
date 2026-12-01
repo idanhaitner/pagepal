@@ -22,4 +22,5 @@ Start every session by reading `STATE.md`, then `docs/specs/design.md` and the p
 - Demos use clearly fictional businesses, never real brands. Prospect demos stay private and expire.
 - No raw IPs in storage or logs.
 - Keep running costs low: free tiers where possible, under ~$10/month for the demo.
+- Unattended runs: never take Idan's Claude **weekly** usage past 95%; the last 5% is his. If any usage notice or limit message shows weekly usage at or above 95% (or a weekly limit is hit), stop starting new work: finish or revert the current step, commit, push, set `status: PAUSED_USAGE` in `STATE.md`, and end the run. Never start a task if the last run recorded weekly usage at or above 95%.
 - Unattended runs: never push to `main`, deploy, touch AWS, create accounts, buy anything, or change repo visibility.
