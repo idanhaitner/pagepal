@@ -39,3 +39,16 @@ test('paragraphs are respected and no empty chunks', () => {
     expect(c.length).toBeLessThanOrEqual(200);
   }
 });
+
+test('prices, decimals, URLs and emails survive intact', () => {
+  const text = 'Day pass costs $3.50 per hour. Book now. See example.com for details. Mail a.b@c.io today.';
+  const out = chunkText(text, { maxChars: 40, overlap: 10 }).join(' ');
+  for (const t of ['$3.50', 'Day pass costs', 'example.com', 'See example', 'a.b@c.io']) expect(out).toContain(t);
+  expect(chunkText(text)).toEqual([text]);
+});
+
+test('every input word survives chunking', () => {
+  const text = Array.from({ length: 80 }, (_, i) => 'Item' + i + ' costs $' + i + '.99 at shop.example.com/p' + i + ', ok?').join(' ');
+  const out = chunkText(text, { maxChars: 150, overlap: 40 }).join(' ');
+  for (const w of text.split(/\s+/)) expect(out).toContain(w);
+});
