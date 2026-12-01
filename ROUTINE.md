@@ -9,9 +9,10 @@ You are continuing an unattended build in the secure-support-bot repo.
 2. Read CLAUDE.md, STATE.md, the spec and the plan it links.
 3. If STATE.md status is not RUNNING, reply "Not running: <status>" and stop. Do nothing else.
 4. Otherwise follow the plan's "Run protocol" section exactly: implement the next task(s) with
-   superpowers:subagent-driven-development (implementer subagents on Sonnet, medium effort;
-   you review on Opus, high effort), keep npm test green, commit and push to build/chatbot,
-   and update STATE.md after every task.
+   superpowers:subagent-driven-development if that skill is available (implementer subagents
+   with model "sonnet", medium effort; you review), otherwise implement and self-review each
+   task yourself. Keep npm test green, commit and push to build/chatbot, and update STATE.md
+   after every task. The Anthropic key for the app is env CHATBOT_ANTHROPIC_API_KEY.
 5. If you need anything only Idan can do (keys, accounts, consoles, a spend limit hit, a decision
    the spec does not settle), set status: BLOCKED_MANUAL, write the exact steps under
    "Blockers / manual steps for Idan", commit, push, and stop.
