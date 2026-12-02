@@ -14,8 +14,10 @@ export function createVoyageEmbedder(opts: {
   model: string;
   dim: number;
   fetchFn?: typeof fetch;
+  /** Called once per successful batch with the tokens billed (estimated from input chars if the API omits usage). */
+  onUsage?: (tokens: number) => void | Promise<void>;
 }): Embedder {
-  const { apiKey, model, dim, fetchFn = fetch } = opts;
+  const { apiKey, model, dim, fetchFn = fetch, onUsage } = opts;
 
   async function batch(texts: string[], kind: 'document' | 'query'): Promise<number[][]> {
     let res: Response;
@@ -34,7 +36,7 @@ export function createVoyageEmbedder(opts: {
       const retryable = res.status === 429 || res.status >= 500;
       throw new UpstreamError(`Voyage returned HTTP ${res.status}`, res.status, retryable);
     }
-    let json: { data?: { index?: number; embedding: number[] }[] };
+    let json: { data?: { index?: number; embedding: number[] }[]; usage?: { total_tokens?: number } };
     try {
       json = (await res.json()) as typeof json;
     } catch {
@@ -42,6 +44,14 @@ export function createVoyageEmbedder(opts: {
     }
     if (!Array.isArray(json.data) || json.data.length !== texts.length) {
       throw new UpstreamError('Voyage returned an unexpected response shape', res.status, false);
+    }
+    if (onUsage) {
+      const reported = json.usage?.total_tokens;
+      const tokens =
+        typeof reported === 'number' && Number.isFinite(reported) && reported >= 0
+          ? reported
+          : Math.ceil(texts.reduce((n, t) => n + t.length, 0) / 4);
+      await onUsage(tokens);
     }
     return [...json.data]
       .sort((a, b) => (a.index ?? 0) - (b.index ?? 0))

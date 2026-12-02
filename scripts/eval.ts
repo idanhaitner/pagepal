@@ -12,6 +12,7 @@ async function main() {
     const file = writeReport('eval-report', args, renderEvalReport(run, meta(args, s.fake, 'kind'), all));
     const pass = run.results.filter((r) => r.pass).length;
     console.log(`eval: ${pass}/${run.results.length} passed; API cost $${run.apiUsd.toFixed(4)} (cached-equivalent $${run.cachedUsd.toFixed(4)}); report ${file}`);
+    if (!s.fake) console.log(await s.voyageLine());
     const errs = countUpstreamErrors(run.results);
     if (errs > 0) console.error(`WARNING: ${errs} item(s) hit upstream errors and are counted as failures; the numbers are not trustworthy.`);
     if (run.aborted) {

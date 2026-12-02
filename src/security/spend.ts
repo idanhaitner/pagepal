@@ -1,11 +1,17 @@
 import type { Db } from '../db/client.js';
 import type { Tenant } from '../tenants/types.js';
-import { PRICES_PER_MTOK } from '../config/models.js';
+import { EMBED_PRICES_PER_MTOK, PRICES_PER_MTOK } from '../config/models.js';
 
 export function costUsd(model: string, inputTokens: number, outputTokens: number): number {
   const p = PRICES_PER_MTOK[model];
   if (!p) throw new Error(`costUsd: unknown model ${model}`);
   return (inputTokens * p.input + outputTokens * p.output) / 1_000_000;
+}
+
+export function embedCostUsd(model: string, tokens: number): number {
+  const p = EMBED_PRICES_PER_MTOK[model];
+  if (p === undefined) throw new Error(`embedCostUsd: unknown model ${model}`);
+  return (tokens * p) / 1_000_000;
 }
 
 const utcDay = (now: Date) => now.toISOString().slice(0, 10);

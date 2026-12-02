@@ -58,3 +58,11 @@ create table if not exists outbox (
   payload jsonb not null default '{}'::jsonb,
   created_at timestamptz not null default now()
 );
+
+create table if not exists provider_usage (
+  provider text not null,
+  month text not null, -- YYYY-MM (UTC)
+  tokens bigint not null default 0,
+  cost_usd numeric not null default 0,
+  primary key (provider, month)
+);

@@ -3,7 +3,9 @@ import { randomBytes } from 'node:crypto';
 import { serve } from '@hono/node-server';
 import { getConnInfo } from '@hono/node-server/conninfo';
 import { openDb } from '../db/client.js';
-import { createFakeEmbedder, createVoyageEmbedder, type Embedder } from '../ai/embedder.js';
+import { createFakeEmbedder, type Embedder } from '../ai/embedder.js';
+import { createBudgetedVoyageEmbedder } from '../ai/budgetedEmbedder.js';
+import { voyageBudgetUsd } from '../security/providerBudget.js';
 import { createAnthropicLlm, createFakeLlm, type Llm } from '../ai/llm.js';
 import { parseTenant, seedTenants } from '../tenants/store.js';
 import { createOutboxNotifier } from '../notify/notifier.js';
@@ -15,6 +17,10 @@ function die(msg: string): never {
 }
 
 async function main() {
+  // DATA_DIR lets the dev server use its own db dir while ingest/eval write ./data/pg (never open one dir from two processes).
+  const dataDir = process.env.DATA_DIR ?? './data/pg';
+  mkdirSync(dataDir, { recursive: true });
+  const db = await openDb(dataDir);
   const dim = Number(process.env.EMBED_DIM ?? 1024);
   let embedder: Embedder;
   let llm: Llm;
@@ -26,7 +32,7 @@ async function main() {
     if (!voyage) die('VOYAGE_API_KEY is not set (or set DEMO_FAKE_AI=1)');
     const anthropic = process.env.CHATBOT_ANTHROPIC_API_KEY;
     if (!anthropic) die('CHATBOT_ANTHROPIC_API_KEY is not set (or set DEMO_FAKE_AI=1)');
-    embedder = createVoyageEmbedder({ apiKey: voyage, model: process.env.VOYAGE_MODEL ?? 'voyage-3.5-lite', dim });
+    embedder = createBudgetedVoyageEmbedder({ db, apiKey: voyage, model: process.env.VOYAGE_MODEL ?? 'voyage-3.5-lite', dim, budgetUsd: voyageBudgetUsd() });
     llm = createAnthropicLlm(anthropic);
   }
 
@@ -36,10 +42,6 @@ async function main() {
     console.log('VISITOR_HASH_SECRET not set: using a random secret for this process only (dev).');
   }
 
-  // DATA_DIR lets the dev server use its own db dir while ingest/eval write ./data/pg (never open one dir from two processes).
-  const dataDir = process.env.DATA_DIR ?? './data/pg';
-  mkdirSync(dataDir, { recursive: true });
-  const db = await openDb(dataDir);
   const raw = JSON.parse(readFileSync(new URL('../../config/tenants.json', import.meta.url), 'utf8')) as unknown;
   await seedTenants(db, (Array.isArray(raw) ? raw : (raw as { tenants: unknown[] }).tenants).map(parseTenant));
 
