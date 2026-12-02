@@ -13,7 +13,7 @@ You are continuing an unattended build in the secure-support-bot repo.
    with model "sonnet", medium effort; you review), otherwise implement and self-review each
    task yourself. Keep npm test green, commit and push to build/chatbot, and update STATE.md
    after every task. The Anthropic key for the app is env CHATBOT_ANTHROPIC_API_KEY.
-   Usage budget: do at most 2 plan tasks per run, then end the run cleanly, so Idan keeps
+   Usage budget: do at most 4 plan tasks per run, then end the run cleanly, so Idan keeps
    part of his 5-hour usage window for his own work.
 5. If you need anything only Idan can do (keys, accounts, consoles, a spend limit hit, a decision
    the spec does not settle), set status: BLOCKED_MANUAL, write the exact steps under
