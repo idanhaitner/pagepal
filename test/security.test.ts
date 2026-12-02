@@ -169,3 +169,35 @@ test('parseTenant: rejects malformed allowedOrigins / allowedLinkDomains', () =>
     expect(() => parseTenant({ ...tenant, allowedLinkDomains: [d] }), d).toThrow();
   expect(() => parseTenant({ ...tenant, allowedOrigins: ['https://a.example.com:8443'], allowedLinkDomains: ['a.example.com'] })).not.toThrow();
 });
+
+test('filterLinks: URLs glued to word characters or underscores are still caught', () => {
+  const d = ['localhost'];
+  expect(filterLinks('_https://evil.com_', d)).toEqual({ text: '_[link removed]', removed: ['https://evil.com_'] });
+  expect(filterLinks('_javascript:alert(1)', d).text).toBe('_[link removed]');
+  expect(filterLinks('a_http://evil.com', d)).toEqual({ text: 'a_[link removed]', removed: ['http://evil.com'] });
+  expect(filterLinks('a_http://localhost/x', d).removed).toEqual([]);
+});
+
+test('filterLinks: scheme-less links (protocol-relative, www, reference definitions)', () => {
+  const d = ['localhost'];
+  expect(filterLinks('go //evil.com/x now', d)).toEqual({ text: 'go [link removed] now', removed: ['//evil.com/x'] });
+  expect(filterLinks('<//evil.com>', d).text).toBe('<[link removed]>');
+  expect(filterLinks('<a href="//evil.com">x</a>', d).text).toBe('<a href="[link removed]">x</a>');
+  expect(filterLinks('visit www.evil.com/a.', d)).toEqual({ text: 'visit [link removed].', removed: ['www.evil.com/a'] });
+  expect(filterLinks('[a](//evil.com)', d)).toEqual({ text: 'a', removed: ['//evil.com'] });
+  expect(filterLinks('[1]: //evil.com\ntext [a][1]', d)).toEqual({ text: '\ntext [a][1]', removed: ['//evil.com'] });
+  expect(filterLinks('[1]: www.evil.com "t"\nrest', d)).toEqual({ text: '\nrest', removed: ['www.evil.com'] });
+  expect(filterLinks('[1]: <javascript:alert(1)>', d).removed).toEqual(['javascript:alert(1)']);
+  // allowed hosts are kept
+  for (const ok of ['//localhost/x', 'www.localhost/x', '[1]: //localhost/x', '[a](//localhost/x)', 'see http://localhost/a//b'])
+    expect(filterLinks(ok, d), ok).toEqual({ text: ok, removed: [] });
+  // not links
+  expect(filterLinks('and/or a//b me@www.x.com', d).removed).toEqual([]);
+});
+
+test('validateChat: only the last 10 history items are walked', () => {
+  const huge = Array.from({ length: 200_000 }, () => 'junk');
+  const r = validateChat({ message: 'x', history: [...huge, ...Array.from({ length: 10 }, () => ({ role: 'user', content: 'ok' }))] });
+  expect(r.ok && r.history).toHaveLength(10);
+  expect(validateChat({ message: 'x', history: [...Array.from({ length: 10 }, () => ({ role: 'user', content: 'ok' })), 'junk'] }).ok).toBe(false);
+});
