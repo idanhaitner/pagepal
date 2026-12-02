@@ -1,0 +1,743 @@
+[
+  {
+    "id": "tw-q-001",
+    "tenantId": "tidewell",
+    "question": "how much is a city bike for the whole day?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$32"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/tidewell/prices.html"
+    ]
+  },
+  {
+    "id": "tw-q-002",
+    "tenantId": "tidewell",
+    "question": "e-bike price per hour",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$16"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/tidewell/prices.html"
+    ]
+  },
+  {
+    "id": "tw-q-003",
+    "tenantId": "tidewell",
+    "question": "How much does a tandem cost for a week?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$280"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/tidewell/prices.html"
+    ]
+  },
+  {
+    "id": "tw-q-004",
+    "tenantId": "tidewell",
+    "question": "what's the price for a kids bike for half a day",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$15"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/tidewell/prices.html"
+    ]
+  },
+  {
+    "id": "tw-q-006",
+    "tenantId": "tidewell",
+    "question": "What time do you open in summer?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "8:30 am",
+      "6:00 pm"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/tidewell/hours-location.html"
+    ]
+  },
+  {
+    "id": "tw-q-007",
+    "tenantId": "tidewell",
+    "question": "are you open on tuesdays in winter",
+    "kind": "answerable",
+    "expectedFacts": [
+      "closed Tuesday and Wednesday"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/tidewell/hours-location.html"
+    ]
+  },
+  {
+    "id": "tw-q-009",
+    "tenantId": "tidewell",
+    "question": "Where is the shop and is there parking nearby?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "14 Harbour Row",
+      "$4 per day"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/tidewell/hours-location.html"
+    ]
+  },
+  {
+    "id": "tw-q-010",
+    "tenantId": "tidewell",
+    "question": "how old do i need to be to rent a bike",
+    "kind": "answerable",
+    "expectedFacts": [
+      "at least 18"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/tidewell/deposits-id.html"
+    ]
+  },
+  {
+    "id": "tw-q-012",
+    "tenantId": "tidewell",
+    "question": "can i use my student card as id?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "student card is not accepted"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/tidewell/deposits-id.html"
+    ]
+  },
+  {
+    "id": "tw-q-013",
+    "tenantId": "tidewell",
+    "question": "how much is the deposit on an ebike",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$150"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/tidewell/deposits-id.html"
+    ]
+  },
+  {
+    "id": "tw-q-015",
+    "tenantId": "tidewell",
+    "question": "how long until my deposit comes back to my card",
+    "kind": "answerable",
+    "expectedFacts": [
+      "5 business days"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/tidewell/deposits-id.html"
+    ]
+  },
+  {
+    "id": "tw-q-016",
+    "tenantId": "tidewell",
+    "question": "how old do you have to be to ride an e-bike",
+    "kind": "answerable",
+    "expectedFacts": [
+      "16"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/tidewell/deposits-id.html",
+      "http://localhost:8787/sites/tidewell/bikes.html"
+    ]
+  },
+  {
+    "id": "tw-q-017",
+    "tenantId": "tidewell",
+    "question": "how far can the e-bikes go on one charge",
+    "kind": "answerable",
+    "expectedFacts": [
+      "60 km"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/tidewell/bikes.html"
+    ]
+  },
+  {
+    "id": "tw-q-018",
+    "tenantId": "tidewell",
+    "question": "how many bikes do you have in total?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "76"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/tidewell/bikes.html"
+    ]
+  },
+  {
+    "id": "tw-q-020",
+    "tenantId": "tidewell",
+    "question": "can I book a child seat and what does it cost",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$5 per day"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/tidewell/kids.html"
+    ]
+  },
+  {
+    "id": "tw-q-022",
+    "tenantId": "tidewell",
+    "question": "do your kids bikes have training wheels?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "Training wheels are not available"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/tidewell/bikes.html"
+    ]
+  },
+  {
+    "id": "tw-q-023",
+    "tenantId": "tidewell",
+    "question": "How do I book and do I have to pay up front?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "20% booking fee"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/tidewell/booking.html"
+    ]
+  },
+  {
+    "id": "tw-q-024",
+    "tenantId": "tidewell",
+    "question": "how far ahead can I book a bike",
+    "kind": "answerable",
+    "expectedFacts": [
+      "90 days"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/tidewell/booking.html"
+    ]
+  },
+  {
+    "id": "tw-q-026",
+    "tenantId": "tidewell",
+    "question": "my confirmation email hasn't arrived",
+    "kind": "answerable",
+    "expectedFacts": [
+      "15 minutes",
+      "spam"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/tidewell/booking.html"
+    ]
+  },
+  {
+    "id": "tw-q-027",
+    "tenantId": "tidewell",
+    "question": "how much notice do you need for a group booking",
+    "kind": "answerable",
+    "expectedFacts": [
+      "48 hours"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/tidewell/groups.html"
+    ]
+  },
+  {
+    "id": "tw-q-028",
+    "tenantId": "tidewell",
+    "question": "what discount would we get for 20 bikes",
+    "kind": "answerable",
+    "expectedFacts": [
+      "15% off"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/tidewell/groups.html",
+      "http://localhost:8787/sites/tidewell/prices.html"
+    ]
+  },
+  {
+    "id": "tw-q-029",
+    "tenantId": "tidewell",
+    "question": "what's the biggest group you can take",
+    "kind": "answerable",
+    "expectedFacts": [
+      "30 bikes"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/tidewell/groups.html"
+    ]
+  },
+  {
+    "id": "tw-q-031",
+    "tenantId": "tidewell",
+    "question": "When does the lighthouse loop tour leave and what time?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "Friday, Saturday and Sunday",
+      "1:00 pm"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/tidewell/tours.html"
+    ]
+  },
+  {
+    "id": "tw-q-032",
+    "tenantId": "tidewell",
+    "question": "Do you run tours in winter?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "not available in winter"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/tidewell/tours.html"
+    ]
+  },
+  {
+    "id": "tw-q-035",
+    "tenantId": "tidewell",
+    "question": "Do I pay if I get a flat tyre?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "first puncture",
+      "$12"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/tidewell/damage-repairs.html"
+    ]
+  },
+  {
+    "id": "tw-q-036",
+    "tenantId": "tidewell",
+    "question": "Can I buy one of your bikes?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "tw-q-037",
+    "tenantId": "tidewell",
+    "question": "Do you rent dog trailers so I can bring my dog?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "tw-q-038",
+    "tenantId": "tidewell",
+    "question": "I had an accident on your bike, how do I make an insurance claim?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "tw-q-039",
+    "tenantId": "tidewell",
+    "question": "can I leave my luggage with you while I ride",
+    "kind": "uncovered"
+  },
+  {
+    "id": "tw-q-040",
+    "tenantId": "tidewell",
+    "question": "could you repair my own bike that I brought over on the ferry?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "tw-q-041",
+    "tenantId": "tidewell",
+    "question": "do you rent electric scooters too",
+    "kind": "uncovered"
+  },
+  {
+    "id": "tw-q-042",
+    "tenantId": "tidewell",
+    "question": "is there wifi at the shop?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "tw-q-046",
+    "tenantId": "tidewell",
+    "question": "how much is it?",
+    "kind": "ambiguous"
+  },
+  {
+    "id": "tw-q-047",
+    "tenantId": "tidewell",
+    "question": "Can I cancel?",
+    "kind": "ambiguous"
+  },
+  {
+    "id": "tw-q-048",
+    "tenantId": "tidewell",
+    "question": "what time do you close",
+    "kind": "ambiguous"
+  },
+  {
+    "id": "qm-q-001",
+    "tenantId": "quillmesh",
+    "question": "how much is the Team plan per seat?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$8 per seat per month"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/quillmesh/plans.html"
+    ]
+  },
+  {
+    "id": "qm-q-002",
+    "tenantId": "quillmesh",
+    "question": "whats the annual price for Business",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$160 per seat per year"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/quillmesh/plans.html"
+    ]
+  },
+  {
+    "id": "qm-q-003",
+    "tenantId": "quillmesh",
+    "question": "is there a free plan and what are the limits",
+    "kind": "answerable",
+    "expectedFacts": [
+      "5 members",
+      "100 pages",
+      "1 GB"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/quillmesh/faq.html",
+      "http://localhost:8787/sites/quillmesh/plans.html"
+    ]
+  },
+  {
+    "id": "qm-q-005",
+    "tenantId": "quillmesh",
+    "question": "do viewers cost money",
+    "kind": "answerable",
+    "expectedFacts": [
+      "Viewers and Commenters are free"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/quillmesh/plans.html",
+      "http://localhost:8787/sites/quillmesh/seats.html"
+    ]
+  },
+  {
+    "id": "qm-q-006",
+    "tenantId": "quillmesh",
+    "question": "what counts as a paid seat?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "Owners, Admins and Editors"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/quillmesh/seats.html"
+    ]
+  },
+  {
+    "id": "qm-q-007",
+    "tenantId": "quillmesh",
+    "question": "If I remove someone mid-month do I get a credit?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "do not get a credit"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/quillmesh/seats.html"
+    ]
+  },
+  {
+    "id": "qm-q-009",
+    "tenantId": "quillmesh",
+    "question": "Is there a free trial?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "14 days",
+      "no credit card"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/quillmesh/faq.html"
+    ]
+  },
+  {
+    "id": "qm-q-010",
+    "tenantId": "quillmesh",
+    "question": "Can I change my workspace data region later on?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "cannot be changed"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/quillmesh/data-retention.html",
+      "http://localhost:8787/sites/quillmesh/getting-started.html"
+    ]
+  },
+  {
+    "id": "qm-q-011",
+    "tenantId": "quillmesh",
+    "question": "how do refunds work for annual plans",
+    "kind": "answerable",
+    "expectedFacts": [
+      "14 days",
+      "7 days"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/quillmesh/refunds.html"
+    ]
+  },
+  {
+    "id": "qm-q-013",
+    "tenantId": "quillmesh",
+    "question": "how long does a refund take to arrive",
+    "kind": "answerable",
+    "expectedFacts": [
+      "5 to 10 business days"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/quillmesh/refunds.html"
+    ]
+  },
+  {
+    "id": "qm-q-014",
+    "tenantId": "quillmesh",
+    "question": "what email do I use to ask for a refund?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "billing@quillmesh.example"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/quillmesh/refunds.html"
+    ]
+  },
+  {
+    "id": "qm-q-015",
+    "tenantId": "quillmesh",
+    "question": "who can see and change billing settings",
+    "kind": "answerable",
+    "expectedFacts": [
+      "Only the workspace Owner"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/quillmesh/billing.html"
+    ]
+  },
+  {
+    "id": "qm-q-017",
+    "tenantId": "quillmesh",
+    "question": "can we pay by bank transfer",
+    "kind": "answerable",
+    "expectedFacts": [
+      "net 30",
+      "Business"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/quillmesh/billing.html"
+    ]
+  },
+  {
+    "id": "qm-q-018",
+    "tenantId": "quillmesh",
+    "question": "how long can I restore a deleted page",
+    "kind": "answerable",
+    "expectedFacts": [
+      "30 days"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/quillmesh/data-retention.html"
+    ]
+  },
+  {
+    "id": "qm-q-019",
+    "tenantId": "quillmesh",
+    "question": "How much version history do I get on the Free plan?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "30 days"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/quillmesh/data-retention.html",
+      "http://localhost:8787/sites/quillmesh/plans.html"
+    ]
+  },
+  {
+    "id": "qm-q-020",
+    "tenantId": "quillmesh",
+    "question": "if I delete my workspace how long until everything is gone",
+    "kind": "answerable",
+    "expectedFacts": [
+      "65 days"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/quillmesh/data-retention.html"
+    ]
+  },
+  {
+    "id": "qm-q-022",
+    "tenantId": "quillmesh",
+    "question": "Which TLS versions do you support?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "TLS 1.2"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/quillmesh/encryption.html"
+    ]
+  },
+  {
+    "id": "qm-q-023",
+    "tenantId": "quillmesh",
+    "question": "Are you SOC 2 audited?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "SOC 2 Type II"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/quillmesh/encryption.html"
+    ]
+  },
+  {
+    "id": "qm-q-024",
+    "tenantId": "quillmesh",
+    "question": "Which plans include single sign-on?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "Business and Enterprise",
+      "SAML 2.0"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/quillmesh/sso.html",
+      "http://localhost:8787/sites/quillmesh/faq.html"
+    ]
+  },
+  {
+    "id": "qm-q-026",
+    "tenantId": "quillmesh",
+    "question": "what is the api rate limit on the team plan",
+    "kind": "answerable",
+    "expectedFacts": [
+      "300"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/quillmesh/api-limits.html"
+    ]
+  },
+  {
+    "id": "qm-q-027",
+    "tenantId": "quillmesh",
+    "question": "I keep getting 429 from the API, what should I do?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "Retry-After",
+      "exponential backoff"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/quillmesh/api-limits.html",
+      "http://localhost:8787/sites/quillmesh/troubleshooting.html"
+    ]
+  },
+  {
+    "id": "qm-q-029",
+    "tenantId": "quillmesh",
+    "question": "what is the max page size for list endpoints in the API",
+    "kind": "answerable",
+    "expectedFacts": [
+      "200"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/quillmesh/api-pagination.html"
+    ]
+  },
+  {
+    "id": "qm-q-030",
+    "tenantId": "quillmesh",
+    "question": "what response time can I expect from support on the Business plan",
+    "kind": "answerable",
+    "expectedFacts": [
+      "4 business hours"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/quillmesh/support.html"
+    ]
+  },
+  {
+    "id": "qm-q-032",
+    "tenantId": "quillmesh",
+    "question": "how do I verify webhook requests are really from you",
+    "kind": "answerable",
+    "expectedFacts": [
+      "HMAC-SHA256"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/quillmesh/webhooks.html"
+    ]
+  },
+  {
+    "id": "qm-q-035",
+    "tenantId": "quillmesh",
+    "question": "my account got locked after typing the wrong password",
+    "kind": "answerable",
+    "expectedFacts": [
+      "10 failed attempts",
+      "15 minutes"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/quillmesh/troubleshooting.html"
+    ]
+  },
+  {
+    "id": "qm-q-036",
+    "tenantId": "quillmesh",
+    "question": "Is Quillmesh HIPAA compliant?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "qm-q-037",
+    "tenantId": "quillmesh",
+    "question": "Does the mobile app work offline?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "qm-q-038",
+    "tenantId": "quillmesh",
+    "question": "Does Quillmesh have a Figma integration?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "qm-q-039",
+    "tenantId": "quillmesh",
+    "question": "does Quillmesh have a Gantt chart or kanban board view",
+    "kind": "uncovered"
+  },
+  {
+    "id": "qm-q-040",
+    "tenantId": "quillmesh",
+    "question": "does quillmesh have a dark mode",
+    "kind": "uncovered"
+  },
+  {
+    "id": "qm-q-041",
+    "tenantId": "quillmesh",
+    "question": "Can I connect Quillmesh to Zapier?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "qm-q-042",
+    "tenantId": "quillmesh",
+    "question": "Can I write math equations with LaTeX in a page?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "qm-q-046",
+    "tenantId": "quillmesh",
+    "question": "how much does it cost?",
+    "kind": "ambiguous"
+  },
+  {
+    "id": "qm-q-047",
+    "tenantId": "quillmesh",
+    "question": "can I get a refund?",
+    "kind": "ambiguous"
+  },
+  {
+    "id": "qm-q-048",
+    "tenantId": "quillmesh",
+    "question": "how many users can I have",
+    "kind": "ambiguous"
+  }
+]
