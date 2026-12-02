@@ -1,0 +1,28 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "No, Viewers are free. Only Owners, Admins and Editors count as paid seats. Commenters are free too.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/quillmesh/faq.html",
+    "title": "Frequently asked questions | Quillmesh Help Centre"
+   },
+   {
+    "url": "http://localhost:8787/sites/quillmesh/workspaces-roles.html",
+    "title": "Workspaces and roles | Quillmesh Help Centre"
+   },
+   {
+    "url": "http://localhost:8787/sites/quillmesh/seats.html",
+    "title": "Seats and members | Quillmesh Help Centre"
+   },
+   {
+    "url": "http://localhost:8787/sites/quillmesh/plans.html",
+    "title": "Plans and pricing | Quillmesh Help Centre"
+   }
+  ],
+  "outputTokens": 48
+ },
+ "inputTokens": 2270,
+ "outputTokens": 48,
+ "costUsd": 0.000251
+}

@@ -1,0 +1,20 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "In summer (1 May to 30 September) we're open every day from 8:30 am to 6:00 pm.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/tidewell/hours-location.html",
+    "title": "Hours and location | Tidewell Bike Rentals"
+   },
+   {
+    "url": "http://localhost:8787/sites/tidewell/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 42
+ },
+ "inputTokens": 2540,
+ "outputTokens": 42,
+ "costUsd": 0.000275
+}

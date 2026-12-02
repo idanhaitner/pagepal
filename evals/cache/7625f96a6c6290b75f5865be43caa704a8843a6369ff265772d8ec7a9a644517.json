@@ -1,0 +1,20 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "A city bike for a full day costs $32, which includes helmet, lock and lights.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/tidewell/prices.html",
+    "title": "Prices | Tidewell Bike Rentals"
+   },
+   {
+    "url": "http://localhost:8787/sites/tidewell/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 32
+ },
+ "inputTokens": 2612,
+ "outputTokens": 32,
+ "costUsd": 0.00027719999999999996
+}
