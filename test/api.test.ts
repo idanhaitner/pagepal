@@ -133,15 +133,43 @@ describe('POST /v1/chat', () => {
     expect(llm.calls.length).toBe(0);
   });
 
-  it('oversize body -> 413 JSON', async () => {
-    const res = await post('/v1/chat', { tenantId: 't1', message: Q, pad: 'x'.repeat(20000) });
+  it('body over 32 KB -> 413 JSON', async () => {
+    const res = await post('/v1/chat', { tenantId: 't1', message: Q, pad: 'x'.repeat(33 * 1024) });
     expect(res.status).toBe(413);
     expect(await res.json()).toEqual({ error: 'payload too large' });
   });
 
+  it('maximal valid body (10 turns x 2000 chars + 500-char message) is not rejected', async () => {
+    const history = Array.from({ length: 10 }, (_, i) => ({ role: i % 2 ? 'assistant' : 'user', content: 'y'.repeat(2000) }));
+    const res = await post('/v1/chat', { tenantId: 't1', message: 'z'.repeat(500), history });
+    expect(res.status).toBe(200);
+  });
+
+  it('embedder UpstreamError -> 503 friendly body', async () => {
+    const bad = { ...embedder, embed: async () => { throw new UpstreamError('voyage down', 503, true); } } as typeof embedder;
+    const a = createApp({ db, embedder: bad, llm, notifier, canary: CANARY, visitorSecret: 's', clientIp: () => '203.0.113.7' });
+    const res = await a.request('/v1/chat', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', origin: ORIGIN },
+      body: JSON.stringify({ tenantId: 't1', message: Q }),
+    });
+    expect(res.status).toBe(503);
+    const b = await res.json();
+    expect(b.status).toBe('unavailable');
+    expect(b.handoff).toBe(true);
+  });
+
+  it('chat and handoff share one rate-limit bucket', async () => {
+    await seedTenants(db, [{ ...tenant, rateLimit: { max: 2, windowSec: 600 } }]);
+    expect((await chat('zebra quantum xylophone')).status).toBe(200);
+    expect((await chat('zebra quantum xylophone')).status).toBe(200);
+    const res = await post('/v1/handoff', { tenantId: 't1', email: 'a@b.co', question: 'q' });
+    expect(res.status).toBe(429);
+    expect(res.headers.get('retry-after')).not.toBeNull();
+    expect(notifier.calls.length).toBe(0);
+  });
+
   it('21st request in the window -> 429 with Retry-After', async () => {
-    const small = { ...tenant, id: 't2', rateLimit: { max: 20, windowSec: 600 } };
-    await seedTenants(db, [small]);
     for (let i = 0; i < 20; i++) expect((await chat('zebra quantum xylophone')).status).toBe(200);
     const res = await chat('zebra quantum xylophone');
     expect(res.status).toBe(429);
