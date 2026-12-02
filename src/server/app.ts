@@ -6,6 +6,7 @@ import type { Db } from '../db/client.js';
 import type { Embedder } from '../ai/embedder.js';
 import type { Llm } from '../ai/llm.js';
 import { UpstreamError } from '../ai/errors.js';
+import { handleHandoff } from '../notify/handoff.js';
 import type { Notifier } from '../notify/notifier.js';
 import { answerQuestion } from '../rag/answer.js';
 import { isAllowedOrigin } from '../security/origin.js';
@@ -189,7 +190,7 @@ export function createApp(deps: AppDeps): Hono {
     const rl = await limited(c, tenant);
     if (rl) return rl;
     try {
-      await deps.notifier.send('email', tenant.id, { email, question: question.trim() });
+      await handleHandoff({ db: deps.db, notifier: deps.notifier }, tenant, email, question.trim());
     } catch (e) {
       console.error(`handoff failed: ${e instanceof Error ? e.name : 'non-error'} tenant=${tenant.id}`);
       return err(c, 500, 'internal error');

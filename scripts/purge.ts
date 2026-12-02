@@ -1,0 +1,19 @@
+import { mkdirSync } from 'node:fs';
+import { openDb } from '../src/db/client.js';
+import { purgeExpired } from '../src/notify/purge.js';
+
+async function main() {
+  mkdirSync('./data', { recursive: true });
+  const db = await openDb('./data/pg');
+  try {
+    const r = await purgeExpired(db);
+    console.log(`purge: handoffs ${r.handoffs}, rate_limits ${r.rateLimits}, tenants ${r.tenants}`);
+  } finally {
+    await db.close();
+  }
+}
+
+main().catch((err) => {
+  console.error(err instanceof Error ? err.message : String(err));
+  process.exit(1);
+});
