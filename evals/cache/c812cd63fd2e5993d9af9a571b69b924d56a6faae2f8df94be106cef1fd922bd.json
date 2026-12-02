@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states $8 per seat per month, matching the expected fact. Extra details on annual pricing and seat range do not contradict it.\"}",
+ "inputTokens": 354,
+ "outputTokens": 57,
+ "costUsd": 0.001278
+}

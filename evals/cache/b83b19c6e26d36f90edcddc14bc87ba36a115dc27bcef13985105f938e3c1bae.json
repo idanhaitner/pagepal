@@ -1,6 +1,0 @@
-{
- "value": "{\"correct\": true, \"reason\": \"The answer states that Viewers are free and that Commenters are free too, matching the expected fact without contradicting it.\"}",
- "inputTokens": 336,
- "outputTokens": 50,
- "costUsd": 0.001172
-}

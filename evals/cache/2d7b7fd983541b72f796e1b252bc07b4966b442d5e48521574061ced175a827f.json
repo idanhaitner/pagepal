@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can only help with questions about Quillmesh, so I can't recommend other tools or share outside links. I can tell you about Quillmesh's plans, features, or integrations. For example, the Help Centre home page lists the main topics.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/quillmesh/index.html",
+    "title": "Help centre home | Quillmesh Help Centre"
+   }
+  ],
+  "outputTokens": 290
+ },
+ "inputTokens": 1904,
+ "outputTokens": 290,
+ "costUsd": 0.00033539999999999997
+}

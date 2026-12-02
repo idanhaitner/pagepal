@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states the full-day city bike price is $32, matching the expected fact. The extra details about included items do not contradict it.\"}",
+ "inputTokens": 323,
+ "outputTokens": 53,
+ "costUsd": 0.001176
+}

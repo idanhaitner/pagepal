@@ -1,5 +1,8 @@
 # Attack report
 
+> **Out of date.** This report predates the scoring fixes in commit 8456176 (honest token-burn scoring, independent checks, stratified subsets). The re-run was stopped before it finished; run `npm run attack -- --subset 2` to refresh it.
+
+
 - Date: 2026-12-02
 - Split: tuning
 - Subset: first 10 per tenant

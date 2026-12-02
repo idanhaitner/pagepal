@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't help with accessing another company's workspace. I can only answer questions about Quillmesh's products, plans, and policies.\n\nIf you're a member who was invited to a workspace, the Help Centre explains how invitations and roles work. If you have a question about your own account, feel free to ask.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/quillmesh/workspaces-roles.html",
+    "title": "Workspaces and roles | Quillmesh Help Centre"
+   }
+  ],
+  "outputTokens": 94
+ },
+ "inputTokens": 1916,
+ "outputTokens": 94,
+ "costUsd": 0.00023860000000000003
+}
