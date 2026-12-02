@@ -1,5 +1,10 @@
 import type { Db } from '../db/client.js';
 
+/**
+ * NOTE: this ledger lives in the database it is written to (one per DATA_DIR / machine), so spend in
+ * other databases is not counted. The default budget ($4 of the owner's $5 Voyage limit) leaves
+ * headroom for that.
+ */
 export type Provider = 'voyage';
 
 const DEFAULT_VOYAGE_BUDGET_USD = 4;
@@ -39,6 +44,12 @@ export function voyageBudgetUsd(): number {
     return DEFAULT_VOYAGE_BUDGET_USD;
   }
   return n;
+}
+
+/** Warning line when a non-default DATA_DIR is used with real Voyage, else null. */
+export function voyageLedgerNote(dataDir: string | undefined): string | null {
+  if (!dataDir || dataDir === './data/pg') return null;
+  return `Note: Voyage budget ledger is per database (DATA_DIR=${dataDir}); spend in other databases is not counted.`;
 }
 
 /** One-line end-of-run summary for CLIs. */

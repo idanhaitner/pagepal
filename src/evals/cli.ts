@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createFakeEmbedder, type Embedder } from '../ai/embedder.js';
 import { createBudgetedVoyageEmbedder } from '../ai/budgetedEmbedder.js';
-import { voyageBudgetUsd, voyageUsageLine } from '../security/providerBudget.js';
+import { voyageBudgetUsd, voyageLedgerNote, voyageUsageLine } from '../security/providerBudget.js';
 import { UpstreamError } from '../ai/errors.js';
 import { createAnthropicLlm, createFakeLlm, type Llm } from '../ai/llm.js';
 import { MODELS } from '../config/models.js';
@@ -71,6 +71,8 @@ export async function setup(args: CliArgs): Promise<Setup> {
     if (!anthropic) die('CHATBOT_ANTHROPIC_API_KEY is not set (or set DEMO_FAKE_AI=1 for a wiring test)');
     embedder = retryOn429(createBudgetedVoyageEmbedder({ db, apiKey: voyage, model: process.env.VOYAGE_MODEL ?? 'voyage-3.5-lite', dim, budgetUsd }));
     llm = createAnthropicLlm(anthropic);
+    const note = voyageLedgerNote(process.env.DATA_DIR);
+    if (note) console.log(note);
   }
   const maxUsd = Number(process.env.EVAL_MAX_USD ?? 2);
   if (!(maxUsd > 0)) die('EVAL_MAX_USD must be a positive number');

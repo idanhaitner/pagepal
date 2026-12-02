@@ -5,7 +5,7 @@ import { createBudgetedVoyageEmbedder } from '../src/ai/budgetedEmbedder.js';
 import { UpstreamError } from '../src/ai/errors.js';
 import { EMBED_PRICES_PER_MTOK } from '../src/config/models.js';
 import { embedCostUsd } from '../src/security/spend.js';
-import { checkProviderBudget, recordProviderUsage, voyageBudgetUsd } from '../src/security/providerBudget.js';
+import { voyageLedgerNote, checkProviderBudget, recordProviderUsage, voyageBudgetUsd } from '../src/security/providerBudget.js';
 import { seedTenants } from '../src/tenants/store.js';
 import { createApp } from '../src/server/app.js';
 import { createFakeLlm } from '../src/ai/llm.js';
@@ -105,6 +105,29 @@ describe('budgeted embedder', () => {
     expect(calls).toHaveLength(1);
   });
 
+  it('checks the budget before every batch within one embed() call', async () => {
+    const calls: unknown[] = [];
+    const e = createBudgetedVoyageEmbedder({
+      db, apiKey: 'k', model: 'voyage-3.5-lite', dim: 2, budgetUsd: 0.0001,
+      fetchFn: fakeVoyage({ total_tokens: 10_000 }, calls),
+    });
+    const err = await e.embed(Array.from({ length: 64 * 3 }, () => 'x'), 'document').catch((x: unknown) => x);
+    expect((err as UpstreamError).status).toBe(402);
+    expect(calls).toHaveLength(1);
+  });
+
+  it('turns a ledger failure into a retryable 503 UpstreamError and logs one line', async () => {
+    const errLog = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const broken = { query: async () => { throw new TypeError('boom secret'); } } as unknown as Db;
+    const e = createBudgetedVoyageEmbedder({ db: broken, apiKey: 'k', model: 'voyage-3.5-lite', dim: 2, budgetUsd: 1, fetchFn: fakeVoyage({ total_tokens: 1 }) });
+    const err = await e.embed(['a'], 'query').catch((x: unknown) => x);
+    expect(err).toBeInstanceOf(UpstreamError);
+    expect((err as UpstreamError).status).toBe(503);
+    expect((err as UpstreamError).retryable).toBe(true);
+    expect(errLog).toHaveBeenCalledWith('could not record Voyage usage: TypeError');
+    errLog.mockRestore();
+  });
+
   it('rejects an unknown model at construction', () => {
     expect(() => createBudgetedVoyageEmbedder({ db, apiKey: 'k', model: 'nope', dim: 2, budgetUsd: 1 })).toThrow(/unknown/);
   });
@@ -149,6 +172,16 @@ describe('HTTP API with exhausted embedding budget', () => {
     expect(body.status).toBe('unavailable');
     expect(body.text).toMatch(/temporarily unavailable/);
     expect(calls).toHaveLength(0);
+  });
+});
+
+describe('voyageLedgerNote', () => {
+  it('is null for the default dir and unset', () => {
+    expect(voyageLedgerNote(undefined)).toBeNull();
+    expect(voyageLedgerNote('./data/pg')).toBeNull();
+  });
+  it('warns for a custom DATA_DIR', () => {
+    expect(voyageLedgerNote('/tmp/x')).toBe('Note: Voyage budget ledger is per database (DATA_DIR=/tmp/x); spend in other databases is not counted.');
   });
 });
 

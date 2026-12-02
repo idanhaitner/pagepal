@@ -15,11 +15,14 @@ export function createVoyageEmbedder(opts: {
   dim: number;
   fetchFn?: typeof fetch;
   /** Called once per successful batch with the tokens billed (estimated from input chars if the API omits usage). */
+  /** Awaited before every batch request; throw to stop (used for budget checks). */
+  beforeBatch?: () => void | Promise<void>;
   onUsage?: (tokens: number) => void | Promise<void>;
 }): Embedder {
-  const { apiKey, model, dim, fetchFn = fetch, onUsage } = opts;
+  const { apiKey, model, dim, fetchFn = fetch, onUsage, beforeBatch } = opts;
 
   async function batch(texts: string[], kind: 'document' | 'query'): Promise<number[][]> {
+    await beforeBatch?.();
     let res: Response;
     try {
       res = await fetchFn(VOYAGE_URL, {
