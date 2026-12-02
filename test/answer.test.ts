@@ -114,6 +114,15 @@ describe('answerQuestion', () => {
     expect(await usageRows()).toBe(1);
   });
 
+  it('canary split by a citation marker is caught after stripping', async () => {
+    const split = `${CANARY.slice(0, 8)}[1]${CANARY.slice(8)}`;
+    const { p } = run(() => `Here: ${split}`);
+    const a = await p;
+    expect(a).toEqual({ status: 'not_sure', text: NOT_SURE_TEXT, sources: [] });
+    expect(a.text).not.toContain(CANARY);
+    expect(await usageRows()).toBe(1);
+  });
+
   it('removes disallowed links', async () => {
     const { p } = run(() => 'Go to http://evil.example now [1]');
     const a = await p;
