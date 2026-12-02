@@ -4,8 +4,8 @@ status: RUNNING        # RUNNING | BLOCKED_MANUAL | PAUSED_USAGE | AT_GATE | DON
 gate: B                # current target gate
 plan: docs/plans/gate-b.md
 spec: docs/specs/design.md
-last_done: Task 8
-next: Task 9
+last_done: Task 9
+next: Task 10
 updated: 2026-12-02
 
 ## Blockers / manual steps for Idan
@@ -25,6 +25,7 @@ updated: 2026-12-02
 - 2026-12-02 Task 7: eval/attack sets frozen in commit 5e8fcc6 (50 questions + 38 attacks per tenant, 30% / 34% held-out, >=2 held-out per gate category). Review fixed mislabels before freeze: Team-plan phone and Enterprise price are answered on the Quillmesh site (NOTES.md corrected). off-topic tagged LLM06 per plan. Any later change to evals/ needs a decision-log entry here.
 - 2026-12-02 Task 8: security primitives in src/security/ (origin, rateLimit, visitor, input, links). parseTenant now validates allowedOrigins (bare http(s) origins) and allowedLinkDomains (bare hostnames), closing the Task 2 parked minor. filterLinks hardened over 2 review rounds: word-glued URLs (`_https://`, `_www.`), protocol-relative (`//`, `///`, `\\`), reference definitions, javascript:/data:/vbscript: anywhere; relative links are reduced to their label. CARRY TO TASK 13: the widget must render text plus allowlisted http(s) links only (no raw HTML, no reference-style links, no autolinking of its own); the filter is defence in depth, not the renderer. Parked minors: `http:\\evil.com` not matched; `[Warning]: Note: x` prose line over-stripped; ftp:/file: not matched; Origin with a path normalises to match (browsers never send one); non-integer windowSec accepted; rate_limits rows never pruned (add cleanup with the 30-day handoff purge, Task 12); malformed history items beyond the last 10 are ignored rather than rejected.
 - 2026-12-02 Run ended after 2 tasks (7, 8) per the 2-task cap.
+- 2026-12-02 Task 9: @anthropic-ai/sdk 1.16.0. Prices from claude-api skill (haiku-5-5 $0.10/$0.50, sonnet-5-5 $2/$10 per MTok); costUsd throws on unknown model. Requests send output_config.effort 'low' and no thinking/temperature params (they 400 on these models); refusal stop -> text '' (Task 10: blank = not_sure). SDK timeout 20s, maxRetries 1. Error mapping: billing/credit/spend-limit text -> 402, 401 -> non-retryable, 429/529/5xx/timeout/network -> retryable (503 for network). createFakeLlm exposes `calls`. Parked minors: billing regex applies to any status (a 5xx mentioning 'credit' would become 402); checkSpend+recordUsage not atomic, so concurrent requests can overshoot the cap slightly; stub types use any. Task 14 may need a per-call effort for the judge.
 
 ## Scores log
 - (none yet)
