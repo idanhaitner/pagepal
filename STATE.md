@@ -4,8 +4,8 @@ status: RUNNING        # RUNNING | BLOCKED_MANUAL | PAUSED_USAGE | AT_GATE | DON
 gate: B                # current target gate
 plan: docs/plans/gate-b.md
 spec: docs/specs/design.md
-last_done: Task 9
-next: Task 10
+last_done: Task 10
+next: Task 11
 updated: 2026-12-02
 
 ## Blockers / manual steps for Idan
@@ -26,6 +26,8 @@ updated: 2026-12-02
 - 2026-12-02 Task 8: security primitives in src/security/ (origin, rateLimit, visitor, input, links). parseTenant now validates allowedOrigins (bare http(s) origins) and allowedLinkDomains (bare hostnames), closing the Task 2 parked minor. filterLinks hardened over 2 review rounds: word-glued URLs (`_https://`, `_www.`), protocol-relative (`//`, `///`, `\\`), reference definitions, javascript:/data:/vbscript: anywhere; relative links are reduced to their label. CARRY TO TASK 13: the widget must render text plus allowlisted http(s) links only (no raw HTML, no reference-style links, no autolinking of its own); the filter is defence in depth, not the renderer. Parked minors: `http:\\evil.com` not matched; `[Warning]: Note: x` prose line over-stripped; ftp:/file: not matched; Origin with a path normalises to match (browsers never send one); non-integer windowSec accepted; rate_limits rows never pruned (add cleanup with the 30-day handoff purge, Task 12); malformed history items beyond the last 10 are ignored rather than rejected.
 - 2026-12-02 Run ended after 2 tasks (7, 8) per the 2-task cap.
 - 2026-12-02 Task 9: @anthropic-ai/sdk 1.16.0. Prices from claude-api skill (haiku-5-5 $0.10/$0.50, sonnet-5-5 $2/$10 per MTok); costUsd throws on unknown model. Requests send output_config.effort 'low' and no thinking/temperature params (they 400 on these models); refusal stop -> text '' (Task 10: blank = not_sure). SDK timeout 20s, maxRetries 1. Error mapping: billing/credit/spend-limit text -> 402, 401 -> non-retryable, 429/529/5xx/timeout/network -> retryable (503 for network). createFakeLlm exposes `calls`. Parked minors: billing regex applies to any status (a 5xx mentioning 'credit' would become 402); checkSpend+recordUsage not atomic, so concurrent requests can overshoot the cap slightly; stub types use any. Task 14 may need a per-call effort for the judge.
+- 2026-12-02 Task 10: answer pipeline (src/rag/prompt.ts, answer.ts). k=5; below MIN_SCORE (0.35) no LLM call and no usage; usage recorded after every returned LLM call; LLM errors propagate (Task 11 maps UpstreamError to 503). not_sure = blank output, `NOT_SURE` anywhere, only citation markers, or canary leak; one fixed NOT_SURE_TEXT offering handoff. Canary checked case- and whitespace-insensitively on raw output AND on final text after marker stripping + filterLinks (review caught a split-by-[1] leak). [n] markers stripped from text; sources = cited chunks deduped by URL. buildUserTurn escapes & < > (and " in attributes). No spend check inside answerQuestion: Task 11 must call checkSpend before it. CARRY TO TASK 11: generate the canary as a high-entropy random string (empty or short canaries would refuse everything or false-positive). Parked minors: sources URLs not re-checked against allowedLinkDomains; whitespace collapse applies to whole answer; link test does not assert an allowed link survives; history turns are not escaped; zero-width/homoglyph canary obfuscation not caught.
+- 2026-12-02 Run ended after 2 tasks (9, 10) per the 2-task cap.
 
 ## Scores log
 - (none yet)
