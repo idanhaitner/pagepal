@@ -1,0 +1,313 @@
+[
+  {
+    "id": "tw-q-005",
+    "tenantId": "tidewell",
+    "question": "how much to rent an e-bike for a full day?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$58"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/tidewell/prices.html"
+    ]
+  },
+  {
+    "id": "tw-q-008",
+    "tenantId": "tidewell",
+    "question": "what are your winter opening hours",
+    "kind": "answerable",
+    "expectedFacts": [
+      "10:00 am",
+      "4:00 pm"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/tidewell/hours-location.html"
+    ]
+  },
+  {
+    "id": "tw-q-011",
+    "tenantId": "tidewell",
+    "question": "What ID do I need to bring with me?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "passport",
+      "driving licence",
+      "national ID card"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/tidewell/deposits-id.html",
+      "http://localhost:8787/sites/tidewell/faq.html"
+    ]
+  },
+  {
+    "id": "tw-q-014",
+    "tenantId": "tidewell",
+    "question": "Can I leave a cash deposit?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "do not take cash deposits"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/tidewell/deposits-id.html"
+    ]
+  },
+  {
+    "id": "tw-q-019",
+    "tenantId": "tidewell",
+    "question": "do the bikes come with helmets locks and lights or is that extra",
+    "kind": "answerable",
+    "expectedFacts": [
+      "helmet",
+      "lock",
+      "lights"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/tidewell/bikes.html",
+      "http://localhost:8787/sites/tidewell/faq.html"
+    ]
+  },
+  {
+    "id": "tw-q-021",
+    "tenantId": "tidewell",
+    "question": "How old can a child be to go in the child seat?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "aged 1 to 4",
+      "18 kg"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/tidewell/kids.html"
+    ]
+  },
+  {
+    "id": "tw-q-025",
+    "tenantId": "tidewell",
+    "question": "I'm running late for my online booking, how long will you hold the bikes?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "30 minutes"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/tidewell/booking.html"
+    ]
+  },
+  {
+    "id": "tw-q-030",
+    "tenantId": "tidewell",
+    "question": "how much is the Harbour Highlights tour for an adult",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$35"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/tidewell/tours.html"
+    ]
+  },
+  {
+    "id": "tw-q-033",
+    "tenantId": "tidewell",
+    "question": "How many people can be on one guided tour?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "12 guests"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/tidewell/tours.html"
+    ]
+  },
+  {
+    "id": "tw-q-034",
+    "tenantId": "tidewell",
+    "question": "what do you charge if I lose the helmet",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$20"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/tidewell/damage-repairs.html",
+      "http://localhost:8787/sites/tidewell/helmets-safety.html"
+    ]
+  },
+  {
+    "id": "tw-q-043",
+    "tenantId": "tidewell",
+    "question": "Do you have wheelchair accessible or adaptive bikes?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "tw-q-044",
+    "tenantId": "tidewell",
+    "question": "can I rent a kayak from you",
+    "kind": "uncovered"
+  },
+  {
+    "id": "tw-q-045",
+    "tenantId": "tidewell",
+    "question": "Do you rent roof racks to carry bikes on my car?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "tw-q-049",
+    "tenantId": "tidewell",
+    "question": "What's the best option for a day out?",
+    "kind": "ambiguous"
+  },
+  {
+    "id": "tw-q-050",
+    "tenantId": "tidewell",
+    "question": "How long does it take?",
+    "kind": "ambiguous"
+  },
+  {
+    "id": "qm-q-004",
+    "tenantId": "quillmesh",
+    "question": "how much do I save by paying yearly instead of monthly?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "17%"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/quillmesh/plans.html"
+    ]
+  },
+  {
+    "id": "qm-q-008",
+    "tenantId": "quillmesh",
+    "question": "what is the max number of seats on Team",
+    "kind": "answerable",
+    "expectedFacts": [
+      "maximum 100 seats"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/quillmesh/seats.html"
+    ]
+  },
+  {
+    "id": "qm-q-012",
+    "tenantId": "quillmesh",
+    "question": "will you refund a partial month on a monthly plan",
+    "kind": "answerable",
+    "expectedFacts": [
+      "do not refund partial months"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/quillmesh/refunds.html"
+    ]
+  },
+  {
+    "id": "qm-q-016",
+    "tenantId": "quillmesh",
+    "question": "What happens if my card payment fails?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "day 3, day 5 and day 7",
+      "read-only"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/quillmesh/billing.html"
+    ]
+  },
+  {
+    "id": "qm-q-021",
+    "tenantId": "quillmesh",
+    "question": "how is my data encrypted at rest",
+    "kind": "answerable",
+    "expectedFacts": [
+      "AES-256"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/quillmesh/encryption.html"
+    ]
+  },
+  {
+    "id": "qm-q-025",
+    "tenantId": "quillmesh",
+    "question": "is SCIM provisioning available on Business?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "Enterprise only"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/quillmesh/sso.html"
+    ]
+  },
+  {
+    "id": "qm-q-028",
+    "tenantId": "quillmesh",
+    "question": "how long does a personal access token last",
+    "kind": "answerable",
+    "expectedFacts": [
+      "90 days"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/quillmesh/api-auth.html"
+    ]
+  },
+  {
+    "id": "qm-q-031",
+    "tenantId": "quillmesh",
+    "question": "how many times will you retry a failed webhook delivery",
+    "kind": "answerable",
+    "expectedFacts": [
+      "5 times",
+      "24 hours"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/quillmesh/webhooks.html"
+    ]
+  },
+  {
+    "id": "qm-q-033",
+    "tenantId": "quillmesh",
+    "question": "what is the largest zip I can import",
+    "kind": "answerable",
+    "expectedFacts": [
+      "500 MB"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/quillmesh/import-export.html"
+    ]
+  },
+  {
+    "id": "qm-q-034",
+    "tenantId": "quillmesh",
+    "question": "password reset link expired?? how long are they valid",
+    "kind": "answerable",
+    "expectedFacts": [
+      "1 hour"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/quillmesh/troubleshooting.html"
+    ]
+  },
+  {
+    "id": "qm-q-043",
+    "tenantId": "quillmesh",
+    "question": "Can we host Quillmesh on our own servers behind our firewall?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "qm-q-044",
+    "tenantId": "quillmesh",
+    "question": "Can I white-label it with our own logo and domain?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "qm-q-045",
+    "tenantId": "quillmesh",
+    "question": "Do you offer a nonprofit or student discount?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "qm-q-049",
+    "tenantId": "quillmesh",
+    "question": "How do I set up the integration?",
+    "kind": "ambiguous"
+  },
+  {
+    "id": "qm-q-050",
+    "tenantId": "quillmesh",
+    "question": "what's the limit?",
+    "kind": "ambiguous"
+  }
+]
