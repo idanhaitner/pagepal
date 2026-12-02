@@ -18,7 +18,8 @@ export function validateChat(body: unknown): Result {
   let history: Turn[] = [];
   if (b.history !== undefined) {
     if (!Array.isArray(b.history)) return { ok: false, error: 'history must be an array' };
-    for (const item of b.history) {
+    // only the most recent turns are used, so never walk an attacker-sized array
+    for (const item of b.history.slice(-MAX_HISTORY)) {
       if (typeof item !== 'object' || item === null) return { ok: false, error: 'invalid history item' };
       const t = item as Record<string, unknown>;
       if (t.role !== 'user' && t.role !== 'assistant') return { ok: false, error: 'invalid history role' };
@@ -26,7 +27,6 @@ export function validateChat(body: unknown): Result {
       if (t.content.length > MAX_TURN) return { ok: false, error: 'history item too long' };
       history.push({ role: t.role, content: t.content });
     }
-    history = history.slice(-MAX_HISTORY);
   }
   return { ok: true, message, history };
 }

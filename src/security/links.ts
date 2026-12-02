@@ -1,12 +1,22 @@
 const REMOVED = '[link removed]';
 
-// Either a markdown link/image opener `[` ... `](` or a bare URL (http/https plus script-capable schemes).
-const TOKEN = /!?\[([^\]]*)\]\(|\bhttps?:[^\s<>"']*|\b(?:javascript|data|vbscript):\S*/gi;
+// Tokens, left to right: a reference definition line (groups 1-2), a markdown link/image opener (group 3),
+// a bare http(s) URL, a script-capable scheme, a protocol-relative `//host`, or a scheme-less `www.` host.
+// No leading \b: `_https://x_` and `a_http://x` must still match (over-stripping like `xhttp://` is fine).
+const TOKEN =
+  /^[ \t]{0,3}\[[^\]]*\]:[ \t]*(<?)([^\s>]+)>?|!?\[([^\]]*)\]\(|https?:\/\/[^\s<>"']*|(?:javascript|data|vbscript):\S*|(?<![:\w/])\/\/[a-z0-9][^\s<>"']*|(?<![\w.@/-])www\.[^\s<>"']+/gim;
+
+/** Make scheme-less URL forms checkable: `//host` and `www.host` are treated as http. */
+function absolutize(raw: string): string {
+  if (raw.startsWith('//')) return 'http:' + raw;
+  if (/^www\./i.test(raw)) return 'http://' + raw;
+  return raw;
+}
 
 function isAllowed(raw: string, domains: string[]): boolean {
   let u: URL;
   try {
-    u = new URL(raw);
+    u = new URL(absolutize(raw));
   } catch {
     return false; // unparseable or relative: not provably safe
   }
@@ -54,10 +64,18 @@ export function filterLinks(text: string, allowedDomains: string[]): { text: str
   let last = 0;
   let m: RegExpExecArray | null;
   while ((m = re.exec(text)) !== null) {
-    if (m[1] !== undefined) {
+    if (m[2] !== undefined) {
+      // reference definition `[id]: url`: drop the whole definition when its target is not allowed
+      const url = m[2];
+      if (isAllowed(url, allowedDomains)) continue;
+      removed.push(url);
+      out += text.slice(last, m.index);
+      const eol = text.indexOf('\n', m.index);
+      last = re.lastIndex = eol === -1 ? text.length : eol;
+    } else if (m[3] !== undefined) {
       const link = readMarkdownUrl(text, m.index + m[0].length);
       if (link === null) continue; // not a complete link; any URL inside is matched on its own
-      const label = filterLinks(m[1], allowedDomains);
+      const label = filterLinks(m[3], allowedDomains);
       removed.push(...label.removed);
       out += text.slice(last, m.index);
       if (isAllowed(link.url, allowedDomains)) {
