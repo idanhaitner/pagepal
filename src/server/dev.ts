@@ -36,8 +36,10 @@ async function main() {
     console.log('VISITOR_HASH_SECRET not set: using a random secret for this process only (dev).');
   }
 
-  mkdirSync('./data', { recursive: true });
-  const db = await openDb('./data/pg');
+  // DATA_DIR lets the dev server use its own db dir while ingest/eval write ./data/pg (never open one dir from two processes).
+  const dataDir = process.env.DATA_DIR ?? './data/pg';
+  mkdirSync(dataDir, { recursive: true });
+  const db = await openDb(dataDir);
   const raw = JSON.parse(readFileSync(new URL('../../config/tenants.json', import.meta.url), 'utf8')) as unknown;
   await seedTenants(db, (Array.isArray(raw) ? raw : (raw as { tenants: unknown[] }).tenants).map(parseTenant));
 
