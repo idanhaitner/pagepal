@@ -112,6 +112,14 @@ describe('purge', () => {
     }
     expect((await db.query<{ id: string }>('select id from tenants')).rows).toEqual([{ id: 'live' }]);
   });
+  it('removes outbox rows older than 30 days for a non-expiring tenant, keeps fresh ones', async () => {
+    await db.query(`insert into outbox(channel,tenant_id,payload,created_at) values ('email','loc','{"n":"old"}',$1),('email','loc','{"n":"new"}',$2)`, [
+      new Date(+now - 31 * DAY).toISOString(), new Date(+now - DAY).toISOString(),
+    ]);
+    const r = await purgeExpired(db, now);
+    expect(r.outbox).toBe(1);
+    expect((await db.query('select payload from outbox')).rows).toEqual([{ payload: { n: 'new' } }]);
+  });
   it('removes stale rate_limits rows and keeps current ones', async () => {
     await db.query(`insert into rate_limits(tenant_id,visitor_key,window_start,count) values ('loc','old',$1,1),('loc','new',$2,1)`, [
       new Date(+now - 2 * DAY).toISOString(), new Date(+now - 1000).toISOString(),
