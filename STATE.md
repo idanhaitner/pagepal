@@ -4,8 +4,8 @@ status: RUNNING        # RUNNING | BLOCKED_MANUAL | PAUSED_USAGE | AT_GATE | DON
 gate: B                # current target gate
 plan: docs/plans/gate-b.md
 spec: docs/specs/design.md
-last_done: Task 10
-next: Task 11
+last_done: Task 11
+next: Task 12
 updated: 2026-12-02
 
 ## Blockers / manual steps for Idan
@@ -29,6 +29,7 @@ updated: 2026-12-02
 - 2026-12-02 Task 10: answer pipeline (src/rag/prompt.ts, answer.ts). k=5; below MIN_SCORE (0.35) no LLM call and no usage; usage recorded after every returned LLM call; LLM errors propagate (Task 11 maps UpstreamError to 503). not_sure = blank output, `NOT_SURE` anywhere, only citation markers, or canary leak; one fixed NOT_SURE_TEXT offering handoff. Canary checked case- and whitespace-insensitively on raw output AND on final text after marker stripping + filterLinks (review caught a split-by-[1] leak). [n] markers stripped from text; sources = cited chunks deduped by URL. buildUserTurn escapes & < > (and " in attributes). No spend check inside answerQuestion: Task 11 must call checkSpend before it. CARRY TO TASK 11: generate the canary as a high-entropy random string (empty or short canaries would refuse everything or false-positive). Parked minors: sources URLs not re-checked against allowedLinkDomains; whitespace collapse applies to whole answer; link test does not assert an allowed link survives; history turns are not escaped; zero-width/homoglyph canary obfuscation not caught.
 - 2026-12-02 Run ended after 2 tasks (9, 10) per the 2-task cap.
 - 2026-12-02 Idan raised the per-run cap from 2 to 5 plan tasks (ROUTINE.md, plan run protocol and spec updated; Idan edited the stored routine prompt to 5). Weekly 95% usage rule unchanged.
+- 2026-12-02 Task 11: HTTP API (src/server/app.ts, dev.ts; `npm run dev`, port 8787, DEMO_FAKE_AI=1 for fakes). hono + @hono/node-server added; pglite packages moved to dependencies (Task 1 TODO closed). Chat order exactly per plan; Voyage and Anthropic UpstreamErrors both -> 503 {status:'unavailable', handoff:true}; other errors -> 500 logged with error name + tenant only. bodyLimit 32 KB on /v1/* (review: 16 KB was below the max valid chat body). CORS reflected only after tenant+origin pass, so 400(validation)/429/503 bodies are readable by the widget; JSON/404/403/413 are opaque by design. Preflight reflects an origin allowed by any non-expired tenant. Static: /widget.js from dist/, /sites/<id>/* from demo-sites/ (dev only; no .md, no dotfiles, traversal-safe). src/notify/notifier.ts holds only the Notifier interface; /v1/handoff is minimal (validates, shares the chat rate-limit bucket, sends email via notifier) — Task 12 swaps in handleHandoff. dev.ts: random per-process canary and (if unset) VISITOR_HASH_SECRET; clientIp from the socket, never X-Forwarded-For (CARRY TO GATE C: behind API Gateway use its source IP). CARRY TO TASK 13: the widget sends at most 10 history turns and treats a network/CORS failure as 'unavailable + handoff'. CARRY TO TASK 12: the handoff question may contain newlines; notifier payloads are data. Parked minors: preflight queries all tenants per OPTIONS with no rate limit (Max-Age 600); symlinks under demo-sites not blocked (lexical containment); dev.ts mixes import.meta.url and cwd-relative paths.
 
 ## Scores log
 - (none yet)
