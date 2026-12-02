@@ -4,6 +4,17 @@ import { checkProviderBudget, recordProviderUsage } from '../security/providerBu
 import { createVoyageEmbedder, type Embedder } from './embedder.js';
 import { UpstreamError } from './errors.js';
 
+/** Run a ledger operation; non-Upstream failures become a retryable 503 so callers degrade gracefully. */
+async function ledger(fn: () => Promise<void>): Promise<void> {
+  try {
+    await fn();
+  } catch (e) {
+    if (e instanceof UpstreamError) throw e;
+    console.error(`could not record Voyage usage: ${e instanceof Error ? e.name : 'non-error'}`);
+    throw new UpstreamError('Voyage budget ledger unavailable', 503, true);
+  }
+}
+
 /** Voyage embedder that meters tokens into provider_usage and refuses (402, non-retryable) once the monthly budget is spent. */
 export function createBudgetedVoyageEmbedder(opts: {
   db: Db;
@@ -20,14 +31,13 @@ export function createBudgetedVoyageEmbedder(opts: {
     model,
     dim: opts.dim,
     ...(opts.fetchFn ? { fetchFn: opts.fetchFn } : {}),
-    onUsage: (tokens) => recordProviderUsage(db, 'voyage', tokens, embedCostUsd(model, tokens)),
+    beforeBatch: () =>
+      ledger(async () => {
+        if (!(await checkProviderBudget(db, 'voyage', budgetUsd)).allowed) {
+          throw new UpstreamError('Embedding budget for this month reached', 402, false);
+        }
+      }),
+    onUsage: (tokens) => ledger(() => recordProviderUsage(db, 'voyage', tokens, embedCostUsd(model, tokens))),
   });
-  return {
-    async embed(texts, kind) {
-      if (!(await checkProviderBudget(db, 'voyage', budgetUsd)).allowed) {
-        throw new UpstreamError('Embedding budget for this month reached', 402, false);
-      }
-      return inner.embed(texts, kind);
-    },
-  };
+  return inner;
 }

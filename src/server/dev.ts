@@ -5,7 +5,7 @@ import { getConnInfo } from '@hono/node-server/conninfo';
 import { openDb } from '../db/client.js';
 import { createFakeEmbedder, type Embedder } from '../ai/embedder.js';
 import { createBudgetedVoyageEmbedder } from '../ai/budgetedEmbedder.js';
-import { voyageBudgetUsd } from '../security/providerBudget.js';
+import { voyageBudgetUsd, voyageLedgerNote } from '../security/providerBudget.js';
 import { createAnthropicLlm, createFakeLlm, type Llm } from '../ai/llm.js';
 import { parseTenant, seedTenants } from '../tenants/store.js';
 import { createOutboxNotifier } from '../notify/notifier.js';
@@ -34,6 +34,8 @@ async function main() {
     if (!anthropic) die('CHATBOT_ANTHROPIC_API_KEY is not set (or set DEMO_FAKE_AI=1)');
     embedder = createBudgetedVoyageEmbedder({ db, apiKey: voyage, model: process.env.VOYAGE_MODEL ?? 'voyage-3.5-lite', dim, budgetUsd: voyageBudgetUsd() });
     llm = createAnthropicLlm(anthropic);
+    const note = voyageLedgerNote(process.env.DATA_DIR);
+    if (note) console.log(note);
   }
 
   let visitorSecret = process.env.VISITOR_HASH_SECRET;
