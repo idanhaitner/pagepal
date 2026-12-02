@@ -15,7 +15,7 @@ export const NOT_SURE_TEXT =
   "I'm not sure about that one. Would you like to leave your email so someone from the team can get back to you?";
 
 /** Case-insensitive; also catches a canary spread over whitespace. */
-const leaksCanary = (s: string, canary: string): boolean => {
+export const leaksCanary = (s: string, canary: string): boolean => {
   if (!canary) return false;
   const c = canary.toLowerCase();
   const l = s.toLowerCase();
