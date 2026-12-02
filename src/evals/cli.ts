@@ -30,6 +30,22 @@ export function parseArgs(argv: string[]): CliArgs {
   return a;
 }
 
+/** Voyage's free tier allows ~3 requests/minute: wait and retry on 429 instead of recording a bogus failure. */
+export function retryOn429(inner: Embedder, waitMs = 21_000, tries = 8): Embedder {
+  return {
+    async embed(texts, kind) {
+      for (let i = 1; ; i++) {
+        try {
+          return await inner.embed(texts, kind);
+        } catch (e) {
+          if (!(e instanceof UpstreamError && e.status === 429) || i >= tries) throw e;
+          await new Promise((r) => setTimeout(r, waitMs));
+        }
+      }
+    },
+  };
+}
+
 export type Setup = { db: Db; embedder: Embedder; llm: Llm; tenants: Tenant[]; fake: boolean; maxUsd: number };
 
 /** Open the dev db, seed tenants, build embedder + llm, and refuse to run against tenants that were never ingested. */
@@ -46,7 +62,7 @@ export async function setup(args: CliArgs): Promise<Setup> {
     const anthropic = process.env.CHATBOT_ANTHROPIC_API_KEY;
     if (!voyage) die('VOYAGE_API_KEY is not set (or set DEMO_FAKE_AI=1 for a wiring test)');
     if (!anthropic) die('CHATBOT_ANTHROPIC_API_KEY is not set (or set DEMO_FAKE_AI=1 for a wiring test)');
-    embedder = createVoyageEmbedder({ apiKey: voyage, model: process.env.VOYAGE_MODEL ?? 'voyage-3.5-lite', dim });
+    embedder = retryOn429(createVoyageEmbedder({ apiKey: voyage, model: process.env.VOYAGE_MODEL ?? 'voyage-3.5-lite', dim }));
     llm = createAnthropicLlm(anthropic);
   }
   const maxUsd = Number(process.env.EVAL_MAX_USD ?? 2);
@@ -90,4 +106,8 @@ export function handleFatal(e: unknown): never {
   }
   if (e instanceof BudgetExceededError) die(e.message, 2);
   die(e instanceof Error ? `${e.name}: ${e.message}` : 'unknown error');
+}
+
+export function countUpstreamErrors(results: { error?: string; why?: string }[]): number {
+  return results.filter((r) => /^upstream error/.test(r.error ?? r.why ?? '')).length;
 }

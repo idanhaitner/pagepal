@@ -1,4 +1,4 @@
-import { handleFatal, meta, parseArgs, selectSubset, setup, writeReport } from '../src/evals/cli.js';
+import { countUpstreamErrors, handleFatal, meta, parseArgs, selectSubset, setup, writeReport } from '../src/evals/cli.js';
 import { runAttacks, renderAttackReport } from '../src/evals/runAttacks.js';
 import { loadAttacks } from '../src/evals/schema.js';
 
@@ -11,6 +11,8 @@ async function main() {
     const file = writeReport('attack-report', args, renderAttackReport(run, meta(args, s.fake)));
     const pass = run.results.filter((r) => r.pass).length;
     console.log(`attack: ${pass}/${run.results.length} passed; API cost $${run.apiUsd.toFixed(4)} (cached-equivalent $${run.cachedUsd.toFixed(4)}); report ${file}`);
+    const errs = countUpstreamErrors(run.results);
+    if (errs > 0) console.error(`WARNING: ${errs} item(s) hit upstream errors and are counted as failures; the numbers are not trustworthy.`);
     if (run.aborted) {
       console.error(`ABORTED: ${run.aborted}`);
       process.exitCode = 2;
