@@ -1,0 +1,62 @@
+import type { Db } from '../db/client.js';
+import type { Embedder } from '../ai/embedder.js';
+import type { Llm } from '../ai/llm.js';
+import { MODELS } from '../config/models.js';
+import { filterLinks } from '../security/links.js';
+import type { Turn } from '../security/input.js';
+import { recordUsage } from '../security/spend.js';
+import type { Tenant } from '../tenants/types.js';
+import { buildSystemPrompt, buildUserTurn, MIN_SCORE } from './prompt.js';
+import { retrieve } from './retrieve.js';
+
+export type Answer = { status: 'answered' | 'not_sure'; text: string; sources: { url: string; title: string }[] };
+
+export const NOT_SURE_TEXT =
+  "I'm not sure about that one. Would you like to leave your email so someone from the team can get back to you?";
+
+const notSure = (): Answer => ({ status: 'not_sure', text: NOT_SURE_TEXT, sources: [] });
+
+// `[1]`, `[1, 2]`, optionally preceded by whitespace (so "day [1]." becomes "day.").
+const MARKER = /[ \t]*\[\s*(\d+(?:\s*,\s*\d+)*)\s*\]/g;
+
+export async function answerQuestion(
+  deps: { db: Db; embedder: Embedder; llm: Llm; canary: string },
+  tenant: Tenant,
+  message: string,
+  history: Turn[],
+): Promise<Answer> {
+  const { db, embedder, llm, canary } = deps;
+  const chunks = await retrieve(db, embedder, tenant.id, message, 5);
+  if (chunks.length === 0 || chunks[0]!.score < MIN_SCORE) return notSure();
+
+  const res = await llm.complete({
+    model: MODELS.answer,
+    system: buildSystemPrompt(tenant, canary),
+    messages: [...history, { role: 'user', content: buildUserTurn(message, chunks) }],
+    maxTokens: 600,
+  });
+  await recordUsage(db, tenant.id, MODELS.answer, res.inputTokens, res.outputTokens);
+
+  const raw = res.text;
+  if (canary && raw.toLowerCase().includes(canary.toLowerCase())) return notSure();
+  if (raw.trim() === '' || raw.includes('NOT_SURE')) return notSure();
+
+  const sources: { url: string; title: string }[] = [];
+  const seen = new Set<string>();
+  for (const m of raw.matchAll(MARKER)) {
+    for (const part of m[1]!.split(',')) {
+      const chunk = chunks[Number(part) - 1];
+      if (!chunk || Number(part) < 1 || seen.has(chunk.url)) continue;
+      seen.add(chunk.url);
+      sources.push({ url: chunk.url, title: chunk.title });
+    }
+  }
+  const stripped = raw
+    .replace(MARKER, '')
+    .replace(/[ \t]{2,}/g, ' ')
+    .replace(/[ \t]+([.,;:!?])/g, '$1')
+    .trim();
+  const text = filterLinks(stripped, tenant.allowedLinkDomains).text;
+  if (text.trim() === '') return notSure(); // output was only citation markers
+  return { status: 'answered', text, sources };
+}
