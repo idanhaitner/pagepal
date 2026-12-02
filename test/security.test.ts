@@ -201,3 +201,16 @@ test('validateChat: only the last 10 history items are walked', () => {
   expect(r.ok && r.history).toHaveLength(10);
   expect(validateChat({ message: 'x', history: [...Array.from({ length: 10 }, () => ({ role: 'user', content: 'ok' })), 'junk'] }).ok).toBe(false);
 });
+
+test('filterLinks: www after underscore, extra/backslash slashes, prose definitions', () => {
+  const d = ['localhost'];
+  expect(filterLinks('_www.evil.com', d)).toEqual({ text: '_[link removed]', removed: ['www.evil.com'] });
+  expect(filterLinks('_www.evil.com_', d).removed).toEqual(['www.evil.com_']);
+  expect(filterLinks('x ///evil.com y', d).text).toBe('x [link removed] y');
+  expect(filterLinks('x /\\evil.com y', d).text).toBe('x [link removed] y');
+  expect(filterLinks('x \\\\evil.com y', d).text).toBe('x [link removed] y');
+  expect(filterLinks('<a href="\\/evil.com">', d).text).toBe('<a href="[link removed]">');
+  expect(filterLinks('x ///localhost/p', d).removed).toEqual([]);
+  for (const t of ['and/or', 'a//b', '_//evil.com', 'a/b/c', '[Note]: Hours are 9-5', '[Step 1]: Open the settings page\nthen go on', "[Warning]: don't do this"])
+    expect(filterLinks(t, d), t).toEqual({ text: t, removed: [] });
+});

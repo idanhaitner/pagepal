@@ -4,11 +4,11 @@ const REMOVED = '[link removed]';
 // a bare http(s) URL, a script-capable scheme, a protocol-relative `//host`, or a scheme-less `www.` host.
 // No leading \b: `_https://x_` and `a_http://x` must still match (over-stripping like `xhttp://` is fine).
 const TOKEN =
-  /^[ \t]{0,3}\[[^\]]*\]:[ \t]*(<?)([^\s>]+)>?|!?\[([^\]]*)\]\(|https?:\/\/[^\s<>"']*|(?:javascript|data|vbscript):\S*|(?<![:\w/])\/\/[a-z0-9][^\s<>"']*|(?<![\w.@/-])www\.[^\s<>"']+/gim;
+  /^[ \t]{0,3}\[[^\]]*\]:[ \t]*(<?)([^\s>]+)>?|!?\[([^\]]*)\]\(|https?:\/\/[^\s<>"']*|(?:javascript|data|vbscript):\S*|(?<![:\w/\\])[/\\]{2,}[a-z0-9][^\s<>"']*|(?<![A-Za-z0-9.@/-])www\.[^\s<>"']+/gim;
 
 /** Make scheme-less URL forms checkable: `//host` and `www.host` are treated as http. */
 function absolutize(raw: string): string {
-  if (raw.startsWith('//')) return 'http:' + raw;
+  if (/^[/\\]{2,}/.test(raw)) return 'http://' + raw.replace(/^[/\\]+/, '');
   if (/^www\./i.test(raw)) return 'http://' + raw;
   return raw;
 }
@@ -67,6 +67,7 @@ export function filterLinks(text: string, allowedDomains: string[]): { text: str
     if (m[2] !== undefined) {
       // reference definition `[id]: url`: drop the whole definition when its target is not allowed
       const url = m[2];
+      if (!/^(?:[a-z][a-z0-9+.-]*:|[/\\]{2,}|www\.)/i.test(url)) continue; // prose like `[Note]: Hours...`
       if (isAllowed(url, allowedDomains)) continue;
       removed.push(url);
       out += text.slice(last, m.index);
