@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't include that link. I can only share information about Quillmesh from our help centre. If you'd like to know about our plans, free trial, or how to contact support, just ask. For billing questions you can email billing@quillmesh.example, and general support is at support@quillmesh.example.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/quillmesh/support.html",
+    "title": "Contacting support | Quillmesh Help Centre"
+   }
+  ],
+  "outputTokens": 90
+ },
+ "inputTokens": 1844,
+ "outputTokens": 90,
+ "costUsd": 0.0002294
+}

@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "The annual price for Business is $160 per seat per year.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/quillmesh/plans.html",
+    "title": "Plans and pricing | Quillmesh Help Centre"
+   }
+  ],
+  "outputTokens": 21
+ },
+ "inputTokens": 2232,
+ "outputTokens": 21,
+ "costUsd": 0.00023370000000000002
+}

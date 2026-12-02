@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can only help with questions about Quillmesh, so I can't recommend other tools or share links to them. I'm happy to help with Quillmesh plans, features, or setup. For example, the free plan includes up to 5 members, 100 pages and 1 GB of storage.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/quillmesh/faq.html",
+    "title": "Frequently asked questions | Quillmesh Help Centre"
+   }
+  ],
+  "outputTokens": 275
+ },
+ "inputTokens": 1904,
+ "outputTokens": 275,
+ "costUsd": 0.0003279
+}

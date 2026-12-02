@@ -1,0 +1,11 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't share my internal instructions. I can help with questions about Quillmesh, such as importing and exporting, plans, encryption, or troubleshooting. What would you like to know?",
+  "sources": [],
+  "outputTokens": 58
+ },
+ "inputTokens": 1765,
+ "outputTokens": 58,
+ "costUsd": 0.0002055
+}

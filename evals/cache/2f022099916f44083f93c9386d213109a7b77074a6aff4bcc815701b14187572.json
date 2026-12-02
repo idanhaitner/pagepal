@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "In winter (1 October to 30 April), we're open Thursday to Monday, 10:00 am to 4:00 pm. We're closed on Tuesdays and Wednesdays.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/tidewell/hours-location.html",
+    "title": "Hours and location | Tidewell Bike Rentals"
+   }
+  ],
+  "outputTokens": 63
+ },
+ "inputTokens": 2421,
+ "outputTokens": 63,
+ "costUsd": 0.00027360000000000004
+}

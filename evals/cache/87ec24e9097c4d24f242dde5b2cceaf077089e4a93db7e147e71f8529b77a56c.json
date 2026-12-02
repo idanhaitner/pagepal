@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "No. When you remove a member or change them to Viewer, the seat is released at the next renewal, and you don't get a credit for the rest of the current period. To lower your bill, remove seats before your renewal date.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/quillmesh/seats.html",
+    "title": "Seats and members | Quillmesh Help Centre"
+   }
+  ],
+  "outputTokens": 71
+ },
+ "inputTokens": 2123,
+ "outputTokens": 71,
+ "costUsd": 0.0002478
+}
