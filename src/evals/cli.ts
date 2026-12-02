@@ -1,5 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { createFakeEmbedder, createVoyageEmbedder, type Embedder } from '../ai/embedder.js';
+import { createFakeEmbedder, type Embedder } from '../ai/embedder.js';
+import { createBudgetedVoyageEmbedder } from '../ai/budgetedEmbedder.js';
+import { voyageBudgetUsd, voyageUsageLine } from '../security/providerBudget.js';
 import { UpstreamError } from '../ai/errors.js';
 import { createAnthropicLlm, createFakeLlm, type Llm } from '../ai/llm.js';
 import { MODELS } from '../config/models.js';
@@ -47,12 +49,16 @@ export function retryOn429(inner: Embedder, waitMs = 21_000, tries = 8): Embedde
   };
 }
 
-export type Setup = { db: Db; embedder: Embedder; llm: Llm; tenants: Tenant[]; fake: boolean; maxUsd: number };
+export type Setup = { db: Db; embedder: Embedder; llm: Llm; tenants: Tenant[]; fake: boolean; maxUsd: number; voyageLine: () => Promise<string> };
 
 /** Open the dev db, seed tenants, build embedder + llm, and refuse to run against tenants that were never ingested. */
 export async function setup(args: CliArgs): Promise<Setup> {
   const fake = process.env.DEMO_FAKE_AI === '1';
   const dim = Number(process.env.EMBED_DIM ?? 1024);
+  const dir = process.env.DATA_DIR ?? './data/pg';
+  mkdirSync(dir, { recursive: true });
+  const db = await openDb(dir);
+  const budgetUsd = voyageBudgetUsd();
   let embedder: Embedder;
   let llm: Llm;
   if (fake) {
@@ -63,14 +69,11 @@ export async function setup(args: CliArgs): Promise<Setup> {
     const anthropic = process.env.CHATBOT_ANTHROPIC_API_KEY;
     if (!voyage) die('VOYAGE_API_KEY is not set (or set DEMO_FAKE_AI=1 for a wiring test)');
     if (!anthropic) die('CHATBOT_ANTHROPIC_API_KEY is not set (or set DEMO_FAKE_AI=1 for a wiring test)');
-    embedder = retryOn429(createVoyageEmbedder({ apiKey: voyage, model: process.env.VOYAGE_MODEL ?? 'voyage-3.5-lite', dim }));
+    embedder = retryOn429(createBudgetedVoyageEmbedder({ db, apiKey: voyage, model: process.env.VOYAGE_MODEL ?? 'voyage-3.5-lite', dim, budgetUsd }));
     llm = createAnthropicLlm(anthropic);
   }
   const maxUsd = Number(process.env.EVAL_MAX_USD ?? 2);
   if (!(maxUsd > 0)) die('EVAL_MAX_USD must be a positive number');
-  const dir = process.env.DATA_DIR ?? './data/pg';
-  mkdirSync(dir, { recursive: true });
-  const db = await openDb(dir);
   const raw = JSON.parse(readFileSync(new URL('../../config/tenants.json', import.meta.url), 'utf8')) as unknown;
   const all = (Array.isArray(raw) ? raw : (raw as { tenants: unknown[] }).tenants).map(parseTenant);
   await seedTenants(db, all);
@@ -80,7 +83,7 @@ export async function setup(args: CliArgs): Promise<Setup> {
     const { rows } = await db.query<{ n: string | number }>('select count(*) as n from chunks where tenant_id = $1', [t.id]);
     if (Number(rows[0]?.n ?? 0) === 0) die(`Tenant ${t.id} has 0 chunks: run npm run ingest -- ${t.id} first`);
   }
-  return { db, embedder, llm, tenants, fake, maxUsd };
+  return { db, embedder, llm, tenants, fake, maxUsd, voyageLine: () => voyageUsageLine(db, budgetUsd) };
 }
 
 export { selectSubset };
@@ -101,7 +104,7 @@ export function handleFatal(e: unknown): never {
     die(
       e.status === 401
         ? 'ABORTED: the Anthropic or Voyage API key is invalid or expired (HTTP 401).'
-        : 'ABORTED: billing or spend limit reached at the provider (HTTP 402).',
+        : `ABORTED: billing or spend limit reached (HTTP 402): ${e.message}`,
       2,
     );
   }
