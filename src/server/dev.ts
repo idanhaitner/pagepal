@@ -6,7 +6,7 @@ import { openDb } from '../db/client.js';
 import { createFakeEmbedder, createVoyageEmbedder, type Embedder } from '../ai/embedder.js';
 import { createAnthropicLlm, createFakeLlm, type Llm } from '../ai/llm.js';
 import { parseTenant, seedTenants } from '../tenants/store.js';
-import type { Notifier } from '../notify/notifier.js';
+import { createOutboxNotifier } from '../notify/notifier.js';
 import { createApp } from './app.js';
 
 function die(msg: string): never {
@@ -41,12 +41,7 @@ async function main() {
   const raw = JSON.parse(readFileSync(new URL('../../config/tenants.json', import.meta.url), 'utf8')) as unknown;
   await seedTenants(db, (Array.isArray(raw) ? raw : (raw as { tenants: unknown[] }).tenants).map(parseTenant));
 
-  // Placeholder until the real notifier lands: logs channel and tenant only, never the payload.
-  const notifier: Notifier = {
-    async send(channel, tenantId) {
-      console.log(`notify ${channel} tenant=${tenantId}`);
-    },
-  };
+  const notifier = createOutboxNotifier(db);
 
   const app = createApp({
     db,

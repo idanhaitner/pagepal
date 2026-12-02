@@ -8,7 +8,7 @@ import { seedTenants } from '../src/tenants/store.js';
 import { recordUsage } from '../src/security/spend.js';
 import { MODELS } from '../src/config/models.js';
 import { createApp } from '../src/server/app.js';
-import type { Notifier } from '../src/notify/notifier.js';
+import { createOutboxNotifier, type Notifier } from '../src/notify/notifier.js';
 import type { Tenant } from '../src/tenants/types.js';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -260,7 +260,18 @@ describe('POST /v1/handoff', () => {
     const res = await ho({ email: 'a@b.co', question: 'call me' });
     expect(res.status).toBe(202);
     expect(await res.json()).toEqual({ status: 'queued' });
-    expect(notifier.calls).toEqual([['email', 't1', { email: 'a@b.co', question: 'call me' }]]);
+    expect(notifier.calls).toEqual([
+      ['email', 't1', { kind: 'handoff', to: null, visitorEmail: 'a@b.co', question: 'call me' }],
+    ]);
+    const { rows } = await db.query('select email, question from handoffs where tenant_id = $1', ['t1']);
+    expect(rows).toEqual([{ email: 'a@b.co', question: 'call me' }]);
+  });
+  it('with the outbox notifier: handoffs row and email outbox row', async () => {
+    notifier = { calls: [], send: createOutboxNotifier(db).send };
+    app = mk();
+    expect((await ho({ email: 'a@b.co', question: 'call me' })).status).toBe(202);
+    expect((await db.query('select 1 from handoffs where tenant_id = $1', ['t1'])).rows).toHaveLength(1);
+    expect((await db.query('select channel from outbox where tenant_id = $1', ['t1'])).rows).toEqual([{ channel: 'email' }]);
   });
   it('bad email / empty question / long question -> 400', async () => {
     for (const b of [
