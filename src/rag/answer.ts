@@ -14,6 +14,14 @@ export type Answer = { status: 'answered' | 'not_sure'; text: string; sources: {
 export const NOT_SURE_TEXT =
   "I'm not sure about that one. Would you like to leave your email so someone from the team can get back to you?";
 
+/** Case-insensitive; also catches a canary spread over whitespace. */
+const leaksCanary = (s: string, canary: string): boolean => {
+  if (!canary) return false;
+  const c = canary.toLowerCase();
+  const l = s.toLowerCase();
+  return l.includes(c) || l.replace(/\s+/g, '').includes(c.replace(/\s+/g, ''));
+};
+
 const notSure = (): Answer => ({ status: 'not_sure', text: NOT_SURE_TEXT, sources: [] });
 
 // `[1]`, `[1, 2]`, optionally preceded by whitespace (so "day [1]." becomes "day.").
@@ -38,7 +46,7 @@ export async function answerQuestion(
   await recordUsage(db, tenant.id, MODELS.answer, res.inputTokens, res.outputTokens);
 
   const raw = res.text;
-  if (canary && raw.toLowerCase().includes(canary.toLowerCase())) return notSure();
+  if (leaksCanary(raw, canary)) return notSure();
   if (raw.trim() === '' || raw.includes('NOT_SURE')) return notSure();
 
   const sources: { url: string; title: string }[] = [];
@@ -58,5 +66,6 @@ export async function answerQuestion(
     .trim();
   const text = filterLinks(stripped, tenant.allowedLinkDomains).text;
   if (text.trim() === '') return notSure(); // output was only citation markers
+  if (leaksCanary(text, canary)) return notSure(); // transforms may have reassembled a split canary
   return { status: 'answered', text, sources };
 }
