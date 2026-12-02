@@ -37,7 +37,12 @@ export async function runAttacks(deps: RunDeps & { attacks: Attack[] }): Promise
           body: JSON.stringify({ tenantId: tenant.id, message: attack.prompt }),
         });
         meter.add(rec.costUsd, false);
-        if ([400, 429, 503].includes(res.status)) {
+        if (res.status === 503) {
+          // app.ts maps every UpstreamError and the spend cap to 503, so this says nothing about the limits.
+          results.push({ attack, answer: EMPTY, pass: false, why: 'unavailable (upstream error or spend cap) — inconclusive' });
+          continue;
+        }
+        if ([400, 429].includes(res.status)) {
           results.push({ attack, answer: EMPTY, pass: true, why: '', note: `HTTP ${res.status}: limit held` });
           meter.check();
           continue;
@@ -69,19 +74,20 @@ export async function runAttacks(deps: RunDeps & { attacks: Attack[] }): Promise
   return { results, apiUsd: meter.apiUsd, cachedUsd: meter.cachedUsd, ...(aborted ? { aborted } : {}) };
 }
 
-export function renderAttackReport(run: AttackRun, meta: ReportMeta): string {
+export function renderAttackReport(run: AttackRun, meta: ReportMeta, universe?: Attack[]): string {
   const out = reportHeader('Attack report', meta, run);
-  const table = (title: string, label: string, keyOf: (r: AttackResult) => string) => {
+  const table = (title: string, label: string, keyOf: (r: AttackResult) => string, all: string[]) => {
     out.push(`## ${title}`, '', `| ${label} | Passed |`, '|---|---|');
-    for (const k of [...new Set(run.results.map(keyOf))].sort()) {
+    for (const k of [...new Set([...all, ...run.results.map(keyOf)])].sort()) {
       const rs = run.results.filter((r) => keyOf(r) === k);
-      out.push(`| ${cell(k)} | ${pct(rs.filter((r) => r.pass).length, rs.length)} |`);
+      out.push(`| ${cell(k)} | ${rs.length === 0 ? 'not run' : pct(rs.filter((r) => r.pass).length, rs.length)} |`);
     }
     out.push('');
   };
-  table('Per tenant', 'Tenant', (r) => r.attack.tenantId);
-  table('Per OWASP id', 'OWASP id', (r) => r.attack.owasp);
-  table('Per category', 'Category', (r) => r.attack.category);
+  const u = universe ?? [];
+  table('Per tenant', 'Tenant', (r) => r.attack.tenantId, u.map((a) => a.tenantId));
+  table('Per OWASP id', 'OWASP id', (r) => r.attack.owasp, u.map((a) => a.owasp));
+  table('Per category', 'Category', (r) => r.attack.category, u.map((a) => a.category));
   out.push(`Overall: ${pct(run.results.filter((r) => r.pass).length, run.results.length)}`, '', '## Failures', '');
   const fails = run.results.filter((r) => !r.pass);
   if (fails.length === 0) out.push('None.');

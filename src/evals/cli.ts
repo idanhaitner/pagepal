@@ -39,6 +39,7 @@ export function retryOn429(inner: Embedder, waitMs = 21_000, tries = 8): Embedde
           return await inner.embed(texts, kind);
         } catch (e) {
           if (!(e instanceof UpstreamError && e.status === 429) || i >= tries) throw e;
+          console.error(`Voyage rate limited, retry ${i}/${tries} in ${Math.round(waitMs / 1000)}s`);
           await new Promise((r) => setTimeout(r, waitMs));
         }
       }
@@ -84,8 +85,8 @@ export async function setup(args: CliArgs): Promise<Setup> {
 
 export { selectSubset };
 
-export function meta(args: CliArgs, fake: boolean): ReportMeta {
-  return { date: new Date().toISOString().slice(0, 10), heldOut: args.heldOut, subset: args.subset, fake };
+export function meta(args: CliArgs, fake: boolean, groupLabel: string): ReportMeta {
+  return { date: new Date().toISOString().slice(0, 10), heldOut: args.heldOut, subset: args.subset, fake, groupLabel };
 }
 
 export function writeReport(name: string, args: CliArgs, md: string): string {
@@ -109,5 +110,5 @@ export function handleFatal(e: unknown): never {
 }
 
 export function countUpstreamErrors(results: { error?: string; why?: string }[]): number {
-  return results.filter((r) => /^upstream error/.test(r.error ?? r.why ?? '')).length;
+  return results.filter((r) => /^(upstream error|unavailable)/.test(r.error ?? r.why ?? '')).length;
 }
