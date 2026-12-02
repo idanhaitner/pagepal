@@ -9,7 +9,20 @@
     "skipLibCheck": true,
     "resolveJsonModule": true,
     "noEmit": true,
-    "types": ["node"]
+    "types": [
+      "node"
+    ],
+    "lib": [
+      "ES2023",
+      "DOM",
+      "DOM.Iterable"
+    ]
   },
-  "include": ["src", "test", "scripts", "*.ts"]
+  "include": [
+    "src",
+    "test",
+    "scripts",
+    "widget",
+    "*.ts"
+  ]
 }
