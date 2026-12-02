@@ -27,7 +27,7 @@ export type AppDeps = {
   staticDirs?: { widget?: string; sites?: string };
 };
 
-const MAX_BODY = 16 * 1024;
+const MAX_BODY = 32 * 1024;
 const UNAVAILABLE = {
   status: 'unavailable',
   text: 'The assistant is temporarily unavailable. You can leave your email and the team will get back to you.',
