@@ -28,6 +28,30 @@ function optStrArray(x: unknown, path: string): string[] | undefined {
   return x === undefined ? undefined : strArray(x, path);
 }
 
+/** A bare http(s) origin: scheme://host[:port], no path, query, fragment or credentials. */
+function originList(x: unknown, path: string): string[] {
+  const list = strArray(x, path);
+  for (const v of list) {
+    let u: URL | undefined;
+    try {
+      u = new URL(v);
+    } catch {
+      /* rejected below */
+    }
+    if (!u || (u.protocol !== 'http:' && u.protocol !== 'https:') || v.toLowerCase().replace(/\/$/, '') !== u.origin)
+      fail(path, 'must contain only bare http(s) origins like https://example.com');
+  }
+  return list;
+}
+
+/** Bare hostnames (labels of letters, digits, hyphens), no scheme, port, path or wildcard. */
+function domainList(x: unknown, path: string): string[] {
+  const list = strArray(x, path);
+  for (const v of list)
+    if (!/^(?=.{1,253}$)[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)*$/i.test(v)) fail(path, 'must contain only bare hostnames like example.com');
+  return list;
+}
+
 function positive(x: unknown, path: string): number {
   if (typeof x !== 'number' || !Number.isFinite(x) || x <= 0) fail(path, 'must be a positive number');
   return x;
@@ -60,8 +84,8 @@ export function parseTenant(x: unknown): Tenant {
     id: str(o.id, 'id'),
     name: str(o.name, 'name'),
     tier,
-    allowedOrigins: strArray(o.allowedOrigins, 'allowedOrigins'),
-    allowedLinkDomains: strArray(o.allowedLinkDomains, 'allowedLinkDomains'),
+    allowedOrigins: originList(o.allowedOrigins, 'allowedOrigins'),
+    allowedLinkDomains: domainList(o.allowedLinkDomains, 'allowedLinkDomains'),
     sources,
     rateLimit: { max: positive(rl.max, 'rateLimit.max'), windowSec: positive(rl.windowSec, 'rateLimit.windowSec') },
     dailySpendCapUsd: positive(o.dailySpendCapUsd, 'dailySpendCapUsd'),
