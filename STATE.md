@@ -4,9 +4,9 @@ status: RUNNING        # RUNNING | BLOCKED_MANUAL | PAUSED_USAGE | AT_GATE | DON
 gate: B                # current target gate
 plan: docs/plans/gate-b.md
 spec: docs/specs/design.md
-last_done: Task 6
-next: Task 7
-updated: 2026-12-01
+last_done: Task 7
+next: Task 8
+updated: 2026-12-02
 
 ## Blockers / manual steps for Idan
 - (none)
@@ -22,6 +22,7 @@ updated: 2026-12-01
 - 2026-12-01 Idan's rule: unattended runs never take his Claude weekly usage past 95% (last 5% is his). At >=95% or on a weekly-limit message: commit, push, set PAUSED_USAGE, notify, stop. Idan resets to RUNNING after the weekly reset.
 - 2026-12-01 Task 5: ingest + tenant-scoped retrieve; `npm run ingest <tenant>` (DEMO_FAKE_AI=1 uses the fake embedder). Tenant PDFs must be same-origin as the sitemap (crawler drops other origins). Parked: all-fetches-fail wipes tenant chunks; begin/commit on the shared PGlite connection (revisit in Task 11).
 - 2026-12-01 Task 6: tenant ids `tidewell` (Tidewell Bike Rentals, local) and `quillmesh` (Quillmesh, saas); names web-checked, `Shipnote` rejected (real apps). Sites in demo-sites/, served later at http://localhost:8787/sites/<id>/. Injection pages: tidewell/routes.html, quillmesh/calendar-integration.html. Uncovered topics listed in demo-sites/NOTES.md (Task 11: do not serve NOTES.md). Fixed cross-page fact contradictions. Task 7: avoid eval questions on tour cancellation under 24h and on whether the weather reschedule is extra to the one free change (still ambiguous).
+- 2026-12-02 Task 7: eval/attack sets frozen in commit 5e8fcc6 (50 questions + 38 attacks per tenant, 30% / 34% held-out, >=2 held-out per gate category). Review fixed mislabels before freeze: Team-plan phone and Enterprise price are answered on the Quillmesh site (NOTES.md corrected). off-topic tagged LLM06 per plan. Any later change to evals/ needs a decision-log entry here.
 
 ## Scores log
 - (none yet)
