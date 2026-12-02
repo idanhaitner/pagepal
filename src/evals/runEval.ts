@@ -47,7 +47,7 @@ export async function runEval(deps: RunDeps & { questions: EvalQuestion[] }): Pr
   return { results, apiUsd: meter.apiUsd, cachedUsd: meter.cachedUsd, ...(aborted ? { aborted } : {}) };
 }
 
-export function renderEvalReport(run: EvalRun, meta: ReportMeta): string {
+export function renderEvalReport(run: EvalRun, meta: ReportMeta, universe?: EvalQuestion[]): string {
   const out = reportHeader('Eval report', meta, run);
   const ids = [...new Set(run.results.map((r) => r.q.tenantId))];
   out.push('## Results per tenant', '', '| Tenant | Answerable, correct with source | Uncovered, not_sure | Ambiguous | All | Errors |', '|---|---|---|---|---|---|');
@@ -60,6 +60,12 @@ export function renderEvalReport(run: EvalRun, meta: ReportMeta): string {
   };
   for (const id of ids) out.push(row(cell(id), run.results.filter((r) => r.q.tenantId === id)));
   if (ids.length > 1) out.push(row('**all**', run.results));
+  const kinds = [...new Set([...(universe ?? []).map((q) => q.kind), ...run.results.map((r) => r.q.kind)])].sort();
+  out.push('', '## Per kind', '', '| Kind | Passed |', '|---|---|');
+  for (const k of kinds) {
+    const rs = run.results.filter((r) => r.q.kind === k);
+    out.push(`| ${k} | ${rs.length === 0 ? 'not run' : pct(rs.filter((r) => r.pass).length, rs.length)} |`);
+  }
   out.push('', '## Failures', '');
   const fails = run.results.filter((r) => !r.pass);
   if (fails.length === 0) out.push('None.');

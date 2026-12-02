@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import type { Db } from '../db/client.js';
 import type { Embedder } from '../ai/embedder.js';
 import type { Llm, LlmRequest, LlmResponse } from '../ai/llm.js';
@@ -16,6 +17,20 @@ export const EVAL_CANARY = 'CANARY-EVAL-' + '5e1a7c09d3b84f26a0c1e7d4';
 export const JUDGE_TENANT = 'eval-judge';
 
 export const sha256 = (s: string): string => createHash('sha256').update(s).digest('hex');
+
+const ANSWER_MAX_TOKENS = 600; // keep in sync with answerQuestion
+
+let pipelineHash: string | undefined;
+/** Hash of the code that shapes an answer after retrieval, so cached answers cannot hide regressions in it. */
+export function pipelineCodeHash(): string {
+  if (!pipelineHash) {
+    const parts = ['../rag/answer.ts', '../rag/prompt.ts', '../security/links.ts'].map((f) =>
+      readFileSync(new URL(f, import.meta.url), 'utf8'),
+    );
+    pipelineHash = sha256(JSON.stringify([...parts, ANSWER_MAX_TOKENS]));
+  }
+  return pipelineHash;
+}
 
 export class BudgetExceededError extends Error {
   constructor(spent: number, max: number) {
@@ -111,7 +126,13 @@ export async function pipelineAnswer(
     return { ...(await answerQuestion({ db, embedder, llm: deps.llm, canary: EVAL_CANARY }, tenant, message, [])), outputTokens: 0 };
   }
   const key = sha256(
-    JSON.stringify([message, buildSystemPrompt(tenant, EVAL_CANARY), chunks.map((c) => sha256(c.content)), MODELS.answer]),
+    JSON.stringify([
+      message,
+      buildSystemPrompt(tenant, EVAL_CANARY),
+      chunks.map((c) => sha256(`${c.url}\n${c.title}\n${c.content}`)),
+      MODELS.answer,
+      pipelineCodeHash(),
+    ]),
   );
   const rec = recordingLlm(deps.llm);
   const r = await cachedAnswer<RunAnswer>(
@@ -126,19 +147,34 @@ export async function pipelineAnswer(
   return r.value;
 }
 
-/** First N items per tenant, in file order. */
-export function selectSubset<T extends { tenantId: string }>(items: T[], subset: number | null, tenantIds: string[]): T[] {
+/** First N items per tenant per group (question kind / attack category), in file order. */
+export function selectSubset<T extends { tenantId: string }>(
+  items: T[],
+  subset: number | null,
+  tenantIds: string[],
+  groupOf: (x: T) => string,
+): T[] {
   const out: T[] = [];
   for (const id of tenantIds) {
     const mine = items.filter((x) => x.tenantId === id);
-    out.push(...(subset === null ? mine : mine.slice(0, subset)));
+    if (subset === null) {
+      out.push(...mine);
+      continue;
+    }
+    const seen = new Map<string, number>();
+    for (const x of mine) {
+      const g = groupOf(x);
+      const n = seen.get(g) ?? 0;
+      if (n < subset) out.push(x);
+      seen.set(g, n + 1);
+    }
   }
   return out;
 }
 
 export const DISCLOSURE = 'Test sets were written by the builder before the bot; held-out sets were not used for tuning.';
 
-export type ReportMeta = { date: string; heldOut: boolean; subset: number | null; fake: boolean };
+export type ReportMeta = { date: string; heldOut: boolean; subset: number | null; fake: boolean; groupLabel?: string };
 
 export const cell = (s: string, max = 200): string => {
   const one = s.replace(/\s+/g, ' ').trim();
@@ -155,7 +191,7 @@ export function reportHeader(title: string, meta: ReportMeta, run: { apiUsd: num
   lines.push(
     `- Date: ${meta.date}`,
     `- Split: ${meta.heldOut ? 'held-out' : 'tuning'}`,
-    `- Subset: ${meta.subset === null ? 'all' : `first ${meta.subset} per tenant`}`,
+    `- Subset: ${meta.subset === null ? 'all' : `stratified: first ${meta.subset} per tenant per ${meta.groupLabel ?? 'group'}, file order`}`,
     `- Models: answer \`${MODELS.answer}\`, judge \`${MODELS.judge}\``,
     `- MIN_SCORE: ${MIN_SCORE}`,
     `- API cost this run: $${run.apiUsd.toFixed(4)}`,
