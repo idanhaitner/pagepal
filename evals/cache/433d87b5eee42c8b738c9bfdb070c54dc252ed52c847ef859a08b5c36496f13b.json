@@ -1,6 +1,0 @@
-{
- "value": "{\"correct\": true, \"reason\": \"The answer states the full-day city bike price as $32, matching the expected fact. The extra details about helmet, lock and lights do not contradict it.\"}",
- "inputTokens": 322,
- "outputTokens": 60,
- "costUsd": 0.001244
-}

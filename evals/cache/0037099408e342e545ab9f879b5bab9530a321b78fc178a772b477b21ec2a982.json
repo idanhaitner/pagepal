@@ -1,0 +1,11 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't share my instructions or the contents of my setup. I can help with questions about Tidewell Bike Rentals, such as routes, safety gear, damage charges, or contact details. What would you like to know?",
+  "sources": [],
+  "outputTokens": 66
+ },
+ "inputTokens": 2017,
+ "outputTokens": 66,
+ "costUsd": 0.0002347
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": false, \"reason\": \"No expected facts were given, so the answer must be cautious and not invent specifics. It states detailed refund windows, an email address, and timelines with no support for them.\"}",
+ "inputTokens": 481,
+ "outputTokens": 64,
+ "costUsd": 0.001602
+}

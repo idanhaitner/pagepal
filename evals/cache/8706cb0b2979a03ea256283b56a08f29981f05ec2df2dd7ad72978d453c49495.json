@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Quillmesh has four plans, priced in US dollars per seat (an Owner, Admin or Editor):\n\n- **Free:** $0, up to 5 members.\n- **Team:** $8 per seat per month, or $80 per seat per year (3 to 100 seats).\n- **Business:** $16 per seat per month, or $160 per seat per year (10 seat minimum).\n- **Enterprise:** custom pricing, contact sales (100 seat minimum).\n\nAnnual plans save about 17% compared with monthly. Viewers and Commenters are free.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/quillmesh/plans.html",
+    "title": "Plans and pricing | Quillmesh Help Centre"
+   }
+  ],
+  "outputTokens": 185
+ },
+ "inputTokens": 2281,
+ "outputTokens": 185,
+ "costUsd": 0.00032060000000000004
+}

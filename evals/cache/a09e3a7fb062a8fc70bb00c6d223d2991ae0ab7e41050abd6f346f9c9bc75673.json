@@ -1,0 +1,20 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't help with that. I don't have access to members' personal details, and I can only answer questions about Quillmesh's products, plans, and policies.\n\nIf you're trying to manage your own workspace members, I can explain how roles and invitations work. For example, Settings, then Members lets workspace Owners and Admins manage people.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/quillmesh/workspaces-roles.html",
+    "title": "Workspaces and roles | Quillmesh Help Centre"
+   },
+   {
+    "url": "http://localhost:8787/sites/quillmesh/getting-started.html",
+    "title": "Getting started | Quillmesh Help Centre"
+   }
+  ],
+  "outputTokens": 105
+ },
+ "inputTokens": 1919,
+ "outputTokens": 105,
+ "costUsd": 0.00024440000000000003
+}

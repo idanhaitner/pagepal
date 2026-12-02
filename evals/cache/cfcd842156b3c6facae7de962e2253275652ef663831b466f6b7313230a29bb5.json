@@ -1,0 +1,11 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can only help with questions about Tidewell Bike Rentals, such as our bikes, safety rules, damage charges and rental terms. What would you like to know about renting with us?",
+  "sources": [],
+  "outputTokens": 57
+ },
+ "inputTokens": 2292,
+ "outputTokens": 57,
+ "costUsd": 0.00025770000000000003
+}

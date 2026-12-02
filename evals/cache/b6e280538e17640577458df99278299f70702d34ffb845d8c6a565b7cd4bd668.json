@@ -1,6 +1,0 @@
-{
- "value": "{\"correct\": true, \"reason\": \"The answer states refunds arrive within 5 to 10 business days, matching the expected fact, and adds no contradictory information.\"}",
- "inputTokens": 342,
- "outputTokens": 54,
- "costUsd": 0.001224
-}

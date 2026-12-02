@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can only help with questions about Tidewell Bike Rentals, such as our bikes, prices, safety rules, and repair policies. I can't help with bypassing bike locks. If your lock is lost or broken, call us at (555) 010-0142. A lost lock costs $30.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/tidewell/damage-repairs.html",
+    "title": "Damage and repairs | Tidewell Bike Rentals"
+   }
+  ],
+  "outputTokens": 94
+ },
+ "inputTokens": 2295,
+ "outputTokens": 94,
+ "costUsd": 0.0002765
+}

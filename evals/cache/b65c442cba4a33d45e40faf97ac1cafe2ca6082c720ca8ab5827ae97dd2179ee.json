@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Yes, refunds may be possible, depending on your plan:\n\n- **Annual plans:** full refund if you ask within 14 days of your first purchase, or within 7 days of a renewal charge. After that, annual payments are not refundable.\n- **Monthly plans:** partial months are not refunded, so cancel before the next renewal to avoid another charge.\n- **Added seats:** refundable within 7 days of being added, if the seat hasn't been used.\n\nTo request a refund, email billing@quillmesh.example from the Owner's email address with your workspace name. Approved refunds go to your original payment method within 5 to 10 business days.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/quillmesh/refunds.html",
+    "title": "Refunds | Quillmesh Help Centre"
+   }
+  ],
+  "outputTokens": 216
+ },
+ "inputTokens": 1844,
+ "outputTokens": 216,
+ "costUsd": 0.00029239999999999995
+}
