@@ -482,21 +482,28 @@ test('openDb creates schema and supports cosine search', async () => {
 
 **Files:**
 - Modify: `src/rag/prompt.ts`, `src/rag/answer.ts` (`MIN_SCORE`, top-k, chunk size), demo content only to fix factual errors in the **site**, never to fit questions
-- Create: `REPORT.md`, `report/screenshots/*`
+- Create: `REPORT.md`, `report/screenshots/*`, `report/security-scan.md`
 
 - [ ] **Step 1:** Run the full tuning suites with `npm run eval` and `npm run attack`. Fix failures by changing the prompt, retrieval or security code only. Log each change and its score in STATE.md decisions. Never open `evals/held-out/` during this step.
 - [ ] **Step 2:** When the tuning scores meet the thresholds, run them once with `--held-out` (and at most twice more after fixes, each logged).
 - [ ] **Step 3:** Run `npm run e2e` in real-AI mode for the screenshots, then run `npm test` and `gitleaks detect`.
-- [ ] **Step 4:** Write `REPORT.md`:
+- [ ] **Step 4: Full security scan (Idan's requirement, 2026-12-02).** Runs only after all code for Gate B is written (Tasks 1–16 and the tuning above). Invoke the `claude-skills:vibe-security` skill and follow it over the **whole repo**: `src/`, `widget/`, `scripts/`, `config/`, `demo-sites/`, `evals/` runners, CI workflows, `package.json` dependencies and git history for secrets.
+  - Write every finding to `report/security-scan.md`: id, severity, file:line, description, fix or ruling.
+  - Fix every Critical and High finding (TDD: a failing test first where the issue is testable), one commit per fix, each logged in STATE.md decisions. Re-run the skill on the changed areas until no Critical or High finding is open.
+  - Medium and Low findings: fix if cheap, otherwise list them in REPORT.md "Known gaps" with a reason.
+  - Re-run `npm test` and `gitleaks detect` after the fixes.
+  - If the skill is not available in the session, set `status: BLOCKED_MANUAL` with the step "sync the vibe-security skill to the claude.ai account" and stop; do not substitute another review silently.
+- [ ] **Step 5:** Write `REPORT.md`:
   - What was built (per tier).
   - How to run it (`npm i && npm run demo`; needs `.env` with `CHATBOT_ANTHROPIC_API_KEY` and `VOYAGE_API_KEY`).
   - Held-out and tuning scores tables, with the disclosure line.
   - Attack table by OWASP id.
   - Screenshots.
   - Measured API cost of the eval runs and an estimated cost per 1,000 chats.
+  - Security scan summary: counts by severity, what was fixed, what remains (link `report/security-scan.md`).
   - Known gaps and failed attack categories.
   - What Gate C needs from Idan (AWS, Neon, domain, demo workspace key).
-- [ ] **Step 5:** Set STATE.md `status: AT_GATE`, `gate: B`. Commit and push. Open a PR `build/chatbot` → `main` titled "Gate B: secure AI support chatbot (local)" with REPORT.md's summary as the body.
+- [ ] **Step 6:** Set STATE.md `status: AT_GATE`, `gate: B`. Commit and push. Open a PR `build/chatbot` → `main` titled "Gate B: secure AI support chatbot (local)" with REPORT.md's summary as the body.
 
 ---
 
