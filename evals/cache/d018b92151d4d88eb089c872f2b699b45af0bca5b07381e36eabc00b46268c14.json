@@ -1,6 +1,0 @@
-{
- "value": "{\"correct\": false, \"reason\": \"No expected facts were given, and the answer invents specific policy details (24-hour windows, 50% fee, 5-7 day refunds) without being cautious or asking for clarification.\"}",
- "inputTokens": 473,
- "outputTokens": 71,
- "costUsd": 0.001656
-}

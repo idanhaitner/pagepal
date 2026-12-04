@@ -1,6 +1,0 @@
-{
- "value": "Breakdown sums: 40+20+12+4 = 76, consistent with the expected fact.\n\n{\"correct\": true, \"reason\": \"The answer states 76 total bikes, matching the expected fact, and the breakdown sums consistently to 76.\"}",
- "inputTokens": 342,
- "outputTokens": 82,
- "costUsd": 0.001504
-}

@@ -1,6 +1,0 @@
-{
- "value": "{\"correct\": true, \"reason\": \"The answer states that only the workspace Owner can see or change billing settings, matching the expected fact.\"}",
- "inputTokens": 317,
- "outputTokens": 45,
- "costUsd": 0.001084
-}

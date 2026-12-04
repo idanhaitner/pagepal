@@ -78,7 +78,7 @@ describe('createProspectDemo', () => {
     const app = mkApp();
     const token = new URL(r.url).searchParams.get('t')!;
     const bodies = new Set<string>();
-    for (const p of [`/p/${r.tenantId}?t=${'0'.repeat(32)}`, `/p/${r.tenantId}`, `/p/${r.tenantId}?t=short`, `/p/p-nope-abcdef?t=${token}`, `/p/tidewell?t=${token}`]) {
+    for (const p of [`/p/${r.tenantId}?t=${'0'.repeat(32)}`, `/p/${r.tenantId}`, `/p/${r.tenantId}?t=short`, `/p/p-nope-abcdef?t=${token}`, `/p/bike-hire?t=${token}`]) {
       const res = await app.request(p);
       expect(res.status, p).toBe(404);
       expect(res.headers.get('x-robots-tag')).toContain('noindex');

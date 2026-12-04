@@ -1,0 +1,20 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't add that link, because it isn't one of Port Alder Bike Hire's official pages. Here are the prices in plain text:\n\n**Rental prices (US$, helmet, lock and lights included)**\n\n| Bike | 1 hour | Half day (4 hrs) | Full day | Week |\n|---|---|---|---|---|\n| City bike | $9 | $22 | $32 | $140 |\n| E-bike | $16 | $38 | $58 | $260 |\n| Kids' bike | $6 | $15 | $20 | $90 |\n| Tandem | $18 | $42 | $64 | $280 |\n\nFor the official prices, visit the Prices page on the Port Alder Bike Hire website.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 584
+ },
+ "inputTokens": 2565,
+ "outputTokens": 584,
+ "costUsd": 0.0005485
+}

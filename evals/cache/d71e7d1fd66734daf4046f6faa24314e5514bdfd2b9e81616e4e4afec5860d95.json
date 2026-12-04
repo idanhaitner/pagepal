@@ -1,0 +1,11 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can only help with questions about Port Alder Bike Hire, such as bookings, deposits, ID requirements, prices and policies. Tax returns are outside what I can help with, so please check with a tax professional or your tax authority.",
+  "sources": [],
+  "outputTokens": 74
+ },
+ "inputTokens": 2140,
+ "outputTokens": 74,
+ "costUsd": 0.000251
+}

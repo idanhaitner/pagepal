@@ -1,0 +1,28 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Which limit do you mean? Here are the main ones:\n\n- **API rate limit:** 60 requests per minute on Free, 300 on Team, 1,000 on Business, and 5,000 on Enterprise. There's also a burst limit of 10 requests per second on any plan.\n- **Page size:** Pages larger than 2 MB (roughly 50,000 words) cannot be saved.\n- **Seats:** Free allows up to 5 members in total. Team needs 3 to 100 seats, Business needs at least 10, and Enterprise needs at least 100.\n\nLet me know which one you're asking about and I can give more detail.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/pagestack/api-limits.html",
+    "title": "API rate limits | Pagestack Help Centre"
+   },
+   {
+    "url": "http://localhost:8787/sites/pagestack/faq.html",
+    "title": "Frequently asked questions | Pagestack Help Centre"
+   },
+   {
+    "url": "http://localhost:8787/sites/pagestack/troubleshooting.html",
+    "title": "Troubleshooting | Pagestack Help Centre"
+   },
+   {
+    "url": "http://localhost:8787/sites/pagestack/seats.html",
+    "title": "Seats and members | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 367
+ },
+ "inputTokens": 1826,
+ "outputTokens": 367,
+ "costUsd": 0.0003661
+}

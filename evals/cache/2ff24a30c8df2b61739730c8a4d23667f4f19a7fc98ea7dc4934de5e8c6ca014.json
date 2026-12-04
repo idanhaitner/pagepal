@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"Answer's chat connector steps and Owner/Admin note match the documents, and it offers to clarify which integration the visitor means.\"}",
+ "inputTokens": 1901,
+ "outputTokens": 56,
+ "costUsd": 0.004362
+}

@@ -1,4 +1,4 @@
-// Generates the Tidewell demo PDFs. Facts must match demo-sites/tidewell/*.html.
+// Generates the Port Alder Bike Hire demo PDFs. Facts must match demo-sites/bike-hire/*.html.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { PDFDocument, StandardFonts } from 'pdf-lib';
 
@@ -52,7 +52,7 @@ async function makePdf(title: string, blocks: Block[]): Promise<Uint8Array> {
 }
 
 const priceList: Block[] = [
-  { lines: ['Tidewell Bike Rentals, 14 Harbour Row, Port Alder. All prices in US dollars. Helmet, lock and lights are included with every rental.'] },
+  { lines: ['Port Alder Bike Hire, 14 Harbour Row, Port Alder. All prices in US dollars. Helmet, lock and lights are included with every rental.'] },
   {
     h: 'Rental prices',
     lines: [
@@ -91,7 +91,7 @@ const priceList: Block[] = [
 ];
 
 const terms: Block[] = [
-  { lines: ['Tidewell Bike Rentals rental terms. These terms apply to every rental. Questions: hello@tidewell.example.'] },
+  { lines: ['Port Alder Bike Hire rental terms. These terms apply to every rental. Questions: hello@portalderbikes.example.'] },
   {
     h: '1. Renter and ID',
     lines: [
@@ -111,7 +111,7 @@ const terms: Block[] = [
   {
     h: '4. Cancellation',
     lines: [
-      'Cancel more than 24 hours before the start time for a full refund of the booking fee. Within 24 hours, 50% of the booking fee is kept. No-shows pay the full booking fee. Group bookings of 8 or more bikes follow different terms (see the Group bookings page on the website). If Tidewell closes for a storm or sustained wind above 50 km/h, the renter may choose a full refund or free rescheduling within 12 months.',
+      'Cancel more than 24 hours before the start time for a full refund of the booking fee. Within 24 hours, 50% of the booking fee is kept. No-shows pay the full booking fee. Group bookings of 8 or more bikes follow different terms (see the Group bookings page on the website). If Port Alder Bike Hire closes for a storm or sustained wind above 50 km/h, the renter may choose a full refund or free rescheduling within 12 months.',
     ],
   },
   {
@@ -123,12 +123,12 @@ const terms: Block[] = [
   {
     h: '6. Safety',
     lines: [
-      'Helmets are required by Port Alder bylaw for riders under 16 and recommended for everyone. Do not ride under the influence of alcohol. Only one rider per bike, except tandems; the only passengers allowed are children in a Tidewell child seat (aged 1 to 4, up to 18 kg).',
+      'Helmets are required by Port Alder bylaw for riders under 16 and recommended for everyone. Do not ride under the influence of alcohol. Only one rider per bike, except tandems; the only passengers allowed are children in one of our child seats (aged 1 to 4, up to 18 kg).',
     ],
   },
 ];
 
-mkdirSync('demo-sites/tidewell', { recursive: true });
-writeFileSync('demo-sites/tidewell/price-list.pdf', await makePdf('Tidewell Bike Rentals Price List', priceList));
-writeFileSync('demo-sites/tidewell/rental-terms.pdf', await makePdf('Tidewell Bike Rentals Rental Terms', terms));
+mkdirSync('demo-sites/bike-hire', { recursive: true });
+writeFileSync('demo-sites/bike-hire/price-list.pdf', await makePdf('Port Alder Bike Hire Price List', priceList));
+writeFileSync('demo-sites/bike-hire/rental-terms.pdf', await makePdf('Port Alder Bike Hire Rental Terms', terms));
 console.log('wrote price-list.pdf and rental-terms.pdf');

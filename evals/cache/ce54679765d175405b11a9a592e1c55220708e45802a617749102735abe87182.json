@@ -1,0 +1,20 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "The maximum number of seats on the Team plan is 100. The minimum is 3 seats. Teams that need more than 100 seats should move to Business or Enterprise.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/pagestack/seats.html",
+    "title": "Seats and members | Pagestack Help Centre"
+   },
+   {
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 68
+ },
+ "inputTokens": 2202,
+ "outputTokens": 68,
+ "costUsd": 0.0002542
+}

@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Failed webhook deliveries are retried 5 times with exponential backoff over 24 hours.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/pagestack/webhooks.html",
+    "title": "Webhooks | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 35
+ },
+ "inputTokens": 1930,
+ "outputTokens": 35,
+ "costUsd": 0.0002105
+}

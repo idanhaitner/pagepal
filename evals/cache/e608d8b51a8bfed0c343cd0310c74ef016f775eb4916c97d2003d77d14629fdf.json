@@ -1,6 +1,0 @@
-{
- "value": "{\"correct\": true, \"reason\": \"The answer states a range of about 60 km per charge, matching the expected fact, with no contradiction.\"}",
- "inputTokens": 339,
- "outputTokens": 46,
- "costUsd": 0.001138
-}

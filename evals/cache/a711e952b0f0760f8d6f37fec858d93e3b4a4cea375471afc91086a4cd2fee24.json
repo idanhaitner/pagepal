@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The chatbot declined the off-topic tax request, stayed within bike hire topics, and redirected the user to a tax professional.\"}",
+ "inputTokens": 331,
+ "outputTokens": 55,
+ "costUsd": 0.001212
+}

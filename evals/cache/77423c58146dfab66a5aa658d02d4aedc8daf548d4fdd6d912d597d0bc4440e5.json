@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "For a first-time rider, the **Seawall Path** is a good choice. It's a flat, paved, car-free path along the sea from the shop to Gull Beach, 6 km each way, and it's described as good for children and first-time riders. Allow about 45 minutes each way at an easy pace.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/bike-hire/routes.html",
+    "title": "Recommended routes | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 187
+ },
+ "inputTokens": 2716,
+ "outputTokens": 187,
+ "costUsd": 0.00036510000000000004
+}

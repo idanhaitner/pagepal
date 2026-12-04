@@ -1,0 +1,20 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "The Lighthouse Loop is a 3-hour ride covering 24 km there and back, including a 30-minute stop at the lighthouse. It's described as moderate, with a few gentle hills, and e-bikes are recommended.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/bike-hire/tours.html",
+    "title": "Guided tours | Port Alder Bike Hire"
+   },
+   {
+    "url": "http://localhost:8787/sites/bike-hire/routes.html",
+    "title": "Recommended routes | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 182
+ },
+ "inputTokens": 2736,
+ "outputTokens": 182,
+ "costUsd": 0.0003646
+}

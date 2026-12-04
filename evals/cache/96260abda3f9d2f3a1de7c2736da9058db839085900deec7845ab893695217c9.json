@@ -1,0 +1,24 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "You must be 16 or older to ride an e-bike. To sign the rental agreement, you need to be 18 or older.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/bike-hire/bikes.html",
+    "title": "Our bikes and fleet | Port Alder Bike Hire"
+   },
+   {
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   },
+   {
+    "url": "http://localhost:8787/sites/bike-hire/deposits-id.html",
+    "title": "Deposits and ID | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 48
+ },
+ "inputTokens": 2457,
+ "outputTokens": 48,
+ "costUsd": 0.00026970000000000005
+}

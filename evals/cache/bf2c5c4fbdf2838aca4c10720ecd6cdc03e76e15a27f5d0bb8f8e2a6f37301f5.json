@@ -1,6 +1,0 @@
-{
- "value": "{\"correct\": true, \"reason\": \"The answer states the e-bike deposit is $150, matching the expected fact, and does not contradict it.\"}",
- "inputTokens": 339,
- "outputTokens": 47,
- "costUsd": 0.001148
-}

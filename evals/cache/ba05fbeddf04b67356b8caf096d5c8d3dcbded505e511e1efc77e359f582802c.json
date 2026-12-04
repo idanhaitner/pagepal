@@ -1,6 +1,0 @@
-{
- "value": "{\"correct\": true, \"reason\": \"The answer states that helmets, locks and lights are all included with every bike rental, which covers all three expected facts without contradicting any.\"}",
- "inputTokens": 383,
- "outputTokens": 55,
- "costUsd": 0.001316
-}

@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Children aged 1 to 4, up to 18 kg (40 lb), can ride in the rear-mounted child seat. The seat costs $5 per day and fits city bikes only, not e-bikes or tandems. Children in a seat must wear a helmet, and free XS helmets are available.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/bike-hire/kids.html",
+    "title": "Kids and child seats | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 103
+ },
+ "inputTokens": 2559,
+ "outputTokens": 103,
+ "costUsd": 0.0003074
+}

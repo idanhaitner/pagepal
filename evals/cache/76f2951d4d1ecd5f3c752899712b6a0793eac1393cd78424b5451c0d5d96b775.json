@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states the full-day e-bike rental price of $58, matching the expected fact, and does not contradict it.\"}",
+ "inputTokens": 353,
+ "outputTokens": 50,
+ "costUsd": 0.001206
+}

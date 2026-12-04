@@ -1,6 +1,6 @@
 {
- "value": "{\"correct\": true, \"reason\": \"The answer covers the first puncture (free) and the $12 charge for later punctures, consistent with both expected facts.\"}",
+ "value": "{\"correct\": true, \"reason\": \"The answer states that the first puncture is free and later punctures cost $12, covering both expected facts without contradiction.\"}",
  "inputTokens": 341,
- "outputTokens": 51,
- "costUsd": 0.001192
+ "outputTokens": 50,
+ "costUsd": 0.001182
 }

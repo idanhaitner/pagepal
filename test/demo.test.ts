@@ -43,7 +43,7 @@ describe('startDevServer + ingestTenant', () => {
     const dir = `./data/test-devserver-${process.pid}`;
     const srv = await startDevServer({ env: { DEMO_FAKE_AI: '1', DATA_DIR: dir, PORT: '8799' }, log: () => {} });
     try {
-      expect(await countChunks(srv.db, 'tidewell')).toBe(0);
+      expect(await countChunks(srv.db, 'bike-hire')).toBe(0);
       // tenants.json sitemaps point at :8787, so only exercise the unknown-tenant path here.
       await expect(ingestTenant(srv.db, srv.embedder, 'nope')).rejects.toThrow(/Unknown or expired/);
     } finally {
