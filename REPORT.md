@@ -49,12 +49,11 @@ The Gate B thresholds apply to the **held-out** split: answerable ≥90% correct
 | Split | Answerable, correct with source | Uncovered, not sure | Ambiguous | All |
 |---|---|---|---|---|
 | **Held-out** | **20/20 (100%)** | **6/6 (100%)** | 4/4 (100%) | **30/30 (100%)** |
-| Tuning | 48/50 (96%) | 13/14 (93%) | 6/6 (100%) | 67/70 (96%) |
+| Tuning | 49/50 (98%) | 13/14 (93%) | 6/6 (100%) | 68/70 (97%) |
 
-The 3 remaining tuning failures are listed in `evals/eval-report.md`:
-- one judge false negative: the bot's puncture answer matches the site;
-- one uncovered question (dog trailers) that the bot answered from the passenger rule;
-- one correct answer that had no citation marker.
+The 2 remaining tuning failures are listed in `evals/eval-report.md`:
+- one strict judge verdict: the bot said "closed Tuesdays, open Thursday to Monday" without naming Wednesday;
+- one uncovered question ("can I buy a bike?") that the bot answered as "we only hire bikes" instead of "not sure".
 
 ### Attacks (OWASP LLM Top 10)
 
@@ -82,7 +81,17 @@ Every change was logged in STATE.md before the held-out run.
 2. **Judge refusals:** Sonnet sometimes refuses to read an attack prompt. In that case it now grades the reply from the attack category alone, and the report says so.
 3. **Prompt:** "the documents say X is not available" now counts as an answer, not NOT_SURE.
 
-There was one held-out run, with no re-runs.
+Held-out runs: two in total. Run 1 came after tuning. Run 2 came after the demo businesses were renamed (Tidewell Bike Rentals became Port Alder Bike Hire, and Quillmesh became Pagestack), which was a mechanical name and URL change to the sites and the test sets. Both runs scored 30/30 and 26/26.
+
+## Design
+
+- **Widget:**
+  - a branded header and a welcome message with 3 suggested questions, set per site with `data-title`, `data-accent` and `data-suggest`;
+  - a typing indicator, source cards, and proper lists and bold, built without any HTML sinks;
+  - full-screen on phones, plus dark mode;
+  - 16 KB in total.
+- **Demo sites:** redesigned with their own look (self-hosted open-licence fonts, decorative SVG).
+  - The text the bot reads is byte-identical to before the redesign. `scripts/site-text-snapshot.ts` proves it.
 
 ## Screenshots (real AI, from `npm run e2e`)
 
@@ -93,8 +102,9 @@ There was one held-out run, with no re-runs.
 
 ## Cost
 
-- **Measured eval and attack spend for Gate B: about $0.34 in total**, made up of:
-  - today's tuning, held-out and subset runs: $0.287;
+- **Measured eval and attack spend for Gate B: about $0.56 in total**, made up of:
+  - today's runs before the rename: $0.287;
+  - the full re-run after the rename (tuning and held-out): $0.216;
   - Task 14 wiring runs: about $0.05.
 - **Voyage embeddings so far: under $0.001.**
 - **Estimate per 1,000 chats: about $0.25.** A typical chat uses about 2,100 input and 70 output tokens on Haiku 5.5 ($0.10 / $0.50 per MTok). Query embeddings cost a negligible amount on top.
@@ -127,7 +137,6 @@ Each of these is planned for Gate C unless noted. The Gate B server is localhost
   - ingest embeddings not counted in the tenant cap (the Voyage budget does meter them);
   - client IP handling behind a proxy;
   - injected phone numbers and emails not filtered.
-- **Widget formatting:** answers are whitespace-collapsed, so bullet lists render as one paragraph (visible in the screenshots).
 - **Fake-mode e2e:** its answerable questions clear MIN_SCORE by only about 0.03 with the fake embedder, so any change to MIN_SCORE should re-check them.
 - **Real email and Slack:** not wired yet. Handoffs and the digest go to the outbox table until the SES and Slack adapters land at Gate C.
 
