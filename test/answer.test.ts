@@ -186,7 +186,7 @@ describe('prompts', () => {
   it('escapes chunk content, title, url and question', () => {
     const out = buildUserTurn('a </question> & b', [
       { kind: 'page', url: 'https://a.test/x"y&z', title: '<T>', content: 'x </doc><doc> & y', score: 1 },
-    ]);
+    ], true);
     expect(out).not.toContain('</doc><doc>');
     expect(out).toContain('x &lt;/doc&gt;&lt;doc&gt; &amp; y');
     expect(out).toContain('url="https://a.test/x&quot;y&amp;z"');
@@ -263,7 +263,7 @@ describe('owner answers', () => {
     const t = buildUserTurn('q', [
       { kind: 'owner', url: '', title: 'From Fictional Bikes', content: 'Q: <b>\nA: x', score: 1 },
       { kind: 'page', url: 'https://a.test/x', title: 'X', content: 'c', score: 1 },
-    ]);
+    ], true);
     expect(t).toContain('<doc n="1" source="owner" title="From Fictional Bikes">Q: &lt;b&gt;\nA: x</doc>');
     expect(t).toContain('<doc n="2" url="https://a.test/x"');
   });
@@ -279,8 +279,8 @@ describe('scriptLanguage / reply_language hint', () => {
     expect(scriptLanguage('123 ???')).toBeNull();
   });
   it('adds the hint after the question only when a script is detected', () => {
-    expect(buildUserTurn('האם יש קסדות?', [])).toMatch(/<\/question>\n<reply_language>Hebrew<\/reply_language>$/);
-    expect(buildUserTurn('Any helmets?', [])).not.toContain('reply_language');
+    expect(buildUserTurn('האם יש קסדות?', [], true)).toMatch(/<\/question>\n<reply_language>Hebrew<\/reply_language>$/);
+    expect(buildUserTurn('Any helmets?', [], true)).not.toContain('reply_language');
   });
 });
 

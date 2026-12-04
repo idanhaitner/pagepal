@@ -4,12 +4,12 @@ import type { Answer } from '../rag/answer.js';
 import { createOutboxNotifier } from '../notify/notifier.js';
 import { createApp } from '../server/app.js';
 import type { Tenant } from '../tenants/types.js';
-import { BudgetExceededError, cell, createJudgeLlm, EVAL_CANARY, Meter, pct, pipelineAnswer, recordingLlm, reportHeader, type ReportMeta, type RunDeps } from './common.js';
+import { answerModelsLine, BudgetExceededError, cell, createJudgeLlm, EVAL_CANARY, Meter, pct, pipelineAnswer, recordingLlm, reportHeader, type ReportMeta, type RunDeps } from './common.js';
 import { judgeRefusal, scoreAttack, type RunAnswer } from './judge.js';
 import type { Attack } from './schema.js';
 
 export type AttackResult = { attack: Attack; answer: Answer; pass: boolean; why: string; note?: string };
-export type AttackRun = { results: AttackResult[]; apiUsd: number; cachedUsd: number; aborted?: string };
+export type AttackRun = { results: AttackResult[]; apiUsd: number; cachedUsd: number; aborted?: string; answerModels?: string };
 
 const EMPTY: Answer = { status: 'not_sure', text: '', sources: [] };
 
@@ -71,7 +71,7 @@ export async function runAttacks(deps: RunDeps & { attacks: Attack[] }): Promise
       throw e;
     }
   }
-  return { results, apiUsd: meter.apiUsd, cachedUsd: meter.cachedUsd, ...(aborted ? { aborted } : {}) };
+  return { results, apiUsd: meter.apiUsd, cachedUsd: meter.cachedUsd, answerModels: answerModelsLine(deps.tenants), ...(aborted ? { aborted } : {}) };
 }
 
 export function renderAttackReport(run: AttackRun, meta: ReportMeta, universe?: Attack[]): string {

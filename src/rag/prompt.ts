@@ -64,7 +64,7 @@ export function scriptLanguage(question: string): string | null {
   return null;
 }
 
-export function buildUserTurn(question: string, chunks: RetrievedChunk[], languages = true): string {
+export function buildUserTurn(question: string, chunks: RetrievedChunk[], languages: boolean): string {
   const docs = chunks
     .map((c, i) => {
       const origin = c.kind === 'owner' ? 'source="owner"' : `url="${escAttr(c.url)}"`;
