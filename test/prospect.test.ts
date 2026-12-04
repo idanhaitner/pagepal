@@ -109,6 +109,17 @@ describe('createProspectDemo', () => {
     expect(await countChunks(db, r.tenantId)).toBeGreaterThan(0);
   });
 
+  it('follows links from the start page when there is no sitemap', async () => {
+    const f = stubFetch({
+      [`${ORIGIN}/sitemap.xml`]: () => new Response('', { status: 404 }),
+      [`${ORIGIN}/`]: () => new Response('<html><title>Home</title><body><nav><a href="/about.html">About</a></nav><p>Home page.</p></body></html>', { headers: { 'content-type': 'text/html' } }),
+    });
+    const r = await createProspectDemo(`${ORIGIN}/`, deps(f));
+    expect(r.pages).toBe(2);
+    const { rows } = await db.query<{ url: string }>('select distinct url from chunks where tenant_id = $1 order by url', [r.tenantId]);
+    expect(rows.map((x) => x.url)).toEqual([`${ORIGIN}/`, `${ORIGIN}/about.html`]);
+  });
+
   it('rejects non-public targets before any fetch, and guards every fetched url', async () => {
     const seen: string[] = [];
     await expect(createProspectDemo('http://localhost:8787/', deps(stubFetch({}, seen)))).rejects.toThrow();

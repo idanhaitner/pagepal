@@ -3,7 +3,7 @@ import { gzipSync } from 'node:zlib';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { buildWidget } from '../scripts/build-widget.js';
-import { renderMessage, type WidgetAnswer } from '../widget/src/render.js';
+import { renderMessage, textDir, type WidgetAnswer } from '../widget/src/render.js';
 import { mountWidget } from '../widget/src/widget.js';
 import { contrast, DARK_BG, DEFAULT_ACCENT, parseConfig } from '../widget/src/config.js';
 
@@ -20,6 +20,15 @@ const render = (a: WidgetAnswer) => {
 };
 
 describe('renderMessage', () => {
+  it('Hebrew reply opening with a Latin name is RTL; English is LTR', () => {
+    expect(textDir('Pagestack הוא כלי שיתופי למסמכים ולבסיסי ידע לצוותים.')).toBe('rtl');
+    expect(textDir('Pagestack is a documents tool.')).toBe('ltr');
+    expect(textDir('כמה עולה Mountain Bike Pro?')).toBe('rtl');
+    const c = document.createElement('div');
+    renderMessage(c, { status: 'answered', text: 'Pagestack הוא כלי שיתופי למסמכים.', sources: [] }, 'https://a.test');
+    expect(c.dir).toBe('rtl');
+  });
+
   it('creates no img from html in text', () => {
     const el = render(ans('<img src=x onerror=alert(1)>'));
     expect(el.querySelector('img')).toBeNull();
@@ -380,6 +389,14 @@ describe('mounted widget', () => {
     const [url, init] = fetchMock.mock.calls[1];
     expect(url).toBe('http://localhost:8787/v1/handoff');
     expect(JSON.parse(init.body)).toEqual({ tenantId: 'bike-hire', email: 'a@b.example', question: 'weird question' });
+  });
+
+  it('off-topic not_sure (handoff false) says website-only and shows no email form', async () => {
+    fetchMock.mockImplementationOnce(() => json(200, { status: 'not_sure', text: 'x', sources: [], handoff: false }));
+    const h = mount()!;
+    await ask(h, '<scrip> </scrip>');
+    expect(h.messages.textContent).toContain('I can only help with questions about this website.');
+    expect(h.messages.querySelector('input[type=email]')).toBeNull();
   });
 
   it('rejected fetch shows unavailable text and form, no raw error', async () => {

@@ -13,6 +13,7 @@
     "digest": "tsx scripts/digest.ts",
     "purge": "tsx scripts/purge.ts",
     "make:pdfs": "tsx scripts/make-pdfs.ts",
+    "docs:handbook": "node docs/guide/render.mjs product-handbook",
     "dev": "tsx src/server/dev.ts",
     "eval": "tsx scripts/eval.ts",
     "attack": "tsx scripts/attack.ts",

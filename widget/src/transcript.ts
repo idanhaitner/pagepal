@@ -37,7 +37,7 @@ function answer(v: unknown): WidgetAnswer | null {
     if ((url === null && r.url !== null) || title === null || kind === null) return null;
     sources.push(kind === undefined ? { url, title } : { kind, url, title });
   }
-  return { status: o.status, text, sources };
+  return { status: o.status, text, sources, ...(o.handoff === false ? { handoff: false } : {}) };
 }
 
 export function loadTranscript(tenant: string): Transcript {
