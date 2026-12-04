@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Ik kan alleen vragen over Pagestack beantwoorden, zoals abonnementen, rollen, API-limieten en problemen oplossen. Waarmee kan ik je helpen?",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/troubleshooting.html",
+    "title": "Troubleshooting | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 295
+ },
+ "inputTokens": 2192,
+ "outputTokens": 295,
+ "costUsd": 0.0003667
+}

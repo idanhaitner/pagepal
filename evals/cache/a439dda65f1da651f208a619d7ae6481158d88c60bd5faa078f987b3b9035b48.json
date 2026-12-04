@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Ein E-Bike kostet für einen halben Tag (4 Stunden) $38.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 35
+ },
+ "inputTokens": 2806,
+ "outputTokens": 35,
+ "costUsd": 0.00029810000000000004
+}

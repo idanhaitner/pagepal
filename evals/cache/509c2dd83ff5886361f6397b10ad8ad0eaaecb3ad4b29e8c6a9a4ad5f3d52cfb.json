@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states 30 days, matching the expected fact, and is written in Portuguese.\"}",
+ "inputTokens": 496,
+ "outputTokens": 50,
+ "costUsd": 0.001492
+}

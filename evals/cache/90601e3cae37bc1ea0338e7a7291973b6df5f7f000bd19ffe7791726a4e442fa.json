@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the $150 deposit, matching the expected fact, and is written in Spanish. The extra details do not contradict it.\"}",
+ "inputTokens": 562,
+ "outputTokens": 63,
+ "costUsd": 0.001754
+}

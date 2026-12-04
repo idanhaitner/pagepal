@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states 10 guests for the Team plan, matching the expected fact, and is written in German.\"}",
+ "inputTokens": 499,
+ "outputTokens": 53,
+ "costUsd": 0.001528
+}
