@@ -1,15 +1,15 @@
 # Build state: AI support chatbot
 
-status: PAUSED         # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT_GATE | DONE
+status: RUNNING        # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT_GATE | DONE
 gate: B                # current target gate
 plan: docs/plans/gate-b.md
 spec: docs/specs/design.md
 last_done: Task 14
 next: Task 15
-updated: 2026-12-02
+updated: 2026-12-04
 
 ## Blockers / manual steps for Idan
-- PAUSED by Idan on 2026-12-02; he resumes on Friday 2026-12-04 by setting `status: RUNNING`. Routine runs stop at step 3 until then.
+- (done 2026-12-04) Idan resumed the build (status RUNNING).
 - (done 2026-12-02) Voyage payment method added; rate limit lifted; $5/month budget set in the dashboard.
 
 ## Decisions log
