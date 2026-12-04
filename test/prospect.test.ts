@@ -117,6 +117,11 @@ describe('createProspectDemo', () => {
     await expect(createProspectDemo(`${ORIGIN}/`, deps(stubFetch({}, seen), flipping))).rejects.toThrow();
   });
 
+  it('rejects IP-literal targets', async () => {
+    await expect(createProspectDemo('https://93.184.216.34/', deps())).rejects.toThrow(/hostname/);
+    await expect(createProspectDemo('https://[2606:4700::1111]/', deps())).rejects.toThrow(/hostname/);
+  });
+
   it('rejects an invalid or non-http url', async () => {
     await expect(createProspectDemo('not a url', deps())).rejects.toThrow();
     await expect(createProspectDemo('file:///etc/passwd', deps())).rejects.toThrow();

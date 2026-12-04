@@ -1,4 +1,5 @@
 import { randomBytes } from 'node:crypto';
+import { isIP } from 'node:net';
 import type { Db } from '../db/client.js';
 import type { Embedder } from '../ai/embedder.js';
 import { discoverUrls, fetchDoc, MAX_PAGES_PROSPECT, type Doc } from '../ingest/crawl.js';
@@ -33,6 +34,7 @@ export async function createProspectDemo(rawUrl: string, deps: ProspectDeps): Pr
   } catch {
     throw new Error('Invalid URL');
   }
+  if (isIP(start.hostname.replace(/^\[|\]$/g, ''))) throw new Error('A prospect demo needs a hostname, not an IP address');
   await assertPublicUrl(start.href, resolver); // also rejects non-http(s)
   const host = start.hostname.toLowerCase().replace(/\.$/, '');
   const fetchFn = guardedFetch(deps.fetchFn ?? fetch, resolver);
