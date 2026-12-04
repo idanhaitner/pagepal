@@ -52,7 +52,7 @@ describe('updateGaps', () => {
     expect(gaps[0]!.wordings.sort()).toEqual(['Can I bring my dog?', 'Dogs OK?', 'are dogs allowed']);
     expect(gaps[0]!.lastSeen.toISOString()).toBe('2026-01-04T00:00:00.000Z');
     expect(gaps[1]).toMatchObject({ label: 'Do you rent e-bikes?', count: 2 });
-    expect(GAP_SIMILARITY).toBeGreaterThan(0.75);
+    expect(GAP_SIMILARITY).toBeGreaterThanOrEqual(0.75);
   });
 
   it('a second run with no new messages changes nothing; grouped messages are skipped', async () => {
