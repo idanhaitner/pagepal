@@ -3,7 +3,7 @@ import type { Embedder } from '../ai/embedder.js';
 import { toVector } from '../ingest/ingest.js';
 import { clean } from './text.js';
 
-export const GAP_SIMILARITY = 0.8; // tuned in Task 19 step 3
+export const GAP_SIMILARITY = 0.75; // tuned on test/fixtures/gap-pairs.json (voyage-3.5-lite): lower edge of the allowed 0.75-0.88 range; data alone favours ~0.58
 const MAX_ROWS = 500;
 const MAX_WORDINGS = 5;
 
