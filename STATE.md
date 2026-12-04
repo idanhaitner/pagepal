@@ -1,6 +1,6 @@
 # Build state: AI support chatbot
 
-status: RUNNING         # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT_GATE | DONE
+status: PAUSED          # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT_GATE | DONE
 gate: B2               # current target gate (Round 1 stand-out features; Gate C after it)
 plan: docs/plans/features-1.md
 spec: docs/specs/features-1.md   # parent spec docs/specs/design.md still applies
@@ -94,6 +94,7 @@ updated: 2026-12-05
 - 2026-12-04 Idan (live, outside the plan): (1) Questions about the business that do not name it ("what does this company do?" in Hebrew, best chunk 0.334; typo variant 0.304) died at MIN_SCORE before the LLM. Fix: on a gate miss, retrieve once more with "<tenant name>: " in front and accept only at NAMED_MIN_SCORE (0.45); prefixing every query was rejected because it lifts off-topic scores over the gate too. (2) Off-topic or gibberish input (e.g. `<scrip> </scrip>`, which scores 0.53 against the API pages, so the gate cannot catch it) no longer offers the email handoff: the prompt has a second fixed code OFF_TOPIC (greetings and thanks still answered), and gate misses count as off-topic too. Answer.offTopic -> API `handoff: false` -> widget shows the localized offTopic string (8 languages) and no email form; the transcript keeps the flag. Status stays not_sure, so the uncovered-eval contract and the gap digest are unchanged. Real-AI probe: 22/22 as intended. prompt.ts and answer.ts changed, so the Task 24d tuning numbers are stale: re-run the tuning evals before Step 3.
 
 - 2026-12-05 Idan (live, outside the plan): prospect demos read only the start page when the site had no /sitemap.xml (his GitHub Pages course site gave a 1-page demo). New crawlSite (src/ingest/crawl.ts) used by createProspectDemo: sitemaps tried in order robots.txt `Sitemap:` lines, `<start dir>/sitemap.xml`, `/sitemap.xml` (first listing a page in scope wins, start page first); else breadth-first link crawl from the start page (links read before nav/header/footer are stripped). Scope: same origin, under the start URL's directory, robots Disallow, asset extensions skipped; every fetch through the SSRF-guarded fetch; fetch attempts capped at 2x maxPages. Tenant ingest (`npm run ingest`) unchanged (configured sitemap/urls). Checked live: idanhaitner.github.io/SPL/ -> 20 pages, cited answer from topics/rule-of-three. Parked minors: no `<base href>` support; link crawl ignores rel=nofollow and meta robots; sites that build links with JavaScript still give 1 page.
+- 2026-12-05 Idan (live): status PAUSED while the live session works (avoids a parallel routine run); after Task 24f, stop and start no further task.
 
 ## Scores log
 - 2026-12-04 attack tuning subset-2 30/32 (94%), gate categories 12/12, $0.0083 (two runs)
