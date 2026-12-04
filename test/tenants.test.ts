@@ -15,11 +15,13 @@ const base = (over: Partial<Tenant> = {}): Tenant => ({
   rateLimit: { max: 20, windowSec: 600 },
   dailySpendCapUsd: 1,
   handoff: { email: 'a@example.com' },
+  gapFixer: false,
+  language: 'en',
   ...over,
 });
 
 test('features by tier', () => {
-  expect(features('local')).toEqual({ docsIngest: false, slackHandoff: false, digest: false, evalReport: false, attackReport: false });
+  expect(features('local')).toEqual({ docsIngest: false, slackHandoff: false, digest: true, evalReport: false, attackReport: false });
   expect(features('saas').slackHandoff).toBe(true);
   expect(features('saas').digest).toBe(true);
   expect(Object.values(features('saas')).every(Boolean)).toBe(true);
@@ -81,4 +83,22 @@ test('config/tenants.json parses and has bike-hire (local) and pagestack (saas)'
   const raw = JSON.parse(readFileSync(new URL('../config/tenants.json', import.meta.url), 'utf8'));
   const ts = (raw as unknown[]).map(parseTenant);
   expect(ts.map((t) => [t.id, t.tier])).toEqual([['bike-hire', 'local'], ['pagestack', 'saas']]);
+});
+
+test('local tier has digest', () => {
+  expect(features('local').digest).toBe(true);
+});
+
+test('parseTenant gapFixer defaults false and must be boolean', () => {
+  const { gapFixer: _g, ...rest } = base();
+  expect(parseTenant(rest).gapFixer).toBe(false);
+  expect(parseTenant({ ...rest, gapFixer: true }).gapFixer).toBe(true);
+  for (const bad of ['yes', 1]) expect(() => parseTenant({ ...rest, gapFixer: bad })).toThrow(/gapFixer/);
+});
+
+test('parseTenant language defaults en and must be two lowercase letters', () => {
+  const { language: _l, ...rest } = base();
+  expect(parseTenant(rest).language).toBe('en');
+  expect(parseTenant({ ...rest, language: 'he' }).language).toBe('he');
+  for (const bad of ['english', 'EN', 'e', 1]) expect(() => parseTenant({ ...rest, language: bad })).toThrow(/language/);
 });

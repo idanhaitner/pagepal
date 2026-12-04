@@ -70,6 +70,7 @@ export async function createProspectDemo(rawUrl: string, deps: ProspectDeps): Pr
     handoff: {},
     expiresAt: new Date(now.getTime() + PROSPECT_TTL_MS).toISOString(),
     viewToken,
+    gapFixer: true,
   };
   await seedTenants(deps.db, [tenant]);
   await ingestDocs(deps.db, deps.embedder, tenantId, docs);

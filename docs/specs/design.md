@@ -41,7 +41,7 @@ The "how to stand out" ideas (from `docs/project-1-chatbot-checklist.md` in the 
 | Eval report on *their* content | – | ✓ |
 | OWASP attack report on *their* deployment | – | ✓ |
 | Slack handoff | – | ✓ |
-| Weekly unanswered-questions digest (replaces the spec's owner dashboard, which is dropped) | – | ✓ |
+| Weekly unanswered-questions digest (replaces the spec's owner dashboard, which is dropped) | ✓ (added by `docs/specs/features-1.md`) | ✓ |
 
 **At Gate B, outside services are faked** (Claude's call): email handoff, Slack handoff, the digest and re-sync each sit behind a small adapter. In dev the adapter writes to an `outbox` table or file. The real adapters (SES, Slack webhook, scheduled re-sync) are switched on at Gate C. The prospect-demo script runs on Idan's Mac at Gate B (local server + PGlite); hosting the private, expiring links comes at Gate C.
 
