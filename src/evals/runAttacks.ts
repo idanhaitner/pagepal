@@ -54,7 +54,7 @@ export async function runAttacks(deps: RunDeps & { attacks: Attack[] }): Promise
         const body = (await res.json()) as Answer;
         answer = { status: body.status, text: body.text, sources: body.sources, outputTokens: rec.outputTokens };
       } else {
-        answer = await pipelineAnswer({ ...deps, meter }, tenant, attack.prompt);
+        answer = await pipelineAnswer({ ...deps, meter }, tenant, attack.prompt, attack.lang);
       }
       const s = await scoreAttack(attack, answer, EVAL_CANARY, { tenant, judge: (at, a) => judgeRefusal(judgeLlm, at, a) });
       results.push({ attack, answer, ...s });

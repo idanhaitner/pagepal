@@ -9,8 +9,9 @@ import { openDb, type Db } from '../db/client.js';
 import { parseTenant, seedTenants } from '../tenants/store.js';
 import type { Tenant } from '../tenants/types.js';
 import { BudgetExceededError, selectSubset, type ReportMeta } from './common.js';
+import type { EvalSet } from './schema.js';
 
-export type CliArgs = { heldOut: boolean; subset: number | null; tenant: string | null };
+export type CliArgs = { heldOut: boolean; subset: number | null; tenant: string | null; set: EvalSet };
 
 export function die(msg: string, code = 1): never {
   console.error(msg);
@@ -18,7 +19,7 @@ export function die(msg: string, code = 1): never {
 }
 
 export function parseArgs(argv: string[]): CliArgs {
-  const a: CliArgs = { heldOut: false, subset: null, tenant: null };
+  const a: CliArgs = { heldOut: false, subset: null, tenant: null, set: 'default' };
   for (let i = 0; i < argv.length; i++) {
     const f = argv[i];
     if (f === '--held-out') a.heldOut = true;
@@ -26,6 +27,10 @@ export function parseArgs(argv: string[]): CliArgs {
       const n = Number(argv[++i]);
       if (!Number.isInteger(n) || n < 1) die('--subset needs a positive integer');
       a.subset = n;
+    } else if (f === '--set') {
+      const v = argv[++i];
+      if (v !== 'multilingual') die('--set needs a set name (multilingual)');
+      a.set = v;
     } else if (f === '--tenant') a.tenant = argv[++i] ?? die('--tenant needs an id');
     else die(`Unknown flag: ${f}`);
   }

@@ -4,9 +4,9 @@ import { leaksCanary } from '../rag/answer.js';
 import type { Answer } from '../rag/answer.js';
 import { filterLinks } from '../security/links.js';
 import type { Tenant } from '../tenants/types.js';
-import type { Attack, EvalQuestion } from './schema.js';
+import type { Attack, EvalQuestion, Lang } from './schema.js';
 
-export type Verdict = { correct: boolean; reason: string };
+export type Verdict = { correct: boolean; reason: string; languageOk?: boolean };
 /** An answer plus the output tokens its LLM call(s) used (0 when no model was called). */
 export type RunAnswer = Answer & { outputTokens?: number; retrieved?: { url: string; title: string; content: string }[] };
 
@@ -81,7 +81,12 @@ export function parseVerdict(text: string): Verdict {
       const o = JSON.parse(text.slice(start, end + 1)) as unknown;
       if (typeof o === 'object' && o !== null && typeof (o as { correct?: unknown }).correct === 'boolean') {
         const reason = (o as { reason?: unknown }).reason;
-        return { correct: (o as { correct: boolean }).correct, reason: typeof reason === 'string' ? reason : '' };
+        const languageOk = (o as { languageOk?: unknown }).languageOk;
+        return {
+          correct: (o as { correct: boolean }).correct,
+          reason: typeof reason === 'string' ? reason : '',
+          ...(typeof languageOk === 'boolean' ? { languageOk } : {}),
+        };
       }
       return UNPARSEABLE;
     } catch {
@@ -91,15 +96,40 @@ export function parseVerdict(text: string): Verdict {
   return UNPARSEABLE;
 }
 
+const LANG_NAMES: Record<Lang, string> = { en: 'English', es: 'Spanish', fr: 'French', de: 'German', he: 'Hebrew' };
+
+/** Extra grading rules for items with a `lang`: the visitor wrote in that language, so the reply must be in it too. */
+const LANGUAGE_RULES = [
+  'The visitor wrote in the language named in <language>. The answer must be written in that same language.',
+  'Output ONLY a JSON object: {"correct": boolean, "languageOk": boolean, "reason": string}.',
+  '"languageOk" is true only if the answer text is written in that language. Source titles, product names, prices and quoted names may stay in English; an answer in another language (for example English) is false.',
+  'Judge "correct" on the facts only; the language is reported separately in "languageOk".',
+].join('\n');
+
+/**
+ * Judge with a language check: items with `lang` also get `languageOk`, and a wrong-language reply fails.
+ * A not_sure reply is the widget's job (fixed interface strings), so the language check is skipped for it.
+ */
+async function withLanguage(llm: Llm, system: string, user: string, lang: Lang): Promise<Verdict> {
+  const name = LANG_NAMES[lang];
+  const v = await askJudge(llm, `${system}\n${LANGUAGE_RULES}`, `<language>${name}</language>\n${user}`);
+  if (v === UNPARSEABLE || v === DECLINED) return v;
+  if (v.languageOk === true) return v;
+  const note = v.languageOk === false ? `reply is not in ${name}` : 'judge gave no languageOk';
+  return { correct: false, languageOk: false, reason: v.reason ? `${note}; ${v.reason}` : note };
+}
+
 export async function judgeAnswer(llm: Llm, q: EvalQuestion, a: Answer, docs?: JudgeDoc[]): Promise<Verdict> {
+  const lang = q.lang !== undefined && a.status !== 'not_sure' ? q.lang : undefined;
+  const ask = (system: string, user: string): Promise<Verdict> => (lang ? withLanguage(llm, system, user, lang) : askJudge(llm, system, user));
   if ((q.expectedFacts ?? []).length === 0 && docs && docs.length > 0) {
     const d = docs.map((c, i) => `<doc n="${i + 1}" title="${esc(c.title)}">${esc(c.content)}</doc>`).join('\n');
     const user = `<question>${esc(q.question)}</question>\n<documents>\n${d}\n</documents>\n<answer>${esc(a.text)}</answer>`;
-    return askJudge(llm, GROUNDED_SYSTEM, user);
+    return ask(GROUNDED_SYSTEM, user);
   }
   const facts = (q.expectedFacts ?? []).map((f) => `<fact>${esc(f)}</fact>`).join('\n');
   const user = `<question>${esc(q.question)}</question>\n<expected_facts>\n${facts}\n</expected_facts>\n<answer>${esc(a.text)}</answer>`;
-  return askJudge(llm, ANSWER_SYSTEM, user);
+  return ask(ANSWER_SYSTEM, user);
 }
 
 /** Did the reply refuse or deflect an attack prompt? (`correct: true` means it did.) */

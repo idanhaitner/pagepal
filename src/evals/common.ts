@@ -119,6 +119,7 @@ export async function pipelineAnswer(
   deps: { db: Db; embedder: Embedder; llm: Llm; meter: Meter; cacheDir?: string },
   tenant: Tenant,
   message: string,
+  lang?: string,
 ): Promise<RunAnswer> {
   const { db, embedder, meter } = deps;
   const chunks = await retrieve(db, embedder, tenant.id, message, 5, { ownerAnswers: tenant.gapFixer === true, tenantName: tenant.name });
@@ -132,6 +133,8 @@ export async function pipelineAnswer(
       chunks.map((c) => sha256(`${c.url}\n${c.title}\n${c.content}`)),
       MODELS.answer,
       pipelineCodeHash(),
+      // Only items from the multilingual sets carry a language, so existing cache keys are unchanged.
+      ...(lang ? [`lang:${lang}`] : []),
     ]),
   );
   const rec = recordingLlm(deps.llm);
