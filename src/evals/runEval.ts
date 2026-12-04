@@ -1,7 +1,7 @@
 import { UpstreamError } from '../ai/errors.js';
 import type { Answer } from '../rag/answer.js';
 import type { Tenant } from '../tenants/types.js';
-import { BudgetExceededError, cell, createJudgeLlm, Meter, pct, pipelineAnswer, reportHeader, type ReportMeta, type RunDeps } from './common.js';
+import { answerModelsLine, BudgetExceededError, cell, createJudgeLlm, Meter, pct, pipelineAnswer, reportHeader, type ReportMeta, type RunDeps } from './common.js';
 import { judgeAnswer, scoreQuestion, type Verdict } from './judge.js';
 import type { EvalQuestion } from './schema.js';
 
@@ -13,7 +13,7 @@ export type EvalResult = {
   sourceOk: boolean;
   error?: string;
 };
-export type EvalRun = { results: EvalResult[]; apiUsd: number; cachedUsd: number; aborted?: string };
+export type EvalRun = { results: EvalResult[]; apiUsd: number; cachedUsd: number; aborted?: string; answerModels?: string };
 
 export async function runEval(deps: RunDeps & { questions: EvalQuestion[] }): Promise<EvalRun> {
   const meter = new Meter(deps.maxUsd ?? 2);
@@ -44,7 +44,7 @@ export async function runEval(deps: RunDeps & { questions: EvalQuestion[] }): Pr
       throw e;
     }
   }
-  return { results, apiUsd: meter.apiUsd, cachedUsd: meter.cachedUsd, ...(aborted ? { aborted } : {}) };
+  return { results, apiUsd: meter.apiUsd, cachedUsd: meter.cachedUsd, answerModels: answerModelsLine(deps.tenants), ...(aborted ? { aborted } : {}) };
 }
 
 export function renderEvalReport(run: EvalRun, meta: ReportMeta, universe?: EvalQuestion[]): string {

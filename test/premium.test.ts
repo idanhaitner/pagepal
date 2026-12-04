@@ -1,12 +1,15 @@
+import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { openDb, type Db } from '../src/db/client.js';
 import { createFakeEmbedder } from '../src/ai/embedder.js';
 import { createFakeLlm } from '../src/ai/llm.js';
 import { ingestDocs } from '../src/ingest/ingest.js';
-import { answerModelId, MODELS, PRICES_PER_MTOK } from '../src/config/models.js';
+import { answerModelId, MODELS } from '../src/config/models.js';
+import { createProspectDemo } from '../src/server/prospect.js';
 import { answerQuestion } from '../src/rag/answer.js';
+import { costUsd } from '../src/security/spend.js';
 import { buildSystemPrompt, buildUserTurn, languageName } from '../src/rag/prompt.js';
-import { parseTenant } from '../src/tenants/store.js';
+import { getTenant, parseTenant } from '../src/tenants/store.js';
 import type { Tenant } from '../src/tenants/types.js';
 
 const raw = {
@@ -61,17 +64,43 @@ describe('answer model', () => {
     expect(answerModelId({ answerModel: 'haiku' })).toBe(MODELS.answer);
     expect(answerModelId({ answerModel: 'sonnet' })).toBe(MODELS.answerSonnet);
   });
-  for (const [m, id] of [['haiku', MODELS.answer], ['sonnet', MODELS.answerSonnet]] as const)
-    it(`${m}: request and recorded usage use ${id}`, async () => {
-      const llm = createFakeLlm(() => 'Forty dollars per day [1].');
-      await answerQuestion({ db, embedder, llm, canary: 'C' }, base({ answerModel: m }), 'how much is bike rental per day?', []);
-      expect(llm.calls[0]!.model).toBe(id);
-      const r = await db.query<{ cost_usd: number }>('select cost_usd from usage where tenant_id = $1', ['t1']);
-      const price = PRICES_PER_MTOK[id]!;
-      const res = llm.calls.length; // one call
-      expect(res).toBe(1);
-      const cost = Number(r.rows[0]!.cost_usd);
-      expect(cost).toBeGreaterThan(0);
-      if (m === 'sonnet') expect(cost).toBeGreaterThan(price.input / 1e6 / 100); // priced at sonnet rates, not haiku
-    });
+  const costFor = async (m: 'haiku' | 'sonnet') => {
+    const tid = `t-${m}`;
+    await ingestDocs(db, embedder, tid, [{ url: 'https://a.test/bikes', title: 'Bikes', text: 'Mountain bike rental costs forty dollars per day.' }]);
+    const tenant = base({ id: tid, answerModel: m });
+    const llm = createFakeLlm(() => 'Forty dollars per day [1].');
+    await answerQuestion({ db, embedder, llm, canary: 'C' }, tenant, 'how much is bike rental per day?', []);
+    expect(llm.calls).toHaveLength(1);
+    expect(llm.calls[0]!.model).toBe(answerModelId(tenant));
+    const text = 'Forty dollars per day [1].';
+    const inTok = Math.ceil((llm.calls[0]!.system.length + llm.calls[0]!.messages.reduce((n, x) => n + x.content.length, 0)) / 4);
+    const r = await db.query<{ cost_usd: number }>('select cost_usd from usage where tenant_id = $1', [tid]);
+    return { recorded: Number(r.rows[0]!.cost_usd), expected: costUsd(answerModelId(tenant), inTok, Math.ceil(text.length / 4)) };
+  };
+  it('recorded cost equals the price of the tenant model, sonnet is 20x haiku', async () => {
+    const h = await costFor('haiku');
+    const so = await costFor('sonnet');
+    expect(h.recorded).toBeCloseTo(h.expected, 12);
+    expect(so.recorded).toBeCloseTo(so.expected, 12);
+    expect(so.recorded / h.recorded).toBeCloseTo(20, 3);
+  });
+});
+
+describe('premium defaults for demos', () => {
+  it('config demo tenants have languages on', () => {
+    const j = JSON.parse(readFileSync(new URL('../config/tenants.json', import.meta.url), 'utf8')) as unknown;
+    const list = (Array.isArray(j) ? j : (j as { tenants: unknown[] }).tenants).map(parseTenant);
+    expect(list.length).toBeGreaterThan(0);
+    for (const t of list) expect(t.languages).toBe(true);
+  });
+  it('createProspectDemo seeds languages true', async () => {
+    const db = await openDb();
+    const fetchFn = (async (input: string | URL | Request) => {
+      const u = new URL(typeof input === 'string' ? input : input instanceof URL ? input.href : input.url);
+      if (u.pathname === '/robots.txt') return new Response('', { status: 404 });
+      return new Response('<html><head><title>Home</title></head><body><main><p>We sell fictional bikes and offer rentals every day of the week.</p></main></body></html>', { status: 200, headers: { 'content-type': 'text/html' } });
+    }) as typeof fetch;
+    const out = await createProspectDemo('https://example.test/', { db, embedder: createFakeEmbedder(), fetchFn, resolver: async () => ['93.184.216.34'] });
+    expect((await getTenant(db, out.tenantId))?.languages).toBe(true);
+  });
 });
