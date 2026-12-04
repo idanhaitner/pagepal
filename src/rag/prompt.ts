@@ -1,5 +1,6 @@
 import type { Tenant } from '../tenants/types.js';
 import type { RetrievedChunk } from './retrieve.js';
+import { supportedNamesList, SUPPORTED_NAMES } from './languages.js';
 
 /** Minimum cosine similarity of the best chunk; below this we do not call the model. Tuned in Task 17. */
 export const MIN_SCORE = 0.35;
@@ -16,7 +17,8 @@ export function languageName(code: string): string {
 
 function languageRule(tenant: Tenant): string {
   if (tenant.languages === true) {
-    return "- Reply in the user's language, using it for every word except names (product, plan or role names) copied from the documents. If the user message has a <reply_language> tag, write the whole reply in that language. Keep answers short and friendly.";
+    const site = languageName(tenant.language ?? 'en');
+    return `- Reply in the visitor's language if it is one of: ${supportedNamesList()}. If the question is in any other language, reply in ${site} and say briefly that you can answer in those languages. Use the reply language for every word except names (product, plan or role names) copied from the documents. If the user message has a <reply_language> tag, write the whole reply in that language. Keep answers short and friendly.`;
   }
   return `- Always reply in ${languageName(tenant.language ?? 'en')}, whatever language the question is in. Keep answers short and friendly.`;
 }
@@ -64,14 +66,26 @@ export function scriptLanguage(question: string): string | null {
   return null;
 }
 
-export function buildUserTurn(question: string, chunks: RetrievedChunk[], languages: boolean): string {
+const SUPPORTED_SCRIPT_NAMES = new Set<string>(Object.values(SUPPORTED_NAMES));
+
+/**
+ * The language to name in the <reply_language> hint, or null (Latin script or unclear). A detected script is named
+ * only if it is a supported language (Arabic); any other script (Hebrew, Cyrillic, CJK ...) names the site language.
+ */
+export function replyLanguage(question: string, siteLanguage = 'en'): string | null {
+  const detected = scriptLanguage(question);
+  if (detected === null) return null;
+  return SUPPORTED_SCRIPT_NAMES.has(detected) ? detected : languageName(siteLanguage);
+}
+
+export function buildUserTurn(question: string, chunks: RetrievedChunk[], languages: boolean, siteLanguage = 'en'): string {
   const docs = chunks
     .map((c, i) => {
       const origin = c.kind === 'owner' ? 'source="owner"' : `url="${escAttr(c.url)}"`;
       return `<doc n="${i + 1}" ${origin} title="${escAttr(c.title)}">${esc(c.content)}</doc>`;
     })
     .join('\n');
-  const lang = languages ? scriptLanguage(question) : null;
+  const lang = languages ? replyLanguage(question, siteLanguage) : null;
   const hint = lang ? `\n<reply_language>${lang}</reply_language>` : '';
   return `<documents>\n${docs}\n</documents>\n<question>${esc(question)}</question>${hint}`;
 }

@@ -15,6 +15,7 @@ const base = (over: Partial<Tenant> = {}): Tenant => ({
   rateLimit: { max: 20, windowSec: 600 },
   dailySpendCapUsd: 1,
   handoff: { email: 'a@example.com' },
+  premium: false,
   gapFixer: false,
   language: 'en',
   languages: false,

@@ -6,7 +6,7 @@ import { filterLinks } from '../security/links.js';
 import type { Turn } from '../security/input.js';
 import { checkSpend, recordUsage } from '../security/spend.js';
 import type { Tenant } from '../tenants/types.js';
-import { buildSystemPrompt, buildUserTurn, MIN_SCORE, languageName, scriptLanguage } from './prompt.js';
+import { buildSystemPrompt, buildUserTurn, MIN_SCORE, languageName, replyLanguage } from './prompt.js';
 import { retrieve, type RetrievedChunk } from './retrieve.js';
 
 /** Output cap for one answer, thinking included. The eval runner mirrors it. */
@@ -53,6 +53,8 @@ export const NAMED_MIN_SCORE = MIN_SCORE + 0.1;
 export const isCodeOnly = (raw: string): boolean => /^[\p{L}\p{M}]+(?:_[\p{L}\p{M}]+)+[.!]?$/u.test(raw.trim());
 
 /** Share of disallowed Latin letters above which a non-Latin-script question's reply counts as the wrong language. */
+const NON_LATIN_NAMES = new Set(['Arabic']);
+
 export const WRONG_SCRIPT_RATIO = 0.15;
 
 /**
@@ -143,7 +145,7 @@ export async function answerQuestion(
   const baseReq = {
     model,
     system: buildSystemPrompt(tenant, canary),
-    messages: [...history, { role: 'user' as const, content: buildUserTurn(message, chunks, tenant.languages === true) }],
+    messages: [...history, { role: 'user' as const, content: buildUserTurn(message, chunks, tenant.languages === true, tenant.language ?? 'en') }],
     // medium: at low effort Haiku sometimes wrote its reasoning into the visible reply (Task 24 tuning).
     // Thinking tokens count toward max_tokens, hence the larger cap.
     maxTokens: ANSWER_MAX_TOKENS,
@@ -158,7 +160,10 @@ export async function answerQuestion(
   if (unusable(raw)) return notSure();
 
   // Language guard (non-Latin scripts only): Haiku sometimes answers in English. One retry, spend permitting.
-  const lang = tenant.languages === true ? scriptLanguage(message) : null;
+  // Targets the hinted language, and only when it is non-Latin: an unsupported-script question on an English site
+  // is answered in English, which must not trigger a rewrite.
+  const hinted = tenant.languages === true ? replyLanguage(message, tenant.language ?? 'en') : null;
+  const lang = hinted !== null && NON_LATIN_NAMES.has(hinted) ? hinted : null;
   if (lang && wrongScript(raw, chunks) && (await checkSpend(db, tenant)).allowed) {
     const name = lang;
     const retry = await llm.complete({
