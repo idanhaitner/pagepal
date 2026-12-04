@@ -123,9 +123,9 @@ h1, h2 {
 }
 .tw-nav a:hover { background: var(--seaglass); }
 .tw-nav a[aria-current="page"] {
-  text-decoration: underline wavy var(--coral);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.42em;
+  background: var(--seaglass);
+  color: var(--teal-deep);
+  font-weight: 600;
 }
 .tw-nav .tw-nav__book {
   background: var(--teal);
@@ -134,7 +134,7 @@ h1, h2 {
   box-shadow: 0 2px 6px -2px rgba(10, 75, 76, 0.5);
 }
 .tw-nav .tw-nav__book:hover { background: var(--teal-deep); }
-.tw-nav .tw-nav__book[aria-current="page"] { text-decoration-color: var(--sun); }
+.tw-nav .tw-nav__book[aria-current="page"] { background: var(--teal-deep); color: #fff; }
 
 @media (max-width: 900px) {
   .tw-header__inner {
@@ -518,7 +518,7 @@ h1, h2 {
 .tw-footer li { margin: 0.35rem 0; }
 .tw-footer a { color: #fffaf1; text-decoration: none; font-size: 0.97rem; }
 .tw-footer a:hover { text-decoration: underline; text-decoration-color: var(--sun); }
-.tw-footer a[aria-current="page"] { text-decoration: underline wavy var(--sun); text-underline-offset: 0.35em; }
+.tw-footer a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--sun); text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
 .tw-footer :focus-visible { outline-color: var(--sun); }
 .tw-footer ::selection { background: var(--sun); color: var(--teal-deep); }
 
