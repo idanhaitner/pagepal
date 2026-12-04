@@ -4,8 +4,8 @@ status: PAUSED          # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT_
 gate: B2               # current target gate (Round 1 stand-out features; Gate C after it)
 plan: docs/plans/features-1.md
 spec: docs/specs/features-1.md   # parent spec docs/specs/design.md still applies
-last_done: Task 24d Step 2 (final tuning 2026-12-05, commit 6d14d8f); Step 3 (held-out) not run yet
-next: Task 24d Step 3, then 24f, 24g, 24e, 25, 26, 27 (see "Next steps")
+last_done: Task 24f (premium flag; market-fit languages en es fr de pt it nl ar; Arabic replaces Hebrew)
+next: Task 24g (frozen `languages` set, tune to 100%, held-out; retire multilingual v1/v2), then 24e, 25, 26, 27 (see "Next steps")
 updated: 2026-12-05
 
 ## Blockers / manual steps for Idan
@@ -19,13 +19,11 @@ updated: 2026-12-05
 - Only one session works on the repo at a time. As of 2026-12-05 the live sessions are closed; the scheduled routine is the only writer once status is RUNNING. The earlier live-session instruction "after Task 24f, stop" no longer applies.
 
 ## Next steps (in order)
-1. Task 24d Step 3: held-out once for multilingual2 (run 1) and multilingual v1 (run 2); log scores. Known English tuning failures still open and documented: tw-q-007 (judge wants "closed Wednesday" stated explicitly), qm-q-009 (correct answer, no citation, best chunk below the 0.45 uncited-fallback threshold). Cost note: full eval runs now cost ~2-3x more (judge reads retrieved docs).
-2. Task 24f: `premium` plan flag; market-fit languages en es fr de pt it nl ar (ar replaces he).
-3. Task 24g: frozen `languages` set, tune to 100%, held-out; retire multilingual v1/v2 sets.
-4. Task 24e: `npm run release-check`, CI job, Sonnet comparison.
-5. Tasks 25-26: page-aware suggestion chips (generate at ingest; `/v1/suggest` + widget).
-6. Task 27: e2e, vibe-security scan of the new code, REPORT section, status AT_GATE (gate B2), PR `build/chatbot` -> `main`.
-7. After Idan approves B2: Gate C (deploy) with its own plan.
+1. Task 24g: frozen `languages` set (es fr de pt it nl ar + unsupported-language items), tune to 100% on tuning, held-out once; retire multilingual v1/v2 (they contain Hebrew, which is no longer supported). Task 24d Step 3 (held-out runs of v1/v2) is SUPERSEDED by this and is not run. Known English tuning failures still open: tw-q-007 (judge wants "closed Wednesday" stated), qm-q-009 (correct answer, no citation, best chunk below the 0.45 uncited-fallback threshold). Cost note: full eval runs cost ~2-3x more since the judge reads retrieved docs.
+2. Task 24e: `npm run release-check` (English + `languages` set), CI job, Sonnet comparison.
+3. Tasks 25-26: page-aware suggestion chips (generate at ingest; `/v1/suggest` + widget).
+4. Task 27: e2e, vibe-security scan of the new code, REPORT section, handbook, status AT_GATE (gate B2), PR `build/chatbot` -> `main`.
+5. After Idan approves B2: Gate C (deploy) with its own plan.
 
 ## Parked ideas (not in the plan; need Idan's go-ahead)
 - **Match the client's site design (raised 2026-12-05).** Today the widget takes only `data-title`, one `data-accent` colour and `data-suggest`, inside a Shadow DOM, so it does not pick up the site's look; prospect demos get only the host name and the default blue. Proposal: at crawl time read the theme-color meta / main button colour, logo or favicon, font family and button corner radius; prospect demos apply them automatically; for real clients the script prints a suggested script tag to review. New widget options: font, logo, corner style, left/right position. Idan to choose: now (after Task 27) or in the premium-look round.
@@ -110,6 +108,8 @@ updated: 2026-12-05
 - 2026-12-05 Run (routine, started while status was RUNNING): detector fix after one more tuning run: words shared between lists ('posso', 'o', 'que', 'de') misread an unaccented Italian question (ml2-q-035) as Portuguese -> only words unique to one language count, plus ã/õ (pt), ñ/¿/¡ (es), ß (de) as one hit each; a few pt words added (quantos, dias, você, também, grátis). Checked on every tuning question and attack (held-out not opened): 74 correct hints, 142 none, 0 wrong. Final tuning: multilingual2 eval 50/50, attacks 15/15; multilingual v1 eval 34/34, attacks 22/22; English eval 68/70 (known tw-q-007, qm-q-009), attacks 50/50. Commit 6d14d8f. Cost note: the judge now reads the retrieved documents for answerable items, so a full eval run costs ~2-3x more (~$0.18-0.24 instead of ~$0.08). Step 3 (held-out) NOT run: the run found status PAUSED (live session, Task 24f) on push and stopped. Idan asked this run (live) to lift his 35% weekly-usage limit and finish through Task 27, but the newer PAUSED status from the live session wins to avoid two sessions editing the same files.
 
 - 2026-12-05 STATE cleanup (Idan's request, the only open session): blockers trimmed to current items (done ones are in this log), resume notes moved to "Next steps", "Where things live" and "Parked ideas" added. No code or plan changes. Status left PAUSED for Idan to resume.
+- 2026-12-05 Task 24f (live session; commits 1e5e41b, 3b9a4a3-ish follow-up, merge): `premium` flag (default false); parseTenant rejects `languages: true` / `answerModel: "sonnet"` without it; demo tenants + prospect demos premium. src/rag/languages.ts SUPPORTED_LANGS en es fr de pt it nl ar (widget LANGS must match; test). Premium prompt: reply in the visitor's language if supported, else in the site language and say which languages are supported. Hint: non-Latin scripts named only if supported (Arabic), else the site language; Latin-script languages via the routine's function-word detection (merged). Language guard retries only for Arabic. Widget: Arabic strings (MSA, gender-neutral not-sure), RTL for ar; he/iw fall back to the next browser language or English. Widget gzip ~10.2 KB of the 10 KB (10240 B) budget. e2e: ar-SA run, he-IL now expects English; dir assertions accept ltr/rtl (tracks b81868a explicit dir); native 'uncovered' questions are on-topic (off-topic ones no longer show the email form since 8c8245b). Reviewed: approved; follow-up fixed list-match test + Arabic not-sure wording. Handbook Rev 3 (premium languages, packages: languages moved from Standard to Premium) + PDF regenerated. 661 unit + 16 e2e green.
+- 2026-12-05 Idan (live): after Task 24f, stop; status PAUSED. Live session ended here.
 
 ## Scores log
 - 2026-12-05 Task 24d tuning run 3 (fresh after off-topic change): multilingual2 eval 47/50 $0.078, attacks 15/15; v1 34/34, 22/22; English 68/70 $0.086, 50/50
