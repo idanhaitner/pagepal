@@ -13,6 +13,10 @@ export type Tenant = {
   expiresAt?: string;
   /** Prospect demos only: secret required (as ?t=) to view the private demo page. */
   viewToken?: string;
+  /** Owner gap-fixer page on/off. parseTenant fills false. */
+  gapFixer?: boolean;
+  /** Two-letter lowercase language code. parseTenant fills 'en'. */
+  language?: string;
 };
 
 export type Features = {
@@ -26,5 +30,5 @@ export type Features = {
 /** Tier feature flags. The security baseline is the same for both tiers; only extras differ. */
 export function features(tier: Tier): Features {
   const on = tier === 'saas';
-  return { docsIngest: on, slackHandoff: on, digest: on, evalReport: on, attackReport: on };
+  return { docsIngest: on, slackHandoff: on, digest: true, evalReport: on, attackReport: on };
 }

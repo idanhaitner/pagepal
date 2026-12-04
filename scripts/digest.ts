@@ -3,7 +3,6 @@ import { openDb } from '../src/db/client.js';
 import { buildDigest } from '../src/digest/digest.js';
 import { createOutboxNotifier } from '../src/notify/notifier.js';
 import { getTenant, parseTenant, seedTenants } from '../src/tenants/store.js';
-import { features } from '../src/tenants/types.js';
 
 function die(msg: string): never {
   console.error(msg);
@@ -23,10 +22,6 @@ async function main() {
     await seedTenants(db, (Array.isArray(raw) ? raw : (raw as { tenants: unknown[] }).tenants).map(parseTenant));
     const tenant = await getTenant(db, tenantId);
     if (!tenant) die(`Unknown or expired tenant: ${tenantId}`);
-    if (!features(tenant.tier).digest) {
-      console.log(`Digests are saas-only; ${tenant.id} is on the ${tenant.tier} tier. Nothing sent.`);
-      return;
-    }
     const since = new Date(Date.now() - days * 86_400_000);
     const { markdown, unanswered } = await buildDigest(db, tenant.id, since);
     await createOutboxNotifier(db).send('email', tenant.id, { kind: 'digest', to: tenant.handoff.email ?? null, markdown });

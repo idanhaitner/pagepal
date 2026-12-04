@@ -17,6 +17,8 @@
       "windowSec": 600
     },
     "dailySpendCapUsd": 1.0,
+    "gapFixer": true,
+    "language": "en",
     "handoff": {
       "email": "owner@portalderbikes.example"
     }
@@ -39,6 +41,8 @@
       "windowSec": 600
     },
     "dailySpendCapUsd": 1.0,
+    "gapFixer": true,
+    "language": "en",
     "handoff": {
       "email": "support@pagestack.example",
       "slackWebhookEnv": "SAAS_SLACK_WEBHOOK_URL"
