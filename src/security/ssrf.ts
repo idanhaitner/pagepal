@@ -6,7 +6,7 @@ export type Resolver = (host: string) => Promise<string[]>;
 
 export const defaultResolver: Resolver = async (host) => (await lookup(host, { all: true })).map((a) => a.address);
 
-function v4Blocked(a: number, b: number): boolean {
+function v4Blocked(a: number, b: number, c = 1): boolean {
   return (
     a === 0 || // unspecified / "this network"
     a === 10 ||
@@ -15,6 +15,8 @@ function v4Blocked(a: number, b: number): boolean {
     (a === 169 && b === 254) || // link-local
     (a === 172 && b >= 16 && b <= 31) ||
     (a === 192 && b === 168) ||
+    (a === 192 && b === 0 && c === 0) || // IETF protocol assignments 192.0.0.0/24
+    (a === 198 && (b === 18 || b === 19)) || // benchmarking 198.18.0.0/15
     a >= 224 // multicast, reserved, broadcast
   );
 }
@@ -46,14 +48,18 @@ export function isBlockedAddress(addr: string): boolean {
   const kind = isIP(addr);
   if (kind === 4) {
     const p = addr.split('.').map(Number);
-    return v4Blocked(p[0]!, p[1]!);
+    return v4Blocked(p[0]!, p[1]!, p[2]!);
   }
   if (kind !== 6) return true;
   const g = v6Groups(addr);
   if (!g) return true;
   if (g.every((x) => x === 0)) return true; // ::
   if (g.slice(0, 7).every((x) => x === 0) && g[7] === 1) return true; // ::1
-  if (g.slice(0, 5).every((x) => x === 0) && g[5] === 0xffff) return v4Blocked(g[6]! >> 8, g[6]! & 255); // IPv4-mapped
+  if (g.slice(0, 5).every((x) => x === 0) && g[5] === 0xffff) return v4Blocked(g[6]! >> 8, g[6]! & 255, g[7]! >> 8); // IPv4-mapped
+  // NAT64 64:ff9b::/96 embeds an IPv4 in the last 32 bits; decode and vet it.
+  if (g[0] === 0x64 && g[1] === 0xff9b && g.slice(2, 6).every((x) => x === 0)) return v4Blocked(g[6]! >> 8, g[6]! & 255, g[7]! >> 8);
+  // 6to4 2002::/16 embeds an IPv4 in bits 16-47.
+  if (g[0] === 0x2002) return v4Blocked(g[1]! >> 8, g[1]! & 255, g[2]! >> 8);
   if (g.slice(0, 6).every((x) => x === 0)) return true; // deprecated IPv4-compatible
   if ((g[0]! & 0xfe00) === 0xfc00) return true; // unique-local fc00::/7
   if ((g[0]! & 0xffc0) === 0xfe80) return true; // link-local fe80::/10
