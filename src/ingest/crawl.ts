@@ -12,7 +12,7 @@ const MAX_REDIRECTS = 5;
 const MAX_CHILD_SITEMAPS = 20;
 
 /** Fetch with timeout, size guard and same-origin-only redirects. Never executes content. */
-async function safeGet(url: string, fetchFn: typeof fetch): Promise<{ res: Response; body: Uint8Array }> {
+async function safeGet(url: string, fetchFn: typeof fetch): Promise<{ res: Response; body: Uint8Array; finalUrl: string }> {
   const origin = new URL(url).origin;
   let current = url;
   for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
@@ -26,7 +26,7 @@ async function safeGet(url: string, fetchFn: typeof fetch): Promise<{ res: Respo
     if (res.status < 200 || res.status >= 300) throw new Error(`Fetch failed with status ${res.status} for ${current}`);
     const declared = Number(res.headers.get('content-length') ?? 0);
     if (declared > MAX_BYTES) throw new Error(`Response too large (${declared} bytes) for ${current}`);
-    return { res, body: await readCapped(res, current) };
+    return { res, body: await readCapped(res, current), finalUrl: current };
   }
   throw new Error(`Too many redirects for ${url}`);
 }
@@ -60,8 +60,12 @@ function normalise(raw: string, base?: string): string | null {
   }
 }
 
-/** Disallow prefixes from the `User-agent: *` group. Missing/errored robots means allow all. */
-async function loadDisallows(origin: string, fetchFn: typeof fetch): Promise<string[]> {
+/**
+ * Disallow prefixes from the `User-agent: *` group, plus every `Sitemap:` line (those apply to all
+ * agents). Missing/errored robots means allow all, no sitemaps.
+ */
+async function loadRobots(origin: string, fetchFn: typeof fetch): Promise<{ disallows: string[]; sitemaps: string[] }> {
+  const sitemaps: string[] = [];
   try {
     const { body } = await safeGet(`${origin}/robots.txt`, fetchFn);
     const out: string[] = [];
@@ -79,17 +83,39 @@ async function loadDisallows(origin: string, fetchFn: typeof fetch): Promise<str
         continue;
       }
       prevWasAgent = false;
-      if (inStar && key === 'disallow' && val) out.push(val);
+      if (key === 'sitemap' && val) sitemaps.push(val);
+      else if (inStar && key === 'disallow' && val) out.push(val);
     }
-    return out;
+    return { disallows: out, sitemaps };
   } catch {
-    return [];
+    return { disallows: [], sitemaps };
   }
 }
 
 function locs(xml: string, parent: 'url' | 'sitemap'): string[] {
   const $ = cheerio.load(xml, { xml: true });
   return $(parent).children('loc').map((_, el) => $(el).text()).get();
+}
+
+/** Page URLs listed in a sitemap or (same-origin children of) a sitemap index. Throws if unreadable. */
+async function sitemapLocs(sitemapUrl: string, origin: string, fetchFn: typeof fetch): Promise<string[]> {
+  const { body } = await safeGet(sitemapUrl, fetchFn);
+  const xml = Buffer.from(body).toString('utf8');
+  if (!/<sitemapindex[\s>]/i.test(xml)) return locs(xml, 'url');
+  const out: string[] = [];
+  const children = locs(xml, 'sitemap')
+    .map((l) => normalise(l))
+    .filter((l): l is string => !!l && new URL(l).origin === origin)
+    .slice(0, MAX_CHILD_SITEMAPS);
+  for (const child of children) {
+    try {
+      const r = await safeGet(child, fetchFn);
+      out.push(...locs(Buffer.from(r.body).toString('utf8'), 'url'));
+    } catch {
+      // skip unreadable child sitemap
+    }
+  }
+  return out;
 }
 
 export async function discoverUrls(
@@ -103,29 +129,10 @@ export async function discoverUrls(
   const origin = new URL(base).origin;
 
   const candidates: string[] = [];
-  if (src.sitemapUrl) {
-    const { body } = await safeGet(src.sitemapUrl, fetchFn);
-    const xml = Buffer.from(body).toString('utf8');
-    if (/<sitemapindex[\s>]/i.test(xml)) {
-      const children = locs(xml, 'sitemap')
-        .map((l) => normalise(l))
-        .filter((l): l is string => !!l && new URL(l).origin === origin)
-        .slice(0, MAX_CHILD_SITEMAPS);
-      for (const child of children) {
-        try {
-          const r = await safeGet(child, fetchFn);
-          candidates.push(...locs(Buffer.from(r.body).toString('utf8'), 'url'));
-        } catch {
-          // skip unreadable child sitemap
-        }
-      }
-    } else {
-      candidates.push(...locs(xml, 'url'));
-    }
-  }
+  if (src.sitemapUrl) candidates.push(...(await sitemapLocs(src.sitemapUrl, origin, fetchFn)));
   candidates.push(...(src.urls ?? []));
 
-  const disallows = await loadDisallows(origin, fetchFn);
+  const { disallows } = await loadRobots(origin, fetchFn);
   const seen = new Set<string>();
   const out: string[] = [];
   for (const c of candidates) {
@@ -147,7 +154,12 @@ const BLOCKS =
 const collapse = (s: string) => s.replace(/\s+/g, ' ').trim();
 
 export async function fetchDoc(url: string, fetchFn: typeof fetch = fetch): Promise<Doc> {
-  const { res, body } = await safeGet(url, fetchFn);
+  return (await fetchPage(url, fetchFn)).doc;
+}
+
+/** A page's Doc plus the http(s) links in it (nav included), resolved against the final URL. */
+async function fetchPage(url: string, fetchFn: typeof fetch): Promise<{ doc: Doc; links: string[] }> {
+  const { res, body, finalUrl } = await safeGet(url, fetchFn);
   const type = (res.headers.get('content-type') ?? '').toLowerCase();
   const isPdf = type.includes('application/pdf') || new URL(url).pathname.toLowerCase().endsWith('.pdf');
 
@@ -155,14 +167,98 @@ export async function fetchDoc(url: string, fetchFn: typeof fetch = fetch): Prom
     const pdf = await getDocumentProxy(new Uint8Array(body));
     const { text } = await extractText(pdf, { mergePages: true });
     const name = decodeURIComponent(new URL(url).pathname.split('/').pop() || url);
-    return { url, title: name, text: collapse(text) };
+    return { doc: { url, title: name, text: collapse(text) }, links: [] };
   }
 
   const $ = cheerio.load(Buffer.from(body).toString('utf8'));
   const title = collapse($('title').first().text());
+  const links = $('a[href]')
+    .map((_, el) => normalise($(el).attr('href') ?? '', finalUrl))
+    .get()
+    .filter((l): l is string => !!l);
   $('script, style, nav, footer, header, form').remove();
   // Block boundaries and <br> must not glue neighbouring text together.
   $('br').replaceWith(' ');
   $(BLOCKS).append(' ').prepend(' ');
-  return { url, title, text: collapse($('body').text()) };
+  return { doc: { url, title, text: collapse($('body').text()) }, links };
+}
+
+// Links to these are never pages worth reading.
+const ASSET = /\.(css|js|mjs|json|xml|txt|rss|atom|png|jpe?g|gif|svg|webp|avif|ico|bmp|woff2?|ttf|otf|eot|mp3|mp4|webm|mov|wav|zip|gz|tgz|rar|7z|exe|dmg|apk)$/i;
+
+/** The directory of a URL path: '/docs/' for '/docs/' and '/docs/a.html', '/' for '/about'. */
+const scopeOf = (u: URL) => u.pathname.slice(0, u.pathname.lastIndexOf('/') + 1) || '/';
+
+/**
+ * Read a site from one start URL (prospect demos). Pages must share the start URL's origin and sit
+ * under its directory, and robots.txt is obeyed. Sitemaps are tried in order: robots.txt `Sitemap:`
+ * lines, `<start dir>/sitemap.xml`, `/sitemap.xml`; the first one listing a page in scope wins, start
+ * page first. With none, links are followed breadth-first from the start page. Never throws for fetch
+ * errors: unreadable pages are skipped.
+ */
+export async function crawlSite(
+  startUrl: string,
+  opts: { maxPages: number; fetchFn?: typeof fetch },
+): Promise<{ docs: Doc[]; via: 'sitemap' | 'links' }> {
+  const fetchFn = opts.fetchFn ?? fetch;
+  const startHref = normalise(startUrl);
+  if (!startHref) throw new Error('Invalid start URL');
+  const start = new URL(startHref);
+  const origin = start.origin;
+  const scope = scopeOf(start);
+  const robots = await loadRobots(origin, fetchFn);
+  const inScope = (href: string) => {
+    const u = new URL(href);
+    return (
+      u.origin === origin &&
+      u.pathname.startsWith(scope) &&
+      !ASSET.test(u.pathname) &&
+      !robots.disallows.some((d) => (u.pathname + u.search).startsWith(d))
+    );
+  };
+  if (!inScope(startHref)) return { docs: [], via: 'links' };
+
+  const tryFetch = async (u: string) => {
+    try {
+      return await fetchPage(u, fetchFn);
+    } catch (err) {
+      console.error(`skip page: ${err instanceof Error ? err.name : 'error'}`);
+      return null;
+    }
+  };
+
+  const sitemapUrls = [...robots.sitemaps, ...(scope !== '/' ? [`${origin}${scope}sitemap.xml`] : []), `${origin}/sitemap.xml`]
+    .map((s) => normalise(s))
+    .filter((s): s is string => !!s && new URL(s).origin === origin);
+  for (const sm of new Set(sitemapUrls)) {
+    let listed: string[];
+    try {
+      listed = (await sitemapLocs(sm, origin, fetchFn)).map((l) => normalise(l)).filter((l): l is string => !!l && inScope(l));
+    } catch {
+      continue;
+    }
+    if (listed.length === 0) continue;
+    const docs: Doc[] = [];
+    for (const u of [...new Set([startHref, ...listed])].slice(0, opts.maxPages)) {
+      const p = await tryFetch(u);
+      if (p) docs.push(p.doc);
+    }
+    return { docs, via: 'sitemap' };
+  }
+
+  // No usable sitemap: breadth-first over links. Fetch attempts are capped so dead links can't run on.
+  const docs: Doc[] = [];
+  const queue = [startHref];
+  const seen = new Set(queue);
+  for (let attempts = 0; queue.length > 0 && docs.length < opts.maxPages && attempts < opts.maxPages * 2; attempts++) {
+    const p = await tryFetch(queue.shift()!);
+    if (!p) continue;
+    docs.push(p.doc);
+    for (const l of p.links) {
+      if (seen.has(l) || !inScope(l)) continue;
+      seen.add(l);
+      queue.push(l);
+    }
+  }
+  return { docs, via: 'links' };
 }
