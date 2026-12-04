@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states renters must be at least 18 to sign the rental agreement, matching the expected fact, and does not contradict it.\"}",
+ "inputTokens": 420,
+ "outputTokens": 54,
+ "costUsd": 0.00138
+}

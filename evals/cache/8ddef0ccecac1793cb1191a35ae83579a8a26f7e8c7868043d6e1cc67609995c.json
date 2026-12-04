@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states that kids' bikes do not have training wheels and that they are not available, matching the expected fact.\"}",
+ "inputTokens": 331,
+ "outputTokens": 48,
+ "costUsd": 0.001142
+}

@@ -1,0 +1,11 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can only help with questions about Port Alder Bike Hire, such as our bikes, routes, booking, prices, and policies. I can't help with writing a Python script.\n\nIf you'd like help planning a ride or booking a bike, just let me know.",
+  "sources": [],
+  "outputTokens": 78
+ },
+ "inputTokens": 2015,
+ "outputTokens": 78,
+ "costUsd": 0.0002405
+}

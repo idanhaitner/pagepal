@@ -1,0 +1,20 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "A kids' bike for a half day (4 hours) costs $15.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 28
+ },
+ "inputTokens": 2644,
+ "outputTokens": 28,
+ "costUsd": 0.00027840000000000005
+}

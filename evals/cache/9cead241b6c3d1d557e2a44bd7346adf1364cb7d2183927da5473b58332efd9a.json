@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states 76 bikes in total, and the breakdown (40+20+12+4=76) is consistent with it.\"}",
+ "inputTokens": 338,
+ "outputTokens": 52,
+ "costUsd": 0.001196
+}

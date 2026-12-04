@@ -1,0 +1,28 @@
+import type { Db } from '../db/client.js';
+
+export type PurgeCounts = { handoffs: number; rateLimits: number; outbox: number; tenants: number };
+
+async function del(db: Db, sql: string, params: unknown[]): Promise<number> {
+  const { rows } = await db.query<{ n: number }>(`with d as (${sql} returning 1) select count(*)::int as n from d`, params);
+  return rows[0]?.n ?? 0;
+}
+
+/** Delete expired handoffs, stale rate-limit windows, and expired tenants with all their data. */
+export async function purgeExpired(db: Db, now: Date = new Date()): Promise<PurgeCounts> {
+  const ts = now.toISOString();
+  let handoffs = await del(db, 'delete from handoffs where delete_after <= $1::timestamptz', [ts]);
+  let rateLimits = await del(db, `delete from rate_limits where window_start < $1::timestamptz - interval '1 day'`, [ts]);
+  let outbox = await del(db, `delete from outbox where created_at <= $1::timestamptz - interval '30 days'`, [ts]);
+  const { rows } = await db.query<{ id: string }>('select id from tenants where expires_at is not null and expires_at <= $1::timestamptz', [ts]);
+  const ids = rows.map((r) => r.id);
+  if (ids.length > 0) {
+    await del(db, 'delete from chunks where tenant_id = any($1::text[])', [ids]);
+    await del(db, 'delete from messages where tenant_id = any($1::text[])', [ids]);
+    await del(db, 'delete from usage where tenant_id = any($1::text[])', [ids]);
+    rateLimits += await del(db, 'delete from rate_limits where tenant_id = any($1::text[])', [ids]);
+    handoffs += await del(db, 'delete from handoffs where tenant_id = any($1::text[])', [ids]);
+    outbox += await del(db, 'delete from outbox where tenant_id = any($1::text[])', [ids]);
+    await del(db, 'delete from tenants where id = any($1::text[])', [ids]);
+  }
+  return { handoffs, rateLimits, outbox, tenants: ids.length };
+}

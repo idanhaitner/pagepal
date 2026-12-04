@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states cash deposits are not accepted, matching the expected fact, and adds no contradicting information.\"}",
+ "inputTokens": 339,
+ "outputTokens": 48,
+ "costUsd": 0.001158
+}

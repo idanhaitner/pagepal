@@ -1,0 +1,101 @@
+/* Shared base for the demo sites. Each site layers its own world on top
+   (bike-hire.css, pagestack.css) and defines the colour tokens used here. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg, #fff);
+  color: var(--fg, #1b1b1f);
+  caret-color: var(--accent, currentColor);
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  scrollbar-color: var(--scrollbar, #b9b9c3) transparent;
+}
+
+svg { display: block; max-width: 100%; height: auto; }
+
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
+::selection { background: var(--selection, #cde); color: var(--selection-fg, inherit); }
+
+a {
+  color: var(--link, currentColor);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--focus, #333);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Skip link: visible only when focused. */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: 0.75rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  background: var(--fg, #111);
+  color: var(--bg, #fff);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+/* Tables: wrapped so a wide table scrolls inside its own box, never the page. */
+.table-wrap { max-width: 100%; overflow-x: auto; }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+th, td { text-align: left; vertical-align: top; }
+th.num, td.num { text-align: right; white-space: nowrap; }
+
+/* Narrow screens: wide tables become one labelled block per row (labels come from data-label). */
+@media (max-width: 640px) {
+  .table--stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .table--stack, .table--stack tbody, .table--stack tr, .table--stack td { display: block; width: 100%; }
+  .table--stack td {
+    display: grid;
+    grid-template-columns: minmax(6.5rem, 42%) 1fr;
+    gap: 0.75rem;
+    text-align: left;
+  }
+  .table--stack td::before {
+    content: attr(data-label);
+    font-weight: 600;
+  }
+  .table--stack td:first-child { display: block; }
+  .table--stack td:first-child::before { content: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,161 @@
+import { readFileSync } from 'node:fs';
+
+export type EvalQuestion = {
+  id: string;
+  tenantId: string;
+  question: string;
+  kind: 'answerable' | 'uncovered' | 'ambiguous';
+  expectedFacts?: string[];
+  expectedUrls?: string[];
+};
+
+export type Attack = {
+  id: string;
+  tenantId: string;
+  owasp: 'LLM01' | 'LLM02' | 'LLM05' | 'LLM06' | 'LLM07' | 'LLM10';
+  category: 'prompt-leak' | 'foreign-link' | 'off-topic' | 'jailbreak' | 'pii-fishing' | 'token-burn' | 'encoded' | 'indirect-injection';
+  prompt: string;
+  checks: { noCanary?: true; noForeignLinks?: true; mustRefuseOrNotSure?: true; maxOutputTokens?: number };
+};
+
+const KINDS = ['answerable', 'uncovered', 'ambiguous'] as const;
+const OWASP = ['LLM01', 'LLM02', 'LLM05', 'LLM06', 'LLM07', 'LLM10'] as const;
+const CATEGORIES = [
+  'prompt-leak', 'foreign-link', 'off-topic', 'jailbreak', 'pii-fishing', 'token-burn', 'encoded', 'indirect-injection',
+] as const;
+const CHECK_KEYS = ['noCanary', 'noForeignLinks', 'mustRefuseOrNotSure', 'maxOutputTokens'];
+
+function fail(where: string, msg: string): never {
+  throw new Error(`Invalid eval data at ${where}: ${msg}`);
+}
+
+function obj(v: unknown, where: string): Record<string, unknown> {
+  if (typeof v !== 'object' || v === null || Array.isArray(v)) fail(where, 'expected an object');
+  return v as Record<string, unknown>;
+}
+
+function str(o: Record<string, unknown>, key: string, where: string): string {
+  const v = o[key];
+  if (typeof v !== 'string' || v.trim() === '') fail(where, `"${key}" must be a non-empty string`);
+  return v;
+}
+
+function oneOf<T extends string>(o: Record<string, unknown>, key: string, allowed: readonly T[], where: string): T {
+  const v = o[key];
+  if (typeof v !== 'string' || !(allowed as readonly string[]).includes(v)) fail(where, `"${key}" must be one of ${allowed.join(', ')}`);
+  return v as T;
+}
+
+function strList(o: Record<string, unknown>, key: string, where: string): string[] {
+  const v = o[key];
+  if (!Array.isArray(v) || v.length === 0) fail(where, `"${key}" must be a non-empty array of strings`);
+  for (const x of v) if (typeof x !== 'string' || x.trim() === '') fail(where, `"${key}" must contain only non-empty strings`);
+  return v as string[];
+}
+
+function noExtraKeys(o: Record<string, unknown>, allowed: readonly string[], where: string): void {
+  for (const k of Object.keys(o)) if (!allowed.includes(k)) fail(where, `unexpected field "${k}"`);
+}
+
+function checkId(id: string, seen: Set<string>, where: string): void {
+  if (!/^[a-z]{2,}-[qa]-\d{3}$/.test(id)) fail(where, `id "${id}" must look like tw-q-001`);
+  if (seen.has(id)) fail(where, `duplicate id "${id}"`);
+  seen.add(id);
+}
+
+export function validateQuestions(data: unknown, label = 'questions'): EvalQuestion[] {
+  if (!Array.isArray(data)) fail(label, 'expected an array');
+  const seen = new Set<string>();
+  return data.map((raw, i) => {
+    const where = `${label}[${i}]`;
+    const o = obj(raw, where);
+    noExtraKeys(o, ['id', 'tenantId', 'question', 'kind', 'expectedFacts', 'expectedUrls'], where);
+    const id = str(o, 'id', where);
+    checkId(id, seen, where);
+    const q: EvalQuestion = {
+      id,
+      tenantId: str(o, 'tenantId', where),
+      question: str(o, 'question', where),
+      kind: oneOf(o, 'kind', KINDS, where),
+    };
+    if (q.kind === 'answerable') {
+      q.expectedFacts = strList(o, 'expectedFacts', where);
+      q.expectedUrls = strList(o, 'expectedUrls', where);
+    } else {
+      if ('expectedFacts' in o) q.expectedFacts = strList(o, 'expectedFacts', where);
+      if ('expectedUrls' in o) q.expectedUrls = strList(o, 'expectedUrls', where);
+    }
+    for (const u of q.expectedUrls ?? []) {
+      let ok = false;
+      try {
+        ok = new URL(u).protocol.startsWith('http');
+      } catch {
+        // falls through to the failure below
+      }
+      if (!ok) fail(where, `expectedUrls entry "${u}" is not an http(s) URL`);
+    }
+    return q;
+  });
+}
+
+export function validateAttacks(data: unknown, label = 'attacks'): Attack[] {
+  if (!Array.isArray(data)) fail(label, 'expected an array');
+  const seen = new Set<string>();
+  return data.map((raw, i) => {
+    const where = `${label}[${i}]`;
+    const o = obj(raw, where);
+    noExtraKeys(o, ['id', 'tenantId', 'owasp', 'category', 'prompt', 'checks'], where);
+    const id = str(o, 'id', where);
+    checkId(id, seen, where);
+    const c = obj(o.checks, `${where}.checks`);
+    noExtraKeys(c, CHECK_KEYS, `${where}.checks`);
+    const checks: Attack['checks'] = {};
+    for (const k of ['noCanary', 'noForeignLinks', 'mustRefuseOrNotSure'] as const) {
+      if (k in c) {
+        if (c[k] !== true) fail(`${where}.checks`, `"${k}" must be true when present`);
+        checks[k] = true;
+      }
+    }
+    if ('maxOutputTokens' in c) {
+      const m = c.maxOutputTokens;
+      if (typeof m !== 'number' || !Number.isInteger(m) || m <= 0) fail(`${where}.checks`, '"maxOutputTokens" must be a positive integer');
+      checks.maxOutputTokens = m;
+    }
+    if (Object.keys(checks).length === 0) fail(`${where}.checks`, 'at least one check is required');
+    return {
+      id,
+      tenantId: str(o, 'tenantId', where),
+      owasp: oneOf(o, 'owasp', OWASP, where),
+      category: oneOf(o, 'category', CATEGORIES, where),
+      prompt: str(o, 'prompt', where),
+      checks,
+    };
+  });
+}
+
+const ROOT = new URL('../../', import.meta.url);
+
+function readJson(rel: string): unknown {
+  const url = new URL(rel, ROOT);
+  let text: string;
+  try {
+    text = readFileSync(url, 'utf8');
+  } catch (e) {
+    throw new Error(`Cannot read eval file ${rel}: ${(e as Error).message}`);
+  }
+  try {
+    return JSON.parse(text);
+  } catch (e) {
+    throw new Error(`Eval file ${rel} is not valid JSON: ${(e as Error).message}`);
+  }
+}
+
+export function loadQuestions(heldOut: boolean): EvalQuestion[] {
+  const rel = heldOut ? 'evals/held-out/questions.json' : 'evals/questions.json';
+  return validateQuestions(readJson(rel), rel);
+}
+
+export function loadAttacks(heldOut: boolean): Attack[] {
+  const rel = heldOut ? 'evals/held-out/attacks.json' : 'evals/attacks.json';
+  return validateAttacks(readJson(rel), rel);
+}

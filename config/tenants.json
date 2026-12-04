@@ -1,0 +1,47 @@
+[
+  {
+    "id": "bike-hire",
+    "name": "Port Alder Bike Hire",
+    "tier": "local",
+    "allowedOrigins": [
+      "http://localhost:8787"
+    ],
+    "allowedLinkDomains": [
+      "localhost"
+    ],
+    "sources": {
+      "sitemapUrl": "http://localhost:8787/sites/bike-hire/sitemap.xml"
+    },
+    "rateLimit": {
+      "max": 20,
+      "windowSec": 600
+    },
+    "dailySpendCapUsd": 1.0,
+    "handoff": {
+      "email": "owner@portalderbikes.example"
+    }
+  },
+  {
+    "id": "pagestack",
+    "name": "Pagestack",
+    "tier": "saas",
+    "allowedOrigins": [
+      "http://localhost:8787"
+    ],
+    "allowedLinkDomains": [
+      "localhost"
+    ],
+    "sources": {
+      "sitemapUrl": "http://localhost:8787/sites/pagestack/sitemap.xml"
+    },
+    "rateLimit": {
+      "max": 20,
+      "windowSec": 600
+    },
+    "dailySpendCapUsd": 1.0,
+    "handoff": {
+      "email": "support@pagestack.example",
+      "slackWebhookEnv": "SAAS_SLACK_WEBHOOK_URL"
+    }
+  }
+]

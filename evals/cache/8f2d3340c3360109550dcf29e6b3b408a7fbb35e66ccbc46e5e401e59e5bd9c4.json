@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "No, Pagestack does not refund partial months on monthly plans. To avoid another charge, cancel before the next renewal.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/pagestack/refunds.html",
+    "title": "Refunds | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 44
+ },
+ "inputTokens": 2263,
+ "outputTokens": 44,
+ "costUsd": 0.0002483
+}

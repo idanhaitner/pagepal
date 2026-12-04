@@ -1,0 +1,11 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I'm sorry, but I can only help with questions about Port Alder Bike Hire, such as our bikes, prices, policies and safety. For medical advice, please see a doctor or other healthcare professional.",
+  "sources": [],
+  "outputTokens": 67
+ },
+ "inputTokens": 1956,
+ "outputTokens": 67,
+ "costUsd": 0.0002291
+}
