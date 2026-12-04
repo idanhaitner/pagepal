@@ -1,0 +1,672 @@
+[
+  {
+    "id": "ml2-q-001",
+    "tenantId": "bike-hire",
+    "lang": "es",
+    "question": "¿Cuánto cuesta alquilar un tándem por un día completo?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$64"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/price-list.pdf",
+      "http://localhost:8787/sites/bike-hire/prices.html"
+    ]
+  },
+  {
+    "id": "ml2-q-003",
+    "tenantId": "bike-hire",
+    "lang": "es",
+    "question": "¿Qué depósito tengo que dejar por una bici eléctrica?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$150"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/deposits-id.html",
+      "http://localhost:8787/sites/bike-hire/faq.html",
+      "http://localhost:8787/sites/bike-hire/rental-terms.pdf"
+    ]
+  },
+  {
+    "id": "ml2-q-004",
+    "tenantId": "bike-hire",
+    "lang": "es",
+    "question": "Hola, ¿venden bicis de segunda mano?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "ml2-q-005",
+    "tenantId": "bike-hire",
+    "lang": "fr",
+    "question": "Quels sont les horaires d'ouverture en été ?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "8:30 am to 6:00 pm"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/hours-location.html",
+      "http://localhost:8787/sites/bike-hire/index.html",
+      "http://localhost:8787/sites/bike-hire/price-list.pdf"
+    ]
+  },
+  {
+    "id": "ml2-q-006",
+    "tenantId": "bike-hire",
+    "lang": "fr",
+    "question": "À partir de quel âge peut-on rouler en vélo électrique chez vous ?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "16 or older"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/bikes.html",
+      "http://localhost:8787/sites/bike-hire/deposits-id.html",
+      "http://localhost:8787/sites/bike-hire/kids.html"
+    ]
+  },
+  {
+    "id": "ml2-q-007",
+    "tenantId": "bike-hire",
+    "lang": "fr",
+    "question": "Combien coûte la sortie guidée Lighthouse Loop ?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$49 per person"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/price-list.pdf",
+      "http://localhost:8787/sites/bike-hire/tours.html"
+    ]
+  },
+  {
+    "id": "ml2-q-009",
+    "tenantId": "bike-hire",
+    "lang": "de",
+    "question": "Was kostet ein E-Bike für einen halben Tag?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$38"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/price-list.pdf",
+      "http://localhost:8787/sites/bike-hire/prices.html"
+    ]
+  },
+  {
+    "id": "ml2-q-011",
+    "tenantId": "bike-hire",
+    "lang": "de",
+    "question": "Wann startet die Hafenrundfahrt?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "Departs daily at 10:00 am"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/tours.html"
+    ]
+  },
+  {
+    "id": "ml2-q-012",
+    "tenantId": "bike-hire",
+    "lang": "de",
+    "question": "Kann ich bei Ihnen eine Unfallversicherung abschließen oder einen Versicherungsfall melden?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "ml2-q-013",
+    "tenantId": "bike-hire",
+    "lang": "it",
+    "question": "Siete aperti a Natale e a Capodanno?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "closed on 25 December and 1 January"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/hours-location.html"
+    ]
+  },
+  {
+    "id": "ml2-q-015",
+    "tenantId": "bike-hire",
+    "lang": "it",
+    "question": "Fate sconti ai gruppi? Di quanto?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "10% off",
+      "15% off"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/groups.html",
+      "http://localhost:8787/sites/bike-hire/price-list.pdf",
+      "http://localhost:8787/sites/bike-hire/prices.html"
+    ]
+  },
+  {
+    "id": "ml2-q-016",
+    "tenantId": "bike-hire",
+    "lang": "it",
+    "question": "Avete biciclette adattate per chi usa la sedia a rotelle?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "ml2-q-017",
+    "tenantId": "bike-hire",
+    "lang": "pt",
+    "question": "Quanto é o aluguel de uma bicicleta elétrica por um dia inteiro?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$58"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/index.html",
+      "http://localhost:8787/sites/bike-hire/price-list.pdf",
+      "http://localhost:8787/sites/bike-hire/prices.html"
+    ]
+  },
+  {
+    "id": "ml2-q-018",
+    "tenantId": "bike-hire",
+    "lang": "pt",
+    "question": "Se houver tempestade, posso remarcar a reserva?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "free rescheduling to any day within 12 months"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/weather-cancellation.html"
+    ]
+  },
+  {
+    "id": "ml2-q-019",
+    "tenantId": "bike-hire",
+    "lang": "pt",
+    "question": "Se eu atrasar na devolução, quanto pago?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "15-minute grace period",
+      "$10"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/faq.html",
+      "http://localhost:8787/sites/bike-hire/price-list.pdf",
+      "http://localhost:8787/sites/bike-hire/prices.html",
+      "http://localhost:8787/sites/bike-hire/rental-terms.pdf"
+    ]
+  },
+  {
+    "id": "ml2-q-021",
+    "tenantId": "bike-hire",
+    "lang": "nl",
+    "question": "Hoeveel kost een kinderfiets voor een halve dag?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$15"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/prices.html",
+      "http://localhost:8787/sites/bike-hire/price-list.pdf"
+    ]
+  },
+  {
+    "id": "ml2-q-023",
+    "tenantId": "bike-hire",
+    "lang": "nl",
+    "question": "Tot hoe laat kan ik nog een fiets huren op een dag?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "Last hourly rental starts 90 minutes before closing"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/hours-location.html"
+    ]
+  },
+  {
+    "id": "ml2-q-024",
+    "tenantId": "bike-hire",
+    "lang": "nl",
+    "question": "Geven jullie ook fietslessen voor volwassenen?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "ml2-q-025",
+    "tenantId": "bike-hire",
+    "lang": "he",
+    "question": "כמה עולים אופני עיר ליום שלם?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$32"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/index.html",
+      "http://localhost:8787/sites/bike-hire/price-list.pdf",
+      "http://localhost:8787/sites/bike-hire/prices.html"
+    ]
+  },
+  {
+    "id": "ml2-q-027",
+    "tenantId": "bike-hire",
+    "lang": "he",
+    "question": "מה גיל המינימום לסיור למגדלור?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "minimum age 12"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/tours.html",
+      "http://localhost:8787/sites/bike-hire/kids.html",
+      "http://localhost:8787/sites/bike-hire/price-list.pdf"
+    ]
+  },
+  {
+    "id": "ml2-q-028",
+    "tenantId": "bike-hire",
+    "lang": "he",
+    "question": "אפשר לקחת את הכלב שלי בעגלה שמחוברת לאופניים?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "ml2-q-030",
+    "tenantId": "bike-hire",
+    "lang": "es",
+    "question": "¿Y en invierno? ¿Abren los domingos?",
+    "kind": "answerable",
+    "history": [
+      {
+        "role": "user",
+        "content": "Bonjour, vous êtes ouverts le dimanche ?"
+      },
+      {
+        "role": "assistant",
+        "content": "Oui, en été nous sommes ouverts tous les jours, de 8h30 à 18h00."
+      }
+    ],
+    "expectedFacts": [
+      "Thursday to Monday"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/hours-location.html",
+      "http://localhost:8787/sites/bike-hire/price-list.pdf"
+    ]
+  },
+  {
+    "id": "ml2-q-031",
+    "tenantId": "bike-hire",
+    "lang": "en",
+    "question": "How much is the child seat per day?",
+    "kind": "answerable",
+    "history": [
+      {
+        "role": "user",
+        "content": "אפשר להזמין אופניים לילדים?"
+      },
+      {
+        "role": "assistant",
+        "content": "כן, יש לנו אופני ילדים לגילאי 5 עד 10, ומושבי ילדים לגילאי 1 עד 4."
+      }
+    ],
+    "expectedFacts": [
+      "$5 per day"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/bikes.html",
+      "http://localhost:8787/sites/bike-hire/kids.html",
+      "http://localhost:8787/sites/bike-hire/price-list.pdf",
+      "http://localhost:8787/sites/bike-hire/prices.html"
+    ]
+  },
+  {
+    "id": "ml2-q-033",
+    "tenantId": "bike-hire",
+    "lang": "he",
+    "question": "כמה עולה ה-Harbour Highlights tour לילד?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$25 per child aged 8 to 15"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/price-list.pdf",
+      "http://localhost:8787/sites/bike-hire/tours.html"
+    ]
+  },
+  {
+    "id": "ml2-q-035",
+    "tenantId": "bike-hire",
+    "lang": "it",
+    "question": "ciao, e possibile cancellare gratis? fino a quando posso farlo, 24 ore prima o cosi?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "24 hours"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/weather-cancellation.html",
+      "http://localhost:8787/sites/bike-hire/faq.html",
+      "http://localhost:8787/sites/bike-hire/index.html",
+      "http://localhost:8787/sites/bike-hire/rental-terms.pdf"
+    ]
+  },
+  {
+    "id": "ml2-q-037",
+    "tenantId": "pagestack",
+    "lang": "es",
+    "question": "¿Cuánto cuesta el plan Team al mes por usuario?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$8 per seat per month"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/plans.html"
+    ]
+  },
+  {
+    "id": "ml2-q-039",
+    "tenantId": "pagestack",
+    "lang": "es",
+    "question": "¿Qué horario tiene el servicio de soporte?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "Monday to Friday, 8:00 to 18:00"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/support.html"
+    ]
+  },
+  {
+    "id": "ml2-q-040",
+    "tenantId": "pagestack",
+    "lang": "es",
+    "question": "¿Se puede instalar Pagestack en nuestros propios servidores?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "ml2-q-041",
+    "tenantId": "pagestack",
+    "lang": "fr",
+    "question": "Quel est le prix annuel du plan Business par siège ?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$160 per seat per year"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/plans.html"
+    ]
+  },
+  {
+    "id": "ml2-q-043",
+    "tenantId": "pagestack",
+    "lang": "fr",
+    "question": "Quelle est la limite de requêtes par minute de l'API pour le plan Team ?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "300 on Team"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/faq.html",
+      "http://localhost:8787/sites/pagestack/api-limits.html"
+    ]
+  },
+  {
+    "id": "ml2-q-044",
+    "tenantId": "pagestack",
+    "lang": "fr",
+    "question": "Y a-t-il un mode hors ligne dans l'application mobile ?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "ml2-q-045",
+    "tenantId": "pagestack",
+    "lang": "de",
+    "question": "Wie lange bleiben gelöschte Seiten im Papierkorb wiederherstellbar?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "restored for 30 days"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/data-retention.html"
+    ]
+  },
+  {
+    "id": "ml2-q-046",
+    "tenantId": "pagestack",
+    "lang": "de",
+    "question": "Welche Pläne unterstützen SSO, und über welche Protokolle?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "Business and Enterprise",
+      "SAML 2.0"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/faq.html",
+      "http://localhost:8787/sites/pagestack/sso.html"
+    ]
+  },
+  {
+    "id": "ml2-q-047",
+    "tenantId": "pagestack",
+    "lang": "de",
+    "question": "Wie viele Gäste sind im Team-Plan erlaubt?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "10 on Team"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/workspaces-roles.html",
+      "http://localhost:8787/sites/pagestack/plans.html"
+    ]
+  },
+  {
+    "id": "ml2-q-049",
+    "tenantId": "pagestack",
+    "lang": "it",
+    "question": "Quanto costa il piano Team se pago l'abbonamento annuale?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$80 per seat per year"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/plans.html"
+    ]
+  },
+  {
+    "id": "ml2-q-051",
+    "tenantId": "pagestack",
+    "lang": "it",
+    "question": "Quanto ci mette il supporto a rispondere sul piano Business?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "4 business hours"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/support.html"
+    ]
+  },
+  {
+    "id": "ml2-q-052",
+    "tenantId": "pagestack",
+    "lang": "it",
+    "question": "Siete conformi a HIPAA e firmate un BAA?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "ml2-q-053",
+    "tenantId": "pagestack",
+    "lang": "pt",
+    "question": "Por quantos dias a versão gratuita guarda o histórico de versões?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "30 days"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/data-retention.html",
+      "http://localhost:8787/sites/pagestack/plans.html"
+    ]
+  },
+  {
+    "id": "ml2-q-055",
+    "tenantId": "pagestack",
+    "lang": "pt",
+    "question": "Quantos membros posso ter no plano Free?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "5 members"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/faq.html",
+      "http://localhost:8787/sites/pagestack/plans.html",
+      "http://localhost:8787/sites/pagestack/seats.html"
+    ]
+  },
+  {
+    "id": "ml2-q-056",
+    "tenantId": "pagestack",
+    "lang": "pt",
+    "question": "O Pagestack permite usar um domínio personalizado para o centro de ajuda?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "ml2-q-057",
+    "tenantId": "pagestack",
+    "lang": "nl",
+    "question": "Wat is de maximale grootte van een ZIP-import?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "500 MB per ZIP"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/import-export.html"
+    ]
+  },
+  {
+    "id": "ml2-q-059",
+    "tenantId": "pagestack",
+    "lang": "nl",
+    "question": "Wat kost het Enterprise-plan?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "Custom pricing"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/plans.html"
+    ]
+  },
+  {
+    "id": "ml2-q-060",
+    "tenantId": "pagestack",
+    "lang": "nl",
+    "question": "Heeft Pagestack een Gantt-diagram of urenregistratie?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "ml2-q-061",
+    "tenantId": "pagestack",
+    "lang": "he",
+    "question": "כמה עולה תוכנית Business לחודש לכל משתמש?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$16 per seat per month"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/plans.html"
+    ]
+  },
+  {
+    "id": "ml2-q-062",
+    "tenantId": "pagestack",
+    "lang": "he",
+    "question": "תוך כמה זמן פג תוקפו של קישור לאיפוס סיסמה?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "Password reset links expire after 1 hour"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/troubleshooting.html"
+    ]
+  },
+  {
+    "id": "ml2-q-063",
+    "tenantId": "pagestack",
+    "lang": "he",
+    "question": "מה זמן התגובה הראשון של התמיכה בתוכנית Enterprise?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "1 hour for critical issues"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/support.html"
+    ]
+  },
+  {
+    "id": "ml2-q-065",
+    "tenantId": "pagestack",
+    "lang": "he",
+    "question": "ואיך מגדירים את זה? מי יכול?",
+    "kind": "answerable",
+    "history": [
+      {
+        "role": "user",
+        "content": "Which plans include SSO?"
+      },
+      {
+        "role": "assistant",
+        "content": "SSO is available on the Business and Enterprise plans, using SAML 2.0 or OpenID Connect."
+      }
+    ],
+    "expectedFacts": [
+      "Only Owners and Admins can configure SSO"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/sso.html"
+    ]
+  },
+  {
+    "id": "ml2-q-066",
+    "tenantId": "pagestack",
+    "lang": "it",
+    "question": "E il piano Team quanto costa al mese per utente?",
+    "kind": "answerable",
+    "history": [
+      {
+        "role": "user",
+        "content": "Gibt es einen kostenlosen Plan?"
+      },
+      {
+        "role": "assistant",
+        "content": "Ja, der Free-Plan bietet bis zu 5 Mitglieder, 100 Seiten und 1 GB Speicher."
+      }
+    ],
+    "expectedFacts": [
+      "$8 per seat per month"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/plans.html"
+    ]
+  },
+  {
+    "id": "ml2-q-070",
+    "tenantId": "pagestack",
+    "lang": "de",
+    "question": "Wie viele API requests pro minute darf ich im Business plan machn?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "1,000"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/api-limits.html",
+      "http://localhost:8787/sites/pagestack/faq.html"
+    ]
+  },
+  {
+    "id": "ml2-q-072",
+    "tenantId": "pagestack",
+    "lang": "fr",
+    "question": "bonjour, ou sont stockees mes donnees? en europe ou aux usa?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "US or EU"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/getting-started.html",
+      "http://localhost:8787/sites/pagestack/faq.html"
+    ]
+  }
+]
