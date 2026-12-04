@@ -27,6 +27,19 @@ const notSure = (): Answer => ({ status: 'not_sure', text: NOT_SURE_TEXT, source
 // `[1]`, `[1, 2]`, optionally preceded by whitespace (so "day [1]." becomes "day.").
 const MARKER = /[ \t]*\[\s*(\d+(?:\s*,\s*\d+)*)\s*\]/g;
 
+/**
+ * Normalise whitespace but keep line structure, so the widget can render paragraphs and lists:
+ * within each line collapse spaces/tabs and drop space before punctuation; trim lines; at most one blank line.
+ */
+export const tidy = (s: string): string =>
+  s
+    .replace(/\r\n?/g, '\n')
+    .split('\n')
+    .map((l) => l.replace(/[ \t\f\v ]+/g, ' ').replace(/ ([.,;:!?])/g, '$1').trim())
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+
 export async function answerQuestion(
   deps: { db: Db; embedder: Embedder; llm: Llm; canary: string },
   tenant: Tenant,
@@ -59,11 +72,7 @@ export async function answerQuestion(
       sources.push({ url: chunk.url, title: chunk.title });
     }
   }
-  const stripped = raw
-    .replace(MARKER, '')
-    .replace(/[ \t]{2,}/g, ' ')
-    .replace(/[ \t]+([.,;:!?])/g, '$1')
-    .trim();
+  const stripped = tidy(raw.replace(MARKER, ''));
   const text = filterLinks(stripped, tenant.allowedLinkDomains).text;
   if (text.trim() === '') return notSure(); // output was only citation markers
   if (leaksCanary(text, canary)) return notSure(); // transforms may have reassembled a split canary
