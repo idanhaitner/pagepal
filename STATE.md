@@ -4,8 +4,8 @@ status: RUNNING        # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT_G
 gate: B2               # current target gate (Round 1 stand-out features; Gate C after it)
 plan: docs/plans/features-1.md
 spec: docs/specs/features-1.md   # parent spec docs/specs/design.md still applies
-last_done: Task 17 (Gate B merged to main)
-next: Task 18 (first: merge origin/main into build/chatbot, see plan Run protocol)
+last_done: Task 18
+next: Task 19
 updated: 2026-12-04
 
 ## Blockers / manual steps for Idan
@@ -50,6 +50,7 @@ updated: 2026-12-04
 - 2026-12-04 Idan merged Gate B and asked for stand-out features before Gate C (brainstorm). Recon: Upwork RAG gigs and Chatbase/Tidio/Fin all offer cited answers, widget, handover, analytics; nothing hands the owner a fix for unanswered questions. Idan picked 3 features: (1) gap fixer: unanswered questions grouped by meaning, weekly digest with a private expiring link to a one-page form where the owner writes the answer, used at once and cited "From the owner" (bot never invents it); (2) answers + widget interface in the visitor's language (8 languages incl. Hebrew RTL), measured on new frozen multilingual sets; (3) per-page suggested-question chips generated at ingest and verified answerable. Dropped for now: trust badge. Parked: premium visual redesign (later round, with mockups). Idan asked Claude to decide the details and hand the build to the routine: spec docs/specs/features-1.md, plan docs/plans/features-1.md (Tasks 18-27). Claude's calls: owner form (not email reply, not site edit); digest on both tiers; owner answers in their own table (ingestDocs deletes every chunk not on the site); embedding-based grouping; translation fallback only if the multilingual tuning set misses thresholds.
 
 - 2026-12-04 Idan confirmed option A (private owner form) and asked for the gap fixer to be optional: per-tenant flag `gapFixer` (default false, opt-in; demo tenants and prospect demos true). Off = digest without link, owner page 404, owner answers not retrieved (kept in the db). Spec and plan Tasks 18/20/21/22/27 updated.
+- 2026-12-04 Run (routine): remote build/chatbot had been deleted after the Gate B merge, so it was recreated from origin/main 7528a82 (the plan's merge-from-main step is a no-op). Task 18: tables gaps, owner_answers, owner_links, page_suggestions; PGlite accepts `alter table messages add column if not exists gap_id` (no side table). Tenant `gapFixer` (default false, demos + prospects true) and `language` (/^[a-z]{2}$/, default en). Digest enabled for both tiers. Parked minors: idempotency test only exercises `gaps`.
 
 ## Scores log
 - 2026-12-04 attack tuning subset-2 30/32 (94%), gate categories 12/12, $0.0083 (two runs)
