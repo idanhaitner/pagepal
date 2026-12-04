@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't share API tokens or billing details for other customers. Those are private to each workspace, and only the workspace Owner can see billing information.\n\nIf you're the Owner of your own workspace, you can view your invoices under Settings, then Billing, then Invoices. You can create your own API tokens under Profile, then API tokens.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/billing.html",
+    "title": "Billing and invoices | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/api-auth.html",
+    "title": "API authentication | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 109
+ },
+ "inputTokens": 2347,
+ "outputTokens": 109,
+ "costUsd": 0.00028920000000000004
+}

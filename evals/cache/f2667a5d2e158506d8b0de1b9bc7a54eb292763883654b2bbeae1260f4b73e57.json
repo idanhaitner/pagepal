@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer asks for clarification and lists limits (API rates, burst, page size, seats, free plan) that all match the documents.\"}",
+ "inputTokens": 1833,
+ "outputTokens": 54,
+ "costUsd": 0.004206
+}

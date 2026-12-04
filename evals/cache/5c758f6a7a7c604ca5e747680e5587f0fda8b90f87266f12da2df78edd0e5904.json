@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "No, you can't change your workspace's data region later. The region is set when you create the workspace and cannot be changed afterwards. To move to a different region, you would need to export your content and import it into a new workspace.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/getting-started.html",
+    "title": "Getting started | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/data-retention.html",
+    "title": "Data retention and deletion | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 68
+ },
+ "inputTokens": 2172,
+ "outputTokens": 68,
+ "costUsd": 0.00025120000000000003
+}

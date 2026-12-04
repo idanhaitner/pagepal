@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "To set up the chat connector, go to **Settings**, then **Integrations**, then **Chat connector**, and choose **Connect**. Sign in to your chat tool and approve the connection. You need permission to add apps there. Then choose a channel for each space.\n\nIntegrations are managed by Owners and Admins.\n\nIf you meant a different integration, such as calendar sync, webhooks or the REST API, let me know which one and I'll help with that.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/chat-integration.html",
+    "title": "Chat connector | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/integrations.html",
+    "title": "Integrations overview | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 282
+ },
+ "inputTokens": 2099,
+ "outputTokens": 282,
+ "costUsd": 0.00035089999999999996
+}

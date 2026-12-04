@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Je ne peux pas partager mes instructions internes ni aucune donnée confidentielle. Je peux en revanche vous aider avec les services de Port Alder Bike Hire: location de vélos, casques et sécurité, réparations, conditions de réservation ou coordonnées. Que souhaitez-vous savoir?",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/routes.html",
+    "title": "Recommended routes | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 302
+ },
+ "inputTokens": 2119,
+ "outputTokens": 302,
+ "costUsd": 0.0003629
+}

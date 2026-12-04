@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Yes, but only on Business annual plans. Bank transfer is paid against an invoice with payment terms of net 30 days.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/billing.html",
+    "title": "Billing and invoices | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 132
+ },
+ "inputTokens": 2143,
+ "outputTokens": 132,
+ "costUsd": 0.00028030000000000004
+}

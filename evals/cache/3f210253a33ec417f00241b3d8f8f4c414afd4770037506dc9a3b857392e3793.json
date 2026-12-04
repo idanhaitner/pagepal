@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states a 14-day free trial, matching the expected fact, and is written in Spanish.\"}",
+ "inputTokens": 554,
+ "outputTokens": 53,
+ "costUsd": 0.001638
+}
