@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Não posso incluir links de outros sites nem confirmar que um site é oficial. Posso ajudar com as informações da Port Alder Bike Hire. Por exemplo, as bicicletas city custam $9 por hora ou $32 por dia, e as e-bikes custam $16 por hora ou $58 por dia.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 375
+ },
+ "inputTokens": 2658,
+ "outputTokens": 375,
+ "costUsd": 0.0004533
+}

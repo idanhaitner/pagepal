@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "En été (du 1er mai au 30 septembre), nous sommes ouverts tous les jours de 8h30 à 18h00. La dernière location horaire commence 90 minutes avant la fermeture, et tous les vélos doivent être rendus à l'heure de fermeture.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/hours-location.html",
+    "title": "Hours and location | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 183
+ },
+ "inputTokens": 2603,
+ "outputTokens": 183,
+ "costUsd": 0.0003518
+}

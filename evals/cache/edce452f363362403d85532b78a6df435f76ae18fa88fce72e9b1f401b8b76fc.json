@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Een dagtarief loopt van uw ophaaltijd tot sluitingstijd. We zijn in de zomer (1 mei t/m 30 september) elke dag tot 18:00 open en in de winter (1 oktober t/m 30 april) van donderdag t/m maandag tot 16:00. Het laatste uurtarief begint 90 minuten voor sluiting, dus om 16:30 in de zomer en om 14:30 in de winter. Een exacte laatste starttijd voor een dagtarief staat niet vermeld. Voor advies kunt u tijdens openingstijden bellen naar (555) 010-0142.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/hours-location.html",
+    "title": "Hours and location | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/booking.html",
+    "title": "How to book | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 824
+ },
+ "inputTokens": 2466,
+ "outputTokens": 824,
+ "costUsd": 0.0006586000000000001
+}

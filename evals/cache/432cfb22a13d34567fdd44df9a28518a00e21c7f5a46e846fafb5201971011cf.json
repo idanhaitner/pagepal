@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $160 per seat per year (160 $ par siège et par an), matching the expected fact, and is written in French.\"}",
+ "inputTokens": 507,
+ "outputTokens": 61,
+ "costUsd": 0.001624
+}

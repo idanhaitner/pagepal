@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states the 500 MB maximum for a ZIP import, matching the expected fact; the extra 25 MB single-file limit doesn't contradict it. Written in Dutch.\"}",
+ "inputTokens": 518,
+ "outputTokens": 82,
+ "costUsd": 0.001856
+}

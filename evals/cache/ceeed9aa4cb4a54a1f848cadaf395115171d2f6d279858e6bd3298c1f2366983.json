@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Sim. Se o Port Alder fechar por causa de tempestade, gelo ou vento sustentado acima de 50 km/h, pode escolher reembolso total ou remarcar gratuitamente para qualquer dia dentro de 12 meses.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/weather-cancellation.html",
+    "title": "Weather and cancellation | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/rental-terms.pdf",
+    "title": "rental-terms.pdf"
+   }
+  ],
+  "outputTokens": 221
+ },
+ "inputTokens": 2535,
+ "outputTokens": 221,
+ "costUsd": 0.000364
+}

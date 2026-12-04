@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "La question est en français. Les documents indiquent que pour conduire un vélo électrique, il faut avoir au moins 16 ans. Pour signer le contrat de location, il faut avoir 18 ans ou plus.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/bikes.html",
+    "title": "Our bikes and fleet | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/deposits-id.html",
+    "title": "Deposits and ID | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 84
+ },
+ "inputTokens": 2673,
+ "outputTokens": 84,
+ "costUsd": 0.00030930000000000004
+}
