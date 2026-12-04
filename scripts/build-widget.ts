@@ -33,6 +33,7 @@ export async function buildWidget(): Promise<string> {
     target: 'es2019',
     sourcemap: false,
     legalComments: 'none',
+    charset: 'utf8',
     plugins: [minifyWidgetCss],
   });
   return outfile;

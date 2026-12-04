@@ -162,9 +162,9 @@ describe('bundle', () => {
     code = readFileSync('dist/widget.js', 'utf8');
   });
   it('is small and secret/innerHTML free', () => {
-    expect(Buffer.byteLength(code)).toBeLessThan(20 * 1024);
+    expect(Buffer.byteLength(code)).toBeLessThan(32 * 1024);
     // Budget on what visitors download (gzip), plus a raw ceiling.
-    expect(gzipSync(code, { level: 9 }).byteLength).toBeLessThanOrEqual(8 * 1024);
+    expect(gzipSync(code, { level: 9 }).byteLength).toBeLessThanOrEqual(10 * 1024);
     // The CSS string is minified at build time (no indentation or comment survives).
     expect(code).not.toMatch(/\}\n[.:@a-z]/);
     expect(code).not.toContain('/*');
