@@ -71,6 +71,9 @@ describe('createProspectDemo', () => {
     expect(html).toContain(`<title>Private demo for ${HOST}</title>`);
     expect(html).toContain(`data-tenant="${r.tenantId}"`);
     expect(html).toContain('data-api="http://localhost:8787"');
+    // The widget is branded with the prospect's host and offers generic starter questions.
+    expect(html).toContain(`data-title="${HOST}"`);
+    expect(html).toMatch(/data-suggest="[^"|]+\|[^"|]+\|[^"|]+"/);
   });
 
   it('404s for wrong/missing token, unknown tenant, non-prospect tenant, and after 8 days', async () => {
