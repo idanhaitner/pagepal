@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states 15% off for 16 or more bikes, which applies to 20 bikes. The extra details (8+ bikes, max 30) are supported by the documents. It is written in German.\"}",
+ "inputTokens": 2571,
+ "outputTokens": 82,
+ "costUsd": 0.005962
+}

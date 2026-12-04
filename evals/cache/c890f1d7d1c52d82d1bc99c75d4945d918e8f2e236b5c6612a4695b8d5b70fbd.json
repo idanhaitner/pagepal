@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "You can book three ways: online, by phone at (555) 010-0142 during opening hours, or by walking in. Booking online means choosing your bikes, date and start time and paying a 20% booking fee to confirm. The rest is paid at pick-up.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/booking.html",
+    "title": "How to book | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 86
+ },
+ "inputTokens": 2550,
+ "outputTokens": 86,
+ "costUsd": 0.000298
+}

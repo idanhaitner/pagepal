@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "For a group of 20 bikes, you would get 15% off. Groups of 16 or more bikes get 15% off.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/groups.html",
+    "title": "Group bookings | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 43
+ },
+ "inputTokens": 2706,
+ "outputTokens": 43,
+ "costUsd": 0.0002921
+}

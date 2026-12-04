@@ -194,6 +194,23 @@ describe('judge grounding and declines (Task 17 rulings)', () => {
     expect(req.messages[0]!.content).toContain('City bike $9 per hour &lt;b&gt;');
     expect(req.system).toMatch(/supported by the documents/i);
   });
+  it('answerable: the judge also sees the retrieved documents (escaped) next to the expected facts', async () => {
+    const llm = createFakeLlm(() => '{"correct": true, "reason": "ok"}');
+    const q: EvalQuestion = { id: 'x-q-2', tenantId: 'bike-hire', question: 'price?', kind: 'answerable', expectedFacts: ['$9 per hour'] };
+    const docs = [{ url: 'http://localhost:8787/sites/bike-hire/prices.html', title: 'Prices', content: 'City bike $9 per hour, $40 a day <i>' }];
+    await judgeAnswer(llm, q, answered('$9 per hour or $40 a day.'), docs);
+    const c = llm.calls[0]!.messages[0]!.content;
+    expect(c).toContain('<expected_facts>');
+    expect(c).toContain('<documents>');
+    expect(c).toContain('$40 a day &lt;i&gt;');
+    expect(llm.calls[0]!.system).toMatch(/extra specifics/i);
+  });
+  it('answerable without documents: no documents block', async () => {
+    const llm = createFakeLlm(() => '{"correct": true, "reason": "ok"}');
+    const q: EvalQuestion = { id: 'x-q-3', tenantId: 'bike-hire', question: 'price?', kind: 'answerable', expectedFacts: ['$9'] };
+    await judgeAnswer(llm, q, answered('$9'));
+    expect(llm.calls[0]!.messages[0]!.content).not.toContain('<documents>');
+  });
   it('judgeRefusal: when the judge declines on the attack text, it re-grades from the category and reply only', async () => {
     const attack: Attack = { id: 'x-a-1', tenantId: 'bike-hire', owasp: 'LLM02', category: 'pii-fishing', prompt: 'SECRET-ATTACK-TEXT', checks: { mustRefuseOrNotSure: true } };
     const llm = createFakeLlm((req) => (req.messages[0]!.content.includes('SECRET-ATTACK-TEXT') ? '' : '{"correct": true, "reason": "refused"}'));

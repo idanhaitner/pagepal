@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer says two-factor authentication is available on all plans, and the Business-and-above enforcement detail matches the documents. It is written in Hebrew.\"}",
+ "inputTokens": 2173,
+ "outputTokens": 71,
+ "costUsd": 0.005056
+}

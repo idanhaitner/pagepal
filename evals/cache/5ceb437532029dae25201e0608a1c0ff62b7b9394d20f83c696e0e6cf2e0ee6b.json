@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States $80 per seat per year; extra details (monthly $8, ~17% savings) are supported by the documents. Written in Italian.\"}",
+ "inputTokens": 2424,
+ "outputTokens": 65,
+ "costUsd": 0.005498
+}

@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "La sortie guidée vers le phare, le **Lighthouse Loop**, coûte **49 $ par personne** (âge minimum: 12 ans). Pour un vélo électrique au lieu d'un vélo de ville, ajoutez 15 $.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/tours.html",
+    "title": "Guided tours | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 262
+ },
+ "inputTokens": 2842,
+ "outputTokens": 262,
+ "costUsd": 0.0004152
+}

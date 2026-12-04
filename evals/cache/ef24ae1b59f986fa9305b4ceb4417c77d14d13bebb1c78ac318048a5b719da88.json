@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "For 20 bikes you would get **15% off**, since groups of 16 or more receive that discount. Group bookings also require a 30% booking fee and at least 48 hours' notice.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/groups.html",
+    "title": "Group bookings | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 139
+ },
+ "inputTokens": 2706,
+ "outputTokens": 139,
+ "costUsd": 0.0003401
+}

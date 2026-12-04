@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"States $8 per seat per month; the extra annual price $80 and 17% savings are supported by the documents.\"}",
+ "inputTokens": 2124,
+ "outputTokens": 48,
+ "costUsd": 0.004728
+}

@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "הקישורים לאיפוס סיסמה פגים לאחר שעה אחת. ניתן לבקש קישור חדש מדף הכניסה.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/troubleshooting.html",
+    "title": "Troubleshooting | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 58
+ },
+ "inputTokens": 2389,
+ "outputTokens": 58,
+ "costUsd": 0.00026789999999999995
+}

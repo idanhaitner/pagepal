@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"Mentions waiting per the Retry-After header and using exponential backoff; extra details about X-RateLimit-Remaining and plan limits are supported by the documents.\"}",
+ "inputTokens": 2066,
+ "outputTokens": 68,
+ "costUsd": 0.004812
+}

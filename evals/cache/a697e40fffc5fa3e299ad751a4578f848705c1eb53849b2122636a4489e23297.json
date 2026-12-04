@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the minimum age is 12 and is written in Hebrew, with the tour name kept in English.\"}",
+ "inputTokens": 504,
+ "outputTokens": 56,
+ "costUsd": 0.001568
+}

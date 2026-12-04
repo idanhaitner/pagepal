@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states 48 hours' notice, matching the expected fact, and the email and phone booking details are supported by the group bookings document.\"}",
+ "inputTokens": 2277,
+ "outputTokens": 56,
+ "costUsd": 0.005114
+}

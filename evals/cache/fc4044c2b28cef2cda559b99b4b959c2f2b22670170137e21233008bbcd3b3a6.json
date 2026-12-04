@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states both 10% and 15% group discounts, with no contradiction, and is written in Italian.\"}",
+ "inputTokens": 531,
+ "outputTokens": 55,
+ "costUsd": 0.001612
+}

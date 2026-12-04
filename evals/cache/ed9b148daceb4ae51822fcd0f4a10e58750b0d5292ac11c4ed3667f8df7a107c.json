@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $12 per second and later puncture, matching the expected fact and documents, and is written in Hebrew.\"}",
+ "inputTokens": 2434,
+ "outputTokens": 59,
+ "costUsd": 0.005458
+}

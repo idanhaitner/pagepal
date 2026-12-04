@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "לא. לפי הכללים שלנו, הנוסעים היחידים המותרים הם ילדים בכיסא ילדים של Port Alder.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/helmets-safety.html",
+    "title": "Helmets and safety | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 636
+ },
+ "inputTokens": 2900,
+ "outputTokens": 636,
+ "costUsd": 0.000608
+}

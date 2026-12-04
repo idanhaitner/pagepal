@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Die Hafenrundfahrt (Harbour Highlights) startet täglich um 10:00 Uhr. Die Touren finden vom 1. Mai bis 30. September statt.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/tours.html",
+    "title": "Guided tours | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 227
+ },
+ "inputTokens": 2956,
+ "outputTokens": 227,
+ "costUsd": 0.0004091
+}

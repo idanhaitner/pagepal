@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states a 20% booking fee, matching the expected fact and the documents; the remainder paid at pick-up is also supported. Written in Hebrew.\"}",
+ "inputTokens": 2491,
+ "outputTokens": 73,
+ "costUsd": 0.005712
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states Quay Car Park costs $4 per day, plus the 2-hour street parking limit, both supported by the documents, and is written in German.\"}",
+ "inputTokens": 2436,
+ "outputTokens": 70,
+ "costUsd": 0.005572
+}

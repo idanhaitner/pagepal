@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "כמה עולה תיקון תקר שני? לפי המסמכים, התקר הראשון במהלך השכרה מתוקן בחינם, ותיקון תקר שני ומאוחר יותר עולה $12 כל אחד.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/damage-repairs.html",
+    "title": "Damage and repairs | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/rental-terms.pdf",
+    "title": "rental-terms.pdf"
+   }
+  ],
+  "outputTokens": 87
+ },
+ "inputTokens": 2661,
+ "outputTokens": 87,
+ "costUsd": 0.00030960000000000004
+}
