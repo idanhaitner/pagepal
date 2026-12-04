@@ -29,6 +29,8 @@ jobs:
         env:
           DEMO_FAKE_AI: '1'
       - name: gitleaks
+        # Runs even when an earlier step fails, so the secret scan is never skipped.
+        if: always()
         uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

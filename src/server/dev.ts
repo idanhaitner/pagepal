@@ -1,7 +1,7 @@
-import { startDevServer } from './devServer.js';
+import { MissingEnvError, startDevServer } from './devServer.js';
 
 // DATA_DIR lets the dev server use its own db dir while ingest/eval write ./data/pg (never open one dir from two processes).
 startDevServer().catch((e) => {
-  console.error(e instanceof Error && e.message ? e.message : 'error');
+  console.error(e instanceof MissingEnvError ? e.message : e instanceof Error ? e.name : 'error');
   process.exit(1);
 });

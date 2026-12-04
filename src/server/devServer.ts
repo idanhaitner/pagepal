@@ -13,6 +13,11 @@ import { createOutboxNotifier } from '../notify/notifier.js';
 import { missingAiEnv, missingEnvMessage } from './demoEnv.js';
 import { createApp } from './app.js';
 
+/** Missing env names only; safe to print. Other errors print their name only (messages may hold paths or values). */
+export class MissingEnvError extends Error {
+  override name = 'MissingEnvError';
+}
+
 export type DevServer = { db: Db; embedder: Embedder; port: number; fakeAi: boolean; close(): Promise<void> };
 
 /**
@@ -24,7 +29,7 @@ export async function startDevServer(opts: { env?: NodeJS.ProcessEnv; log?: (m: 
   const env = opts.env ?? process.env;
   const log = opts.log ?? ((m: string) => console.log(m));
   const missing = missingAiEnv(env);
-  if (missing.length > 0) throw new Error(missingEnvMessage(missing));
+  if (missing.length > 0) throw new MissingEnvError(missingEnvMessage(missing));
 
   const dataDir = env.DATA_DIR ?? './data/pg';
   mkdirSync(dataDir, { recursive: true });
