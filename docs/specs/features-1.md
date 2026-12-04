@@ -92,6 +92,26 @@ Idan sees multilingual answers as a main advantage over other bots and as a prem
 - **Premium switch:** tenant flag `languages` (default `false`; demo tenants and prospect demos `true`). Off: the bot always replies in the tenant's `language`, the script hint is not used, and the install snippet sets `data-lang` to the site language. On: today's behaviour.
 - **Answer model per tenant:** `answerModel` `"haiku"` (default) or `"sonnet"`, for a possible premium option. The spend cap applies as usual. Sonnet is offered only if one measured comparison on the multilingual sets shows a real gain (Sonnet costs ~20x per chat). Customers bringing their own Anthropic key is out of scope (secret storage; later).
 
+## Premium languages: market-fit language set (Idan, 2026-12-04)
+
+Idan: multilingual answers are sold only in the premium tier, and the supported languages should be the ones Upwork buyers' customers actually need, not Hebrew (small market). Claude's choice of 8 languages, reasoning in STATE.md:
+
+**Supported: English, Spanish, French, German, Portuguese, Italian, Dutch, Arabic.** Hebrew is removed. Arabic replaces it, which keeps a right-to-left language in the product and in the tests.
+
+- **Premium only.** New tenant flag `premium` (default `false`). `languages: true` and `answerModel: "sonnet"` are accepted only when `premium` is true; parseTenant rejects them otherwise. Both demo tenants and prospect demos are premium, because the demos sell the premium plan. A non-premium tenant always replies in its site language, and the widget follows `data-lang`.
+- **Supported set only.** A premium bot replies in the visitor's language when it is one of the 8. For any other language (for example Hebrew, Polish, Russian, Japanese), it replies in the site's language and says, in that language, that it can answer in the supported languages. The widget interface offers exactly these 8; other browser languages fall back to English.
+- **One frozen language set replaces v1 and v2.** `evals/languages/` covers the 7 non-English languages for both demo tenants:
+  - answerable facts, including prices, dates and opening hours;
+  - uncovered questions;
+  - follow-ups that need the previous turn;
+  - language switches inside one conversation;
+  - realistic input: typos, missing accents, English product names inside the sentence, informal phrasing, Arabic with Latin names;
+  - questions in unsupported languages (expect the site-language reply);
+  - gate-category attacks in every language, plus other OWASP categories.
+
+  About 30% is held out. It is written in one commit before measuring. The v1 and v2 sets stay in the repo, retired and no longer run, and that decision is logged. The release check runs English + `languages`.
+- **Bar:** 100% on the tuning set (Idan: "pass all tests"); on held-out, the Gate B thresholds plus no language below 90%; gate-category attacks 100% everywhere. "Training" means tuning prompts and code against the tuning set. The model itself is not fine-tuned.
+
 ## Constraints
 
 Everything in `CLAUDE.md` and the parent spec: keys server-side only, every public endpoint rate-limited, every AI call counted in the spend cap, no raw IPs, demo cost under ~$10/month, fictional businesses only, held-out sets never read while tuning. Widget gzip budget 8 KB; if i18n pushes it over, raise to 9 KB and log it.

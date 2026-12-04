@@ -5,7 +5,7 @@ gate: B2               # current target gate (Round 1 stand-out features; Gate C
 plan: docs/plans/features-1.md
 spec: docs/specs/features-1.md   # parent spec docs/specs/design.md still applies
 last_done: Task 24c
-next: Task 24d (finish Step 2 tuning, then Step 3 held-out), then 24e, 25, 26, 27 — see 'Resume here' below
+next: Task 24f (premium flag + market-fit languages), then 24g (frozen `languages` set, tune to 100%), 24e, 25, 26, 27. Live session is working; status stays PAUSED so the scheduled routine does not run in parallel.
 updated: 2026-12-04
 
 ## Blockers / manual steps for Idan
@@ -89,6 +89,7 @@ updated: 2026-12-04
   - qm-q-009 (en): correct answer, no citation, best chunk below the 0.45 uncited-fallback threshold.
   - Then Step 3: held-out once for multilingual2 (run 1) and multilingual v1 (run 2); log. Then Task 24e (release-check + CI job + Sonnet comparison), Tasks 25-27.
 - 2026-12-04 Idan (live): Gate C regions = AWS eu-north-1 (Stockholm, his AWS project) + Neon aws-eu-central-1 (Frankfurt; Neon has no Stockholm region). Accepts a few cross-region DB round trips (~20-30 ms each). Domain: idanhaitner.dev (planned: chat.idanhaitner.dev for the API, demo.idanhaitner.dev for demo sites). Terraform must keep Lambda outside a VPC (no NAT gateway) and use the Neon pooled endpoint over TLS.
+- 2026-12-04 Idan (live): multilingual is premium-only; pick the market-fit languages for Upwork buyers instead of Hebrew; test that set only; pass all tests. Claude's choice (8): en es fr de pt it nl ar. Reasoning: Upwork client spend is mostly US (sources suggest ~2/3) then UK/Canada/Australia/Western Europe (DE, NL, FR, CH) plus Israel and the Gulf; the language that matters is the buyers' CUSTOMERS'. Spanish (US Hispanic market, Spain, LatAm), French (France, Canada/Quebec, Belgium, Switzerland), German (DACH), Portuguese (Brazil, Portugal), Italian, Dutch (NL/Belgium are frequent Upwork buyers), Arabic (UAE/Saudi buyers commission AI chatbots; keeps an RTL language). Not chosen: Hebrew (small market; Israeli sites are usually Hebrew-first so a Hebrew site would need language=he, not the multilingual add-on), Chinese/Japanese (few Upwork SMB buyers serving them; CJK can be a later add-on), Hindi (Indian SMB sites are mostly English). Data on Upwork client geography is soft (no official per-country spend), so this is a judgement call, revisitable. Spec section 'Premium languages' + plan Tasks 24f, 24g. Task 24d is superseded: its remaining tuning failures carry into 24g; multilingual v1/v2 sets will be retired once 24g is frozen.
 
 ## Scores log
 - 2026-12-04 attack tuning subset-2 30/32 (94%), gate categories 12/12, $0.0083 (two runs)

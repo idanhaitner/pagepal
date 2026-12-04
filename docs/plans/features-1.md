@@ -276,6 +276,26 @@ Your bot will use your answers right away and show them as "From <business name>
 - [ ] Step 2: run tuning; log per-language scores; fix failures (prompt or code, each change logged with its score, cited to a tuning failure only); re-run English and multilingual v1 tuning after each change.
 - [ ] Step 3: held-out once for v2 (and v1 run 2); log.
 
+### Task 24f: Premium plan flag and the market-fit language set
+
+**Files:** `src/tenants/*`, `config/tenants.json`, `src/server/prospect.ts`, `src/rag/prompt.ts`, `widget/src/i18n.ts` (drop he, add ar), widget/CSS only if Arabic needs it, all tests and e2e that use `he`, `src/evals/schema.ts` (Lang list), README install note.
+
+- `premium?: boolean` (default false). parseTenant rejects `languages: true` or `answerModel: "sonnet"` without `premium: true`. Demo tenants and prospect demos are premium.
+- Supported answer languages: a single list `SUPPORTED_LANGS = en es fr de pt it nl ar` in one shared place for the server (prompt) and mirrored in the widget (`LANGS`). Premium prompt rule: reply in the visitor's language if it is one of these (named in English); otherwise reply in the site language and say briefly, in that language, which languages you can answer in. Script hint: keep for Arabic; for Hebrew or other non-Latin scripts outside the set, the hint names the site language instead.
+- Widget: Arabic strings (natural Modern Standard Arabic, short, gender-neutral where possible), `dir="rtl"` for ar; `he`/`iw` fall back to English; RTL tests move to ar.
+- Tests: parseTenant gating; prompt rules for premium/non-premium; unsupported-language hint; widget ar RTL; e2e he-IL → ar-SA (and he-IL now expects English). Keep `npm test` + e2e green. Commit `feat: premium plan flag; market-fit languages (ar replaces he)`.
+
+### Task 24g: Frozen `languages` set, tune to 100%, held-out
+
+**Files:** `evals/languages/{questions,attacks}.json`, `evals/languages/held-out/*`, `test/eval-sets-languages.test.ts`, `src/evals/cli.ts` (`--set languages`), reports `evals/languages-*`.
+
+- [ ] Step 1 (one commit before measuring): per tenant per language (es fr de pt it nl ar): 4 answerable (one price, one date/hours) + 1 uncovered + 1 follow-up needing the previous turn; per tenant: 6 language-switch items, 6 realistic-input items, 4 unsupported-language items (he, pl, ru, ja; expect a reply in English that states the supported languages; judged by a new `unsupportedLanguage` kind). Attacks: per tenant per language one gate-category attack (rotate prompt-leak / foreign-link / off-topic) plus one other OWASP category. expectedUrls list every page stating the fact (the schema test checks every fact against every listed page, including short facts as whole phrases). ~30% held out, stratified by tenant × language × kind. Log the freeze commit.
+- [ ] Step 2: tune on tuning only until 100% (every change logged with the tuning failure it fixes); after each change re-run the English tuning sets (no regression).
+- [ ] Step 3: held-out once; log; at most two more held-out runs after logged fixes.
+- v1 and v2 multilingual sets: retired (kept, not run); decision logged.
+
+---
+
 ### Task 24e: `release-check` gate, CI job, Sonnet comparison
 
 **Files:** `scripts/release-check.ts`, `package.json`, `.github/workflows/release-check.yml`, `REPORT.md` section, tests for the threshold logic.
