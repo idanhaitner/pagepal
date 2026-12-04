@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states the lockout occurs after 10 failed attempts and lasts 15 minutes, matching both expected facts without contradiction.\"}",
+ "inputTokens": 439,
+ "outputTokens": 59,
+ "costUsd": 0.001468
+}

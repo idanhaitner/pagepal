@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "La sillita para niños cuesta **$5 por día** y es para niños de **1 a 4 años**, de hasta 18 kg (40 lb). Solo se puede instalar en bicicletas de ciudad, no en e-bikes ni tándems. Conviene reservarla al reservar la bicicleta, porque se agotan los fines de semana de verano.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/kids.html",
+    "title": "Kids and child seats | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 230
+ },
+ "inputTokens": 2837,
+ "outputTokens": 230,
+ "costUsd": 0.0003987
+}

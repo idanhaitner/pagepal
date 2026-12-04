@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states 15% off for 16 or more bikes, which fits a group of 20. The maximum group size of 30 is supported by the documents. The answer is in German.\"}",
+ "inputTokens": 2582,
+ "outputTokens": 75,
+ "costUsd": 0.005914
+}

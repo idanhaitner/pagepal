@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states Business and Enterprise include SSO, matching the expected fact, and is written in Spanish.\"}",
+ "inputTokens": 559,
+ "outputTokens": 57,
+ "costUsd": 0.001688
+}

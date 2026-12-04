@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States 300 requests per minute for Team, supported by documents (per workspace, rolling one-minute window); written in French.\"}",
+ "inputTokens": 2119,
+ "outputTokens": 60,
+ "costUsd": 0.004838
+}

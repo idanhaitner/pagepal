@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $64 for a full-day tandem, as expected. The included helmet, lock and lights are supported by the documents. It is written in French.\"}",
+ "inputTokens": 2728,
+ "outputTokens": 68,
+ "costUsd": 0.006136
+}

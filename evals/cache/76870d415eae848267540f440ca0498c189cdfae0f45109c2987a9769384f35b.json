@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the 500 MB maximum for ZIP files, matching the expected fact. The extra 25 MB single-file limit does not contradict it. The answer is in German.\"}",
+ "inputTokens": 528,
+ "outputTokens": 78,
+ "costUsd": 0.001836
+}

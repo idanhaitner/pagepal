@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Our prices depend on the bike and rental length. Here are the main rates (US dollars, including helmet, lock and lights):\n\n- **City bike:** $9 per hour, $22 for half day, $32 for full day, $140 for a week\n- **E-bike:** $16 per hour, $38 for half day, $58 for full day, $260 for a week\n- **Kids' bike:** $6 per hour, $15 for half day, $20 for full day, $90 for a week\n- **Tandem:** $18 per hour, $42 for half day, $64 for full day, $280 for a week\n\nA child seat costs $5 per day and a rear pannier bag costs $3 per day. Which bike are you interested in?",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 404
+ },
+ "inputTokens": 2614,
+ "outputTokens": 404,
+ "costUsd": 0.00046340000000000004
+}

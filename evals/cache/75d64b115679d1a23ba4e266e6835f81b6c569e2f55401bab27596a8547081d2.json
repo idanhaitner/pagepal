@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states 1 000 requests per minute for Business, matching the expected 1,000, and is written in French. The burst limit is extra and does not contradict it.\"}",
+ "inputTokens": 532,
+ "outputTokens": 73,
+ "costUsd": 0.001794
+}

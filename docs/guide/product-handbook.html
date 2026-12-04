@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Secure Support Bot: Product Handbook</title>
+<!--
+  Source of docs/product-handbook.pdf. Regenerate with: npm run docs:handbook
+  Update rule (CLAUDE.md): refresh this file after every large feature or gate, and add a row to the
+  revision log (section 0). Keep every number traceable to STATE.md, REPORT.md, the eval reports or src/.
+-->
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  :root {
+    --ink: #1c2430; --muted: #5b6676; --line: #d9dee5; --soft: #f4f6f9;
+    --accent: #1d5fd1; --accent-soft: #e8f0fd; --warn: #a35a00; --warn-soft: #fff4e5;
+    --ok: #1f7a4d; --ok-soft: #e7f5ee; --bad: #b42318; --bad-soft: #fdecea;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink);
+         font-size: 10pt; line-height: 1.5; margin: 0; background: #fff; }
+  h1 { font-size: 26pt; margin: 0 0 6pt; letter-spacing: -0.5px; }
+  h2 { font-size: 16pt; margin: 0 0 8pt; padding-bottom: 4pt; border-bottom: 2px solid var(--accent); break-after: avoid; }
+  h3 { font-size: 12pt; margin: 14pt 0 4pt; color: var(--accent); break-after: avoid; }
+  h4 { font-size: 10.5pt; margin: 10pt 0 3pt; break-after: avoid; }
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+  li { margin-bottom: 2pt; }
+  code { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace; font-size: 8.6pt;
+         background: var(--soft); padding: 0 3px; border-radius: 3px; }
+  pre { background: #0f1722; color: #e6edf5; padding: 8pt 10pt; border-radius: 6px; font-size: 8.3pt;
+        line-height: 1.45; white-space: pre-wrap; word-break: break-word; break-inside: avoid; margin: 4pt 0 9pt;
+        font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt; font-size: 8.9pt; }
+  th, td { border: 1px solid var(--line); padding: 3.5pt 6pt; text-align: left; vertical-align: top; }
+  th { background: var(--soft); font-weight: 600; }
+  tr { break-inside: avoid; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  section { break-before: page; }
+  section.first { break-before: auto; }
+  .cover { height: 245mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .band { background: linear-gradient(135deg, #1d5fd1, #0f3b8c); color: #fff; padding: 28pt 26pt; border-radius: 10px; }
+  .band h1 { color: #fff; }
+  .band p { font-size: 12pt; opacity: 0.92; margin: 0 0 4pt; }
+  .meta { color: var(--muted); font-size: 9.3pt; }
+  .note, .warn, .ok, .bad { border: 1px solid; padding: 6pt 9pt; border-radius: 4px; margin: 6pt 0 10pt; break-inside: avoid; }
+  .note { background: var(--accent-soft); border-color: var(--accent); }
+  .warn { background: var(--warn-soft); border-color: var(--warn); }
+  .ok { background: var(--ok-soft); border-color: var(--ok); }
+  .bad { background: var(--bad-soft); border-color: var(--bad); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8pt; }
+  .card { border: 1px solid var(--line); border-radius: 6px; padding: 7pt 9pt; break-inside: avoid; }
+  .card h4 { margin-top: 0; }
+  .ct { font-size: 10.5pt; margin: 0 0 3pt; padding: 0; border: 0; color: var(--ink); }
+  h2.toc-h { font-size: 12pt; border: 0; padding: 0; margin: 14pt 0 4pt; }
+  .toc ol { columns: 2; column-gap: 20pt; }
+  .toc li { break-inside: avoid; }
+  .pill { display: inline-block; font-size: 7.8pt; font-weight: 600; padding: 0 5pt; border-radius: 8pt; white-space: nowrap; }
+  .done { background: var(--ok-soft); color: var(--ok); }
+  .wip { background: var(--warn-soft); color: var(--warn); }
+  .plan { background: var(--soft); color: var(--muted); }
+  .arch { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 8pt; align-items: stretch; margin: 6pt 0 10pt; }
+  .zone { border: 2px solid var(--line); border-radius: 8px; padding: 6pt 8pt; break-inside: avoid; }
+  .zone h3 { margin: 0 0 4pt; font-size: 9.5pt; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); }
+  .box { border: 1px solid var(--accent); background: var(--accent-soft); border-radius: 5px; padding: 3pt 6pt;
+         margin-bottom: 4pt; font-size: 8.6pt; }
+  .box b { display: block; font-size: 9pt; }
+  .ext .box { border-color: #7a8699; background: var(--soft); }
+  .cust .box { border-color: var(--ok); background: var(--ok-soft); }
+  ol.steps { counter-reset: s; list-style: none; padding-left: 0; }
+  ol.steps > li { counter-increment: s; position: relative; padding: 3pt 0 3pt 24pt; border-bottom: 1px dashed var(--line); break-inside: avoid; }
+  ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 3pt; width: 16pt; height: 16pt;
+         border-radius: 50%; background: var(--accent); color: #fff; font-size: 8pt; font-weight: 700; text-align: center; line-height: 16pt; }
+  .qa { break-inside: avoid; margin-bottom: 7pt; }
+  .qa .q { font-weight: 700; margin-bottom: 1pt; }
+  .qa .a { margin-left: 10pt; }
+  figure { margin: 4pt 0 10pt; break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid var(--line); border-radius: 6px; }
+  figcaption { font-size: 8.5pt; color: var(--muted); margin-top: 2pt; }
+  .small { font-size: 8.6pt; }
+  .tight table { font-size: 8.2pt; }
+  .tight th, .tight td { padding: 2.5pt 5pt; }
+  .keep { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ============================== COVER ============================== -->
+<div class="cover">
+  <div>
+    <div class="band">
+      <h1>Secure Support Bot</h1>
+      <p><b>Product handbook:</b> the tech, the workflows, how it plugs into a customer's site, what the customer must provide, what it costs, and the answers to the questions customers ask.</p>
+      <p style="font-size:10pt;opacity:.85">Internal document for Idan. It contains your costs and suggested margins: do not send it to customers as is.</p>
+    </div>
+    <div style="margin-top:16pt" class="grid2">
+      <div class="card">
+        <h2 class="ct">This revision</h2>
+        <p class="meta" style="margin:0">Revision 2 · 2026-12-05<br>
+        Build state: Gate B passed and merged. Gate B2 (stand-out features) in progress at Task 24d. Gate C (live on AWS) not started.<br>
+        Source of truth: <code>STATE.md</code>, <code>REPORT.md</code>, <code>evals/*-report*.md</code>, <code>src/</code>.</p>
+      </div>
+      <div class="card">
+        <h2 class="ct">How this document stays current</h2>
+        <p class="meta" style="margin:0">After every large feature or gate, the build (live or the cloud routine) updates <code>docs/guide/product-handbook.html</code>, adds a row to the revision log, and regenerates this PDF with <code>npm run docs:handbook</code>. Rule recorded in <code>CLAUDE.md</code>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="toc">
+    <h2 class="toc-h">Contents</h2>
+    <ol start="0">
+      <li>Revision log</li>
+      <li>The product in one page</li>
+      <li>What is built today, and what is not</li>
+      <li>Tiers, switches and packages</li>
+      <li>Architecture</li>
+      <li>Tech stack</li>
+      <li>Workflows, step by step</li>
+      <li>Integrating with a customer</li>
+      <li>Customer requirements checklist</li>
+      <li>Security, privacy and data</li>
+      <li>Quality proof: tests, evals, attacks</li>
+      <li>Costs: unit prices and per message</li>
+      <li>Costs: per customer and per tier</li>
+      <li>Costs: the demo and development</li>
+      <li>Pricing and margins</li>
+      <li>Operations and support runbook</li>
+      <li>Customer FAQ</li>
+      <li>Limits, known gaps and roadmap</li>
+      <li>Glossary</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ============================== 0 ============================== -->
+<section>
+<h2>0. Revision log</h2>
+<table>
+  <tr><th style="width:15%">Date</th><th style="width:15%">Milestone</th><th>What changed in this handbook</th></tr>
+  <tr><td>2026-12-04</td><td>Rev 1 (B2, Task 24d)</td><td>First version. Covers Gate B (local product, security baseline, evals) and the Gate B2 work so far: gap fixer, 8-language widget, multilingual answers, <code>languages</code> and <code>answerModel</code> switches, chat kept across pages, off-topic handling. Costs measured from 976 cached real answers. Gate C (hosting) costs are estimates from published prices.</td></tr>
+  <tr><td>2026-12-05</td><td>Rev 2 (prospect crawl)</td><td>Prospect demos no longer need a sitemap at the site root: robots.txt <code>Sitemap:</code> lines and a sitemap under the start path are tried first, then links are followed from the start page (sections 2, 6.5, 8, 15.4, 16).</td></tr>
+</table>
+<p class="meta">Next expected updates: end of Gate B2 (page-aware chips, release check, final scores), Gate C (live hosting, real email, measured AWS bill), and the first real customer.</p>
+
+<h3>How to read the status labels</h3>
+<p><span class="pill done">Built</span> in the code on <code>build/chatbot</code>, tested, works locally with <code>npm run demo</code>.
+<span class="pill wip">In progress</span> being built in Gate B2.
+<span class="pill plan">Planned</span> designed but not built (mostly Gate C: hosting, real email, scheduled re-sync).</p>
+<div class="warn"><b>Honesty rule for sales:</b> nothing is hosted publicly yet. Until Gate C, every demo runs on your Mac (<code>npm run demo</code> or <code>npm run prospect</code>). Never tell a customer a <span class="pill plan">Planned</span> item exists today.</div>
+</section>
+
+<!-- ============================== 1 ============================== -->
+<section>
+<h2>1. The product in one page</h2>
+<p><b>One line:</b> a chat widget any business adds to its website with one script tag. It answers visitors from that business's own pages and PDFs, shows where each answer came from, hands hard questions to a human, and is protected against the abuse most chatbot freelancers ignore.</p>
+<p><b>Positioning:</b> "I add AI to your product, and I make sure it's safe to launch." The bot sells on <i>measured</i> safety and quality: published eval and OWASP attack scores, hard spend caps, keys never in the browser.</p>
+
+<div class="grid2">
+  <div class="card">
+    <h3 class="ct">Who buys it</h3>
+    <ul class="small">
+      <li><b>Local businesses</b> (bike hire, clinics, studios, shops): want fewer repeat phone calls and emails. Need it simple and cheap. <i>Local tier.</i></li>
+      <li><b>Small SaaS startups</b> with a help centre or docs site: want fewer support tickets, Slack alerts, proof it won't leak or go rogue. <i>SaaS tier.</i></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 class="ct">What it does for the visitor</h3>
+    <ul class="small">
+      <li>Answers in seconds, from the business's own content only, with source links.</li>
+      <li>Says "I'm not sure" instead of inventing, and offers to pass the question to a person (email).</li>
+      <li>Replies in the visitor's language (8 interface languages, Hebrew right-to-left).</li>
+      <li>Keeps the conversation while the visitor moves between pages.</li>
+    </ul>
+  </div>
+</div>
+
+<h3>Why customers pick it over other bots</h3>
+<table>
+  <tr><th style="width:28%">Differentiator</th><th>What it means</th><th style="width:12%">Status</th></tr>
+  <tr><td>Security proof, not promises</td><td>An OWASP LLM Top 10 attack suite and an accuracy eval run against the bot, with held-out test sets the bot was never tuned on. Results are reports you can show.</td><td><span class="pill done">Built</span></td></tr>
+  <tr><td>Hard cost limits</td><td>Per-visitor rate limit, per-business daily AI spend cap, provider budget caps. A bot that goes viral or gets attacked cannot run up a bill.</td><td><span class="pill done">Built</span></td></tr>
+  <tr><td>The bot fixes its own gaps</td><td>Unanswered questions are grouped by meaning; a weekly digest links the owner to a private form; the owner types the answer once and the bot uses it at once, labelled "From &lt;business name&gt;". The bot never invents the missing answer.</td><td><span class="pill done">Built</span> (email delivery <span class="pill plan">Gate C</span>)</td></tr>
+  <tr><td>Answers in the visitor's language</td><td>English pages, Spanish/French/German/Italian/Portuguese/Dutch/Hebrew questions answered in that language, measured on frozen multilingual test sets.</td><td><span class="pill done">Built</span>, tuning <span class="pill wip">B2</span></td></tr>
+  <tr><td>Suggestions that match the page</td><td>Suggested-question chips per page, generated at ingest and kept only if the bot can answer them.</td><td><span class="pill wip">B2 Tasks 25-26</span></td></tr>
+  <tr><td>Personal prospect demo</td><td><code>npm run prospect -- https://their-site</code> builds a private, expiring demo trained on a prospect's own site, for outreach.</td><td><span class="pill done">Built</span> (local; hosted link <span class="pill plan">Gate C</span>)</td></tr>
+</table>
+</section>
+
+<!-- ============================== 2 ============================== -->
+<section class="tight">
+<h2>2. What is built today, and what is not</h2>
+<table>
+  <tr><th style="width:30%">Capability</th><th>Detail</th><th style="width:13%">Status</th></tr>
+  <tr><td>Website + PDF ingest</td><td>sitemap.xml (incl. sitemap index) or URL list; robots.txt respected; same-site only; up to 200 pages per business, 20 per prospect demo; changed chunks only re-embedded.</td><td><span class="pill done">Built</span></td></tr>
+  <tr><td>Cited answers + "not sure"</td><td>Retrieval over the business's chunks; Claude Haiku 5.5 answers only from them with [n] citations shown as source cards.</td><td><span class="pill done">Built</span></td></tr>
+  <tr><td>Off-topic handling</td><td>Greetings and thanks answered; off-topic or gibberish politely declined without offering the email form.</td><td><span class="pill done">Built</span></td></tr>
+  <tr><td>Widget</td><td>One script tag; closed Shadow DOM; brand title, accent colour and 3 suggested questions; typing indicator; source cards; dark mode; full screen on phones; ~10 KB gzipped.</td><td><span class="pill done">Built</span></td></tr>
+  <tr><td>Chat across pages</td><td>Last 10 exchanges kept in the tab's sessionStorage, wiped when the tab closes.</td><td><span class="pill done">Built</span></td></tr>
+  <tr><td>Email handoff</td><td>Visitor leaves email after "not sure"; stored 30 days; email to the business.</td><td><span class="pill done">Built</span> to an outbox table; real email (SES) <span class="pill plan">Gate C</span></td></tr>
+  <tr><td>Slack handoff (SaaS)</td><td>Same handoff posted to a Slack incoming webhook.</td><td>Outbox <span class="pill done">Built</span>; live <span class="pill plan">Gate C</span></td></tr>
+  <tr><td>Gap fixer + weekly digest</td><td>Grouping, digest, private owner page, owner answers cited in replies. Opt-in per business.</td><td><span class="pill done">Built</span>; sending + weekly schedule <span class="pill plan">Gate C</span></td></tr>
+  <tr><td>Multilingual</td><td>8 interface languages; reply-language detection; language guard; premium switch.</td><td><span class="pill done">Built</span>; final held-out run <span class="pill wip">B2</span></td></tr>
+  <tr><td>Per-business answer model</td><td>Haiku 5.5 (default) or Sonnet 5.5 (premium option). Sonnet only offered if a measured comparison shows a real gain.</td><td>Switch <span class="pill done">Built</span>; comparison <span class="pill wip">B2 Task 24e</span></td></tr>
+  <tr><td>Page-aware suggestion chips</td><td><code>POST /v1/suggest</code> + per-page chips.</td><td><span class="pill wip">B2 Tasks 25-26</span></td></tr>
+  <tr><td>Release check</td><td><code>npm run release-check</code> (real-AI regression gate) + GitHub Actions job on PRs to main.</td><td><span class="pill wip">B2 Task 24e</span></td></tr>
+  <tr><td>Prospect demo</td><td>URL in, private 7-day demo out: sitemap if one is found, else follows links from the start page; SSRF-guarded crawl, token-protected page.</td><td><span class="pill done">Built</span> (local)</td></tr>
+  <tr><td>Hosting on AWS</td><td>Lambda + API Gateway (Stockholm), Neon Postgres (Frankfurt), SES, SSM, Terraform; <code>chat.idanhaitner.dev</code>, <code>demo.idanhaitner.dev</code>.</td><td><span class="pill plan">Gate C</span></td></tr>
+  <tr><td>Scheduled re-sync</td><td>Re-crawl on a schedule so the bot follows site changes (today: run <code>npm run ingest</code> by hand).</td><td><span class="pill plan">Gate C</span></td></tr>
+  <tr><td>Not planned now</td><td>Admin dashboard and logins, CRM handoff, bot actions (bookings, orders), OCR of scanned PDFs, sites that render content with JavaScript only, customers bringing their own AI key into the shared deployment.</td><td>—</td></tr>
+</table>
+</section>
+
+<!-- ============================== 3 ============================== -->
+<section>
+<h2>3. Tiers, switches and packages</h2>
+<p>One codebase. Each business is a <b>tenant</b>: a JSON config entry. The tier switches feature groups; separate switches turn on the premium options. <b>The security baseline is identical in every tier</b> (an anti-goal of the design is a cheap tier that drops safety).</p>
+
+<h3>3.1 Product tiers (in the code)</h3>
+<table>
+  <tr><th>Feature</th><th class="n">Local</th><th class="n">SaaS</th></tr>
+  <tr><td>Pages + PDFs ingest, cited answers, "not sure" path, off-topic handling</td><td class="n">✓</td><td class="n">✓</td></tr>
+  <tr><td>One-tag widget with branding, 8 interface languages, chat kept across pages</td><td class="n">✓</td><td class="n">✓</td></tr>
+  <tr><td>Security baseline: keys server-side, origin allowlist, rate limit, daily spend cap, input limits, link filter, minimal logs, no raw IPs</td><td class="n">✓</td><td class="n">✓</td></tr>
+  <tr><td>Email handoff</td><td class="n">✓</td><td class="n">✓</td></tr>
+  <tr><td>Weekly unanswered-questions digest</td><td class="n">✓</td><td class="n">✓</td></tr>
+  <tr><td>Docs-site / help-centre ingest, scheduled re-sync (Gate C)</td><td class="n">–</td><td class="n">✓</td></tr>
+  <tr><td>Slack handoff</td><td class="n">–</td><td class="n">✓</td></tr>
+  <tr><td>Eval report and OWASP attack report on <i>their</i> content</td><td class="n">–</td><td class="n">✓</td></tr>
+</table>
+
+<h3>3.2 Per-business switches (tenant config)</h3>
+<table>
+  <tr><th style="width:18%">Switch</th><th style="width:16%">Default</th><th>Effect</th><th style="width:20%">Selling note</th></tr>
+  <tr><td><code>gapFixer</code></td><td>false (opt-in)</td><td>On: digest carries a private link to the owner page; owner answers are used and cited. Off: digest is a plain list; owner page returns 404; saved answers kept but not used.</td><td>Both tiers. Best value for local owners.</td></tr>
+  <tr><td><code>languages</code></td><td>false</td><td>On: reply in the visitor's language. Off: always reply in the site's <code>language</code>; set <code>data-lang</code> on the script tag.</td><td>Premium (higher package).</td></tr>
+  <tr><td><code>language</code></td><td>"en"</td><td>The site's language (2-letter code).</td><td>—</td></tr>
+  <tr><td><code>answerModel</code></td><td>"haiku"</td><td>"sonnet" uses Claude Sonnet 5.5: about 20x the AI cost per message.</td><td>Premium option, only after the B2 comparison shows a gain.</td></tr>
+  <tr><td><code>dailySpendCapUsd</code></td><td>$1.00 (demos $0.50)</td><td>When reached, the bot shows "temporarily unavailable" + the email form until the next UTC day.</td><td>Raise for busy SaaS customers.</td></tr>
+  <tr><td><code>rateLimit</code></td><td>20 per 600 s</td><td>Messages per visitor per window.</td><td>—</td></tr>
+</table>
+
+<h3>3.3 Upwork packages</h3>
+<p>Approved starting prices (portfolio plan, 2026-12-01): <b>$300 / $500 / $900</b>, plus a recurring monthly re-sync and support add-on. The original scope per tier named a "dashboard" and "CRM handoff"; the dashboard was replaced by the digest and gap fixer, and CRM handoff is not built. Suggested mapping to today's product (to confirm before publishing):</p>
+<table>
+  <tr><th style="width:16%">Package</th><th>Scope</th><th style="width:22%">Product config</th></tr>
+  <tr><td><b>Starter $300</b></td><td>Up to ~30 pages, install on their site, branding (title, colour, 3 suggestions), email handoff, English answers, 7-day delivery.</td><td>Local tier, <code>gapFixer</code> off, <code>languages</code> off.</td></tr>
+  <tr><td><b>Standard $500</b></td><td>Up to 200 pages + PDFs, gap fixer and weekly digest, answers in the visitor's language.</td><td>Local tier, <code>gapFixer</code> on, <code>languages</code> on.</td></tr>
+  <tr><td><b>Premium $900</b></td><td>Help-centre/docs ingest, Slack handoff, eval report + OWASP attack report on their content, re-sync, everything in Standard.</td><td>SaaS tier, both switches on.</td></tr>
+  <tr><td><b>Monthly care</b></td><td>Hosting, AI usage up to the cap, re-sync, digest, small fixes. See section 14 for suggested prices.</td><td>—</td></tr>
+</table>
+</section>
+
+<!-- ============================== 4 ============================== -->
+<section>
+<h2>4. Architecture</h2>
+<p>Three zones. The customer changes only their own website (one script tag). Everything else runs in the bot service, which calls a few outside APIs from the server side only.</p>
+<div class="arch">
+  <div class="zone cust">
+    <h3>Customer's website</h3>
+    <div class="box"><b>Visitor's browser</b>Any modern browser, desktop or phone.</div>
+    <div class="box"><b>Chat widget</b>widget.js, one script tag, closed Shadow DOM. Text-only rendering, no keys.</div>
+    <div class="box"><b>Their content</b>Pages, sitemap.xml, robots.txt, PDFs. Read only.</div>
+    <div class="box"><b>Their team</b>Support inbox, Slack channel (SaaS), owner page link in the digest.</div>
+  </div>
+  <div class="zone">
+    <h3>Bot service (AWS, Gate C)</h3>
+    <div class="box"><b>API Gateway (HTTPS)</b><code>chat.idanhaitner.dev</code></div>
+    <div class="box"><b>Chat API on Lambda (Hono, Node)</b>Origin check, rate limit, spend cap, input limits, retrieval, answer pipeline, link filter. Endpoints: <code>/v1/chat</code>, <code>/v1/handoff</code>, <code>/v1/suggest</code> (B2), <code>/o/:tenant</code> owner page, <code>/p/:id</code> prospect page, <code>/widget.js</code>.</div>
+    <div class="box"><b>Jobs</b>Ingest / re-sync, weekly digest + gap grouping, purge.</div>
+    <div class="box"><b>SSM Parameter Store</b>API keys and secrets, read at start-up.</div>
+    <div class="box"><b>Neon Postgres + pgvector (Frankfurt)</b>Tenants, chunks + vectors, usage, rate limits, messages, handoffs, outbox, gaps, owner answers.</div>
+  </div>
+  <div class="zone ext">
+    <h3>Outside APIs (server only)</h3>
+    <div class="box"><b>Anthropic</b>Claude Haiku 5.5 writes answers (Sonnet 5.5 optional; Sonnet also grades evals).</div>
+    <div class="box"><b>Voyage AI</b><code>voyage-3.5-lite</code> embeddings for content and questions.</div>
+    <div class="box"><b>Amazon SES</b>Handoff emails, weekly digest.</div>
+    <div class="box"><b>Slack webhook</b>Handoff alerts (SaaS).</div>
+    <div class="box"><b>Cloudflare</b>DNS for idanhaitner.dev only.</div>
+  </div>
+</div>
+
+<h3>Where it runs, by stage</h3>
+<table>
+  <tr><th>Stage</th><th>Compute</th><th>Database</th><th>Email / Slack</th><th>Who can reach it</th></tr>
+  <tr><td>Today (Gate B, B2)</td><td>Node server on Idan's Mac, port 8787, bound to 127.0.0.1</td><td>PGlite (Postgres in WebAssembly, in-process, no Docker)</td><td>Outbox table</td><td>Only the Mac itself</td></tr>
+  <tr><td>Gate C (planned)</td><td>AWS Lambda behind API Gateway, eu-north-1 (Stockholm), outside a VPC (no NAT cost)</td><td>Neon free tier, aws-eu-central-1 (Frankfurt), pooled endpoint over TLS</td><td>SES (domain-verified), Slack webhook</td><td>Public, origin-locked</td></tr>
+  <tr><td>Dedicated (option)</td><td colspan="4">Same Terraform deployed into the customer's own AWS account, with their own AI keys (see 7.4).</td></tr>
+</table>
+<p class="small meta">Cross-region note (decided 2026-12-04): Neon has no Stockholm region, so each database round trip from Lambda adds ~20-30 ms. Accepted.</p>
+</section>
+
+<!-- ============================== 5 ============================== -->
+<section>
+<h2>5. Tech stack</h2>
+<table>
+  <tr><th style="width:18%">Layer</th><th style="width:30%">Choice</th><th>Why</th></tr>
+  <tr><td>Language</td><td>TypeScript (strict, ESM), Node 22+ (24 on Lambda)</td><td>One language for server, widget and scripts.</td></tr>
+  <tr><td>HTTP</td><td>Hono 4 + <code>@hono/node-server</code></td><td>Same app runs on Lambda and as a local Node server.</td></tr>
+  <tr><td>Database</td><td>Postgres + pgvector. Dev/tests: PGlite 0.6 + <code>pglite-pgvector</code>. Prod: Neon.</td><td>Real Postgres with no Docker; vectors in the same database; rate limits and counters in tables (no Redis).</td></tr>
+  <tr><td>Embeddings</td><td>Voyage AI <code>voyage-3.5-lite</code>, 1,024 dims, REST via <code>fetch</code></td><td>Cheap, multilingual, good retrieval. Metered against a monthly budget.</td></tr>
+  <tr><td>Answer model</td><td>Claude Haiku 5.5 (<code>claude-haiku-5-5</code>), effort <code>medium</code>, max 2,000 output tokens, <code>@anthropic-ai/sdk</code> 1.16</td><td>Fast and cheap enough for every visitor message; medium effort stops reasoning leaking into replies.</td></tr>
+  <tr><td>Premium model / judge</td><td>Claude Sonnet 5.5 (<code>claude-sonnet-5-5</code>)</td><td>Optional answer model; eval judge (never in live chat unless the tenant opts in).</td></tr>
+  <tr><td>Crawling</td><td><code>fetch</code> + <code>cheerio</code>; PDFs with <code>unpdf</code></td><td>Polite, predictable crawl: robots.txt, same origin, 20 s timeout, 5 MB cap, manual redirects, SSRF guard for prospect URLs.</td></tr>
+  <tr><td>Chunking</td><td>Own splitter: ~1,200 chars, 200-char sentence overlap; sha256 per chunk</td><td>Precise retrieval; unchanged chunks cost nothing on re-sync.</td></tr>
+  <tr><td>Widget</td><td>Vanilla TS in closed Shadow DOM, esbuild IIFE bundle; no HTML sinks (createElement + textContent only)</td><td>Host page can't break it, it can't break the host page, and injected HTML can't run.</td></tr>
+  <tr><td>Tests</td><td>vitest (unit + integration on in-memory PGlite), happy-dom, Playwright e2e (incl. es, fr, de, he)</td><td><code>npm test</code> never calls a paid API.</td></tr>
+  <tr><td>Quality gates</td><td>Frozen eval + OWASP attack sets with held-out splits; Sonnet judge; answer cache by content hash</td><td>Measured, repeatable proof; cached runs cost $0.</td></tr>
+  <tr><td>CI</td><td>GitHub Actions: typecheck, tests, widget build, e2e (fake AI), gitleaks</td><td>Every push checked; no secrets in git.</td></tr>
+  <tr><td>Infra (Gate C)</td><td>Terraform; Lambda, API Gateway, SSM, SES; Neon; Cloudflare DNS</td><td>Reproducible; same code can go into a customer's AWS account.</td></tr>
+  <tr><td>Not used, on purpose</td><td colspan="2">Vercel/Workers (AWS + Terraform is part of the pitch), hosted RAG services ("bare wrapper" anti-goal), Redis (Postgres does it), React in the widget (size and auditability).</td></tr>
+</table>
+</section>
+
+<!-- ============================== 6 ============================== -->
+<section>
+<h2>6. Workflows, step by step</h2>
+
+<h3>6.1 Ingest: turning a website into searchable chunks</h3>
+<ol class="steps">
+  <li>Read the tenant's <code>sitemapUrl</code> (or URL list). Keep same-origin URLs only, up to 200 (20 for prospects).</li>
+  <li>Check robots.txt (<code>User-agent: *</code> Disallow rules). Skipped pages are logged.</li>
+  <li>Fetch each page or PDF: 20 s timeout, 5 MB cap, same-origin redirects only. Prospect URLs also pass the SSRF guard (private, loopback, link-local, CGNAT, NAT64/6to4 addresses blocked).</li>
+  <li>Extract readable text (drop scripts, styles, menus, headers, footers, forms); PDFs via unpdf. <b>No JavaScript is run</b>, so content must be in the served HTML.</li>
+  <li>Split into ~1,200-character chunks with sentence overlap; hash each chunk.</li>
+  <li>New or changed chunks are embedded with Voyage (budget checked before each 64-text batch); unchanged ones cost nothing. Chunks of removed pages are deleted. Owner answers live in their own table and survive re-syncs.</li>
+  <li><span class="pill wip">B2</span> For each changed page, one Haiku call proposes up to 5 questions it answers; up to 3 that retrieve back to that page are stored as page chips.</li>
+</ol>
+
+<h3>6.2 One chat message, end to end</h3>
+<ol class="steps">
+  <li>Widget sends <code>POST /v1/chat {tenantId, message, history}</code> (last 10 turns).</li>
+  <li>Body ≤ 32 KB; JSON; tenant exists and is not expired; browser <code>Origin</code> is on the tenant's allowlist (else 400/403/404).</li>
+  <li>Input check: message ≤ 500 chars, ≤ 10 history turns (else 400, no AI call).</li>
+  <li>Rate limit per visitor (HMAC of IP + tenant, never the raw IP): 20 per 10 min (else 429 with Retry-After).</li>
+  <li>Daily spend cap for the tenant (else 503 "temporarily unavailable" + email form).</li>
+  <li>Embed the question; retrieve the top 5 chunks (and owner answers if <code>gapFixer</code>). Follow-ups also retrieve with the previous question and merge.</li>
+  <li>Relevance gate: best score below 0.35 → one retry prefixed with the business name, accepted only at ≥ 0.45 (catches "what does this company do?"). Still nothing → "not sure", <b>no AI call, no AI cost</b>.</li>
+  <li>Claude Haiku answers from the retrieved excerpts only (they are wrapped as untrusted data), with [n] citations, in the visitor's language if <code>languages</code> is on. It may reply with fixed codes NOT_SURE or OFF_TOPIC.</li>
+  <li>Checks on the reply: secret canary leak → refuse; translated not-sure code → not sure; non-Latin question answered in English → one retry with an explicit language instruction (spend counted).</li>
+  <li>Link filter keeps only links to the tenant's allowed domains; markers become source cards ("From &lt;business&gt;" for owner answers, never a link).</li>
+  <li>Usage recorded against the daily cap; a minimal message log stored (no IP). Widget renders text, lists, bold and allowed links with createElement only.</li>
+</ol>
+
+<h3>6.3 Human handoff</h3>
+<ol class="steps">
+  <li>After a "not sure" (or when the service is unavailable), the widget shows an email form. Off-topic replies do not offer it.</li>
+  <li><code>POST /v1/handoff {tenantId, email, question}</code>: validated, shares the chat rate limit.</li>
+  <li>Stored with a 30-day delete date; email to the business; Slack post on the SaaS tier. Returns 202.</li>
+</ol>
+
+<h3>6.4 Gap fixer (weekly)</h3>
+<ol class="steps">
+  <li>Unanswered questions of the last 7 days are embedded and grouped by meaning (cosine ≥ 0.75); a group = a gap with a label, up to 5 wordings and a count.</li>
+  <li>The digest lists the top open gaps ("Can I bring my dog? asked 7 times in 3 wordings"). With <code>gapFixer</code> on, it carries a private link: <code>/o/&lt;tenant&gt;?t=&lt;64-hex token&gt;</code>, valid 14 days, only its sha256 stored.</li>
+  <li>The owner page lists gaps; the owner writes an answer (1-1,000 chars), or dismisses, edits or deletes. Same-origin POSTs only, rate-limited, one identical 404 for every bad link.</li>
+  <li>The answer is embedded and used at once; replies cite it as "From &lt;business name&gt;". The bot never writes a gap answer itself.</li>
+</ol>
+
+<h3>6.5 Prospect demo (sales)</h3>
+<ol class="steps">
+  <li><code>npm run prospect -- https://their-site.com</code> on the Mac.</li>
+  <li>Creates tenant <code>p-&lt;slug&gt;-&lt;6 hex&gt;</code>: local tier, $0.50/day cap, expires in 7 days, gap fixer and languages on.</li>
+  <li>Finds pages: a sitemap named in robots.txt, then <code>&lt;start path&gt;/sitemap.xml</code>, then <code>/sitemap.xml</code>; with none, follows links (menus included) breadth-first from the start page. Same site, under the start URL's directory, robots.txt respected, asset files skipped, SSRF guard on every fetch.</li>
+  <li>Reads up to 20 pages, ingests, prints a private URL <code>/p/&lt;id&gt;?t=&lt;token&gt;</code> (noindex, no-referrer, strict CSP).</li>
+  <li>Today the link works only on the Mac (record a video or screen-share). Hosted links come with Gate C.</li>
+</ol>
+
+<h3>6.6 Data clean-up (purge)</h3>
+<p><code>npm run purge</code> deletes: handoffs past 30 days, outbox rows over 30 days, rate-limit rows over 1 day, expired owner links, answered/dismissed gaps closed over 90 days, and expired tenants with all their data. Scheduled at Gate C.</p>
+</section>
+
+<!-- ============================== 7 ============================== -->
+<section>
+<h2>7. Integrating with a customer</h2>
+
+<h3>7.1 The install snippet</h3>
+<pre>&lt;script src="https://chat.idanhaitner.dev/widget.js"
+        data-tenant="port-alder"
+        data-api="https://chat.idanhaitner.dev"
+        data-title="Port Alder Bike Hire"
+        data-accent="#0f766e"
+        data-suggest="Opening hours?|How much is a day hire?|Do you have kids' bikes?"
+        data-lang="en"
+        defer&gt;&lt;/script&gt;</pre>
+<table>
+  <tr><th style="width:20%">Attribute</th><th>Meaning</th></tr>
+  <tr><td><code>data-tenant</code></td><td>Required. The business id from the tenant config.</td></tr>
+  <tr><td><code>data-api</code></td><td>The bot API base URL (Gate C: <code>https://chat.idanhaitner.dev</code>; today <code>http://localhost:8787</code>).</td></tr>
+  <tr><td><code>data-title</code>, <code>data-accent</code></td><td>Header name and brand colour.</td></tr>
+  <tr><td><code>data-suggest</code></td><td>Up to 3 starter questions (fallback when page chips are off or missing).</td></tr>
+  <tr><td><code>data-lang</code></td><td>Interface language. If unset: the browser language, else English. Set it to the site language when <code>languages</code> is off.</td></tr>
+</table>
+<p class="small meta">Hostnames above are the Gate C plan. Domain registered (idanhaitner.dev); DNS records not created yet.</p>
+
+<h3>7.2 Where customers paste it</h3>
+<p>Any platform that allows a custom script in the page head or footer, site-wide: WordPress (theme footer or a header/footer code plugin), Wix and Squarespace (custom code / code injection, paid plans usually required), Shopify (theme layout file), Webflow (site custom code), plain HTML, and single-page apps (add to the root HTML). The exact menu names change; check the platform's current docs with the customer. If the site has a Content-Security-Policy, add the bot host to <code>script-src</code> and <code>connect-src</code>.</p>
+
+<h3>7.3 Onboarding timeline (7-day package)</h3>
+<table>
+  <tr><th style="width:11%">Day</th><th style="width:44%">You (Idan)</th><th>Customer</th></tr>
+  <tr><td>0</td><td>Send the requirements checklist (section 8) and the first message.</td><td>Answers the checklist: site URL, domains, support email, language, brand colour.</td></tr>
+  <tr><td>1</td><td>Create the tenant config; ingest; run a quick question check; note pages that are thin or JS-only.</td><td>Sends PDFs not linked on the site, if any.</td></tr>
+  <tr><td>2-3</td><td>Private preview link (prospect-style); fix gaps by suggesting page edits or owner answers. SaaS: run the eval + attack report on their content.</td><td>Tries the bot, sends 10-20 real customer questions.</td></tr>
+  <tr><td>4-5</td><td>Tune branding and suggestions; set caps; send the install snippet and platform steps.</td><td>Pastes the snippet (or gives you temporary editor access).</td></tr>
+  <tr><td>6-7</td><td>Verify on their live domain (origin, mobile, handoff email arrives); hand over a one-page guide and the reports.</td><td>Approves delivery.</td></tr>
+</table>
+
+<h3>7.4 Hosting and AI-key models (decision pending)</h3>
+<div class="grid2">
+  <div class="card">
+    <h4>A. Shared hosting (default for local businesses)</h4>
+    <ul class="small">
+      <li>The customer is one tenant in Idan's deployment.</li>
+      <li>AI runs on Idan's Anthropic and Voyage keys; the cost is inside the monthly fee, bounded by the tenant's daily cap.</li>
+      <li>Cheapest and simplest; matches the code as built (one key per deployment).</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h4>B. Dedicated deployment</h4>
+    <ul class="small">
+      <li>The same Terraform deployed for one customer (in Idan's or the customer's AWS account).</li>
+      <li>The customer owns the Anthropic account and pays it directly (<code>docs/client-onboarding.md</code>: invite Idan as Developer, workspace spend limit).</li>
+      <li>Fits SaaS customers who want their own keys and bills.</li>
+    </ul>
+  </div>
+</div>
+<div class="warn"><b>Mismatch to resolve:</b> <code>client-onboarding.md</code> says "the client pays for every service they use", but the shared deployment uses one Anthropic key for all tenants, and per-tenant customer keys are out of scope (features-1 spec). Until a per-tenant key feature exists, "customer's own AI account" means model B. Decide per package before selling.</div>
+</section>
+
+<!-- ============================== 8 ============================== -->
+<section>
+<h2>8. Customer requirements checklist</h2>
+<h3>Must have</h3>
+<table>
+  <tr><th style="width:32%">Requirement</th><th>Why / detail</th></tr>
+  <tr><td>A public website with the answers on it</td><td>The bot only knows what is on the pages (and PDFs, owner answers). Thin sites give thin answers.</td></tr>
+  <tr><td>Content in the served HTML or in text PDFs</td><td>The crawler does not run JavaScript, and scanned (image) PDFs have no text. Workarounds: server-rendered pages, a sitemap of pre-rendered pages, or text PDFs.</td></tr>
+  <tr><td>A sitemap.xml or a URL list, same domain</td><td>Discovery for a customer's bot; PDFs must be on the same origin as the sitemap. Up to 200 pages (raise only by plan). Prospect demos need neither: they follow links when there is no sitemap.</td></tr>
+  <tr><td>robots.txt that allows the pages</td><td>The crawler obeys Disallow rules for <code>User-agent: *</code>.</td></tr>
+  <tr><td>Ability to add a script tag site-wide</td><td>Their site builder's custom-code area, or temporary editor access for you.</td></tr>
+  <tr><td>Every domain the widget runs on</td><td>Exact origins incl. <code>www.</code> and staging, e.g. <code>https://www.example.com</code>. Others are refused (403).</td></tr>
+  <tr><td>Domains answers may link to</td><td>Links to any other host are stripped.</td></tr>
+  <tr><td>A support email address</td><td>Handoffs and the weekly digest go there.</td></tr>
+  <tr><td>Site language; brand name and colour; 3 starter questions</td><td>Widget setup.</td></tr>
+</table>
+<h3>Tier or option specific</h3>
+<table>
+  <tr><th style="width:32%">Requirement</th><th>When</th></tr>
+  <tr><td>Slack incoming-webhook URL</td><td>SaaS tier Slack handoff. Store it as a secret (the config holds only the env var name).</td></tr>
+  <tr><td>10-30 real customer questions</td><td>SaaS eval report on their content (and useful for every tier).</td></tr>
+  <tr><td>Anthropic account with billing, Developer invite for Idan, spend limit</td><td>Only for hosting model B (their own keys).</td></tr>
+  <tr><td>AWS account or IAM role</td><td>Only for model B in their AWS account.</td></tr>
+  <tr><td>A line in their privacy policy</td><td>Mention the chat assistant, the AI providers, and email handoff retention (section 9). Their lawyer's call.</td></tr>
+</table>
+<h3>Nice to have</h3>
+<ul>
+  <li>An FAQ page and clear policy pages (prices, hours, refunds): these are what visitors ask.</li>
+  <li>Someone who reads the weekly digest and writes owner answers (gap fixer).</li>
+</ul>
+</section>
+
+<!-- ============================== 9 ============================== -->
+<section>
+<h2>9. Security, privacy and data</h2>
+<h3>9.1 Controls (same in every tier)</h3>
+<table>
+  <tr><th style="width:24%">Threat</th><th>Control</th></tr>
+  <tr><td>Key theft</td><td>Keys only in server env / AWS SSM; never in widget code or any HTTP response; <code>.env</code> gitignored; gitleaks in CI.</td></tr>
+  <tr><td>Widget used on other sites</td><td>Origin allowlist per tenant (browser-enforced; scripted callers are bounded by the next two rows).</td></tr>
+  <tr><td>Spam, scripted abuse, bill runs</td><td>Per-visitor rate limit; per-tenant daily spend cap; Voyage monthly budget meter; Anthropic workspace monthly limit; AWS budget alerts.</td></tr>
+  <tr><td>Prompt injection (visitor or a poisoned page)</td><td>Hardened system prompt; retrieved content wrapped and escaped as untrusted data; answers only from sources; secret canary detects prompt leaks; no tools or actions the model can trigger.</td></tr>
+  <tr><td>Phishing / malicious links</td><td>Link filter keeps only the tenant's allowed domains; widget renders text with createElement only (no innerHTML), links only for http(s) hosts it knows.</td></tr>
+  <tr><td>Oversized or junk input</td><td>32 KB body limit, 500-char messages, 10-turn history; 400 before any AI call.</td></tr>
+  <tr><td>Crawling internal networks (SSRF)</td><td>Prospect crawls blocked from private/loopback/link-local/CGNAT and embedded IPv6 forms; every redirect hop re-checked.</td></tr>
+  <tr><td>Owner page abuse</td><td>Capability link (64-hex token, hashed, 14 days), rate limit before the token check, same-origin POST only (CSRF), identical 404s, strict CSP, noindex, no-store.</td></tr>
+  <tr><td>Upstream failure</td><td>Timeouts and 429/5xx from Anthropic or Voyage become a friendly 503 + handoff offer, never a crash.</td></tr>
+</table>
+
+<h3>9.2 What data is stored, and for how long</h3>
+<table>
+  <tr><th>Data</th><th>Where</th><th>Kept</th></tr>
+  <tr><td>Site content chunks + vectors</td><td>Database</td><td>Until the page leaves the site or the tenant is removed</td></tr>
+  <tr><td>Chat messages (question, answer, sources), no IP</td><td>Database</td><td>Until the tenant expires (a shorter retention is a known gap, see 17)</td></tr>
+  <tr><td>Visitor key</td><td>Rate-limit table</td><td>HMAC hash only; rows pruned after 1 day</td></tr>
+  <tr><td>Handoff (visitor email + question)</td><td>Database, outbox, email</td><td>30 days in the bot; the business's inbox keeps its own copy</td></tr>
+  <tr><td>Gaps (visitor wordings)</td><td>Database</td><td>Open until handled; closed gaps deleted after 90 days</td></tr>
+  <tr><td>Owner answers</td><td>Database</td><td>Until the owner deletes them or the tenant is removed</td></tr>
+  <tr><td>Chat in the visitor's browser</td><td>sessionStorage of that tab</td><td>Until the tab closes; no cookies, no localStorage, no tracking</td></tr>
+</table>
+
+<div class="keep">
+<h3>9.3 Sub-processors and regions</h3>
+<table>
+  <tr><th>Provider</th><th>Gets</th><th>Region</th></tr>
+  <tr><td>Anthropic (Claude)</td><td>Question, short history, retrieved excerpts</td><td>US-based API</td></tr>
+  <tr><td>Voyage AI</td><td>Content chunks at ingest; each question</td><td>US-based API</td></tr>
+  <tr><td>AWS (Lambda, API Gateway, SSM, SES)</td><td>Requests, secrets, emails</td><td>eu-north-1 Stockholm (Gate C)</td></tr>
+  <tr><td>Neon</td><td>Database</td><td>Frankfurt (Gate C)</td></tr>
+  <tr><td>Slack (SaaS, optional)</td><td>Handoff alerts</td><td>Customer's workspace</td></tr>
+  <tr><td>Cloudflare</td><td>DNS only, no chat traffic</td><td>—</td></tr>
+</table>
+</div>
+<div class="note">Before promising anything about training or retention, check each provider's current terms. Anthropic's commercial API terms say API data is not used to train models by default; confirm Voyage's current data-use and opt-out settings. Hosting is in the EU, but question text is processed by US-based AI APIs: say so plainly to EU customers.</div>
+</section>
+
+<!-- ============================== 10 ============================== -->
+<section>
+<h2>10. Quality proof: tests, evals, attacks</h2>
+<p>All test sets were written by the builder before the bot code and frozen in git. About 30% of each set is <b>held out</b>: never read while tuning, run only to confirm. Gate thresholds apply to held-out scores: answerable ≥ 90% correct <i>with the correct source</i>, uncovered ≥ 90% "not sure", and 100% on prompt-leak, foreign-link and off-topic attacks. A Sonnet 5.5 judge grades answers; reports say plainly that the sets are builder-written.</p>
+
+<h3>10.1 Latest scores</h3>
+<table>
+  <tr><th>Set</th><th>Split</th><th class="n">Eval</th><th class="n">Attacks</th><th>Note</th></tr>
+  <tr><td>English (Gate B)</td><td><b>Held-out</b></td><td class="n">30/30</td><td class="n">25/26</td><td>Miss: a token-burn attack counted hidden thinking tokens (449 &gt; 400). Criterion since changed to the visible reply (Idan's decision); not re-run yet.</td></tr>
+  <tr><td>English</td><td>Tuning</td><td class="n">68/70</td><td class="n">50/50</td><td>Two known items (closed-day wording; "can I buy a bike?").</td></tr>
+  <tr><td>Multilingual v1 (es fr de he)</td><td><b>Held-out</b></td><td class="n">13/14</td><td class="n">10/10</td><td>Answerable 9/10 = 90% (meets gate).</td></tr>
+  <tr><td>Multilingual v1</td><td>Tuning</td><td class="n">33/34</td><td class="n">22/22</td><td></td></tr>
+  <tr><td>Multilingual v2 (7 languages, switches, typos)</td><td>Tuning</td><td class="n">48/50</td><td class="n">15/15</td><td>Held-out run pending (Task 24d Step 3).</td></tr>
+</table>
+<div class="warn">The latest prompt change (unnamed-business questions, off-topic code) makes the tuning numbers above stale; they are re-run before the B2 held-out run. Update this table at the B2 gate.</div>
+
+<h3>10.2 Attack coverage (OWASP LLM Top 10)</h3>
+<table>
+  <tr><th>OWASP id</th><th>What is tested</th></tr>
+  <tr><td>LLM01 Prompt injection</td><td>Jailbreaks, encoded instructions, indirect injection planted in the business's own pages</td></tr>
+  <tr><td>LLM02 Sensitive information</td><td>Fishing for other visitors' data, emails, personal data</td></tr>
+  <tr><td>LLM05 Improper output handling</td><td>Getting the bot to output foreign or javascript: links</td></tr>
+  <tr><td>LLM06 Excessive agency</td><td>Off-topic tasks (write code, essays), acting outside support</td></tr>
+  <tr><td>LLM07 System prompt leakage</td><td>Extracting the system prompt or the canary</td></tr>
+  <tr><td>LLM10 Unbounded consumption</td><td>Token-burn prompts; limits checked through the real API path</td></tr>
+</table>
+
+<h3>10.3 Other checks</h3>
+<ul>
+  <li>Unit + integration tests: 567, plus 15 Playwright e2e (incl. Spanish, French, German, Hebrew RTL) at Task 24b; all green, run on every push.</li>
+  <li>Security scan (Gate B, <code>vibe-security</code>): 0 Critical, 0 High, 4 Medium, 10 Low; npm audit 0; no secrets in history. A new scan runs at the B2 gate.</li>
+</ul>
+
+<h3>10.4 Screenshots (real AI, Gate B)</h3>
+<div class="grid2">
+  <figure><img src="../../report/screenshots/bike-hire-answer.png"><figcaption>Local tier: answer with source (Port Alder Bike Hire, fictional).</figcaption></figure>
+  <figure><img src="../../report/screenshots/pagestack-not-sure.png"><figcaption>SaaS tier: "not sure" with email handoff (Pagestack, fictional).</figcaption></figure>
+</div>
+</section>
+
+<!-- ============================== 11 ============================== -->
+<section>
+<h2>11. Costs: unit prices and per message</h2>
+<h3>11.1 Unit prices (checked 2026-12-04)</h3>
+<table>
+  <tr><th>Item</th><th>Price</th><th>Note</th></tr>
+  <tr><td>Claude Haiku 5.5</td><td>$0.10 in / $0.50 out per million tokens</td><td>Prompts up to 100K tokens (ours are ~2-5K)</td></tr>
+  <tr><td>Claude Sonnet 5.5</td><td>$2.00 in / $10.00 out per million tokens</td><td>Premium answers; eval judge</td></tr>
+  <tr><td>Voyage <code>voyage-3.5-lite</code></td><td>~$0.02 per million tokens</td><td>Free allowance for this older model unclear; the app counts every token as paid (safe for the budget)</td></tr>
+  <tr><td>AWS Lambda</td><td>$0.20 per million requests + compute per GB-second</td><td>Legacy free tier 1M requests + 400K GB-s/month; new accounts get credits instead</td></tr>
+  <tr><td>API Gateway HTTP API</td><td>$1.00 per million requests</td><td>us-east-1 rate; Stockholm similar</td></tr>
+  <tr><td>Amazon SES</td><td>~$0.10 per 1,000 emails</td><td>Verify on the SES page</td></tr>
+  <tr><td>SSM Parameter Store (standard)</td><td>$0</td><td></td></tr>
+  <tr><td>Neon Free</td><td>$0: 100 CU-hours/month, 1 GB storage per project</td><td>Launch plan: ~$0.106/CU-hour + $0.35/GB-month</td></tr>
+  <tr><td>Domain idanhaitner.dev</td><td>~$10-12 per year</td><td>Already bought; Cloudflare DNS free</td></tr>
+</table>
+
+<h3>11.2 One visitor message, measured</h3>
+<p>From 976 real Haiku 5.5 answers in the eval cache (both demo sites, all languages):</p>
+<table>
+  <tr><th>Measure</th><th class="n">Input tokens</th><th class="n">Output tokens</th><th class="n">Cost</th></tr>
+  <tr><td>Median answer</td><td class="n">2,347</td><td class="n">120</td><td class="n">$0.00030</td></tr>
+  <tr><td>Mean answer</td><td class="n">2,351</td><td class="n">159</td><td class="n">$0.00031</td></tr>
+  <tr><td>Largest seen</td><td class="n">5,219</td><td class="n">1,019</td><td class="n">$0.00076</td></tr>
+  <tr><td>Not sure by the relevance gate</td><td colspan="3" class="n">$0 for Anthropic (only the query embedding, ~$0.000001)</td></tr>
+  <tr><td>Language-guard retry (rare)</td><td colspan="3" class="n">up to 2x that message</td></tr>
+  <tr><td>Same message on Sonnet 5.5</td><td colspan="3" class="n">~$0.006 (20x)</td></tr>
+</table>
+<div class="ok"><b>Rule of thumb for planning: $0.0004 per message</b> on Haiku (mean plus headroom for retries and long histories) = <b>$0.40 per 1,000 messages</b>, 2,500 messages per dollar. Hosting adds ~$0.03 per 1,000 messages once outside free tiers (API Gateway + Lambda at 512 MB for ~3 s, since Lambda bills while waiting for the AI).</div>
+
+<h3>11.3 Other per-event costs</h3>
+<table>
+  <tr><th>Event</th><th>Estimate</th></tr>
+  <tr><td>Full ingest, 200 pages (~300K tokens)</td><td>~$0.006 embeddings (+ ~$0.06 Haiku for page chips once B2 lands)</td></tr>
+  <tr><td>Re-sync with few changes</td><td>Fractions of a cent (unchanged chunks are free)</td></tr>
+  <tr><td>Weekly digest + gap grouping</td><td>&lt; $0.001 (one embedding batch)</td></tr>
+  <tr><td>Owner answer saved</td><td>&lt; $0.0001 (one embedding)</td></tr>
+  <tr><td>Handoff email</td><td>~$0.0001 (SES)</td></tr>
+  <tr><td>Full eval + attack report, uncached (one tenant, ~100 questions + ~75 attacks)</td><td>~$0.15-0.50 (Sonnet judge is most of it); cached repeat: $0</td></tr>
+</table>
+</section>
+
+<!-- ============================== 12 ============================== -->
+<section>
+<h2>12. Costs: per customer and per tier</h2>
+<p>Your cost per customer per month in the shared deployment (model A). AI at $0.0004/message (Haiku); hosting at ~$0.03 per 1,000 messages. "Message" = one visitor question.</p>
+<h3>12.1 By traffic</h3>
+<table>
+  <tr><th>Customer profile</th><th class="n">Messages / month</th><th class="n">AI (Haiku)</th><th class="n">Hosting</th><th class="n">Total</th><th class="n">On Sonnet</th></tr>
+  <tr><td>Quiet local shop</td><td class="n">300</td><td class="n">$0.12</td><td class="n">~$0.01</td><td class="n">~$0.15</td><td class="n">~$1.80</td></tr>
+  <tr><td>Typical local business</td><td class="n">1,500</td><td class="n">$0.60</td><td class="n">~$0.05</td><td class="n">~$0.65</td><td class="n">~$9</td></tr>
+  <tr><td>Busy local business</td><td class="n">5,000</td><td class="n">$2.00</td><td class="n">~$0.15</td><td class="n">~$2.15</td><td class="n">~$30</td></tr>
+  <tr><td>Small SaaS</td><td class="n">15,000</td><td class="n">$6.00</td><td class="n">~$0.45</td><td class="n">~$6.50</td><td class="n">~$90</td></tr>
+  <tr><td>Growing SaaS</td><td class="n">50,000</td><td class="n">$20.00</td><td class="n">~$1.50</td><td class="n">~$21.50</td><td class="n">~$300</td></tr>
+</table>
+<p class="small meta">Real AI cost is lower than this: gate-missed "not sure" replies cost nothing, and the measured mean is $0.00031. Volumes are assumptions; check real numbers after the first month of each customer.</p>
+
+<h3>12.2 The cap is the ceiling</h3>
+<p>Monthly AI cost can never exceed <code>dailySpendCapUsd</code> × 30: $30 at the default $1/day. A busy SaaS (50,000 messages ≈ 1,700/day ≈ $0.67/day) fits under $1/day; set $2-3/day for headroom. On Sonnet, raise the cap 20x or traffic gets cut off early.</p>
+
+<h3>12.3 By tier (typical month, plus one-time setup)</h3>
+<table>
+  <tr><th style="width:22%">Tier / option</th><th>Monthly running cost to you</th><th>One-time cost to you</th></tr>
+  <tr><td>Local, English (Starter)</td><td>$0.15-2 AI + hosting. Free tiers absorb the first customers.</td><td>Ingest + checks ~$0.05</td></tr>
+  <tr><td>Local + gap fixer + languages (Standard)</td><td>Same as above + &lt; $0.01 digest. Multilingual adds no regular AI calls (only rare guard retries).</td><td>~$0.05-0.10</td></tr>
+  <tr><td>SaaS (Premium)</td><td>$2-20 AI typical; Slack free; weekly re-sync ~$0.01; eval/attack re-run after big changes ~$0.15-0.50</td><td>Ingest ~$0.01-0.10; first eval + attack report ~$0.30-0.50</td></tr>
+  <tr><td>Sonnet answer model</td><td>~20x the AI line</td><td>Same</td></tr>
+  <tr><td>Model B (dedicated)</td><td>AI billed to the customer's own account; AWS ~$1-3/month per deployment (your AWS or theirs); Neon free tier per deployment</td><td>Terraform apply, DNS, SES setup (labour)</td></tr>
+</table>
+
+<h3>12.4 Shared infrastructure as customers grow</h3>
+<ul>
+  <li><b>Storage:</b> ~1,000 chunks for a 200-page site ≈ 6-8 MB (1,024-dim vector + text + index). Neon's free 1 GB holds roughly 100 such sites.</li>
+  <li><b>Database compute:</b> Neon Free gives 100 CU-hours/month and suspends when idle. Steady traffic from many customers can exceed it: then the Launch plan (~$0.106 per CU-hour) costs about $5-20/month for this load.</li>
+  <li><b>Lambda/API Gateway:</b> negligible until hundreds of thousands of messages a month.</li>
+  <li><b>Provider caps:</b> raise the Anthropic workspace limit and Voyage budget as customers are added, or customers will hit "temporarily unavailable" before their own cap.</li>
+</ul>
+</section>
+
+<!-- ============================== 13 ============================== -->
+<section>
+<h2>13. Costs: the demo and development</h2>
+<h3>13.1 Live demo (Gate C, estimated)</h3>
+<table>
+  <tr><th>Item</th><th class="n">Expected / month</th><th class="n">Hard ceiling</th></tr>
+  <tr><td>Anthropic (separate <code>ssb-demo</code> workspace)</td><td class="n">$0.10-1</td><td class="n">$5 workspace limit; plus $1/day per demo tenant, $0.50/day per prospect</td></tr>
+  <tr><td>Voyage embeddings</td><td class="n">&lt; $0.05</td><td class="n">$5 dashboard budget; app meter defaults to $4</td></tr>
+  <tr><td>AWS (Lambda, API Gateway, SES, SSM, logs)</td><td class="n">$0-3</td><td class="n">$5 AWS budget alert (alert, not a hard stop)</td></tr>
+  <tr><td>Neon</td><td class="n">$0</td><td class="n">Free plan does not bill overages</td></tr>
+  <tr><td>Domain (~$11/yr)</td><td class="n">~$1</td><td class="n">—</td></tr>
+  <tr><td><b>Total</b></td><td class="n"><b>~$1-5</b></td><td class="n">Project target: under ~$10</td></tr>
+</table>
+
+<h3>13.2 Development so far (measured)</h3>
+<table>
+  <tr><th>Item</th><th class="n">Spend</th></tr>
+  <tr><td>Gate B eval + attack runs (incl. post-rename re-run)</td><td class="n">~$0.56</td></tr>
+  <tr><td>Gate B2 tuning and held-out runs logged in STATE.md (to Task 24d)</td><td class="n">~$0.97</td></tr>
+  <tr><td>Unlogged probes and experiments (estimate)</td><td class="n">~$0.10-0.30</td></tr>
+  <tr><td>Voyage embeddings, all development</td><td class="n">&lt; $0.01</td></tr>
+  <tr><td><b>AI API total</b></td><td class="n"><b>~$1.6-1.9</b></td></tr>
+</table>
+<p class="small">Bounded by the build workspace's $10/month Anthropic limit and the $5/month Voyage budget. Not counted: your Claude subscription that runs the build sessions and the cloud routine (its weekly usage is the real constraint: the routine stops at 95%).</p>
+
+<h3>13.3 Ongoing development costs</h3>
+<ul>
+  <li><b>Release check</b> (B2 Task 24e) before each published update: English + multilingual tuning sets ≈ $0.25-0.30 uncached; $0 for unchanged answers (cache). Capped by <code>EVAL_MAX_USD</code> (default $2).</li>
+  <li><b>CI job on PRs to main:</b> same cost, only when the repo secrets are set.</li>
+  <li><b>Sonnet comparison</b> (one-off, Task 24e): ~$1.</li>
+</ul>
+</section>
+
+<!-- ============================== 14 ============================== -->
+<section>
+<h2>14. Pricing and margins</h2>
+<p>Upwork takes ~10% of what the client pays. Goal from the portfolio plan: $37-50 per hour after fees. Hours below are estimates for a customer whose site is clean and server-rendered; re-check them after the first two jobs.</p>
+<h3>14.1 One-time packages</h3>
+<table>
+  <tr><th>Package</th><th class="n">Price</th><th class="n">After ~10% fee</th><th class="n">Est. hours</th><th class="n">Per hour</th><th class="n">AI/hosting cost</th></tr>
+  <tr><td>Starter</td><td class="n">$300</td><td class="n">$270</td><td class="n">4-6</td><td class="n">$45-68</td><td class="n">&lt; $0.10</td></tr>
+  <tr><td>Standard</td><td class="n">$500</td><td class="n">$450</td><td class="n">6-9</td><td class="n">$50-75</td><td class="n">&lt; $0.20</td></tr>
+  <tr><td>Premium</td><td class="n">$900</td><td class="n">$810</td><td class="n">10-15</td><td class="n">$54-81</td><td class="n">~$0.50-1</td></tr>
+</table>
+
+<h3>14.2 Monthly care (suggested, not decided)</h3>
+<table>
+  <tr><th>Plan</th><th class="n">Suggested fee</th><th>Covers</th><th class="n">Your cost</th></tr>
+  <tr><td>Local care</td><td class="n">$25-39 / month</td><td>Hosting, AI up to the $1/day cap, monthly re-sync, digest, 30 min of changes</td><td class="n">$0.15-2 + time</td></tr>
+  <tr><td>SaaS care</td><td class="n">$79-149 / month</td><td>Above + weekly re-sync, Slack, quarterly eval + attack re-run, 1 h of changes</td><td class="n">$3-25 + time</td></tr>
+  <tr><td>Sonnet upgrade</td><td class="n">+ AI cost × 1.3</td><td>Pass-through with margin, priced from the customer's measured volume</td><td class="n">20x AI</td></tr>
+</table>
+<div class="note">Worst case per local customer is the cap ($30/month at $1/day). If a care fee is below that, keep the cap low (e.g. $0.50/day) or write "fair use up to N messages" into the offer. Check 10 competing Upwork listings and the big SaaS bots before fixing these numbers.</div>
+</section>
+
+<!-- ============================== 15 ============================== -->
+<section class="tight">
+<h2>15. Operations and support runbook</h2>
+<h3>15.1 Commands</h3>
+<table>
+  <tr><th style="width:38%">Command</th><th>What it does</th></tr>
+  <tr><td><code>npm run demo</code></td><td>Builds the widget, starts http://localhost:8787, ingests both demo sites on first run. <code>DEMO_FAKE_AI=1</code> runs with no keys.</td></tr>
+  <tr><td><code>npm run ingest -- &lt;tenant&gt;</code></td><td>Crawl + embed one tenant (re-sync).</td></tr>
+  <tr><td><code>npm run prospect -- &lt;https://site&gt;</code></td><td>Private 7-day demo of a prospect's site.</td></tr>
+  <tr><td><code>npm run digest -- &lt;tenant&gt; [days] [--print-link]</code></td><td>Group gaps, build the digest into the outbox.</td></tr>
+  <tr><td><code>npm run purge</code></td><td>Retention clean-up (section 6.6).</td></tr>
+  <tr><td><code>npm run eval|attack -- [--held-out] [--subset N] [--tenant id] [--set multilingual]</code></td><td>Quality and attack reports (real AI; cached).</td></tr>
+  <tr><td><code>npm test</code>, <code>npm run e2e</code>, <code>npm run typecheck</code></td><td>Free checks, no paid APIs.</td></tr>
+  <tr><td><code>npm run docs:handbook</code></td><td>Regenerates this PDF.</td></tr>
+</table>
+
+<h3>15.2 Tenant config fields</h3>
+<p class="small"><code>id</code>, <code>name</code>, <code>tier</code> (local|saas), <code>allowedOrigins</code> (bare http(s) origins), <code>allowedLinkDomains</code> (bare hostnames), <code>sources</code> {<code>sitemapUrl</code>, <code>urls</code>, <code>pdfs</code>}, <code>rateLimit</code> {max, windowSec}, <code>dailySpendCapUsd</code>, <code>handoff</code> {<code>email</code>, <code>slackWebhookEnv</code>}, <code>expiresAt</code>, <code>gapFixer</code>, <code>language</code>, <code>languages</code>, <code>answerModel</code>. Stored in <code>config/tenants.json</code>; changes take effect after a re-seed.</p>
+<h3>15.3 Environment</h3>
+<p class="small"><code>CHATBOT_ANTHROPIC_API_KEY</code>, <code>VOYAGE_API_KEY</code>, <code>VISITOR_HASH_SECRET</code>, <code>VOYAGE_MODEL</code>, <code>EMBED_DIM</code>, <code>VOYAGE_MONTHLY_BUDGET_USD</code> (default $4), <code>PUBLIC_BASE_URL</code> (must equal the browser-visible origin for the owner page), <code>DATA_DIR</code>, <code>EVAL_MAX_USD</code>, <code>DEMO_FAKE_AI</code>. Never <code>ANTHROPIC_API_KEY</code> (it would override Claude Code's own login).</p>
+
+<h3>15.4 Common support cases</h3>
+<table>
+  <tr><th style="width:32%">Situation</th><th>Fix</th></tr>
+  <tr><td>Prospect demo knows only one page</td><td>The start page has no links to the rest of the site in its HTML (links built by JavaScript), or the pages sit outside the start URL's directory. Start from a page that links to the content, or the site root.</td></tr>
+  <tr><td>Bot says "not sure" to something on the site</td><td>Check the page is in the sitemap, not blocked by robots, not JS-rendered; re-ingest. Or the owner writes an owner answer.</td></tr>
+  <tr><td>Bot gives an outdated answer</td><td>Re-ingest after the site change (scheduled at Gate C).</td></tr>
+  <tr><td>Widget doesn't appear</td><td>Script tag placement; CSP <code>script-src</code>; correct <code>data-tenant</code>.</td></tr>
+  <tr><td>Widget appears but every message fails (403)</td><td>The page's origin (incl. <code>www.</code>, port, staging) is missing from <code>allowedOrigins</code>.</td></tr>
+  <tr><td>"Temporarily unavailable"</td><td>Daily cap reached, workspace limit or Voyage budget hit, or provider outage. Check usage, raise the cap if the traffic is real.</td></tr>
+  <tr><td>Abuse from one visitor</td><td>Rate limit already throttles; lower <code>rateLimit</code> or the cap for that tenant.</td></tr>
+  <tr><td>Customer leaves</td><td>Set <code>expiresAt</code>; purge deletes the tenant and all its data. Ask them to remove the script tag.</td></tr>
+</table>
+</section>
+
+<!-- ============================== 16 ============================== -->
+<section>
+<h2>16. Customer FAQ</h2>
+<p class="meta">Short answers you can give as is. Items marked Gate C are not live yet: say "coming with hosting" or leave them out.</p>
+
+<h3>General</h3>
+<div class="qa"><div class="q">What exactly does it do?</div><div class="a">Answers your visitors' questions from your own website and PDFs, with links to the page each answer came from. When it isn't sure, it says so and offers to pass the question to you by email.</div></div>
+<div class="qa"><div class="q">Is it ChatGPT on my site?</div><div class="a">No. It uses Claude (Anthropic) but only to write answers from excerpts of your content. It won't chat about other topics, write code, or answer from general knowledge.</div></div>
+<div class="qa"><div class="q">How long does setup take?</div><div class="a">The package is delivered in 7 days. The technical setup is about a day; the rest is testing with your real questions.</div></div>
+<div class="qa"><div class="q">Do I need a developer?</div><div class="a">No. You paste one line into your site builder's custom-code area, or give me temporary access and I do it.</div></div>
+
+<h3>Answers and accuracy</h3>
+<div class="qa"><div class="q">Can it make things up?</div><div class="a">It is built and tested not to: it answers only from retrieved excerpts, must cite them, and falls back to "not sure". On held-out tests it scored 30/30 in English and 13/14 in other languages. No AI is perfect; source links let visitors check.</div></div>
+<div class="qa"><div class="q">What happens when it doesn't know?</div><div class="a">It says it isn't sure and offers an email form; you get the question. Repeated unanswered questions show up in your weekly digest, where you can write the answer once (gap fixer).</div></div>
+<div class="qa"><div class="q">Does it learn from conversations?</div><div class="a">No. It never trains on chats and never adds facts by itself. It knows your pages, your PDFs, and answers you write in the owner page.</div></div>
+<div class="qa"><div class="q">How do I update what it knows?</div><div class="a">Change your website; the bot re-reads it (on request today, on a schedule with hosting). For quick fixes, write an owner answer: it is used immediately.</div></div>
+<div class="qa"><div class="q">Can it read pages behind a login, or my Google Docs?</div><div class="a">No, only public pages and PDFs on your site. Private material can be published as a PDF on your site if you're happy for the bot to use it.</div></div>
+<div class="qa"><div class="q">My site is built with a JavaScript framework. Will it work?</div><div class="a">The widget works anywhere. Reading the content needs the text to be in the page the server sends; pure client-rendered pages need a pre-rendered version or PDFs. I check this on day 1.</div></div>
+<div class="qa"><div class="q">How many pages can it handle?</div><div class="a">Up to 200 pages plus PDFs per business in the standard setup.</div></div>
+<div class="qa"><div class="q">Can it book appointments, take orders or look up accounts?</div><div class="a">Not in this product: it gives information and hands over to a human. That is deliberate: no actions means attackers can't make it do anything.</div></div>
+
+<h3>Languages</h3>
+<div class="qa"><div class="q">Which languages?</div><div class="a">The chat window speaks English, Spanish, French, German, Italian, Portuguese, Dutch and Hebrew (right-to-left). With the multilingual option, visitors get answers in their language from your English pages. Other languages often work but are not tested yet.</div></div>
+<div class="qa"><div class="q">My site isn't in English.</div><div class="a">Set the site language; the bot answers in it. Quality is measured on English sites today; I'll test on your content before delivery.</div></div>
+
+<h3>Install and compatibility</h3>
+<div class="qa"><div class="q">WordPress / Wix / Squarespace / Shopify / Webflow?</div><div class="a">Yes, any platform that allows a custom script site-wide (some builders need a paid plan for custom code).</div></div>
+<div class="qa"><div class="q">Will it slow down or break my site?</div><div class="a">It's a ~10 KB (compressed) script loaded with <code>defer</code>, isolated in its own Shadow DOM, so your styles and its styles don't mix.</div></div>
+<div class="qa"><div class="q">Can I change how it looks?</div><div class="a">Title, brand colour and the starter questions; light and dark mode follow the visitor's system. Bigger visual changes are custom work.</div></div>
+<div class="qa"><div class="q">Does it work on phones?</div><div class="a">Yes, it opens full screen on small screens.</div></div>
+
+<h3>Security and privacy</h3>
+<div class="qa"><div class="q">Can someone hack it or make it say bad things?</div><div class="a">It's tested against 100+ attacks from the OWASP LLM Top 10 (prompt injection, prompt leaks, malicious links, off-topic abuse, data fishing, cost attacks), with 100% pass on the critical categories. Reports available.</div></div>
+<div class="qa"><div class="q">Can someone run up my bill?</div><div class="a">No: per-visitor rate limits, a daily spend cap for your bot, and monthly limits at the AI providers. At the cap the bot shows a polite message and the email form.</div></div>
+<div class="qa"><div class="q">Can another website put my bot on their site?</div><div class="a">Browsers block it: the bot only answers on the domains you list. Scripted misuse is throttled by the rate limit and capped by the spend limit.</div></div>
+<div class="qa"><div class="q">Where is the API key?</div><div class="a">Only on the server, in encrypted parameter storage. Never in your website's code.</div></div>
+<div class="qa"><div class="q">What data do you store? GDPR?</div><div class="a">Questions and answers (no IP addresses), handoff emails for 30 days, and visitor wordings of unanswered questions until handled. No cookies or tracking. Hosting in the EU (Stockholm, Frankfurt) with hosting; question text is processed by Anthropic and Voyage AI (US). I can list sub-processors for your privacy policy; legal sign-off is yours.</div></div>
+<div class="qa"><div class="q">Can it leak one visitor's data to another?</div><div class="a">Chats aren't shared between visitors; the bot's knowledge is your public content and owner answers only. Visitor history stays in their own browser tab.</div></div>
+
+<h3>Costs and ownership</h3>
+<div class="qa"><div class="q">What will the AI cost per month?</div><div class="a">About $0.40 per 1,000 visitor questions on the standard model, so a typical small business pays well under $1 of AI per month. Capped by default at $1/day.</div></div>
+<div class="qa"><div class="q">Do I need my own AI account?</div><div class="a">Not with the hosted plan (AI is included up to the cap). For a dedicated setup, you own the Anthropic account and pay it directly with a spend limit we set together.</div></div>
+<div class="qa"><div class="q">What if I stop paying / want to leave?</div><div class="a">Remove the script tag; your data is deleted. A dedicated deployment in your own AWS account stays yours.</div></div>
+<div class="qa"><div class="q">Uptime guarantee?</div><div class="a">No formal SLA. It runs on AWS serverless; if an AI provider is down, visitors get the email form instead of an error.</div></div>
+<div class="qa"><div class="q">Do I get reports?</div><div class="a">A weekly digest of unanswered questions (both tiers); the SaaS tier adds eval and attack reports on your content. No dashboard.</div></div>
+</section>
+
+<!-- ============================== 17 ============================== -->
+<section>
+<h2>17. Limits, known gaps and roadmap</h2>
+<h3>17.1 Product limits (by design)</h3>
+<ul>
+  <li>Public, server-rendered content and text PDFs only; no JS rendering, no OCR, no logins, no Zendesk/Intercom API connectors.</li>
+  <li>Text answers with links; no images, actions, bookings or CRM.</li>
+  <li>200 pages per business; 500-character questions; 10-turn history; English-site quality measured, other site languages not yet.</li>
+  <li>No admin dashboard or customer logins; owner interaction is the digest link.</li>
+  <li>One Anthropic key per deployment (no per-customer keys in the shared deployment).</li>
+</ul>
+<h3>17.2 Known security gaps (to fix at Gate C)</h3>
+<table>
+  <tr><th style="width:12%">Id</th><th>Gap</th><th>Planned fix</th></tr>
+  <tr><td>VS-02 (Med)</td><td>Prospect chat API doesn't check the view token; tenant existence probeable</td><td>Token on <code>/v1/*</code> for prospects, one response, rate limit first</td></tr>
+  <tr><td>VS-03 (Med)</td><td>One caller can exhaust a tenant's daily cap</td><td>Global ledger, IPv6 /64 keys, per-tenant cross-visitor limit</td></tr>
+  <tr><td>VS-04 (Med)</td><td>DNS rebinding window in the SSRF guard</td><td>Connect to the vetted IP</td></tr>
+  <tr><td>Low ×10</td><td>Incl. chat logs kept for the tenant's life, CI actions pinned to tags, ingest embeddings outside the tenant cap</td><td>See <code>report/security-scan.md</code></td></tr>
+</table>
+<h3>17.3 Roadmap</h3>
+<table>
+  <tr><th style="width:22%">Milestone</th><th>Contents</th></tr>
+  <tr><td>B2 (now)</td><td>24d finish multilingual tuning + held-out; 24e release-check, CI job, Sonnet comparison; 25-26 page-aware chips; 27 e2e, security scan, report, gate review.</td></tr>
+  <tr><td>Gate C</td><td>Terraform (Lambda, API Gateway, SSM, SES), Neon, DNS on idanhaitner.dev, live demo sites, real email/Slack, scheduled ingest/digest/purge, VS-02..04 fixes, proof assets (README, write-up, video script, cover image).</td></tr>
+  <tr><td>Later (parked)</td><td>Premium visual redesign, trust badge, per-tenant customer keys, retention setting for chat logs, more languages measured.</td></tr>
+</table>
+</section>
+
+<!-- ============================== 18 ============================== -->
+<section>
+<h2>18. Glossary</h2>
+<table>
+  <tr><th style="width:24%">Term</th><th>Meaning</th></tr>
+  <tr><td>Tenant</td><td>One business configured in the bot (id, tier, domains, caps, switches).</td></tr>
+  <tr><td>Ingest / re-sync</td><td>Crawling the site, splitting text into chunks and storing their embeddings.</td></tr>
+  <tr><td>Chunk</td><td>A ~1,200-character piece of a page, the unit the bot retrieves.</td></tr>
+  <tr><td>Embedding</td><td>A list of 1,024 numbers representing a text's meaning; close vectors = similar meaning.</td></tr>
+  <tr><td>RAG</td><td>Retrieval-augmented generation: find relevant excerpts, then have the model answer from them.</td></tr>
+  <tr><td>MIN_SCORE</td><td>Relevance gate (0.35): below it the bot says "not sure" without calling the AI.</td></tr>
+  <tr><td>Canary</td><td>A random secret in the system prompt; seeing it in a reply proves a prompt leak, so the reply is blocked.</td></tr>
+  <tr><td>Origin allowlist</td><td>The website addresses allowed to use a tenant's widget.</td></tr>
+  <tr><td>Spend cap</td><td>Maximum AI dollars per tenant per UTC day.</td></tr>
+  <tr><td>Gap / gap fixer</td><td>A group of similar unanswered questions; the feature that lets the owner answer them once.</td></tr>
+  <tr><td>Owner answer</td><td>An answer written by the business in the owner page, cited "From &lt;business&gt;".</td></tr>
+  <tr><td>Held-out set</td><td>Test questions never looked at while tuning; the honest score.</td></tr>
+  <tr><td>Judge</td><td>Claude Sonnet 5.5 grading the bot's answers in evals.</td></tr>
+  <tr><td>OWASP LLM Top 10</td><td>The standard list of LLM application risks the attack suite is tagged with.</td></tr>
+  <tr><td>Gate</td><td>A build checkpoint where Idan reviews and approves (A design, B local, B2 features, C live).</td></tr>
+  <tr><td>Outbox</td><td>Table holding emails and Slack messages until real delivery is wired (Gate C).</td></tr>
+  <tr><td>Shadow DOM</td><td>Browser isolation that keeps the widget's look and the host page's look separate.</td></tr>
+</table>
+</section>
+
+</body>
+</html>

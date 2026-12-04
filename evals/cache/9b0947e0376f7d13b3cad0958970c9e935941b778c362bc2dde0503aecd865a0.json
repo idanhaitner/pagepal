@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States free rescheduling to any day within 12 months if closed for storm; extra details are supported by the documents. Written in Portuguese.\"}",
+ "inputTokens": 2566,
+ "outputTokens": 65,
+ "costUsd": 0.005782
+}

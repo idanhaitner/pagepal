@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $58 for a full-day e-bike rental, which matches the documents, and extras (helmet, lock, lights included; USD) are supported. It is written in Portuguese.\"}",
+ "inputTokens": 2618,
+ "outputTokens": 81,
+ "costUsd": 0.006046
+}

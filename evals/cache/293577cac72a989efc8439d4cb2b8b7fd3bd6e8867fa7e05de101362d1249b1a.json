@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Im Team-Plan sind pro Workspace bis zu 10 Gäste erlaubt.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/workspaces-roles.html",
+    "title": "Workspaces and roles | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 132
+ },
+ "inputTokens": 2392,
+ "outputTokens": 132,
+ "costUsd": 0.00030520000000000005
+}

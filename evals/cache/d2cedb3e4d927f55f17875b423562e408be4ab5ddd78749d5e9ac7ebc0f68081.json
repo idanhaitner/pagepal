@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Het Enterprise-plan heeft geen vaste prijs. De prijs is op maat en u kunt contact opnemen met de verkoop. Het plan vereist minimaal 100 seats.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 164
+ },
+ "inputTokens": 2445,
+ "outputTokens": 164,
+ "costUsd": 0.0003265
+}

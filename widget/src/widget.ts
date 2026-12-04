@@ -1,6 +1,8 @@
 import { parseConfig, type Theme } from './config.js';
 import { ICONS, icon } from './icons.js';
-import { renderMessage, type WidgetAnswer } from './render.js';
+import { renderMessage, textDir, type WidgetAnswer } from './render.js';
+import { STRINGS, isRtl } from './i18n.js';
+import { loadTranscript, saveTranscript } from './transcript.js';
 
 export interface WidgetConfig {
   tenant: string;
@@ -26,7 +28,7 @@ interface Turn {
 const CSS = `
 :host{all:initial}
 *{box-sizing:border-box;margin:0}
-.w{--bg:#fff;--fg:#16181d;--mut:#555b65;--line:#e2e5ea;--soft:color-mix(in srgb,var(--acc) 7%,#fff);--err:#b42318;--link:var(--lk);position:fixed;right:20px;bottom:20px;z-index:2147483000;color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left}
+.w{--bg:#fff;--fg:#16181d;--mut:#555b65;--line:#e2e5ea;--soft:color-mix(in srgb,var(--acc) 7%,#fff);--err:#b42318;--link:var(--lk);position:fixed;right:20px;bottom:20px;z-index:2147483000;color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:start}
 @media (prefers-color-scheme:dark){.w{--bg:#16181c;--fg:#eceef2;--mut:#a3a9b4;--line:#2d3138;--soft:color-mix(in srgb,var(--acc) 14%,#16181c);--err:#ff9b8f;--link:var(--lkd)}}
 ::selection{background:color-mix(in srgb,var(--link) 28%,transparent)}
 button,input{font:inherit;color:inherit}
@@ -34,14 +36,14 @@ button{cursor:pointer;border:0;background:none}
 svg{flex:none;display:block}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:2px solid var(--link);outline-offset:2px}
-.launcher{display:flex;align-items:center;gap:8px;height:48px;padding:0 20px 0 16px;border-radius:24px;background:var(--acc);color:var(--accfg);font-weight:600;letter-spacing:-.005em;box-shadow:0 6px 18px -4px rgba(16,20,28,.35),0 2px 4px rgba(16,20,28,.12);transition:transform .2s cubic-bezier(.16,1,.3,1),box-shadow .2s}
+.launcher{display:flex;align-items:center;gap:8px;height:48px;padding-inline:16px 20px;border-radius:24px;background:var(--acc);color:var(--accfg);font-weight:600;letter-spacing:-.005em;box-shadow:0 6px 18px -4px rgba(16,20,28,.35),0 2px 4px rgba(16,20,28,.12);transition:transform .2s cubic-bezier(.16,1,.3,1),box-shadow .2s}
 .launcher:hover{transform:translateY(-2px);box-shadow:0 10px 24px -6px rgba(16,20,28,.4),0 2px 4px rgba(16,20,28,.12)}
 .launcher:active{transform:scale(.97)}
 .launcher:focus-visible{outline-color:var(--acc);box-shadow:0 0 0 2px #fff,0 6px 18px -4px rgba(16,20,28,.35)}
 .panel{position:absolute;right:0;bottom:60px;display:flex;flex-direction:column;width:384px;max-width:calc(100vw - 40px);height:min(600px,calc(100vh - 110px));background:var(--bg);border-radius:16px;overflow:hidden;box-shadow:0 24px 56px -12px rgba(16,20,28,.32),0 4px 12px rgba(16,20,28,.1),0 0 0 1px rgba(16,20,28,.06);transform-origin:calc(100% - 40px) calc(100% + 30px);visibility:hidden;opacity:0;transform:translateY(12px) scale(.94);transition:opacity .16s ease-in,transform .16s ease-in,visibility 0s .16s}
 .open .panel{visibility:visible;opacity:1;transform:none;transition:opacity .22s ease-out,transform .38s cubic-bezier(.16,1,.3,1),visibility 0s}
 @media (prefers-color-scheme:dark){.panel{box-shadow:0 24px 56px -12px rgba(0,0,0,.6),0 0 0 1px #2d3138}}
-.hdr{display:flex;align-items:center;gap:12px;padding:16px 12px 16px 18px;background:var(--acc);color:var(--accfg)}
+.hdr{display:flex;align-items:center;gap:12px;padding-block:16px;padding-inline:18px 12px;background:var(--acc);color:var(--accfg)}
 .av,.x,.send{display:grid;place-items:center}
 h2,.t,.p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .av{width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;font-weight:700;font-size:16px}
@@ -55,16 +57,16 @@ h2{font-size:16px;line-height:1.25;font-weight:650;letter-spacing:-.01em}
 .msgs{display:flex;flex-direction:column;gap:16px}
 .m{max-width:100%;overflow-wrap:anywhere;animation:in .32s cubic-bezier(.16,1,.3,1)}
 .m>*+*{margin-top:8px}
-.m ul,.m ol{padding-left:20px}
+.m ul,.m ol{padding-inline-start:20px}
 .m li+li{margin-top:4px}
 .m li::marker{color:var(--mut)}
 .m strong{font-weight:650}
 .m a{color:var(--link);text-underline-offset:2px;text-decoration-thickness:1px}
-.user{align-self:flex-end;max-width:85%;padding:9px 14px;border-radius:18px 18px 6px 18px;background:var(--acc);color:var(--accfg);animation-name:inr}
+.user{align-self:flex-end;max-width:85%;padding:9px 14px;border-radius:18px;border-end-end-radius:6px;background:var(--acc);color:var(--accfg);animation-name:inr}
 .hi{padding-bottom:18px}
 .hi p+p{color:var(--mut);font-size:14px}
 .chips{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:14px}
-.chip{padding:8px 14px;border-radius:18px;background:var(--soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 22%,var(--line));font-size:14px;line-height:1.35;text-align:left;transition:background .15s,box-shadow .15s}
+.chip{padding:8px 14px;border-radius:18px;background:var(--soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 22%,var(--line));font-size:14px;line-height:1.35;text-align:start;transition:background .15s,box-shadow .15s}
 .chip:hover,.chip:hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 45%,var(--line))}
 .srcs{display:grid;gap:6px;margin-top:12px}
 .src{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;background:var(--soft);color:var(--fg)!important;text-decoration:none;transition:background .15s}
@@ -105,23 +107,15 @@ input{font-size:16px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 `;
 
-const MSG = {
-  unavailable: "Our assistant is temporarily unavailable. Leave your email and we'll get back to you.",
-  rate: "You're sending messages too fast. Please try again in a few minutes.",
-  short: 'Please shorten your message and try again.',
-  generic: 'Something went wrong. Please try again.',
-  thanks: "Thanks — we'll email you",
-  hoFail: "We couldn't send that. Please check your email address and try again.",
-  hello: 'Hi! Ask me anything about us.',
-  how: "I answer from this website's own pages and link the page I used, so you can check.",
-};
-
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string): HTMLElementTagNameMap[K] {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
   if (text !== undefined) e.textContent = text;
   return e;
 }
+
+/** A message bubble. Content bubbles get dir from textDir (majority script); others follow the panel. */
+const bubble = (cls: string): HTMLDivElement => el('div', cls);
 
 function validApi(api: string): string | null {
   try {
@@ -136,6 +130,7 @@ export function mountWidget(cfg: WidgetConfig): WidgetHandles | null {
   const api = validApi(cfg.api);
   if (!api || !cfg.tenant) return null;
   const theme = cfg.theme ?? parseConfig(() => null);
+  const t = STRINGS[theme.lang];
 
   const host = document.createElement('div');
   const root = host.attachShadow({ mode: 'closed' });
@@ -150,6 +145,7 @@ export function mountWidget(cfg: WidgetConfig): WidgetHandles | null {
     wrap.style.setProperty(k, v);
 
   const panel = el('div', 'panel');
+  panel.dir = isRtl(theme.lang) ? 'rtl' : 'ltr';
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-labelledby', 'ssb-title');
   panel.id = 'ssb-panel';
@@ -160,24 +156,25 @@ export function mountWidget(cfg: WidgetConfig): WidgetHandles | null {
   const ht = el('div', 'ht');
   const h2 = el('h2', undefined, theme.title);
   h2.id = 'ssb-title';
-  const st = el('p', 'st', 'Answers from this website');
+  const st = el('p', 'st', t.status);
   ht.append(h2, st);
   const close = el('button', 'x');
   close.type = 'button';
-  close.setAttribute('aria-label', 'Close chat');
+  close.setAttribute('aria-label', t.close);
   close.append(icon(ICONS.close));
   hdr.append(av, ht, close);
 
   const sc = el('div', 'sc');
-  const intro = el('div', 'm hi');
-  intro.append(el('p', undefined, MSG.hello), el('p', undefined, MSG.how));
+  const intro = bubble('m hi');
+  intro.append(el('p', undefined, t.hello), el('p', undefined, t.how));
   let chips: HTMLElement | null = null;
   if (theme.suggest.length) {
     chips = el('div', 'chips');
     chips.setAttribute('role', 'group');
-    chips.setAttribute('aria-label', 'Suggested questions');
+    chips.setAttribute('aria-label', t.suggested);
     for (const q of theme.suggest) {
       const c = el('button', 'chip', q);
+      c.dir = 'auto';
       c.type = 'button';
       c.addEventListener('click', () => void ask(q));
       chips.append(c);
@@ -189,17 +186,17 @@ export function mountWidget(cfg: WidgetConfig): WidgetHandles | null {
   sc.append(intro, messages);
 
   const form = el('form', 'ask');
-  const label = el('label', 'sr', 'Your question');
+  const label = el('label', 'sr', t.question);
   const input = el('input');
   input.type = 'text';
   input.id = 'ssb-q';
   input.maxLength = 500;
   input.autocomplete = 'off';
-  input.placeholder = 'Ask a question';
+  input.placeholder = t.placeholder;
   label.htmlFor = 'ssb-q';
   const send = el('button', 'send');
   send.type = 'submit';
-  send.setAttribute('aria-label', 'Send');
+  send.setAttribute('aria-label', t.send);
   send.append(icon(ICONS.send));
   form.append(label, input, send);
   panel.append(hdr, sc, form);
@@ -208,18 +205,28 @@ export function mountWidget(cfg: WidgetConfig): WidgetHandles | null {
   launcher.type = 'button';
   launcher.setAttribute('aria-expanded', 'false');
   launcher.setAttribute('aria-controls', 'ssb-panel');
-  launcher.setAttribute('aria-label', 'Open support chat');
-  launcher.append(icon(ICONS.chat, 22), el('span', undefined, 'Support chat'));
+  launcher.setAttribute('aria-label', t.open);
+  launcher.append(icon(ICONS.chat, 22), el('span', undefined, t.launcher));
   wrap.append(panel, launcher);
   root.append(wrap);
 
   const history: Turn[] = [];
   let lastQuestion = '';
+  const saved = loadTranscript(cfg.tenant);
+  const save = () => saveTranscript(cfg.tenant, { open: isOpen(), items: saved.items });
   const isOpen = () => wrap.classList.contains('open');
+  const remember = (q: string, a: WidgetAnswer) => {
+    history.push({ role: 'user', content: q }, { role: 'assistant', content: a.text.slice(0, 2000) });
+    history.splice(0, Math.max(0, history.length - 10));
+  };
 
-  const setOpen = (open: boolean) => {
+  const showOpen = (open: boolean) => {
     wrap.classList.toggle('open', open);
     launcher.setAttribute('aria-expanded', String(open));
+  };
+  const setOpen = (open: boolean) => {
+    showOpen(open);
+    save();
     if (open) input.focus();
     else launcher.focus();
   };
@@ -236,8 +243,11 @@ export function mountWidget(cfg: WidgetConfig): WidgetHandles | null {
     sc.scrollTop = sc.scrollHeight;
   };
   const addMsg = (cls: 'user' | 'bot', text?: string) => {
-    const m = el('div', 'm ' + cls);
-    if (text !== undefined) m.append(el('p', undefined, text));
+    const m = bubble('m ' + cls);
+    if (text !== undefined) {
+      m.dir = textDir(text);
+      m.append(el('p', undefined, text));
+    }
     messages.append(m);
     scroll();
     return m;
@@ -245,7 +255,7 @@ export function mountWidget(cfg: WidgetConfig): WidgetHandles | null {
 
   const handoffForm = (into: HTMLElement) => {
     const f = el('form', 'ho');
-    const l = el('label', undefined, 'Your email');
+    const l = el('label', undefined, t.email);
     const i = el('input');
     i.type = 'email';
     i.id = 'ssb-email-' + messages.childElementCount;
@@ -254,7 +264,7 @@ export function mountWidget(cfg: WidgetConfig): WidgetHandles | null {
     i.autocomplete = 'email';
     i.placeholder = 'you@example.com';
     l.htmlFor = i.id;
-    const b = el('button', undefined, 'Email me');
+    const b = el('button', undefined, t.emailBtn);
     b.type = 'submit';
     f.append(l, i, b);
     f.addEventListener('submit', async (e) => {
@@ -269,10 +279,10 @@ export function mountWidget(cfg: WidgetConfig): WidgetHandles | null {
         ok = false;
       }
       if (ok) {
-        f.replaceWith(el('p', undefined, MSG.thanks));
+        f.replaceWith(el('p', undefined, t.thanks));
       } else {
         b.disabled = false;
-        if (!f.querySelector('.err')) f.append(el('p', 'err', MSG.hoFail));
+        if (!f.querySelector('.err')) f.append(el('p', 'err', t.hoFail));
       }
     });
     into.append(f);
@@ -288,7 +298,7 @@ export function mountWidget(cfg: WidgetConfig): WidgetHandles | null {
     });
 
   const unavailable = () => {
-    const m = addMsg('bot', MSG.unavailable);
+    const m = addMsg('bot', t.unavailable);
     handoffForm(m);
   };
 
@@ -301,8 +311,8 @@ export function mountWidget(cfg: WidgetConfig): WidgetHandles | null {
     chips?.remove();
     chips = null;
     addMsg('user', q);
-    const typing = el('div', 'm typing');
-    typing.append(el('span', 'sr', 'Typing'), el('i'), el('i'), el('i'));
+    const typing = bubble('m typing');
+    typing.append(el('span', 'sr', t.typing), el('i'), el('i'), el('i'));
     messages.append(typing);
     scroll();
     const hist = history.slice(-10);
@@ -324,20 +334,22 @@ export function mountWidget(cfg: WidgetConfig): WidgetHandles | null {
         }
       }
       typing.remove();
-      if (res.status === 429) addMsg('bot', MSG.rate);
-      else if (res.status === 400) addMsg('bot', MSG.short);
+      if (res.status === 429) addMsg('bot', t.rate);
+      else if (res.status === 400) addMsg('bot', t.short);
       else if (res.status === 200 || res.status === 503) {
         if (res.status === 503 || !a || typeof a.text !== 'string') unavailable();
         else {
-          const m = el('div', 'm bot');
-          renderMessage(m, a, cfg.origin);
+          const m = bubble('m bot');
+          renderMessage(m, a, cfg.origin, theme.title, t);
           messages.append(m);
           scroll();
-          history.push({ role: 'user', content: q }, { role: 'assistant', content: a.text.slice(0, 2000) });
-          history.splice(0, Math.max(0, history.length - 10));
-          if (a.status === 'not_sure') handoffForm(m);
+          remember(q, a);
+          saved.items.push({ q, a: { status: a.status, text: a.text, sources: a.sources, handoff: a.handoff } });
+          saved.items.splice(0, Math.max(0, saved.items.length - 10));
+          save();
+          if (a.status === 'not_sure' && a.handoff !== false) handoffForm(m);
         }
-      } else addMsg('bot', MSG.generic);
+      } else addMsg('bot', t.generic);
     } finally {
       typing.remove();
       input.disabled = false;
@@ -351,7 +363,22 @@ export function mountWidget(cfg: WidgetConfig): WidgetHandles | null {
     void ask(input.value.trim());
   });
 
+  // Restore this tab's conversation from earlier pages of the site (rendered by the same safe renderer).
+  for (const { q, a } of saved.items) {
+    addMsg('user', q);
+    const m = bubble('m bot');
+    renderMessage(m, a, cfg.origin, theme.title, t);
+    messages.append(m);
+    remember(q, a);
+  }
+  if (saved.items.length) {
+    chips?.remove();
+    chips = null;
+  }
+  showOpen(saved.open);
+
   document.body.append(host);
+  scroll();
   return { host, root, launcher, panel, messages, form, input };
 }
 

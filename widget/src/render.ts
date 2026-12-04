@@ -1,11 +1,13 @@
 // Safe rendering: text nodes and createElement only. Never use HTML-string APIs.
 // Supports a small markdown subset: paragraphs, line breaks, - / * / 1. lists, # headings (shown bold) and **bold**.
 import { ICONS, icon } from './icons.js';
+import { STRINGS, fromBusiness, type Strings } from './i18n.js';
 
 export interface WidgetAnswer {
   status: 'answered' | 'not_sure' | 'unavailable';
   text: string;
-  sources: { url: string; title: string }[];
+  /** `kind` is absent on the old shape (treated as a page); unknown kinds are ignored. */
+  sources: { kind?: string; url: string | null; title: string }[];
   handoff?: boolean;
 }
 type Source = WidgetAnswer['sources'][number];
@@ -103,21 +105,49 @@ function shortPath(url: URL, ownHost: string | null): string {
   return url.hostname === ownHost ? path : url.hostname + path;
 }
 
-export function renderMessage(container: HTMLElement, answer: WidgetAnswer, allowedOrigin: string): void {
+/**
+ * RTL if the text has any Hebrew or Arabic letter. Not dir=auto (first strong character) and not letter majority:
+ * Hebrew replies often open with, or are dominated by, English names ("Pagestack הוא ...", "כמה עולה Mountain Bike Pro?").
+ */
+export const textDir = (text: string): 'rtl' | 'ltr' => (/[\u0590-\u08ff]/.test(text) ? 'rtl' : 'ltr');
+
+export function renderMessage(
+  container: HTMLElement,
+  answer: WidgetAnswer,
+  allowedOrigin: string,
+  fallbackName = '',
+  str: Strings = STRINGS.en,
+): void {
   const sources = Array.isArray(answer.sources) ? answer.sources : [];
   const allowed = new Set<string>();
   const own = parseWebUrl(allowedOrigin)?.hostname ?? null;
   if (own) allowed.add(own);
   for (const s of sources) {
+    if (s?.kind !== undefined && s.kind !== 'page') continue;
     const h = parseWebUrl(String(s?.url))?.hostname;
     if (h) allowed.add(h);
   }
-  blocks(container, String(answer.text ?? ''), sources, allowed);
+  // A not-sure answer always shows the localized text (with its email offer, unless off-topic), never the server's wording.
+  const notSure = answer.handoff === false ? str.offTopic : str.notSure;
+  const text = answer.status === 'not_sure' ? notSure : String(answer.text ?? '');
+  container.dir = textDir(text);
+  blocks(container, text, sources, allowed);
 
   const seen = new Set<string>();
   const cards = document.createElement('div');
   cards.className = 'srcs';
+  let ownerShown = false;
   for (const s of sources) {
+    if (s?.kind === 'owner') {
+      if (ownerShown) continue;
+      ownerShown = true;
+      const lab = document.createElement('div');
+      lab.className = 'src owner';
+      lab.textContent = fromBusiness(str, String(s.title ?? '').trim().slice(0, 120) || fallbackName || str.biz);
+      cards.append(lab);
+      continue;
+    }
+    if (s?.kind !== undefined && s.kind !== 'page') continue;
     const url = parseWebUrl(String(s?.url));
     if (!url || seen.has(url.href)) continue;
     seen.add(url.href);
@@ -140,5 +170,5 @@ export function renderMessage(container: HTMLElement, answer: WidgetAnswer, allo
     a.append(icon(ICONS.page, 16), txt);
     cards.append(a);
   }
-  if (seen.size) container.append(cards);
+  if (seen.size || ownerShown) container.append(cards);
 }

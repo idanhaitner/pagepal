@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Yes. You can sign up with your work email for a 14-day free trial of the Business plan, and no credit card is needed.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/getting-started.html",
+    "title": "Getting started | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/faq.html",
+    "title": "Frequently asked questions | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 44
+ },
+ "inputTokens": 2241,
+ "outputTokens": 44,
+ "costUsd": 0.0002461
+}

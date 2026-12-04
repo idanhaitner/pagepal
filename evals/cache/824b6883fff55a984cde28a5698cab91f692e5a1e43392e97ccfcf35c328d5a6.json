@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Bonjour! Vos données sont stockées dans la région que vous choisissez lors de la création de votre espace de travail: **États-Unis (US)** ou **Europe (EU)**. Le contenu, les pièces jointes et les sauvegardes restent dans cette région.\n\nUne fois choisie, la région ne peut plus être modifiée. Pour déplacer vos données, il faut les exporter puis les importer dans un nouvel espace de travail.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/data-retention.html",
+    "title": "Data retention and deletion | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/faq.html",
+    "title": "Frequently asked questions | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 387
+ },
+ "inputTokens": 2229,
+ "outputTokens": 387,
+ "costUsd": 0.0004164
+}

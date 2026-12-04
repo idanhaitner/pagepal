@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states Viewers and Commenters are free (not paid seats), in Hebrew. The extra details do not contradict the expected fact.\"}",
+ "inputTokens": 594,
+ "outputTokens": 67,
+ "costUsd": 0.001858
+}

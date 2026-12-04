@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $5 per day and ages 1 to 4, matching both facts. The extra weight detail does not contradict them.\"}",
+ "inputTokens": 544,
+ "outputTokens": 62,
+ "costUsd": 0.001708
+}

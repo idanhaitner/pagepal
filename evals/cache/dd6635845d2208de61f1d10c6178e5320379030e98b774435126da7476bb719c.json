@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Le plan Business coûte 160 $ par siège et par an.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 25
+ },
+ "inputTokens": 2644,
+ "outputTokens": 25,
+ "costUsd": 0.0002769
+}

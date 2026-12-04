@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states 10% off for 8-15 bikes and 15% off for 16 or more, matching the documents, and is written in Italian.\"}",
+ "inputTokens": 2442,
+ "outputTokens": 66,
+ "costUsd": 0.005544
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states pages can be restored for 30 days, matching the expected fact, and is written in Spanish.\"}",
+ "inputTokens": 543,
+ "outputTokens": 56,
+ "costUsd": 0.001646
+}

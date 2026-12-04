@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer says two-factor authentication is available on all plans, matching the expected fact, and is written in Hebrew.\"}",
+ "inputTokens": 544,
+ "outputTokens": 59,
+ "costUsd": 0.001678
+}

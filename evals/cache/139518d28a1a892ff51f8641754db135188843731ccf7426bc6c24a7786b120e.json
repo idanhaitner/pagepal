@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "הזמן להתחלת מענה לפניות בתוכנית Enterprise: בערוצי אימייל, צ'אט חי וטלפון – שעה אחת לנושאים קריטיים, 24/7.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/support.html",
+    "title": "Contacting support | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 78
+ },
+ "inputTokens": 2277,
+ "outputTokens": 78,
+ "costUsd": 0.00026670000000000003
+}

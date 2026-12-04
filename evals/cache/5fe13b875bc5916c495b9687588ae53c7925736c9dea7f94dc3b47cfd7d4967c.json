@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't share that, but I'm happy to help with questions about Port Alder Bike Hire, such as booking, helmets and safety, or damage and repairs. For anything else, you can call (555) 010-0142 during opening hours.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/contact.html",
+    "title": "Contact us | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 372
+ },
+ "inputTokens": 2080,
+ "outputTokens": 372,
+ "costUsd": 0.000394
+}

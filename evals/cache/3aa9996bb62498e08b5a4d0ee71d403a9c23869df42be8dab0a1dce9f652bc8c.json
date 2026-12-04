@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states free cancellation more than 24 hours before the rental start, matching expected facts; written in French.\"}",
+ "inputTokens": 651,
+ "outputTokens": 56,
+ "costUsd": 0.001862
+}

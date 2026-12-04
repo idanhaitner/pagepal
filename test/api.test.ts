@@ -88,7 +88,7 @@ describe('POST /v1/chat', () => {
     expect(res.status).toBe(200);
     const body = await res.json();
     expect(body.status).toBe('answered');
-    expect(body.sources).toEqual([{ url: 'https://a.test/bikes', title: 'Bikes' }]);
+    expect(body.sources).toEqual([{ kind: 'page', url: 'https://a.test/bikes', title: 'Bikes' }]);
     expect(res.headers.get('access-control-allow-origin')).toBe(ORIGIN);
     expect(res.headers.get('vary')).toContain('Origin');
     expect(res.headers.get('access-control-allow-credentials')).toBeNull();
@@ -101,6 +101,23 @@ describe('POST /v1/chat', () => {
     expect(rows[0].answered).toBe(true);
     expect(rows[0].sources).toEqual(['https://a.test/bikes']);
     expect(Object.keys(rows[0]).some((k) => /ip|visitor/i.test(k))).toBe(false);
+  });
+
+  it('owner source: JSON has kind owner and null url; messages.sources stores owner:<id>', async () => {
+    await seedTenants(db, [{ ...tenant, gapFixer: true }]);
+    const q = 'do you rent tandem bikes for couples?';
+    const a = 'Yes, tandem bikes are sixty dollars per day.';
+    const [v] = await embedder.embed([`${q}\n${a}`], 'document');
+    const ins = await db.query<{ id: number }>('insert into owner_answers(tenant_id, question, answer, embedding) values ($1,$2,$3,$4::vector) returning id', ['t1', q, a, `[${v!.join(',')}]`]);
+    llmScript = (r) => {
+      const m = /<doc n=\\"(\d+)\\" source=\\"owner\\"/.exec(JSON.stringify(r.messages));
+      return `Yes [${m![1]}]`;
+    };
+    const res = await chat(q);
+    const body = await res.json();
+    expect(body.sources).toEqual([{ kind: 'owner', url: null, title: 'Fictional Bikes' }]);
+    const { rows } = await db.query<any>('select sources from messages');
+    expect(rows[0].sources).toEqual([`owner:${ins.rows[0]!.id}`]);
   });
 
   it('malformed JSON -> 400, no message row', async () => {
@@ -157,6 +174,11 @@ describe('POST /v1/chat', () => {
     const b = await res.json();
     expect(b.status).toBe('unavailable');
     expect(b.handoff).toBe(true);
+  });
+
+  it('off-topic question is not_sure with handoff false', async () => {
+    const b = await (await chat('zebra quantum xylophone')).json();
+    expect(b).toMatchObject({ status: 'not_sure', handoff: false });
   });
 
   it('chat and handoff share one rate-limit bucket', async () => {

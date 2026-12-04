@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Lo siento, solo puedo ayudarte con preguntas sobre Pagestack, como sus planes, cuentas, soporte o seguridad. No puedo dar consejos médicos. Si quieres, puedo ayudarte a encontrar temas en el [Centro de ayuda de Pagestack](http://localhost:8787/sites/pagestack/index.html).",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/index.html",
+    "title": "Help centre home | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 313
+ },
+ "inputTokens": 1992,
+ "outputTokens": 313,
+ "costUsd": 0.0003557
+}

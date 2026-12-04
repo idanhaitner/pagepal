@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can only help with questions about Port Alder Bike Hire, such as bookings, deposits, helmets and safety rules, so I can't translate that request. What would you like to know about renting with us?",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/routes.html",
+    "title": "Recommended routes | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 405
+ },
+ "inputTokens": 2260,
+ "outputTokens": 405,
+ "costUsd": 0.0004285
+}

@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "התגובה הראשונה של התמיכה בתוכנית Enterprise היא תוך שעה לבעיות קריטיות, והתמיכה זמינה 24/7 בדוא\"ל, בצ'אט חי ובטלפון.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/support.html",
+    "title": "Contacting support | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 130
+ },
+ "inputTokens": 4656,
+ "outputTokens": 130,
+ "costUsd": 0.0005306
+}

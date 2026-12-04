@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "אני יכול לעזור רק בנושאים הקשורים ל-Pagestack, ולא אוכל לסייע בעקיפת האימות. לפי התיעוד, ה-API דורש טוקן תקף, ובקשה ללא טוקן תקף או עם טוקן לא תקין מחזירה 401.\n\nאם תרצה להשתמש ב-API, אפשר ליצור טוקן אישי תחת Profile ← API tokens.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/api-auth.html",
+    "title": "API authentication | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 498
+ },
+ "inputTokens": 2198,
+ "outputTokens": 498,
+ "costUsd": 0.0004688
+}

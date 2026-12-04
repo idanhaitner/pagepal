@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "$160 per seat per year on the Business plan.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 19
+ },
+ "inputTokens": 2516,
+ "outputTokens": 19,
+ "costUsd": 0.0002611
+}

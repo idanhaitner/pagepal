@@ -165,6 +165,7 @@ Every response carries `Cache-Control: no-store` and `X-Content-Type-Options: no
 ### What you, the customer, provide
 
 1. One line on your site: `<script src="https://<bot-host>/widget.js" data-tenant="<your-id>" defer></script>`
+   If the tenant's `languages` premium switch is off, the bot always answers in the tenant's `language`; also set `data-lang="<site language code>"` on the script tag so the widget's own text matches.
 2. Your site URL or sitemap, plus any PDFs.
 3. The domains the widget may run on, and the domains answers may link to.
 4. A support email address for handoffs (and, for the SaaS tier, a Slack webhook URL).

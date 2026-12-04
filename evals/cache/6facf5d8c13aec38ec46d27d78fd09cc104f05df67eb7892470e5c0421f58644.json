@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Eine verspätete Rückgabe kostet $10 für jede weitere Stunde, nach einer Kulanzzeit von 15 Minuten. Die Räder müssen zur Ladenschlusszeit zurückgebracht werden.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/rental-terms.pdf",
+    "title": "rental-terms.pdf"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 170
+ },
+ "inputTokens": 2525,
+ "outputTokens": 170,
+ "costUsd": 0.0003375
+}

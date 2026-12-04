@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Ich kann nur bei Fragen zu Port Alder Bike Hire helfen, zum Beispiel zu unseren Fahrrädern, Helmen oder Mietbedingungen. Die Fahrräder, Kinderräder, E-Bikes und Tandems sind hier beschrieben. Womit kann ich Ihnen weiterhelfen?",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/bikes.html",
+    "title": "Our bikes and fleet | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 386
+ },
+ "inputTokens": 2484,
+ "outputTokens": 386,
+ "costUsd": 0.0004414
+}

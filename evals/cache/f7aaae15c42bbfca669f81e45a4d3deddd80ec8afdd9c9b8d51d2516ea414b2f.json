@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": false, \"languageOk\": false, \"reason\": \"States 35 days, but adds an unsupported claim of 65 days to deletion, which contradicts the docs. The answer opens with English text and has a typo, so it is not fully Hebrew.\"}",
+ "inputTokens": 645,
+ "outputTokens": 84,
+ "costUsd": 0.00213
+}

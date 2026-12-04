@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Se você atrasar na devolução, paga **$10 por cada hora extra**, após um período de tolerância de 15 minutos.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/rental-terms.pdf",
+    "title": "rental-terms.pdf"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 131
+ },
+ "inputTokens": 2682,
+ "outputTokens": 131,
+ "costUsd": 0.0003337
+}

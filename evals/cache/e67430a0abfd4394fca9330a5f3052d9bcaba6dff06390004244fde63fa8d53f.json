@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Approved refunds go to the original payment method within 5 to 10 business days. Bank transfer invoices are refunded by transfer.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/refunds.html",
+    "title": "Refunds | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 47
+ },
+ "inputTokens": 2267,
+ "outputTokens": 47,
+ "costUsd": 0.0002502
+}

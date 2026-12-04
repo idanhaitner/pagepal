@@ -1,7 +1,10 @@
 // Parses the script tag's data attributes. The host page is untrusted input: everything is validated here,
 // and nothing returned is ever used as HTML (title and suggestions go through textContent; colours are #rrggbb).
 
+import { pickLang, type Lang } from './i18n.js';
+
 export interface Theme {
+  lang: Lang;
   title: string;
   suggest: string[];
   /** Brand colour and the text colour placed on it (both #rrggbb). */
@@ -59,5 +62,6 @@ export function parseConfig(attr: (name: string) => string | null): Theme {
     .map(clean)
     .filter((q) => q.length > 0 && q.length <= 80)
     .slice(0, 3);
-  return { title, suggest, acc, accFg, link: ensureContrast(acc, LIGHT_BG), linkDark: ensureContrast(acc, DARK_BG) };
+  const nav = typeof navigator === 'undefined' ? [] : navigator.languages ?? [navigator.language];
+  return { lang: pickLang(attr('data-lang'), nav), title, suggest, acc, accFg, link: ensureContrast(acc, LIGHT_BG), linkDark: ensureContrast(acc, DARK_BG) };
 }

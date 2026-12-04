@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states reset links expire after one hour, matching the expected fact and the document. The extra detail about requesting a new link from the sign-in page is supported. It is written in Hebrew.\"}",
+ "inputTokens": 2221,
+ "outputTokens": 81,
+ "costUsd": 0.005252
+}

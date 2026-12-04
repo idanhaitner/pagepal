@@ -1,0 +1,32 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "כן, קסדה כלולה בכל השכרה ללא תשלום, במידות XS עד L, וצוות המקום יתאים לכם את הקסדה לפני היציאה. ילדים בכיסא בטיחות מקבלים קסדת XS בחינם.\n\nאם הקסדה אובדת או נפגעת, יש לשלם $20.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/helmets-safety.html",
+    "title": "Helmets and safety | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/kids.html",
+    "title": "Kids and child seats | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/rental-terms.pdf",
+    "title": "rental-terms.pdf"
+   }
+  ],
+  "outputTokens": 252
+ },
+ "inputTokens": 2432,
+ "outputTokens": 252,
+ "costUsd": 0.00036920000000000003
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"Answer states 14 Harbour Row and Quay Car Park at $4 per day; extra details are supported by the documents.\"}",
+ "inputTokens": 2253,
+ "outputTokens": 54,
+ "costUsd": 0.005046
+}

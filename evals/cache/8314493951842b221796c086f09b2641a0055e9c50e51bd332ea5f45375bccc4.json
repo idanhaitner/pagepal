@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "No. SCIM provisioning is available on Enterprise only. Business includes single sign-on, the audit log and 500 GB of storage, but not SCIM.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/sso.html",
+    "title": "Single sign-on and account security | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 64
+ },
+ "inputTokens": 2249,
+ "outputTokens": 64,
+ "costUsd": 0.00025689999999999996
+}

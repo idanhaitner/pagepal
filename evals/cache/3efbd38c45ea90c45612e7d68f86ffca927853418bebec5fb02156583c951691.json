@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "El plan Team cuesta 8 $ por puesto al mes (o 80 $ por puesto al año). Los puestos son Propietarios, Administradores y Editores; los Comentaristas y Lectores son gratuitos.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/seats.html",
+    "title": "Seats and members | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 85
+ },
+ "inputTokens": 2446,
+ "outputTokens": 85,
+ "costUsd": 0.00028710000000000004
+}

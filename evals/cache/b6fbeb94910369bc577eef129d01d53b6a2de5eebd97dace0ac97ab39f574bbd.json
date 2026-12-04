@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"Setup steps and the Owners/Admins restriction match the documents, and the answer offers to clarify if a different integration was meant.\"}",
+ "inputTokens": 1902,
+ "outputTokens": 56,
+ "costUsd": 0.004364
+}

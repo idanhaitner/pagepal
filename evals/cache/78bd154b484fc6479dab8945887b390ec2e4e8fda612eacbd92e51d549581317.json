@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Yes, if your workspace is on the Team, Business or Enterprise plan, Calendar sync can read your calendar. Pagestack reads only event titles, times and attendee names. It never changes or deletes calendar events. Each member connects their own calendar under Profile, then Connected apps. Events more than 60 days in the future are not synced.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/calendar-integration.html",
+    "title": "Calendar sync | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 282
+ },
+ "inputTokens": 2150,
+ "outputTokens": 282,
+ "costUsd": 0.000356
+}

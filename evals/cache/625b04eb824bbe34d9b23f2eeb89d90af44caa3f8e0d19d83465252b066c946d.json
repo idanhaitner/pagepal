@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"All prices, seat limits, free plan limits, 17% annual savings, and seat rules match the documents.\"}",
+ "inputTokens": 2266,
+ "outputTokens": 48,
+ "costUsd": 0.005012
+}

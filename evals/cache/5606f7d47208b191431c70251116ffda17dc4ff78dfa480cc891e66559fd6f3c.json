@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"States 76 total bikes; breakdown (40+20+12+4=76) matches the documents.\"}",
+ "inputTokens": 2348,
+ "outputTokens": 45,
+ "costUsd": 0.005146
+}

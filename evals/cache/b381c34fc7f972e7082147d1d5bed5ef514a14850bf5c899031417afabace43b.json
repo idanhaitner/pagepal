@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "You've exceeded your plan's rate limit. Wait for the number of seconds shown in the Retry-After header before trying again. When you go over the limit, the API returns 429 with that header, so waiting that long and retrying with exponential backoff is the recommended approach. Using an Idempotency-Key header on POST requests lets you retry safely.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/api-limits.html",
+    "title": "API rate limits | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 116
+ },
+ "inputTokens": 2275,
+ "outputTokens": 116,
+ "costUsd": 0.0002855
+}

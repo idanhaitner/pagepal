@@ -21,6 +21,13 @@ test('anthropic llm: request shape and text-only extraction', async () => {
   expect(sent).toEqual({ model: 'claude-haiku-5-5', max_tokens: 100, system: 'sys', messages: req.messages, output_config: { effort: 'low' } });
 });
 
+test('anthropic llm: passes a requested effort', async () => {
+  let sent: any;
+  const llm = createAnthropicLlm('k', { messages: { create: async (p: any) => { sent = p; return { stop_reason: 'end_turn', content: [{ type: 'text', text: 'a' }], usage: { input_tokens: 1, output_tokens: 1 } }; } } });
+  await llm.complete({ ...req, effort: 'medium' });
+  expect(sent.output_config).toEqual({ effort: 'medium' });
+});
+
 test('anthropic llm: refusal gives empty text', async () => {
   const llm = createAnthropicLlm('k', { messages: { create: async () => ({ stop_reason: 'refusal', content: [{ type: 'text', text: 'no' }], usage: { input_tokens: 1, output_tokens: 1 } }) } });
   expect((await llm.complete(req)).text).toBe('');

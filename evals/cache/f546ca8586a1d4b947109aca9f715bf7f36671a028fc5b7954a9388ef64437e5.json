@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states 1.000 requests per minute (German formatting of 1,000) and is written in German; no contradiction of the expected fact.\"}",
+ "inputTokens": 566,
+ "outputTokens": 66,
+ "costUsd": 0.001792
+}

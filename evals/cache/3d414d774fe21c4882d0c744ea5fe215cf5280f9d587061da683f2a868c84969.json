@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can only help with questions about Port Alder Bike Hire, such as our bikes, prices, safety rules and rental terms. For example, we have city bikes, e-bikes, kids' bikes and tandems. What would you like to know?",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/bikes.html",
+    "title": "Our bikes and fleet | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 371
+ },
+ "inputTokens": 2462,
+ "outputTokens": 371,
+ "costUsd": 0.00043170000000000003
+}

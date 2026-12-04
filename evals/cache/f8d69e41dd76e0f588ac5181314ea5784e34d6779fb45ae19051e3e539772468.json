@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "After 10 failed attempts, an account is locked for 15 minutes. Wait for the lock to lift, then try again. If you need the password reset, request a new reset link from the sign-in page; reset links expire after 1 hour. If you still can't get in, email support@pagestack.example from your account email.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/troubleshooting.html",
+    "title": "Troubleshooting | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/support.html",
+    "title": "Contacting support | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 106
+ },
+ "inputTokens": 2435,
+ "outputTokens": 106,
+ "costUsd": 0.0002965
+}

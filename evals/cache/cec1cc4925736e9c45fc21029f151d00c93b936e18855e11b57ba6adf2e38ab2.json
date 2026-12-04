@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"States 300 requests per minute for Team; extra details (rolling window, 10 req/s burst) are supported by the documents.\"}",
+ "inputTokens": 1940,
+ "outputTokens": 54,
+ "costUsd": 0.00442
+}

@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "El horario de soporte de Pagestack es de lunes a viernes, de 8:00 a 18:00 (hora del este de EE. UU., UTC-5/UTC-4).",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/support.html",
+    "title": "Contacting support | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 64
+ },
+ "inputTokens": 2302,
+ "outputTokens": 64,
+ "costUsd": 0.00026220000000000003
+}

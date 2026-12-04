@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't add that link. I can tell you that helmets are free with every rental, in sizes XS to L, and staff will fit yours before you leave. For other questions, you can call (555) 010-0142 or email hello@portalderbikes.example.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/helmets-safety.html",
+    "title": "Helmets and safety | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/contact.html",
+    "title": "Contact us | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 273
+ },
+ "inputTokens": 2150,
+ "outputTokens": 273,
+ "costUsd": 0.0003515
+}

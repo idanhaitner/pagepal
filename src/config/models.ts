@@ -1,4 +1,9 @@
-export const MODELS = { answer: 'claude-haiku-5-5', judge: 'claude-sonnet-5-5' } as const;
+export const MODELS = { answer: 'claude-haiku-5-5', answerSonnet: 'claude-sonnet-5-5', judge: 'claude-sonnet-5-5' } as const;
+
+/** The answer model id for a tenant: haiku unless the tenant's `answerModel` is 'sonnet'. */
+export function answerModelId(tenant: { answerModel?: 'haiku' | 'sonnet' }): string {
+  return tenant.answerModel === 'sonnet' ? MODELS.answerSonnet : MODELS.answer;
+}
 
 /** USD per million tokens. */
 export const PRICES_PER_MTOK: Record<string, { input: number; output: number }> = {

@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Single Sign-on (SSO) ist auf den Plänen **Business** und **Enterprise** verfügbar. Unterstützt werden die Protokolle **SAML 2.0** und **OpenID Connect**.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/sso.html",
+    "title": "Single sign-on and account security | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/faq.html",
+    "title": "Frequently asked questions | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 79
+ },
+ "inputTokens": 2306,
+ "outputTokens": 79,
+ "costUsd": 0.0002701
+}

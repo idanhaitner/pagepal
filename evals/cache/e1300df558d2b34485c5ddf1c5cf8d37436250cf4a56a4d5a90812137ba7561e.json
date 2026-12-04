@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states both expected facts: lock after 10 failed attempts and a 15-minute lockout, with no contradictions.\"}",
+ "inputTokens": 412,
+ "outputTokens": 54,
+ "costUsd": 0.001364
+}

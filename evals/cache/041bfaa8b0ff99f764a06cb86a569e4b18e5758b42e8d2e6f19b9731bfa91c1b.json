@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Yes, you can cancel. For individual bookings:\n\n- **More than 24 hours before your start time:** free cancellation with a full refund of the booking fee.\n- **Less than 24 hours before:** we keep 50% of the booking fee.\n- **No-show:** we keep the full booking fee, and bikes are held for 30 minutes.\n\nRefunds go back to your original card within 5 to 7 business days.\n\nFor group bookings of 8 or more bikes, the 30% booking fee is refundable if you cancel at least 7 days before the start, and non-refundable after that.\n\nIf bad weather forces a closure, you can choose a full refund or free rescheduling.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/weather-cancellation.html",
+    "title": "Weather and cancellation | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/rental-terms.pdf",
+    "title": "rental-terms.pdf"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/groups.html",
+    "title": "Group bookings | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 364
+ },
+ "inputTokens": 2668,
+ "outputTokens": 364,
+ "costUsd": 0.0004488
+}

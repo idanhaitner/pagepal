@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Each webhook request includes an X-Pagestack-Signature header, which is an HMAC-SHA256 of the raw request body, signed with your endpoint's signing secret. Always verify this signature on your server. Webhook endpoints must also use HTTPS.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/webhooks.html",
+    "title": "Webhooks | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 91
+ },
+ "inputTokens": 2260,
+ "outputTokens": 91,
+ "costUsd": 0.0002715
+}

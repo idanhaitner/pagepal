@@ -3,12 +3,12 @@ import { gzipSync } from 'node:zlib';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { buildWidget } from '../scripts/build-widget.js';
-import { renderMessage, type WidgetAnswer } from '../widget/src/render.js';
+import { renderMessage, textDir, type WidgetAnswer } from '../widget/src/render.js';
 import { mountWidget } from '../widget/src/widget.js';
 import { contrast, DARK_BG, DEFAULT_ACCENT, parseConfig } from '../widget/src/config.js';
 
 const ORIGIN = 'https://shop.example';
-const ans = (text: string, sources: { url: string; title: string }[] = []): WidgetAnswer => ({
+const ans = (text: string, sources: any[] = []): WidgetAnswer => ({
   status: 'answered',
   text,
   sources,
@@ -20,10 +20,34 @@ const render = (a: WidgetAnswer) => {
 };
 
 describe('renderMessage', () => {
+  it('Hebrew reply opening with a Latin name is RTL; English is LTR', () => {
+    expect(textDir('Pagestack הוא כלי שיתופי למסמכים ולבסיסי ידע לצוותים.')).toBe('rtl');
+    expect(textDir('Pagestack is a documents tool.')).toBe('ltr');
+    expect(textDir('כמה עולה Mountain Bike Pro?')).toBe('rtl');
+    const c = document.createElement('div');
+    renderMessage(c, { status: 'answered', text: 'Pagestack הוא כלי שיתופי למסמכים.', sources: [] }, 'https://a.test');
+    expect(c.dir).toBe('rtl');
+  });
+
   it('creates no img from html in text', () => {
     const el = render(ans('<img src=x onerror=alert(1)>'));
     expect(el.querySelector('img')).toBeNull();
     expect(el.textContent).toContain('<img src=x onerror=alert(1)>');
+  });
+  it('owner source renders a plain label, no a', () => {
+    const el = render(ans('hi', [{ kind: 'owner', url: null, title: '<b>x</b>' }]));
+    expect(el.querySelector('a')).toBeNull();
+    expect(el.querySelector('b')).toBeNull();
+    expect(el.querySelector('.srcs')?.textContent).toBe('From <b>x</b>');
+    const e2 = document.createElement('div');
+    renderMessage(e2, ans('hi', [{ kind: 'owner', url: null, title: '' }]), ORIGIN, 'Shop Chat');
+    expect(e2.querySelector('.srcs')?.textContent).toBe('From Shop Chat');
+    expect(render(ans('hi', [{ kind: 'owner', url: null, title: '' }])).querySelector('.srcs')?.textContent).toBe('From this business');
+  });
+  it('unknown kind ignored; missing kind still a page link', () => {
+    const el = render(ans('hi', [{ kind: 'weird', url: 'https://shop.example/a', title: 'A' }, { url: 'https://shop.example/faq', title: 'FAQ' }]));
+    expect(el.querySelectorAll('a').length).toBe(1);
+    expect(el.querySelector('a')?.getAttribute('href')).toBe('https://shop.example/faq');
   });
   it('javascript: source creates no a', () => {
     expect(render(ans('hi', [{ url: 'javascript:alert(1)', title: 'x' }])).querySelector('a')).toBeNull();
@@ -147,9 +171,9 @@ describe('bundle', () => {
     code = readFileSync('dist/widget.js', 'utf8');
   });
   it('is small and secret/innerHTML free', () => {
-    expect(Buffer.byteLength(code)).toBeLessThan(20 * 1024);
+    expect(Buffer.byteLength(code)).toBeLessThan(32 * 1024);
     // Budget on what visitors download (gzip), plus a raw ceiling.
-    expect(gzipSync(code, { level: 9 }).byteLength).toBeLessThanOrEqual(8 * 1024);
+    expect(gzipSync(code, { level: 9 }).byteLength).toBeLessThanOrEqual(10 * 1024);
     // The CSS string is minified at build time (no indentation or comment survives).
     expect(code).not.toMatch(/\}\n[.:@a-z]/);
     expect(code).not.toContain('/*');
@@ -173,6 +197,7 @@ describe('mounted widget', () => {
   beforeEach(() => {
     document.body.replaceChildren();
     localStorage.clear();
+    sessionStorage.clear();
     fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
   });
@@ -256,7 +281,7 @@ describe('mounted widget', () => {
     expect(JSON.parse(fetchMock.mock.calls[1][1].body).history[1].content.length).toBe(2000);
   });
 
-  it('posts expected body with history capped at 10; no storage', async () => {
+  it('posts expected body with history capped at 10; nothing in localStorage', async () => {
     fetchMock.mockImplementation(() => json(200, { status: 'answered', text: 'ok', sources: [] }));
     const h = mount()!;
     for (let i = 0; i < 7; i++) await ask(h, `q${i}`);
@@ -270,7 +295,83 @@ describe('mounted widget', () => {
     expect(body.history[0]).toEqual({ role: 'user', content: 'q1' });
     expect(JSON.parse(fetchMock.mock.calls[0][1].body).history).toEqual([]);
     expect(localStorage.length).toBe(0);
-    expect(sessionStorage.length).toBe(0);
+    expect(Object.keys(sessionStorage)).toEqual(['ssb:chat:bike-hire']);
+  });
+
+  describe('conversation survives moving between pages (same tab)', () => {
+    const newPage = () => {
+      document.body.replaceChildren();
+      return mount()!;
+    };
+    it('restores messages, history and open state after a page load', async () => {
+      fetchMock.mockImplementation(() => json(200, { status: 'answered', text: 'We open at 9.', sources: [{ kind: 'page', url: 'https://shop.example/hours', title: 'Hours' }] }));
+      const h = mount()!;
+      h.launcher.click();
+      await ask(h, 'When do you open?');
+      const h2 = newPage();
+      expect(h2.messages.textContent).toContain('When do you open?');
+      expect(h2.messages.textContent).toContain('We open at 9.');
+      expect(h2.messages.querySelector('a')?.getAttribute('href')).toBe('https://shop.example/hours');
+      expect(h2.launcher.getAttribute('aria-expanded')).toBe('true');
+      expect(h2.root.querySelector('.chips')).toBeNull();
+      await ask(h2, 'And on Sunday?');
+      const body = JSON.parse(fetchMock.mock.calls[1][1].body);
+      expect(body.history).toEqual([
+        { role: 'user', content: 'When do you open?' },
+        { role: 'assistant', content: 'We open at 9.' },
+      ]);
+    });
+    it('closed panel stays closed; keeps only the last 10 exchanges', async () => {
+      fetchMock.mockImplementation(() => json(200, { status: 'answered', text: 'ok', sources: [] }));
+      const h = mount()!;
+      for (let i = 0; i < 12; i++) await ask(h, `q${i}`);
+      const h2 = newPage();
+      expect(h2.launcher.getAttribute('aria-expanded')).toBe('false');
+      expect(h2.messages.querySelectorAll('.m.user').length).toBe(10);
+      expect([...h2.messages.querySelectorAll('.m.user')].map((m) => m.textContent)).toEqual(Array.from({ length: 10 }, (_, i) => `q${i + 2}`));
+    });
+    it('errors and rate-limit replies are not kept', async () => {
+      fetchMock.mockImplementationOnce(() => json(429, { error: 'x' }));
+      fetchMock.mockImplementationOnce(() => Promise.reject(new TypeError('net')));
+      const h = mount()!;
+      await ask(h, 'a');
+      await ask(h, 'b');
+      expect(newPage().messages.children.length).toBe(0);
+    });
+    it('another business on the same site has its own conversation', async () => {
+      fetchMock.mockImplementation(() => json(200, { status: 'answered', text: 'ok', sources: [] }));
+      await ask(mount()!, 'mine');
+      document.body.replaceChildren();
+      const other = mountWidget({ tenant: 'pagestack', api: 'http://localhost:8787', origin: ORIGIN })!;
+      expect(other.messages.children.length).toBe(0);
+    });
+    it('tampered storage is rendered as text only, or ignored when malformed', () => {
+      sessionStorage.setItem(
+        'ssb:chat:bike-hire',
+        JSON.stringify({ open: false, items: [{ q: '<img src=x onerror=alert(1)>', a: { status: 'answered', text: '<script>x</script>', sources: [{ url: 'javascript:alert(1)', title: 't' }] } }] }),
+      );
+      const h = mount()!;
+      expect(h.messages.querySelector('img,script,a')).toBeNull();
+      expect(h.messages.textContent).toContain('<img src=x onerror=alert(1)>');
+      for (const bad of ['{', 'null', '{"items":[{"q":1,"a":{}}]}', JSON.stringify({ items: [{ q: 'x', a: { status: 'hacked', text: 'y', sources: [] } }] }), JSON.stringify({ items: [{ q: 'x'.repeat(501), a: { status: 'answered', text: 'y', sources: [] } }] })]) {
+        sessionStorage.setItem('ssb:chat:bike-hire', bad);
+        expect(newPage().messages.children.length).toBe(0);
+      }
+    });
+    it('still works when storage throws', async () => {
+      const get = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+        throw new Error('blocked');
+      });
+      const set = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+        throw new Error('blocked');
+      });
+      fetchMock.mockImplementation(() => json(200, { status: 'answered', text: 'fine', sources: [] }));
+      const h = mount()!;
+      await ask(h, 'hi');
+      expect(h.messages.textContent).toContain('fine');
+      get.mockRestore();
+      set.mockRestore();
+    });
   });
 
   it('not_sure shows email form which posts handoff', async () => {
@@ -288,6 +389,14 @@ describe('mounted widget', () => {
     const [url, init] = fetchMock.mock.calls[1];
     expect(url).toBe('http://localhost:8787/v1/handoff');
     expect(JSON.parse(init.body)).toEqual({ tenantId: 'bike-hire', email: 'a@b.example', question: 'weird question' });
+  });
+
+  it('off-topic not_sure (handoff false) says website-only and shows no email form', async () => {
+    fetchMock.mockImplementationOnce(() => json(200, { status: 'not_sure', text: 'x', sources: [], handoff: false }));
+    const h = mount()!;
+    await ask(h, '<scrip> </scrip>');
+    expect(h.messages.textContent).toContain('I can only help with questions about this website.');
+    expect(h.messages.querySelector('input[type=email]')).toBeNull();
   });
 
   it('rejected fetch shows unavailable text and form, no raw error', async () => {

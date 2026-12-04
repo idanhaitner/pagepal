@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states a 20% booking fee is paid to confirm the booking, matching the expected fact, and does not contradict it.\"}",
+ "inputTokens": 368,
+ "outputTokens": 54,
+ "costUsd": 0.001276
+}

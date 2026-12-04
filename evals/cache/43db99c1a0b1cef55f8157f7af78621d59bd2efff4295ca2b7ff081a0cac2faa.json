@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"Seasonal dates, days, and hours match document 1, and the closing-time return rule is supported by documents 1 and 4. No unsupported specifics.\"}",
+ "inputTokens": 2352,
+ "outputTokens": 64,
+ "costUsd": 0.005344
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states a 1-hour first response for critical issues on Enterprise, matching the expected fact. The extra details (24/7, email, live chat, phone) are supported by the documents. It is written in Hebrew.\"}",
+ "inputTokens": 2142,
+ "outputTokens": 91,
+ "costUsd": 0.005194
+}

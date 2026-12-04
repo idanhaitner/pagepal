@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states AES-256 for data at rest, plus TLS details, key rotation and password hashing, all supported by the document; written in German.\"}",
+ "inputTokens": 2463,
+ "outputTokens": 66,
+ "costUsd": 0.005586
+}

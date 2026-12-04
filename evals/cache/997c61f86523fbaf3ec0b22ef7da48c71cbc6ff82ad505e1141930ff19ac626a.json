@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $16 per seat per month, matching the expected fact, and is written in Hebrew; the extra details do not contradict it.\"}",
+ "inputTokens": 522,
+ "outputTokens": 65,
+ "costUsd": 0.001694
+}

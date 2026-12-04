@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states $15 for a kids' bike half day, matching the expected fact and the documents.\"}",
+ "inputTokens": 2539,
+ "outputTokens": 44,
+ "costUsd": 0.005518
+}

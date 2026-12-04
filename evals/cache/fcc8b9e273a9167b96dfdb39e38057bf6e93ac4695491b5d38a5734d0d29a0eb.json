@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"States $5 per day and that it can be booked; extra details (ages 1-4, 18 kg, runs out summer weekends) are supported by documents.\"}",
+ "inputTokens": 2456,
+ "outputTokens": 62,
+ "costUsd": 0.005532
+}

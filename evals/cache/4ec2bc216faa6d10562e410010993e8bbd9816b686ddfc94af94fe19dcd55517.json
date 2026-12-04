@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"Answer mentions the Retry-After header and retrying with exponential backoff; the Idempotency-Key detail is supported by the documents.\"}",
+ "inputTokens": 2023,
+ "outputTokens": 59,
+ "costUsd": 0.004636
+}

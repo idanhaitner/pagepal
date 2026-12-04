@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states the Enterprise price is custom ('op maat'), matching the expected fact; the 100-seat minimum doesn't contradict it. Written in Dutch.\"}",
+ "inputTokens": 523,
+ "outputTokens": 78,
+ "costUsd": 0.001826
+}

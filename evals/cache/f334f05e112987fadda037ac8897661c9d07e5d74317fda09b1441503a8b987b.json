@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states $150 for an e-bike, in Spanish; the card-hold details are supported by the documents.\"}",
+ "inputTokens": 2601,
+ "outputTokens": 57,
+ "costUsd": 0.005772
+}

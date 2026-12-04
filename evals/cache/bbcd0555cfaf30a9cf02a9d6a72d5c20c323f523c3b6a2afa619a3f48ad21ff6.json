@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states Owners, Admins and Editors count as paid seats; the extra claim that Commenters, Viewers and guests are free is supported by the documents.\"}",
+ "inputTokens": 2114,
+ "outputTokens": 65,
+ "costUsd": 0.004878
+}

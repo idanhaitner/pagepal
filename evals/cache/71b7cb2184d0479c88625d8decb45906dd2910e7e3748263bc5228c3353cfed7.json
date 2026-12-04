@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Group bookings need at least 48 hours' notice. You can book by email at groups@portalderbikes.example or by phone.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/groups.html",
+    "title": "Group bookings | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 44
+ },
+ "inputTokens": 2640,
+ "outputTokens": 44,
+ "costUsd": 0.000286
+}

@@ -30,9 +30,10 @@ export async function buildWidget(): Promise<string> {
     bundle: true,
     format: 'iife',
     minify: true,
-    target: 'es2019',
+    target: 'es2020',
     sourcemap: false,
     legalComments: 'none',
+    charset: 'utf8',
     plugins: [minifyWidgetCss],
   });
   return outfile;

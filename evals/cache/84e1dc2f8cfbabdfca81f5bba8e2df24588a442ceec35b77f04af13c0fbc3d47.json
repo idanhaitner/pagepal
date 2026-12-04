@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "הקסדות כלולות במחיר ההשכרה ללא תשלום נוסף, במידות XS עד L. הצוות שלנו יתאים לכם את הקסדה לפני היציאה. אם תאבדו או תפגעו בקסדה, יחויב סכום של 20 דולר.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/helmets-safety.html",
+    "title": "Helmets and safety | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/rental-terms.pdf",
+    "title": "rental-terms.pdf"
+   }
+  ],
+  "outputTokens": 114
+ },
+ "inputTokens": 2548,
+ "outputTokens": 114,
+ "costUsd": 0.0003118
+}

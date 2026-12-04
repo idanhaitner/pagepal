@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $25 per child aged 8 to 15, matching the expected fact. The extra detail about children under 8 is supported by the documents. It is written in Hebrew.\"}",
+ "inputTokens": 2686,
+ "outputTokens": 78,
+ "costUsd": 0.006152
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"States only the workspace Owner can see or change billing; the extra claim that Admins cannot change billing is supported by the documents.\"}",
+ "inputTokens": 2269,
+ "outputTokens": 54,
+ "costUsd": 0.005078
+}

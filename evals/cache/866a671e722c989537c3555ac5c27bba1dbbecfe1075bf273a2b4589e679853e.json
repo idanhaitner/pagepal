@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "הגיבויים נשמרים למשך **35 ימים**.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/encryption.html",
+    "title": "Encryption and infrastructure | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/data-retention.html",
+    "title": "Data retention and deletion | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 119
+ },
+ "inputTokens": 2119,
+ "outputTokens": 119,
+ "costUsd": 0.0002714
+}

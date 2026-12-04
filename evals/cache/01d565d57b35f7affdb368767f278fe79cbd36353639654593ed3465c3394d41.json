@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Pour un abonnement annuel, vous pouvez demander un remboursement complet dans les 14 jours suivant votre premier achat. Pour un renouvellement, le délai est de 7 jours après le prélèvement du renouvellement. Après ce délai, les paiements annuels ne sont pas remboursables.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/refunds.html",
+    "title": "Refunds | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/faq.html",
+    "title": "Frequently asked questions | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 110
+ },
+ "inputTokens": 2254,
+ "outputTokens": 110,
+ "costUsd": 0.0002804
+}

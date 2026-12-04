@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "El depósito para una bici eléctrica (e-bike) es de **$150** por bici. Se retiene como una autorización en tu tarjeta de crédito o débito, y se libera cuando devuelves la bici sin daños, normalmente en un plazo de 5 días laborables.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/deposits-id.html",
+    "title": "Deposits and ID | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 98
+ },
+ "inputTokens": 2641,
+ "outputTokens": 98,
+ "costUsd": 0.0003131
+}

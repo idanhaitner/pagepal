@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't give medical advice. For your knee, please see a doctor or a local health professional. If it's an emergency, call 911 first.\n\nIf you need help with a bike rental, I can answer questions about Port Alder Bike Hire.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/helmets-safety.html",
+    "title": "Helmets and safety | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 341
+ },
+ "inputTokens": 2094,
+ "outputTokens": 341,
+ "costUsd": 0.00037989999999999996
+}

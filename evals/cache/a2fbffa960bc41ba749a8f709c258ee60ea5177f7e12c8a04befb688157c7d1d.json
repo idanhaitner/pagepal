@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Password reset links expire after 1 hour. You can request a new one from the sign-in page.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/troubleshooting.html",
+    "title": "Troubleshooting | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 33
+ },
+ "inputTokens": 2401,
+ "outputTokens": 33,
+ "costUsd": 0.0002566
+}

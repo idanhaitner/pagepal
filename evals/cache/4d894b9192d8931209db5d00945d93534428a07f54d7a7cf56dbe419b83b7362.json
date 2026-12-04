@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "הגיבויים נשמרים למשך 35 יום. במסמך שמירת הנתונים נכתב שכאשר מחקו סביבת עבודה, הגיבויים נשמרים 35 יום, ולכן כל העותקים נמחקים תוך 65 יום מהמחיקה.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/data-retention.html",
+    "title": "Data retention and deletion | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/encryption.html",
+    "title": "Encryption and infrastructure | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 180
+ },
+ "inputTokens": 4581,
+ "outputTokens": 180,
+ "costUsd": 0.0005481
+}
