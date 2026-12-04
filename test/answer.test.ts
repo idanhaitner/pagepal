@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { openDb, type Db } from '../src/db/client.js';
-import { createFakeEmbedder } from '../src/ai/embedder.js';
+import { createFakeEmbedder, type Embedder } from '../src/ai/embedder.js';
 import { createFakeLlm } from '../src/ai/llm.js';
 import { ingestDocs } from '../src/ingest/ingest.js';
 import { MODELS } from '../src/config/models.js';
-import { answerQuestion, isCodeOnly, NOT_SURE_TEXT, tidy, uncitedFallback, UNCITED_SOURCE_MIN_SCORE } from '../src/rag/answer.js';
+import { answerQuestion, isCodeOnly, NAMED_MIN_SCORE, NOT_SURE_TEXT, OFF_TOPIC_TEXT, tidy, uncitedFallback, UNCITED_SOURCE_MIN_SCORE } from '../src/rag/answer.js';
 import { retrieve } from '../src/rag/retrieve.js';
 import { buildSystemPrompt, buildUserTurn, MIN_SCORE, scriptLanguage } from '../src/rag/prompt.js';
 import { toVector } from '../src/ingest/ingest.js';
@@ -42,13 +42,25 @@ const usageRows = async () =>
   Number((await db.query<{ n: string }>('select count(*) as n from usage where tenant_id = $1 and input_tokens > 0', ['t1'])).rows[0]!.n);
 
 describe('answerQuestion', () => {
-  it('low-score question is not_sure without calling the LLM or recording usage', async () => {
+  it('low-score question is off-topic not_sure without calling the LLM or recording usage', async () => {
     const { llm, p } = run(() => 'x', 'zebra quantum xylophone');
     const a = await p;
-    expect(a).toEqual({ status: 'not_sure', text: NOT_SURE_TEXT, sources: [] });
+    expect(a).toEqual({ status: 'not_sure', text: OFF_TOPIC_TEXT, sources: [], offTopic: true });
     expect(llm.calls.length).toBe(0);
     expect(await usageRows()).toBe(0);
     expect(MIN_SCORE).toBe(0.35);
+  });
+
+  it('a low-score question about the business itself retries with its name in front', async () => {
+    // Stub: only texts naming the business point the same way, so the plain question scores 0 and the named one 1.
+    const unit = (i: number) => Array.from({ length: 1024 }, (_, j) => (j === i ? 1 : 0));
+    const named: Embedder = { embed: async (ts) => ts.map((t) => unit(t.includes('Fictional Bikes') ? 0 : 1)) };
+    await ingestDocs(db, named, 't2', [{ url: 'https://a.test/', title: 'Home', text: 'Fictional Bikes rents bikes by the coast.' }]);
+    const llm = createFakeLlm(() => 'We rent bikes [1].');
+    const a = await answerQuestion({ db, embedder: named, llm, canary: CANARY }, { ...tenant, id: 't2' }, 'מה החברה עושה?', []);
+    expect(a.status).toBe('answered');
+    expect(a.sources[0]?.url).toBe('https://a.test/');
+    expect(NAMED_MIN_SCORE).toBeGreaterThan(MIN_SCORE);
   });
 
   it('no chunks at all is not_sure without calling the LLM', async () => {
@@ -75,6 +87,11 @@ describe('answerQuestion', () => {
     const { p } = run(() => 'NOT_SURE');
     expect(await p).toEqual({ status: 'not_sure', text: NOT_SURE_TEXT, sources: [] });
     expect(await usageRows()).toBe(1);
+  });
+
+  it('OFF_TOPIC output is an off-topic not_sure (no handoff)', async () => {
+    const { p } = run(() => 'OFF_TOPIC');
+    expect(await p).toEqual({ status: 'not_sure', text: OFF_TOPIC_TEXT, sources: [], offTopic: true });
   });
 
   it('blank output is not_sure', async () => {

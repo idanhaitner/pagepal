@@ -105,6 +105,12 @@ function shortPath(url: URL, ownHost: string | null): string {
   return url.hostname === ownHost ? path : url.hostname + path;
 }
 
+/**
+ * RTL if the text has any Hebrew or Arabic letter. Not dir=auto (first strong character) and not letter majority:
+ * Hebrew replies often open with, or are dominated by, English names ("Pagestack הוא ...", "כמה עולה Mountain Bike Pro?").
+ */
+export const textDir = (text: string): 'rtl' | 'ltr' => (/[\u0590-\u08ff]/.test(text) ? 'rtl' : 'ltr');
+
 export function renderMessage(
   container: HTMLElement,
   answer: WidgetAnswer,
@@ -121,8 +127,11 @@ export function renderMessage(
     const h = parseWebUrl(String(s?.url))?.hostname;
     if (h) allowed.add(h);
   }
-  // A not-sure answer always shows the localized text (with its email offer), never the server's wording.
-  blocks(container, answer.status === 'not_sure' ? str.notSure : String(answer.text ?? ''), sources, allowed);
+  // A not-sure answer always shows the localized text (with its email offer, unless off-topic), never the server's wording.
+  const notSure = answer.handoff === false ? str.offTopic : str.notSure;
+  const text = answer.status === 'not_sure' ? notSure : String(answer.text ?? '');
+  container.dir = textDir(text);
+  blocks(container, text, sources, allowed);
 
   const seen = new Set<string>();
   const cards = document.createElement('div');

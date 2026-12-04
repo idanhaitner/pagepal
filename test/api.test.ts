@@ -176,6 +176,11 @@ describe('POST /v1/chat', () => {
     expect(b.handoff).toBe(true);
   });
 
+  it('off-topic question is not_sure with handoff false', async () => {
+    const b = await (await chat('zebra quantum xylophone')).json();
+    expect(b).toMatchObject({ status: 'not_sure', handoff: false });
+  });
+
   it('chat and handoff share one rate-limit bucket', async () => {
     await seedTenants(db, [{ ...tenant, rateLimit: { max: 2, windowSec: 600 } }]);
     expect((await chat('zebra quantum xylophone')).status).toBe(200);

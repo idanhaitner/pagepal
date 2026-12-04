@@ -1,6 +1,6 @@
 import { parseConfig, type Theme } from './config.js';
 import { ICONS, icon } from './icons.js';
-import { renderMessage, type WidgetAnswer } from './render.js';
+import { renderMessage, textDir, type WidgetAnswer } from './render.js';
 import { STRINGS, isRtl } from './i18n.js';
 import { loadTranscript, saveTranscript } from './transcript.js';
 
@@ -114,12 +114,8 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: 
   return e;
 }
 
-/** A message bubble; `dir=auto` so mixed-language content lays out by its own first strong character. */
-function bubble(cls: string): HTMLDivElement {
-  const d = el('div', cls);
-  d.dir = 'auto';
-  return d;
-}
+/** A message bubble. Content bubbles get dir from textDir (majority script); others follow the panel. */
+const bubble = (cls: string): HTMLDivElement => el('div', cls);
 
 function validApi(api: string): string | null {
   try {
@@ -248,7 +244,10 @@ export function mountWidget(cfg: WidgetConfig): WidgetHandles | null {
   };
   const addMsg = (cls: 'user' | 'bot', text?: string) => {
     const m = bubble('m ' + cls);
-    if (text !== undefined) m.append(el('p', undefined, text));
+    if (text !== undefined) {
+      m.dir = textDir(text);
+      m.append(el('p', undefined, text));
+    }
     messages.append(m);
     scroll();
     return m;
@@ -345,10 +344,10 @@ export function mountWidget(cfg: WidgetConfig): WidgetHandles | null {
           messages.append(m);
           scroll();
           remember(q, a);
-          saved.items.push({ q, a: { status: a.status, text: a.text, sources: a.sources } });
+          saved.items.push({ q, a: { status: a.status, text: a.text, sources: a.sources, handoff: a.handoff } });
           saved.items.splice(0, Math.max(0, saved.items.length - 10));
           save();
-          if (a.status === 'not_sure') handoffForm(m);
+          if (a.status === 'not_sure' && a.handoff !== false) handoffForm(m);
         }
       } else addMsg('bot', t.generic);
     } finally {
