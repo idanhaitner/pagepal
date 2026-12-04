@@ -17,6 +17,8 @@ const base = (over: Partial<Tenant> = {}): Tenant => ({
   handoff: { email: 'a@example.com' },
   gapFixer: false,
   language: 'en',
+  languages: false,
+  answerModel: 'haiku',
   ...over,
 });
 

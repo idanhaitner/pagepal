@@ -17,6 +17,10 @@ export type Tenant = {
   gapFixer?: boolean;
   /** Two-letter lowercase language code. parseTenant fills 'en'. */
   language?: string;
+  /** Premium: answer in the visitor's language. Off: always reply in `language`. parseTenant fills false. */
+  languages?: boolean;
+  /** Premium answer model. parseTenant fills 'haiku'. */
+  answerModel?: 'haiku' | 'sonnet';
 };
 
 export type Features = {
