@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Child seats fit children aged 1 to 4, up to 18 kg (40 lb).",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/kids.html",
+    "title": "Kids and child seats | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 121
+ },
+ "inputTokens": 2697,
+ "outputTokens": 121,
+ "costUsd": 0.0003302
+}

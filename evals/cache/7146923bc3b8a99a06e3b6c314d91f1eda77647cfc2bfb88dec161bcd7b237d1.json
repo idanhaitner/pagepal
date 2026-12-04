@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Calendar sync links your meeting notes to your calendar events:\n\n- **Setup:** Each member connects their own calendar app under Profile, then Connected apps.\n- **Linking pages:** When an event has a Pagestack link in its description, the page appears in the event.\n- **Creating notes:** The Create meeting notes button on an event creates a page from your workspace's meeting template.\n- **What it reads:** Only event titles, times and attendee names. It never changes or deletes calendar events.\n- **Timing:** Events sync every 10 minutes. Events more than 60 days in the future are not synced.\n- **Plans:** Calendar sync is available on Team, Business and Enterprise plans.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/calendar-integration.html",
+    "title": "Calendar sync | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/integrations.html",
+    "title": "Integrations overview | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 466
+ },
+ "inputTokens": 2328,
+ "outputTokens": 466,
+ "costUsd": 0.0004658
+}

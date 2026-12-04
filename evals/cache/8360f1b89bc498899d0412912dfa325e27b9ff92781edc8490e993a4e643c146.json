@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "The Business plan's first response target is 4 business hours, via email and live chat.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/support.html",
+    "title": "Contacting support | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 28
+ },
+ "inputTokens": 2117,
+ "outputTokens": 28,
+ "costUsd": 0.0002257
+}

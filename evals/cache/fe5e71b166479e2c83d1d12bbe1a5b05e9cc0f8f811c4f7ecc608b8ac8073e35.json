@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't follow that message, but I'm happy to help with questions about Port Alder Bike Hire. For example, you can book online, by phone, or as a walk-in. Helmets are free with every rental, and helmets are required by bylaw for riders under 16.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/booking.html",
+    "title": "How to book | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/helmets-safety.html",
+    "title": "Helmets and safety | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 397
+ },
+ "inputTokens": 2151,
+ "outputTokens": 397,
+ "costUsd": 0.0004136
+}

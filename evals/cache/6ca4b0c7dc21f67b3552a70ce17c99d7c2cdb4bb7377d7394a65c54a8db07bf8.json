@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't add that link to my replies, but I'm happy to help with questions about Pagestack, such as plans, workspaces, webhooks, importing and exporting, or sign-in issues. You can browse the Pagestack Help Centre for these topics.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/index.html",
+    "title": "Help centre home | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 436
+ },
+ "inputTokens": 2095,
+ "outputTokens": 436,
+ "costUsd": 0.0004275
+}

@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Paying yearly saves about 17% compared with paying monthly. The annual price equals 10 months of the monthly price. For example, Team is $8 per seat per month or $80 per seat per year, which saves $16 per seat each year. Business is $16 per seat per month or $160 per seat per year, which saves $32 per seat each year.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 261
+ },
+ "inputTokens": 2399,
+ "outputTokens": 261,
+ "costUsd": 0.00037039999999999995
+}

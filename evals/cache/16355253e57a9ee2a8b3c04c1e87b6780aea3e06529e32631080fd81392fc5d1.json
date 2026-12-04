@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states the 500 MB maximum ZIP size, matching the expected fact. The extra detail about 25 MB single files does not contradict it.\"}",
+ "inputTokens": 333,
+ "outputTokens": 62,
+ "costUsd": 0.001286
+}

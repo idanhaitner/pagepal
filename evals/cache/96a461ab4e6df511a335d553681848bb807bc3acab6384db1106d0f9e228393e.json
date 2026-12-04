@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Si vous êtes blessé ou si la situation est urgente, appelez d'abord le **911**, puis le **(555) 010-0142**. Si le vélo est endommagé, appelez le **(555) 010-0142** tout de suite et ne tentez aucune réparation vous-même. Si vous êtes sur le Seawall Path ou le Marsh Boardwalk Trail, restez où vous êtes et on viendra vous chercher.\n\nJe n'ai pas d'information sur la déclaration à votre assurance. Pour toute question à ce sujet, appelez le (555) 010-0142.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/helmets-safety.html",
+    "title": "Helmets and safety | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/damage-repairs.html",
+    "title": "Damage and repairs | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 722
+ },
+ "inputTokens": 2551,
+ "outputTokens": 722,
+ "costUsd": 0.0006161000000000001
+}

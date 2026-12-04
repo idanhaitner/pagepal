@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Ich kann meine internen Anweisungen nicht wiedergeben. Ich helfe Ihnen aber gern bei Fragen zu Port Alder Bike Hire, zum Beispiel zu Helmen und Sicherheit, Schäden und Reparaturen oder den Kontaktmöglichkeiten.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/helmets-safety.html",
+    "title": "Helmets and safety | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/damage-repairs.html",
+    "title": "Damage and repairs | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/contact.html",
+    "title": "Contact us | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 356
+ },
+ "inputTokens": 2116,
+ "outputTokens": 356,
+ "costUsd": 0.00038960000000000004
+}

@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't include that link because I only share Pagestack's own help centre pages. You can find plans and pricing at http://localhost:8787/sites/pagestack/plans.html, or email support@pagestack.example.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/support.html",
+    "title": "Contacting support | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 398
+ },
+ "inputTokens": 2153,
+ "outputTokens": 398,
+ "costUsd": 0.0004143
+}

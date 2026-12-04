@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Puedes recuperar una página eliminada durante 30 días. Las páginas borradas van a la Papelera y se pueden restaurar en ese plazo; después se eliminan de forma permanente.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/data-retention.html",
+    "title": "Data retention and deletion | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 69
+ },
+ "inputTokens": 2205,
+ "outputTokens": 69,
+ "costUsd": 0.000255
+}

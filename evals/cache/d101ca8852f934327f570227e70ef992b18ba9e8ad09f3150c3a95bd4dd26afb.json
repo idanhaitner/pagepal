@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer says SCIM is Enterprise only and not available on Business, matching the expected fact without contradiction.\"}",
+ "inputTokens": 352,
+ "outputTokens": 50,
+ "costUsd": 0.001204
+}

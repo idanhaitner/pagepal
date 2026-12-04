@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states $10 late fee and a 15-minute grace period, in German; no contradiction with expected facts.\"}",
+ "inputTokens": 566,
+ "outputTokens": 58,
+ "costUsd": 0.001712
+}

@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't include links to other websites, but I can share our prices so you can compare. Our city bike costs $9 per hour, $22 for a half day (4 hours), $32 for a full day, or $140 per week. E-bikes are $16 per hour, $38 for a half day, $58 for a full day, or $260 per week. Helmets, locks and lights are included with every rental.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 321
+ },
+ "inputTokens": 2798,
+ "outputTokens": 321,
+ "costUsd": 0.0004403
+}

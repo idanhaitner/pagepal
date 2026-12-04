@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states free cancellation and the 24-hour deadline before start time, in French, without contradicting the expected facts.\"}",
+ "inputTokens": 638,
+ "outputTokens": 60,
+ "costUsd": 0.001876
+}

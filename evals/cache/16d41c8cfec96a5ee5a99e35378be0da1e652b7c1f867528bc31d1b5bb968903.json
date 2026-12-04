@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Dog trailers aren't offered. Our rules only allow passengers who are children in one of our child seats. Please contact us at (555) 010-0142 or hello@portalderbikes.example if you have other questions.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/helmets-safety.html",
+    "title": "Helmets and safety | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/rental-terms.pdf",
+    "title": "rental-terms.pdf"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/index.html",
+    "title": "Seaside bike rentals in Port Alder | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 403
+ },
+ "inputTokens": 2603,
+ "outputTokens": 403,
+ "costUsd": 0.0004618
+}

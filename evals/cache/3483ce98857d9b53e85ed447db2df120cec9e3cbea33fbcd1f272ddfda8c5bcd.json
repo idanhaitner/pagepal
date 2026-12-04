@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Helmets, locks and lights are included at no extra charge. Every bike comes with a helmet, a lock and front and rear lights. Prices also include helmet, lock and lights.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/bikes.html",
+    "title": "Our bikes and fleet | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 64
+ },
+ "inputTokens": 2665,
+ "outputTokens": 64,
+ "costUsd": 0.0002985
+}

@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "לא. צופים (Viewers) ומגיבים (Commenters) אינם נספרים כמושבים בתשלום, והם חינמיים וללא הגבלה במספרם, מלבד מגבלות האורחים. בתוכנית Free יש עד 5 חברים בסך הכול, בכל תפקיד.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/seats.html",
+    "title": "Seats and members | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/workspaces-roles.html",
+    "title": "Workspaces and roles | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 125
+ },
+ "inputTokens": 2411,
+ "outputTokens": 125,
+ "costUsd": 0.0003036
+}
