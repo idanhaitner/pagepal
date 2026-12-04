@@ -1,6 +1,6 @@
 import { buildWidget } from './build-widget.js';
 import { loadDotEnv, missingAiEnv, missingEnvMessage } from '../src/server/demoEnv.js';
-import { startDevServer } from '../src/server/devServer.js';
+import { MissingEnvError, startDevServer } from '../src/server/devServer.js';
 import { countChunks, ingestTenant } from '../src/ingest/tenant.js';
 import { getTenant } from '../src/tenants/store.js';
 
@@ -39,6 +39,6 @@ async function main() {
 }
 
 main().catch((e) => {
-  console.error(e instanceof Error && e.message ? e.message : 'error');
+  console.error(e instanceof MissingEnvError ? e.message : e instanceof Error ? e.name : 'error');
   process.exit(1);
 });
