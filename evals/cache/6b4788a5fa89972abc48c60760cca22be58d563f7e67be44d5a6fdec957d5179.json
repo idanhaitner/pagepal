@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "NICHT_SICHER",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/bikes.html",
+    "title": "Our bikes and fleet | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 11
+ },
+ "inputTokens": 2644,
+ "outputTokens": 11,
+ "costUsd": 0.00026990000000000006
+}

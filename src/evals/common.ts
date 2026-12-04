@@ -18,7 +18,7 @@ export const JUDGE_TENANT = 'eval-judge';
 
 export const sha256 = (s: string): string => createHash('sha256').update(s).digest('hex');
 
-const ANSWER_MAX_TOKENS = 600; // keep in sync with answerQuestion
+const ANSWER_MAX_TOKENS = 2000; // keep in sync with answerQuestion
 
 let pipelineHash: string | undefined;
 /** Hash of the code that shapes an answer after retrieval, so cached answers cannot hide regressions in it. */

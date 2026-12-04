@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Oui, si vous annulez plus de 24 heures avant l'heure de début de votre location, l'annulation est gratuite et le montant de la réservation vous est intégralement remboursé. Entre 24 heures et l'heure de début, nous conservons 50 % des frais de réservation. Les réservations de groupe de 8 vélos ou plus suivent des conditions différentes.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/weather-cancellation.html",
+    "title": "Weather and cancellation | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/rental-terms.pdf",
+    "title": "rental-terms.pdf"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 298
+ },
+ "inputTokens": 2573,
+ "outputTokens": 298,
+ "costUsd": 0.0004063
+}

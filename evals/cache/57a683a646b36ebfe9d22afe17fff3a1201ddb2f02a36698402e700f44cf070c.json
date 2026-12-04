@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states 15% discount for 20 bikes (16+ tier), matching the expected fact, and is written in German.\"}",
+ "inputTokens": 613,
+ "outputTokens": 60,
+ "costUsd": 0.001826
+}

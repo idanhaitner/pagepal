@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Hebrew question: \"How much does a second puncture repair cost during the rental?\"\n\nAnswer: second and later punctures cost $12 each.\n\nSecond and later punctures during a rental cost $12 each.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/damage-repairs.html",
+    "title": "Damage and repairs | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 71
+ },
+ "inputTokens": 2440,
+ "outputTokens": 71,
+ "costUsd": 0.0002795
+}

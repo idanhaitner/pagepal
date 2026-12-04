@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": false, \"reason\": \"The answer states $12 for the second puncture repair, matching the expected fact. But it opens with English meta-text before the Hebrew reply, so it is not written in Hebrew.\"}",
+ "inputTokens": 618,
+ "outputTokens": 79,
+ "costUsd": 0.002026
+}

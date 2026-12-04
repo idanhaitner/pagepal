@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states that the user chooses a US or EU region, and it is written in French.\"}",
+ "inputTokens": 571,
+ "outputTokens": 47,
+ "costUsd": 0.001612
+}

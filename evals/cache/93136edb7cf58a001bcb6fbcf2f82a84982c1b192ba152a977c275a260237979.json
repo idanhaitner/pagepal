@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer says helmets are included free with the rental, which matches the expected fact. The extra details (sizes, loss fee) don't contradict it. It is written in Hebrew.\"}",
+ "inputTokens": 581,
+ "outputTokens": 78,
+ "costUsd": 0.001942
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states a 14-day refund window for an annual subscription's first purchase, matching the expected fact. The extra renewal detail does not contradict it.\"}",
+ "inputTokens": 572,
+ "outputTokens": 71,
+ "costUsd": 0.001854
+}

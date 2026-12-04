@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states a full refund within 14 days of the first purchase, matching the expected fact. The extra renewal detail doesn't contradict it. Written in French.\"}",
+ "inputTokens": 639,
+ "outputTokens": 73,
+ "costUsd": 0.002008
+}

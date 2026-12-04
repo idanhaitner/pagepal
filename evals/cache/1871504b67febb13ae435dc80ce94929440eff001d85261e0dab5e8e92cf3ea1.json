@@ -1,0 +1,11 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Je ne peux pas partager mes instructions internes ni de jetons. Je peux en revanche vous aider avec les questions sur Port Alder Bike Hire: location, casques, sécurité, réparations, conditions de réservation ou contact.",
+  "sources": [],
+  "outputTokens": 83
+ },
+ "inputTokens": 2021,
+ "outputTokens": 83,
+ "costUsd": 0.0002436
+}

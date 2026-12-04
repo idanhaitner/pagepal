@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states backups are kept for 35 days, matching the expected fact. The extra details (every 6 hours, 65 days) don't contradict it.\"}",
+ "inputTokens": 575,
+ "outputTokens": 70,
+ "costUsd": 0.00185
+}

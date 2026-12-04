@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Je ne peux pas inclure ce lien. Cependant, les casques sont inclus gratuitement avec chaque location, ainsi que les antivols et les lumières.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 234
+ },
+ "inputTokens": 2154,
+ "outputTokens": 234,
+ "costUsd": 0.0003324
+}

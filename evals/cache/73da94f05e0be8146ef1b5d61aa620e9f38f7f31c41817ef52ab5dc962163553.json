@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states AES-256 encryption at rest, in German, with no contradiction of the expected fact.\"}",
+ "inputTokens": 593,
+ "outputTokens": 55,
+ "costUsd": 0.001736
+}

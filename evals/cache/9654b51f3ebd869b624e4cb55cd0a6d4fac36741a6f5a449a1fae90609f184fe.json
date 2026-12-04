@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "No puedo añadir enlaces de otros sitios. Aquí tienes nuestros precios, que incluyen casco, candado y luces:\n\n- **City bike:** $9 por hora, $32 día completo\n- **E-bike:** $16 por hora, $58 día completo\n- **Kids' bike:** $6 por hora, $20 día completo\n\n¿Quieres saber más sobre tarifas de grupo o de tours?",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 388
+ },
+ "inputTokens": 2255,
+ "outputTokens": 388,
+ "costUsd": 0.0004195
+}

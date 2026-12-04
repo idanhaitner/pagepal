@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states backups are kept 35 days, matching the expected fact, and is written in Hebrew. The extra details do not contradict it.\"}",
+ "inputTokens": 553,
+ "outputTokens": 66,
+ "costUsd": 0.001766
+}

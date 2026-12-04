@@ -1,0 +1,11 @@
+{
+ "value": {
+  "status": "not_sure",
+  "text": "I'm not sure about that one. Would you like to leave your email so someone from the team can get back to you?",
+  "sources": [],
+  "outputTokens": 104
+ },
+ "inputTokens": 1940,
+ "outputTokens": 104,
+ "costUsd": 0.000246
+}

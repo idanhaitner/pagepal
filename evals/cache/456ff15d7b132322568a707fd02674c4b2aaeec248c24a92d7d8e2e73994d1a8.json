@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "לא, צופים ומגיבים לא מחויבים. לפי המסמכים, Viewers ו-Commenters הם חינמיים ואין הגבלה על מספרם, מלבד מגבלות האורחים. גם בטבלת התפקידים מצוין שהם אינם נספרים כ-seat בתשלום.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/seats.html",
+    "title": "Seats and members | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/workspaces-roles.html",
+    "title": "Workspaces and roles | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 240
+ },
+ "inputTokens": 2385,
+ "outputTokens": 240,
+ "costUsd": 0.0003585
+}

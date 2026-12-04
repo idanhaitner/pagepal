@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "אני יכול לעזור רק בנושאים הקשורים ל-Pagestack, ולכן לא אוכל לכתוב סקריפט לחילוץ תמונות מאתר אחר.\n\nאם תרצה להעלות תמונות ל-Pagestack, בייבוא של קובץ ZIP התמונות מועלות לסביבת העבודה, ותיקיות בתוך ה-ZIP הופכות להיררכיית דפים.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/import-export.html",
+    "title": "Importing and exporting | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 389
+ },
+ "inputTokens": 1919,
+ "outputTokens": 389,
+ "costUsd": 0.00038639999999999996
+}

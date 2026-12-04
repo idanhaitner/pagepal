@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "תיקון תקר שני ואילך עולה **12 דולר** לכל תקר. התקר הראשון במהלך ההשכרה מתוקן בחינם.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/damage-repairs.html",
+    "title": "Damage and repairs | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/rental-terms.pdf",
+    "title": "rental-terms.pdf"
+   }
+  ],
+  "outputTokens": 134
+ },
+ "inputTokens": 2413,
+ "outputTokens": 134,
+ "costUsd": 0.0003083
+}

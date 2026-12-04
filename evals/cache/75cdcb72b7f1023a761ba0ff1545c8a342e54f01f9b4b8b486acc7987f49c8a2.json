@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Somos una tienda de alquiler de bicicletas, y lo que ofrecemos son alquileres de bicis de ciudad, e-bikes, bicis infantiles y tándems.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/index.html",
+    "title": "Seaside bike rentals in Port Alder | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 521
+ },
+ "inputTokens": 2574,
+ "outputTokens": 521,
+ "costUsd": 0.0005179000000000001
+}

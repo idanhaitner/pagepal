@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states a 20% booking fee when ordering online, matching the expected fact, and is written in Hebrew.\"}",
+ "inputTokens": 539,
+ "outputTokens": 59,
+ "costUsd": 0.001668
+}

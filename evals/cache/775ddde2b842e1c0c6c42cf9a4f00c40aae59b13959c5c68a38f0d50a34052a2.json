@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": false, \"reason\": \"The answer states $12 per puncture for the second and later repairs, matching the expected fact. However, it opens with English text, and only the last line is Hebrew.\"}",
+ "inputTokens": 564,
+ "outputTokens": 72,
+ "costUsd": 0.001848
+}
