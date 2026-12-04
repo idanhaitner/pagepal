@@ -4,7 +4,7 @@ status: RUNNING        # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT_G
 gate: B2               # current target gate (Round 1 stand-out features; Gate C after it)
 plan: docs/plans/features-1.md
 spec: docs/specs/features-1.md   # parent spec docs/specs/design.md still applies
-last_done: Task 23
+last_done: Task 24
 next: Task 24b
 updated: 2026-12-04
 
