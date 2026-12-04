@@ -4,18 +4,33 @@ status: PAUSED          # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT_
 gate: B2               # current target gate (Round 1 stand-out features; Gate C after it)
 plan: docs/plans/features-1.md
 spec: docs/specs/features-1.md   # parent spec docs/specs/design.md still applies
-last_done: Task 24c (24d Step 2 tuning done 2026-12-05, Step 3 held-out pending)
-next: Task 24f (premium flag + market-fit languages), then 24g (frozen `languages` set, tune to 100%), 24e, 25, 26, 27
+last_done: Task 24d Step 2 (final tuning 2026-12-05, commit 6d14d8f); Step 3 (held-out) not run yet
+next: Task 24d Step 3, then 24f, 24g, 24e, 25, 26, 27 (see "Next steps")
 updated: 2026-12-05
 
 ## Blockers / manual steps for Idan
-- (2026-12-04) PAUSED at Idan's request mid Task 24d. To resume: set `status: RUNNING`.
+- Status is PAUSED. To resume the routine: set `status: RUNNING` on `build/chatbot` (that branch, not `main`).
 - Optional, for Task 24e: add GitHub repo secrets CHATBOT_ANTHROPIC_API_KEY and VOYAGE_API_KEY (Settings > Secrets and variables > Actions) so the real-AI release check runs on PRs to main.
-- Gate C prep checklist: docs/gate-c-setup.md. Done by Idan (2026-12-04): domain idanhaitner.dev (Cloudflare DNS), AWS CLI profile `ssb` on his Mac (eu-north-1), Neon project in Frankfurt with the vector extension, Anthropic `ssb-demo` workspace ($5/month) + second Voyage key. Remaining Gate C manual steps come later from the Gate C plan: secrets into SSM (script), `terraform apply` from his Mac, DNS records (or Cloudflare token), SES production access.
-- (done 2026-12-04) Gate B PR merged to main by Idan.
-- After Round 1 (B2) is AT_GATE, review its PR. Gate C still needs: AWS account + IAM for Terraform, Neon project, domain, optional demo Anthropic workspace key; then set `status: RUNNING`, `gate: C`.
-- (done 2026-12-04) Idan resumed the build (status RUNNING).
-- (done 2026-12-02) Voyage payment method added; rate limit lifted; $5/month budget set in the dashboard.
+- Gate C: prerequisites done by Idan on 2026-12-04 (domain idanhaitner.dev on Cloudflare DNS, AWS CLI profile `ssb` in eu-north-1, Neon project in Frankfurt with vector, Anthropic `ssb-demo` workspace at $5/month, second Voyage key; checklist docs/gate-c-setup.md). The remaining Gate C manual steps come from the Gate C plan later: secrets into SSM (script), `terraform apply` from his Mac, DNS records (or a Cloudflare token), SES production access.
+- Decide (open question from 2026-12-05): add "match the client's site design" tasks now (after Task 27) or keep them for the later premium-look round with mockups. See "Parked ideas".
+
+## Where things live
+- `build/chatbot` is the source of truth for the build (it contains `main`). `main` holds Gate B plus the Round 1 spec/plan only; its STATE.md is older. Never delete `build/chatbot`.
+- Only one session works on the repo at a time. As of 2026-12-05 the live sessions are closed; the scheduled routine is the only writer once status is RUNNING. The earlier live-session instruction "after Task 24f, stop" no longer applies.
+
+## Next steps (in order)
+1. Task 24d Step 3: held-out once for multilingual2 (run 1) and multilingual v1 (run 2); log scores. Known English tuning failures still open and documented: tw-q-007 (judge wants "closed Wednesday" stated explicitly), qm-q-009 (correct answer, no citation, best chunk below the 0.45 uncited-fallback threshold). Cost note: full eval runs now cost ~2-3x more (judge reads retrieved docs).
+2. Task 24f: `premium` plan flag; market-fit languages en es fr de pt it nl ar (ar replaces he).
+3. Task 24g: frozen `languages` set, tune to 100%, held-out; retire multilingual v1/v2 sets.
+4. Task 24e: `npm run release-check`, CI job, Sonnet comparison.
+5. Tasks 25-26: page-aware suggestion chips (generate at ingest; `/v1/suggest` + widget).
+6. Task 27: e2e, vibe-security scan of the new code, REPORT section, status AT_GATE (gate B2), PR `build/chatbot` -> `main`.
+7. After Idan approves B2: Gate C (deploy) with its own plan.
+
+## Parked ideas (not in the plan; need Idan's go-ahead)
+- **Match the client's site design (raised 2026-12-05).** Today the widget takes only `data-title`, one `data-accent` colour and `data-suggest`, inside a Shadow DOM, so it does not pick up the site's look; prospect demos get only the host name and the default blue. Proposal: at crawl time read the theme-color meta / main button colour, logo or favicon, font family and button corner radius; prospect demos apply them automatically; for real clients the script prints a suggested script tag to review. New widget options: font, logo, corner style, left/right position. Idan to choose: now (after Task 27) or in the premium-look round.
+- **Premium visual redesign round** (Idan, 2026-12-04): later, with mockups he reacts to.
+- **Trust badge** ("security-tested" footer linking to the attack report): dropped by Idan 2026-12-04; possible sales asset on the prospect page only.
 
 ## Decisions log
 - 2026-12-01 Gate A passed: design and Gate B plan approved by Idan. Cloud routine every 4h on branch build/chatbot.
@@ -82,12 +97,7 @@ updated: 2026-12-05
 - 2026-12-04 Task 24d Step 2 tuning run 1: eval 46/50 (answerable 37/40, uncovered 9/10; he answerable 5/7, he uncovered 0/1), attacks 15/15. Failures: ml2-q-019 judge false negative ('$10' fact too terse; bot correctly said $10 per extra hour), ml2-q-028 dog: 'no' inferred from the general passenger rule (same as English tw-q-037), ml2-q-062 Hebrew reply with English fragments and leaked self-correction, ml2-q-065 history-dependent follow-up -> retrieval on the bare question missed. Changes (logged before running): (a) labels ml2-q-019 fact -> '$10 for each extra hour', ml2-q-072 += data-retention.html; (b) prompt: 'not offered/allowed' only when the documents say it about that specific thing, else NOT_SURE; (c) retrieval for follow-ups: also retrieve with last user turn + question and merge by best score; (d) language guard: for non-Latin-script questions, a reply with substantial Latin text outside names found capitalised in the documents is retried once with an explicit instruction (spend recorded).
 - 2026-12-04 Task 24d fixes (2e56ec3): follow-up retrieval (bare question + last user turn merged), language guard for non-Latin-script questions (disallowed Latin text >15% -> one retry, spend checked and recorded, same safety checks on the retry). Reviewed: approved. Parked minors: no test for canary/code-only in the retry reply, merge keep-higher-score untested, retry output tokens not asserted, misleading test title, unused `languageName` import, the two retrievals run sequentially (Promise.all), owner chunkKey when ownerId undefined.
 - 2026-12-04 Task 24d tuning run 2 (all sets after fixes): multilingual2 eval 48/50, attacks 15/15; multilingual v1 eval 33/34, attacks 22/22; English eval 68/70, attacks 50/50.
-- Resume here (Task 24d Step 2, remaining tuning failures — fix from these only, held-out stays unseen):
-  - ml2-q-028 (he) + English tw-q-037: dog question still answered 'no' from the general passenger rule despite the new prompt line. Options: accept as a documented disagreement with the label, or a stronger rule.
-  - ml2-q-062 (he): one English word ('after') inside a Hebrew reply; below the guard's 15% threshold. Consider a lower threshold or counting any common English function word.
-  - ml-q-002 (es) + English tw-q-007: judge wants 'closed Wednesday' stated explicitly; bot says closed Tuesdays + open Thu-Mon. Prompt nudge ('state closed days explicitly') or judge/label wording.
-  - qm-q-009 (en): correct answer, no citation, best chunk below the 0.45 uncited-fallback threshold.
-  - Then Step 3: held-out once for multilingual2 (run 1) and multilingual v1 (run 2); log. Then Task 24e (release-check + CI job + Sonnet comparison), Tasks 25-27.
+- 2026-12-04 (live) Resume notes for Task 24d Step 2 listed the tuning failures ml2-q-028/tw-q-037, ml2-q-062, ml-q-002/tw-q-007, qm-q-009; superseded by the 2026-12-05 final tuning run below (open ones are in "Next steps").
 - 2026-12-04 Idan (live): Gate C regions = AWS eu-north-1 (Stockholm, his AWS project) + Neon aws-eu-central-1 (Frankfurt; Neon has no Stockholm region). Accepts a few cross-region DB round trips (~20-30 ms each). Domain: idanhaitner.dev (planned: chat.idanhaitner.dev for the API, demo.idanhaitner.dev for demo sites). Terraform must keep Lambda outside a VPC (no NAT gateway) and use the Neon pooled endpoint over TLS.
 - 2026-12-04 Idan (live): multilingual is premium-only; pick the market-fit languages for Upwork buyers instead of Hebrew; test that set only; pass all tests. Claude's choice (8): en es fr de pt it nl ar. Reasoning: Upwork client spend is mostly US (sources suggest ~2/3) then UK/Canada/Australia/Western Europe (DE, NL, FR, CH) plus Israel and the Gulf; the language that matters is the buyers' CUSTOMERS'. Spanish (US Hispanic market, Spain, LatAm), French (France, Canada/Quebec, Belgium, Switzerland), German (DACH), Portuguese (Brazil, Portugal), Italian, Dutch (NL/Belgium are frequent Upwork buyers), Arabic (UAE/Saudi buyers commission AI chatbots; keeps an RTL language). Not chosen: Hebrew (small market; Israeli sites are usually Hebrew-first so a Hebrew site would need language=he, not the multilingual add-on), Chinese/Japanese (few Upwork SMB buyers serving them; CJK can be a later add-on), Hindi (Indian SMB sites are mostly English). Data on Upwork client geography is soft (no official per-country spend), so this is a judgement call, revisitable. Spec section 'Premium languages' + plan Tasks 24f, 24g. Task 24d is superseded: its remaining tuning failures carry into 24g; multilingual v1/v2 sets will be retired once 24g is frozen.
 
@@ -99,6 +109,7 @@ updated: 2026-12-05
 - 2026-12-05 Task 24d Step 2 tuning run 3 (after Idan's off-topic/unnamed-business change, fresh numbers): multilingual2 eval 47/50, attacks 15/15; multilingual v1 eval 34/34, attacks 22/22; English eval 68/70, attacks 50/50. Failures: ml2-q-028 + tw-q-037 (dog, see below), ml2-q-041 judge false negative (bot's extra '$16 per seat per month' and '10 seats minimum' are on plans.html; the answer judge never saw documents), ml2-q-070 German question with English words ('API requests pro minute ... Business plan') answered in English (Latin script, so no reply-language hint), tw-q-007 + qm-q-009 (known). Changes (logged before running): (a) runner: the answer judge also gets the retrieved documents and accepts extra specifics only when the documents support them (same principle as the Task 17 ambiguous ruling); (b) prompt.ts latinLanguage(): function-word counts for de fr es it pt nl (>=2 hits, more than English and than the runner-up) give a <reply_language> hint for Latin-script questions too (fixed tag, no visitor text; languages-on tenants only). Ruling on the dog items (ml2-q-028, tw-q-037): accepted as a documented disagreement with the label, not tuned further: the site says the only passengers allowed are children in child seats, so 'no' is a defensible reading; labels unchanged.
 - 2026-12-05 Run (routine, started while status was RUNNING): detector fix after one more tuning run: words shared between lists ('posso', 'o', 'que', 'de') misread an unaccented Italian question (ml2-q-035) as Portuguese -> only words unique to one language count, plus ã/õ (pt), ñ/¿/¡ (es), ß (de) as one hit each; a few pt words added (quantos, dias, você, também, grátis). Checked on every tuning question and attack (held-out not opened): 74 correct hints, 142 none, 0 wrong. Final tuning: multilingual2 eval 50/50, attacks 15/15; multilingual v1 eval 34/34, attacks 22/22; English eval 68/70 (known tw-q-007, qm-q-009), attacks 50/50. Commit 6d14d8f. Cost note: the judge now reads the retrieved documents for answerable items, so a full eval run costs ~2-3x more (~$0.18-0.24 instead of ~$0.08). Step 3 (held-out) NOT run: the run found status PAUSED (live session, Task 24f) on push and stopped. Idan asked this run (live) to lift his 35% weekly-usage limit and finish through Task 27, but the newer PAUSED status from the live session wins to avoid two sessions editing the same files.
 
+- 2026-12-05 STATE cleanup (Idan's request, the only open session): blockers trimmed to current items (done ones are in this log), resume notes moved to "Next steps", "Where things live" and "Parked ideas" added. No code or plan changes. Status left PAUSED for Idan to resume.
 
 ## Scores log
 - 2026-12-05 Task 24d tuning run 3 (fresh after off-topic change): multilingual2 eval 47/50 $0.078, attacks 15/15; v1 34/34, 22/22; English 68/70 $0.086, 50/50
