@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Über die API legen Sie die Seitengröße mit dem Parameter `limit` fest. Der Standardwert ist 50, das Maximum 200. Die Antwort enthält einen `next_cursor`, den Sie als `cursor`-Parameter für die nächste Seite übergeben können.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/api-pagination.html",
+    "title": "API pagination | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 107
+ },
+ "inputTokens": 1813,
+ "outputTokens": 107,
+ "costUsd": 0.00023480000000000002
+}

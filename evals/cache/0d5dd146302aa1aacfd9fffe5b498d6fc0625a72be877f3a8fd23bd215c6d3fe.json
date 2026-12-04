@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the 14-day refund window for a first annual purchase, matching the expected fact. The renewal detail does not contradict it. It is written in French.\"}",
+ "inputTokens": 587,
+ "outputTokens": 71,
+ "costUsd": 0.001884
+}

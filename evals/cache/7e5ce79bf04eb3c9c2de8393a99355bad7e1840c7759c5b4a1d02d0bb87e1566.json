@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Ja, bei 16 oder mehr Rädern gibt es 15 % Rabatt. Eine Gruppe mit 20 Rädern fällt also in diese Stufe. Gruppenbuchungen müssen mindestens 48 Stunden im Voraus per E-Mail an groups@portalderbikes.example oder telefonisch erfolgen. Die Höchstgröße liegt bei 30 Rädern.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/groups.html",
+    "title": "Group bookings | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 225
+ },
+ "inputTokens": 2451,
+ "outputTokens": 225,
+ "costUsd": 0.0003576
+}

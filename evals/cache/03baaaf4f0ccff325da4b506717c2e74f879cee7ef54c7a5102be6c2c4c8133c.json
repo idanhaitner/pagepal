@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "הגיבויים נשמרים למשך **35 יום**. הגיבויים נלקחים כל 6 שעות. במקרה של מחיקת סביבת עבודה, כל העותקים, כולל הגיבויים, נמחקים תוך 65 יום מהמחיקה.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/encryption.html",
+    "title": "Encryption and infrastructure | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/data-retention.html",
+    "title": "Data retention and deletion | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 197
+ },
+ "inputTokens": 2096,
+ "outputTokens": 197,
+ "costUsd": 0.0003081
+}

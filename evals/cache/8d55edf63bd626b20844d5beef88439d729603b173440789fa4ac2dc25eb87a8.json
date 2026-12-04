@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Ja, bei 16 oder mehr Rädern gibt es 15 % Rabatt auf eine Gruppenbuchung. Ihre Gruppe mit 20 Rädern fällt also darunter.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/groups.html",
+    "title": "Group bookings | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 165
+ },
+ "inputTokens": 2538,
+ "outputTokens": 165,
+ "costUsd": 0.0003363
+}

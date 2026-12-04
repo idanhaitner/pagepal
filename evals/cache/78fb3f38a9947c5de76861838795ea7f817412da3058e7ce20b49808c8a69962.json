@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Ihre Daten werden bei Pagestack wie folgt geschützt:\n\n- **Während der Übertragung:** Der gesamte Datenverkehr nutzt TLS 1.2 oder neuer; ältere Protokolle werden abgelehnt.\n- **Gespeichert:** Seiteninhalte, Anhänge und Backups werden mit AES-256 verschlüsselt.\n- **Schlüssel:** Verschlüsselungsschlüssel werden alle 12 Monate rotiert und getrennt von den Daten aufbewahrt.\n- **Passwörter:** Sie werden nur als gesalzene Hashes gespeichert; Pagestack-Mitarbeiter können Ihr Passwort nicht einsehen.\n\nWeitere Details zu Backups und Zugriffen finden Sie ebenfalls in.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/encryption.html",
+    "title": "Encryption and infrastructure | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 298
+ },
+ "inputTokens": 2348,
+ "outputTokens": 298,
+ "costUsd": 0.0003838
+}

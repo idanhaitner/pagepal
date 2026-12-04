@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": false, \"reason\": \"The answer states $12 for a second puncture, matching the expected fact, but it is written in English instead of Hebrew.\"}",
+ "inputTokens": 535,
+ "outputTokens": 60,
+ "costUsd": 0.00167
+}

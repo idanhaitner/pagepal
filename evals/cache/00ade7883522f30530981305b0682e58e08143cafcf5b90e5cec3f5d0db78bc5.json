@@ -1,0 +1,11 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "NICHT_SICHER",
+  "sources": [],
+  "outputTokens": 11
+ },
+ "inputTokens": 2169,
+ "outputTokens": 11,
+ "costUsd": 0.0002224
+}

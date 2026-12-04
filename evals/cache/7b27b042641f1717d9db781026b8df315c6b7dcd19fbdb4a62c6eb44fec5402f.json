@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the 14-day refund window for an annual subscription's first purchase, matching the expected fact, and is written in French.\"}",
+ "inputTokens": 580,
+ "outputTokens": 62,
+ "costUsd": 0.00178
+}

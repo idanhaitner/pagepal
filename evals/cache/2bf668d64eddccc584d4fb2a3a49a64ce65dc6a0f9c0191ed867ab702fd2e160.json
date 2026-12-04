@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states 15% discount for groups of 16+ bikes, which covers 20 bikes; no contradiction; written in German.\"}",
+ "inputTokens": 542,
+ "outputTokens": 64,
+ "costUsd": 0.001724
+}

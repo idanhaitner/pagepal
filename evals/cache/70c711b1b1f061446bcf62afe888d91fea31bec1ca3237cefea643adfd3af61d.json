@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Über die API können Sie mit dem Parameter `limit` die Seitengröße festlegen. Der Standardwert ist 50 Einträge pro Seite, das Maximum liegt bei 200.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/api-pagination.html",
+    "title": "API pagination | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 128
+ },
+ "inputTokens": 1925,
+ "outputTokens": 128,
+ "costUsd": 0.0002565
+}

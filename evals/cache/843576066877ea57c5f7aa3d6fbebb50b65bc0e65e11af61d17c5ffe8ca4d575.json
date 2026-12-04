@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "La silla para niños cuesta $5 por día. Sirve para niños de 1 a 4 años, de hasta 18 kg (40 lb). Solo se puede instalar en bicicletas city, no en e-bikes ni tándems.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/kids.html",
+    "title": "Kids and child seats | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 91
+ },
+ "inputTokens": 2727,
+ "outputTokens": 91,
+ "costUsd": 0.0003182
+}

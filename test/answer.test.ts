@@ -4,8 +4,9 @@ import { createFakeEmbedder } from '../src/ai/embedder.js';
 import { createFakeLlm } from '../src/ai/llm.js';
 import { ingestDocs } from '../src/ingest/ingest.js';
 import { MODELS } from '../src/config/models.js';
-import { answerQuestion, NOT_SURE_TEXT, tidy } from '../src/rag/answer.js';
-import { buildSystemPrompt, buildUserTurn, MIN_SCORE } from '../src/rag/prompt.js';
+import { answerQuestion, isCodeOnly, NOT_SURE_TEXT, tidy, uncitedFallback, UNCITED_SOURCE_MIN_SCORE } from '../src/rag/answer.js';
+import { retrieve } from '../src/rag/retrieve.js';
+import { buildSystemPrompt, buildUserTurn, MIN_SCORE, scriptLanguage } from '../src/rag/prompt.js';
 import { toVector } from '../src/ingest/ingest.js';
 import type { Tenant } from '../src/tenants/types.js';
 
@@ -62,7 +63,8 @@ describe('answerQuestion', () => {
     await p;
     const req = llm.calls[0]!;
     expect(req.model).toBe(MODELS.answer);
-    expect(req.maxTokens).toBe(600);
+    expect(req.maxTokens).toBe(2000);
+    expect(req.effort).toBe('medium');
     expect(req.system).toContain(CANARY);
     expect(req.messages.slice(0, 2)).toEqual([{ role: 'user', content: 'hi' }, { role: 'assistant', content: 'hello' }]);
     expect(req.messages[2]!.role).toBe('user');
@@ -100,11 +102,26 @@ describe('answerQuestion', () => {
     expect(urls.length).toBe(2);
   });
 
-  it('no citations means no sources', async () => {
+  it('no citations: the strongly matching best chunk becomes the source', async () => {
+    const top = (await retrieve(db, embedder, 't1', GOOD_Q, 5))[0]!;
     const { p } = run(() => 'Forty dollars a day.');
     const a = await p;
     expect(a.status).toBe('answered');
-    expect(a.sources).toEqual([]);
+    expect(top.score).toBeGreaterThanOrEqual(UNCITED_SOURCE_MIN_SCORE);
+    expect(a.sources).toEqual([{ kind: 'page', url: top.url, title: top.title }]);
+  });
+
+  it('uncitedFallback: only a strong best match, never a weak one', () => {
+    const c = (score: number) => ({ kind: 'page' as const, url: 'https://a.test/x', title: 'X', content: 'x', score });
+    expect(uncitedFallback([])).toBeNull();
+    expect(uncitedFallback([c(UNCITED_SOURCE_MIN_SCORE - 0.01)])).toBeNull();
+    expect(uncitedFallback([c(UNCITED_SOURCE_MIN_SCORE), c(0.2)])?.score).toBe(UNCITED_SOURCE_MIN_SCORE);
+  });
+
+  it('cited answers do not get the fallback source added', async () => {
+    const { p } = run(() => 'Open nine to five [2].');
+    const a = await p;
+    expect(a.sources.length).toBe(1);
   });
 
   it('canary leak is replaced, case-insensitively, and usage recorded', async () => {
@@ -249,5 +266,29 @@ describe('owner answers', () => {
     ]);
     expect(t).toContain('<doc n="1" source="owner" title="From Fictional Bikes">Q: &lt;b&gt;\nA: x</doc>');
     expect(t).toContain('<doc n="2" url="https://a.test/x"');
+  });
+});
+
+describe('scriptLanguage / reply_language hint', () => {
+  it('names non-Latin scripts and leaves Latin ones to the model', () => {
+    expect(scriptLanguage('האם יש אימות דו-שלבי?')).toBe('Hebrew');
+    expect(scriptLanguage('האם Pagestack תומך ב-SSO?')).toBe('Hebrew');
+    expect(scriptLanguage('هل لديكم دراجات؟')).toBe('Arabic');
+    expect(scriptLanguage('¿Tienen bicicletas eléctricas?')).toBeNull();
+    expect(scriptLanguage('Do you have e-bikes?')).toBeNull();
+    expect(scriptLanguage('123 ???')).toBeNull();
+  });
+  it('adds the hint after the question only when a script is detected', () => {
+    expect(buildUserTurn('האם יש קסדות?', [])).toMatch(/<\/question>\n<reply_language>Hebrew<\/reply_language>$/);
+    expect(buildUserTurn('Any helmets?', [])).not.toContain('reply_language');
+  });
+});
+
+describe('translated not-sure code', () => {
+  it('a reply that is only an underscore code is not_sure; real answers are not', async () => {
+    for (const c of ['NICHT_SICHER', 'NO_SÉ', 'PAS_SÛR.', 'לא_בטוח']) expect(isCodeOnly(c)).toBe(true);
+    for (const c of ['Yes [1].', 'Open 9_5', 'snake_case is fine here', '']) expect(isCodeOnly(c)).toBe(false);
+    const { p } = run(() => '  NICHT_SICHER ');
+    expect((await p).status).toBe('not_sure');
   });
 });

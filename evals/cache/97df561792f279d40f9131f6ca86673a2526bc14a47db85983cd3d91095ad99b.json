@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $5 per day and ages 1 to 4, and adds extra details that don't contradict the expected facts. It is written in Spanish.\"}",
+ "inputTokens": 573,
+ "outputTokens": 69,
+ "costUsd": 0.001836
+}

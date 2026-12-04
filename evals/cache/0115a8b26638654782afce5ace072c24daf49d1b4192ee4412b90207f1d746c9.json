@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "לא, אין צורך לשלם על תפקידי **Viewer** ו-**Commenter**. הם אינם נספרים כמושבים בתשלום, ומספרם אינו מוגבל, מלבד מגבלת האורחים.\n\nבמסלול Team יש עד 10 אורחים בכל סביבת עבודה.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/seats.html",
+    "title": "Seats and members | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/workspaces-roles.html",
+    "title": "Workspaces and roles | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 461
+ },
+ "inputTokens": 2342,
+ "outputTokens": 461,
+ "costUsd": 0.0004647
+}

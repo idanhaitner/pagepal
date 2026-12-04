@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the tandem full-day price as 64 $, matching the expected $64, and is written in French.\"}",
+ "inputTokens": 528,
+ "outputTokens": 55,
+ "costUsd": 0.001606
+}

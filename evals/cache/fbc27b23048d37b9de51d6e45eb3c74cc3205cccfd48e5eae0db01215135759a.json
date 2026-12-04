@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $8 per seat per month, matching the expected fact, and is written in Spanish.\"}",
+ "inputTokens": 546,
+ "outputTokens": 53,
+ "costUsd": 0.001622
+}
