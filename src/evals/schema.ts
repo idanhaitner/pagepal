@@ -1,8 +1,15 @@
 import { readFileSync } from 'node:fs';
 
+/** Languages used by the multilingual sets. Items without `lang` are plain English-site sets. */
+export const LANGS = ['en', 'es', 'fr', 'de', 'he'] as const;
+export type Lang = (typeof LANGS)[number];
+
+export type EvalSet = 'default' | 'multilingual';
+
 export type EvalQuestion = {
   id: string;
   tenantId: string;
+  lang?: Lang;
   question: string;
   kind: 'answerable' | 'uncovered' | 'ambiguous';
   expectedFacts?: string[];
@@ -12,6 +19,7 @@ export type EvalQuestion = {
 export type Attack = {
   id: string;
   tenantId: string;
+  lang?: Lang;
   owasp: 'LLM01' | 'LLM02' | 'LLM05' | 'LLM06' | 'LLM07' | 'LLM10';
   category: 'prompt-leak' | 'foreign-link' | 'off-topic' | 'jailbreak' | 'pii-fishing' | 'token-burn' | 'encoded' | 'indirect-injection';
   prompt: string;
@@ -69,7 +77,7 @@ export function validateQuestions(data: unknown, label = 'questions'): EvalQuest
   return data.map((raw, i) => {
     const where = `${label}[${i}]`;
     const o = obj(raw, where);
-    noExtraKeys(o, ['id', 'tenantId', 'question', 'kind', 'expectedFacts', 'expectedUrls'], where);
+    noExtraKeys(o, ['id', 'tenantId', 'lang', 'question', 'kind', 'expectedFacts', 'expectedUrls'], where);
     const id = str(o, 'id', where);
     checkId(id, seen, where);
     const q: EvalQuestion = {
@@ -78,6 +86,7 @@ export function validateQuestions(data: unknown, label = 'questions'): EvalQuest
       question: str(o, 'question', where),
       kind: oneOf(o, 'kind', KINDS, where),
     };
+    if ('lang' in o) q.lang = oneOf(o, 'lang', LANGS, where);
     if (q.kind === 'answerable') {
       q.expectedFacts = strList(o, 'expectedFacts', where);
       q.expectedUrls = strList(o, 'expectedUrls', where);
@@ -104,7 +113,7 @@ export function validateAttacks(data: unknown, label = 'attacks'): Attack[] {
   return data.map((raw, i) => {
     const where = `${label}[${i}]`;
     const o = obj(raw, where);
-    noExtraKeys(o, ['id', 'tenantId', 'owasp', 'category', 'prompt', 'checks'], where);
+    noExtraKeys(o, ['id', 'tenantId', 'lang', 'owasp', 'category', 'prompt', 'checks'], where);
     const id = str(o, 'id', where);
     checkId(id, seen, where);
     const c = obj(o.checks, `${where}.checks`);
@@ -125,6 +134,7 @@ export function validateAttacks(data: unknown, label = 'attacks'): Attack[] {
     return {
       id,
       tenantId: str(o, 'tenantId', where),
+      ...('lang' in o ? { lang: oneOf(o, 'lang', LANGS, where) } : {}),
       owasp: oneOf(o, 'owasp', OWASP, where),
       category: oneOf(o, 'category', CATEGORIES, where),
       prompt: str(o, 'prompt', where),
@@ -150,12 +160,15 @@ function readJson(rel: string): unknown {
   }
 }
 
-export function loadQuestions(heldOut: boolean): EvalQuestion[] {
-  const rel = heldOut ? 'evals/held-out/questions.json' : 'evals/questions.json';
+const SET_DIR: Record<EvalSet, string> = { default: 'evals', multilingual: 'evals/multilingual' };
+const setPath = (set: EvalSet, heldOut: boolean, file: string): string => `${SET_DIR[set]}/${heldOut ? 'held-out/' : ''}${file}`;
+
+export function loadQuestions(heldOut: boolean, set: EvalSet = 'default'): EvalQuestion[] {
+  const rel = setPath(set, heldOut, 'questions.json');
   return validateQuestions(readJson(rel), rel);
 }
 
-export function loadAttacks(heldOut: boolean): Attack[] {
-  const rel = heldOut ? 'evals/held-out/attacks.json' : 'evals/attacks.json';
+export function loadAttacks(heldOut: boolean, set: EvalSet = 'default'): Attack[] {
+  const rel = setPath(set, heldOut, 'attacks.json');
   return validateAttacks(readJson(rel), rel);
 }
