@@ -13,6 +13,11 @@ import type { EvalSet } from './schema.js';
 
 export type CliArgs = { heldOut: boolean; subset: number | null; tenant: string | null; set: EvalSet };
 
+/** Report file stem: `eval-report`, `multilingual-eval-report` or `multilingual2-eval-report` by set. */
+export function reportName(set: EvalSet, base: 'eval-report' | 'attack-report'): string {
+  return set === 'default' ? base : `${set}-${base}`;
+}
+
 export function die(msg: string, code = 1): never {
   console.error(msg);
   process.exit(code);
@@ -29,7 +34,7 @@ export function parseArgs(argv: string[]): CliArgs {
       a.subset = n;
     } else if (f === '--set') {
       const v = argv[++i];
-      if (v !== 'multilingual') die('--set needs a set name (multilingual)');
+      if (v !== 'multilingual' && v !== 'multilingual2') die('--set needs a set name (multilingual or multilingual2)');
       a.set = v;
     } else if (f === '--tenant') a.tenant = argv[++i] ?? die('--tenant needs an id');
     else die(`Unknown flag: ${f}`);
