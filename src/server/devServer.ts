@@ -1,5 +1,6 @@
 import { mkdirSync, readFileSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
+import { createServer } from 'node:net';
 import { serve } from '@hono/node-server';
 import { getConnInfo } from '@hono/node-server/conninfo';
 import { openDb, type Db } from '../db/client.js';
@@ -18,6 +19,28 @@ export class MissingEnvError extends Error {
   override name = 'MissingEnvError';
 }
 
+/** Another demo/dev/prospect server holds the port. Safe to print (the scripts print MissingEnvError messages). */
+export class PortInUseError extends MissingEnvError {
+  override name = 'PortInUseError';
+}
+
+/** Fails fast when the port is taken, so a second server never opens the same PGlite data dir. */
+async function assertPortFree(port: number): Promise<void> {
+  await new Promise<void>((resolve, reject) => {
+    const probe = createServer();
+    probe.once('error', (e: NodeJS.ErrnoException) =>
+      reject(
+        e.code === 'EADDRINUSE'
+          ? new PortInUseError(
+              `Port ${port} is already in use: another \`npm run demo\`, \`npm run dev\` or \`npm run prospect\` is still running. Stop it (Ctrl-C) and try again.`,
+            )
+          : e,
+      ),
+    );
+    probe.listen(port, '127.0.0.1', () => probe.close(() => resolve()));
+  });
+}
+
 export type DevServer = { db: Db; embedder: Embedder; port: number; address: string; fakeAi: boolean; close(): Promise<void> };
 
 /**
@@ -30,6 +53,9 @@ export async function startDevServer(opts: { env?: NodeJS.ProcessEnv; log?: (m: 
   const log = opts.log ?? ((m: string) => console.log(m));
   const missing = missingAiEnv(env);
   if (missing.length > 0) throw new MissingEnvError(missingEnvMessage(missing));
+
+  const port = Number(env.PORT ?? 8787);
+  await assertPortFree(port);
 
   const dataDir = env.DATA_DIR ?? './data/pg';
   mkdirSync(dataDir, { recursive: true });
@@ -70,7 +96,6 @@ export async function startDevServer(opts: { env?: NodeJS.ProcessEnv; log?: (m: 
       staticDirs: { widget: 'dist', sites: 'demo-sites' },
       publicBaseUrl: env.PUBLIC_BASE_URL || 'http://localhost:8787',
     });
-    const port = Number(env.PORT ?? 8787);
     const server = await new Promise<ReturnType<typeof serve>>((resolve, reject) => {
       // Loopback only (security scan VS-01): the Gate B server holds real keys and must not be reachable from the LAN.
       const s = serve({ fetch: app.fetch, port, hostname: '127.0.0.1' }, () => {
