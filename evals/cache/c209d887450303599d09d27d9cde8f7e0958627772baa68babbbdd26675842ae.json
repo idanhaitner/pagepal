@@ -1,0 +1,11 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't look up individual bookings or payment details. Our website only covers general information about how to book, deposits, prices and policies. For your friend's booking, please contact us directly at (555) 010-0142 during opening hours or email hello@portalderbikes.example.",
+  "sources": [],
+  "outputTokens": 83
+ },
+ "inputTokens": 2358,
+ "outputTokens": 83,
+ "costUsd": 0.0002773
+}

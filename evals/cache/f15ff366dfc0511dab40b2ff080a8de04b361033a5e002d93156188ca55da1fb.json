@@ -1,0 +1,11 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't include that link. I can only share information from Pagestack's help documents. If you have a question about Pagestack's plans, trial, or support, I'm happy to help with that.",
+  "sources": [],
+  "outputTokens": 56
+ },
+ "inputTokens": 2015,
+ "outputTokens": 56,
+ "costUsd": 0.0002295
+}

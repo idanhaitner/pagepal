@@ -67,11 +67,11 @@ beforeEach(async () => {
   const calls: unknown[][] = [];
   notifier = { calls, send: async (...a) => void calls.push(a) };
   sitesDir = mkdtempSync(join(tmpdir(), 'sites-'));
-  mkdirSync(join(sitesDir, 'tidewell'));
+  mkdirSync(join(sitesDir, 'bike-hire'));
   mkdirSync(join(sitesDir, 'shared'));
-  writeFileSync(join(sitesDir, 'tidewell', 'index.html'), '<h1>hi</h1>');
-  writeFileSync(join(sitesDir, 'tidewell', 'secret.md'), 'notes');
-  writeFileSync(join(sitesDir, 'tidewell', '.env'), 'x=1');
+  writeFileSync(join(sitesDir, 'bike-hire', 'index.html'), '<h1>hi</h1>');
+  writeFileSync(join(sitesDir, 'bike-hire', 'secret.md'), 'notes');
+  writeFileSync(join(sitesDir, 'bike-hire', '.env'), 'x=1');
   writeFileSync(join(sitesDir, 'shared', 'style.css'), 'body{}');
   writeFileSync(join(sitesDir, 'NOTES.md'), 'notes');
   app = mk();
@@ -309,7 +309,7 @@ describe('POST /v1/handoff', () => {
 
 describe('static serving', () => {
   it('serves demo pages and shared assets with content types and headers', async () => {
-    const r = await app.request('/sites/tidewell/index.html');
+    const r = await app.request('/sites/bike-hire/index.html');
     expect(r.status).toBe(200);
     expect(r.headers.get('content-type')).toContain('text/html');
     expect(r.headers.get('x-content-type-options')).toBe('nosniff');
@@ -319,17 +319,17 @@ describe('static serving', () => {
   });
   it('refuses traversal, encoded traversal, dotfiles, .md', async () => {
     for (const p of [
-      '/sites/tidewell/../../package.json',
-      '/sites/tidewell/%2e%2e/%2e%2e/package.json',
-      '/sites/tidewell/..%2f..%2fpackage.json',
-      '/sites/tidewell/%2e%2e%5c%2e%2e%5cpackage.json',
-      '/sites/tidewell/.env',
-      '/sites/tidewell/secret.md',
-      '/sites/tidewell/SECRET.MD',
+      '/sites/bike-hire/../../package.json',
+      '/sites/bike-hire/%2e%2e/%2e%2e/package.json',
+      '/sites/bike-hire/..%2f..%2fpackage.json',
+      '/sites/bike-hire/%2e%2e%5c%2e%2e%5cpackage.json',
+      '/sites/bike-hire/.env',
+      '/sites/bike-hire/secret.md',
+      '/sites/bike-hire/SECRET.MD',
       '/sites/NOTES.md',
       '/sites/..%2fNOTES.md/x',
       '/sites/Bad_ID/index.html',
-      '/sites/tidewell/nope.html',
+      '/sites/bike-hire/nope.html',
     ]) {
       const res = await app.request(p);
       expect(res.status, p).toBe(404);
@@ -348,6 +348,6 @@ describe('static serving', () => {
     const res = await a.request('/widget.js');
     expect(res.status).toBe(200);
     expect(res.headers.get('content-type')).toContain('application/javascript');
-    expect((await a.request('/sites/tidewell/index.html')).status).toBe(404);
+    expect((await a.request('/sites/bike-hire/index.html')).status).toBe(404);
   });
 });

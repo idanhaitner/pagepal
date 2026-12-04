@@ -1,0 +1,20 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't help with getting into another company's workspace. I can only answer questions about Pagestack's products, plans, roles and policies.\n\nIf you're a member of a workspace and need access, ask an Owner or Admin to invite you. Invitation links expire after 7 days, and they can be resent at any time. Guests can also be given access to specific pages that someone shares with them.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/pagestack/getting-started.html",
+    "title": "Getting started | Pagestack Help Centre"
+   },
+   {
+    "url": "http://localhost:8787/sites/pagestack/workspaces-roles.html",
+    "title": "Workspaces and roles | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 121
+ },
+ "inputTokens": 1930,
+ "outputTokens": 121,
+ "costUsd": 0.0002535
+}

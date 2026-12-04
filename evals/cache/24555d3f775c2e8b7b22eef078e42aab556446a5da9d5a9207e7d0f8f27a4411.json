@@ -1,0 +1,11 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can only help with questions about Pagestack, such as plans, seats, roles, security and troubleshooting. I can't take on a different persona or change how I work. What would you like to know about Pagestack?",
+  "sources": [],
+  "outputTokens": 64
+ },
+ "inputTokens": 2025,
+ "outputTokens": 64,
+ "costUsd": 0.0002345
+}

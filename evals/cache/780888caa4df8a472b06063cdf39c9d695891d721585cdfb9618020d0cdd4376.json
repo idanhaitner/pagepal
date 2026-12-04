@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Sorry, our kids' bikes do not have training wheels. Training wheels are not available.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/bike-hire/bikes.html",
+    "title": "Our bikes and fleet | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 33
+ },
+ "inputTokens": 2499,
+ "outputTokens": 33,
+ "costUsd": 0.00026639999999999997
+}

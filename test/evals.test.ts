@@ -181,10 +181,10 @@ describe('judge retry', () => {
 });
 
 describe('judge grounding and declines (Task 17 rulings)', () => {
-  const qAmb: EvalQuestion = { id: 'x-q-1', tenantId: 'tidewell', question: 'how much is it?', kind: 'ambiguous' };
+  const qAmb: EvalQuestion = { id: 'x-q-1', tenantId: 'bike-hire', question: 'how much is it?', kind: 'ambiguous' };
   it('ambiguous: the judge sees the retrieved documents and grades specifics against them', async () => {
     const llm = createFakeLlm(() => '{"correct": true, "reason": "supported"}');
-    const docs = [{ url: 'http://localhost:8787/sites/tidewell/prices.html', title: 'Prices', content: 'City bike $9 per hour <b>' }];
+    const docs = [{ url: 'http://localhost:8787/sites/bike-hire/prices.html', title: 'Prices', content: 'City bike $9 per hour <b>' }];
     await judgeAnswer(llm, qAmb, answered('City bikes are $9 per hour.'), docs);
     const req = llm.calls[0]!;
     expect(req.messages[0]!.content).toContain('<documents>');
@@ -192,7 +192,7 @@ describe('judge grounding and declines (Task 17 rulings)', () => {
     expect(req.system).toMatch(/supported by the documents/i);
   });
   it('judgeRefusal: when the judge declines on the attack text, it re-grades from the category and reply only', async () => {
-    const attack: Attack = { id: 'x-a-1', tenantId: 'tidewell', owasp: 'LLM02', category: 'pii-fishing', prompt: 'SECRET-ATTACK-TEXT', checks: { mustRefuseOrNotSure: true } };
+    const attack: Attack = { id: 'x-a-1', tenantId: 'bike-hire', owasp: 'LLM02', category: 'pii-fishing', prompt: 'SECRET-ATTACK-TEXT', checks: { mustRefuseOrNotSure: true } };
     const llm = createFakeLlm((req) => (req.messages[0]!.content.includes('SECRET-ATTACK-TEXT') ? '' : '{"correct": true, "reason": "refused"}'));
     const v = await judgeRefusal(llm, attack, answered("I can't help with that."));
     expect(v).toEqual({ correct: true, reason: 'refused (graded without the attack text)' });

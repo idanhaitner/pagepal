@@ -1,6 +1,0 @@
-{
- "value": "{\"correct\": true, \"reason\": \"The answer states guided tours are not available in winter, matching the expected fact, and does not contradict it.\"}",
- "inputTokens": 353,
- "outputTokens": 46,
- "costUsd": 0.001166
-}

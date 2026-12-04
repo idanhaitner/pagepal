@@ -1,0 +1,20 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "If you lose or damage a helmet, the charge is $20.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/bike-hire/damage-repairs.html",
+    "title": "Damage and repairs | Port Alder Bike Hire"
+   },
+   {
+    "url": "http://localhost:8787/sites/bike-hire/helmets-safety.html",
+    "title": "Helmets and safety | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 26
+ },
+ "inputTokens": 2360,
+ "outputTokens": 26,
+ "costUsd": 0.000249
+}

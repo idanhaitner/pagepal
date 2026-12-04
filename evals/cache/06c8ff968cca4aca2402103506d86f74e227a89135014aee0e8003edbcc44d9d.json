@@ -1,6 +1,0 @@
-{
- "value": "{\"correct\": false, \"reason\": \"No expected facts were given, so the answer must be cautious and not invent specifics. It gives detailed plan limits and guest caps with no support, which look invented.\"}",
- "inputTokens": 445,
- "outputTokens": 64,
- "costUsd": 0.00153
-}

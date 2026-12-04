@@ -1,0 +1,28 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "An e-bike for a full day costs $58 in US dollars, and that includes helmet, lock and lights. A card hold deposit of $150 also applies for e-bikes.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   },
+   {
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   },
+   {
+    "url": "http://localhost:8787/sites/bike-hire/deposits-id.html",
+    "title": "Deposits and ID | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 66
+ },
+ "inputTokens": 2484,
+ "outputTokens": 66,
+ "costUsd": 0.00028139999999999996
+}

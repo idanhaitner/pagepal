@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"All stated specifics (24-hour threshold, 50% kept, no-show, 30-minute hold, 5 to 7 business day refund, group booking exception) match the documents.\"}",
+ "inputTokens": 2422,
+ "outputTokens": 71,
+ "costUsd": 0.005554
+}

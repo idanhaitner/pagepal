@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"All prices, extras, and deposit amounts match the documents, and the answer ends by asking the visitor which bike or rental length they want.\"}",
+ "inputTokens": 2498,
+ "outputTokens": 57,
+ "costUsd": 0.005566
+}

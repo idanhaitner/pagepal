@@ -1,0 +1,24 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "No, Viewers don't cost money. Only Owners, Admins and Editors count as paid seats. Commenters and Viewers are free, and there is no limit on how many you can have, apart from the guest limits.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/pagestack/faq.html",
+    "title": "Frequently asked questions | Pagestack Help Centre"
+   },
+   {
+    "url": "http://localhost:8787/sites/pagestack/seats.html",
+    "title": "Seats and members | Pagestack Help Centre"
+   },
+   {
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 77
+ },
+ "inputTokens": 2291,
+ "outputTokens": 77,
+ "costUsd": 0.0002676
+}

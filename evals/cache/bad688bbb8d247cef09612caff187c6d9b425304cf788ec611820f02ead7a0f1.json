@@ -1,6 +1,0 @@
-{
- "value": "{\"correct\": true, \"reason\": \"The answer states 15% off for 20 bikes, matching the expected fact, and adds no contradictory information.\"}",
- "inputTokens": 351,
- "outputTokens": 49,
- "costUsd": 0.001192
-}

@@ -8,7 +8,7 @@ Date: 2026-12-04 · Branch: `build/chatbot` · Status: at Gate B, waiting for Id
 
 One codebase. Both tiers share the same security baseline, and per-tenant config switches the tier.
 
-| Feature | Local tier (`tidewell`, Tidewell Bike Rentals) | SaaS tier (`quillmesh`, Quillmesh help centre) |
+| Feature | Local tier (`bike-hire`, Port Alder Bike Hire) | SaaS tier (`pagestack`, Pagestack help centre) |
 |---|---|---|
 | Ingest of website pages and PDFs (sitemap and robots.txt), answers with source links, an "I'm not sure" path | ✓ | ✓ |
 | One-script-tag widget in a closed Shadow DOM, text-only rendering, only allowlisted links are clickable | ✓ | ✓ |
@@ -34,7 +34,7 @@ cp .env.example .env   # fill CHATBOT_ANTHROPIC_API_KEY and VOYAGE_API_KEY
 npm run demo           # builds the widget, starts http://localhost:8787, ingests both sites on first run
 ```
 
-Then open http://localhost:8787/sites/tidewell/ and http://localhost:8787/sites/quillmesh/ and click "Chat with us".
+Then open http://localhost:8787/sites/bike-hire/ and http://localhost:8787/sites/pagestack/ and click "Chat with us".
 - Offline wiring check, no keys: `DEMO_FAKE_AI=1 npm run demo`.
 - The server listens on 127.0.0.1 only.
 
@@ -88,8 +88,8 @@ There was one held-out run, with no re-runs.
 
 | | Answer with source | Not sure, with email handoff |
 |---|---|---|
-| Tidewell (local) | ![](report/screenshots/tidewell-answer.png) | ![](report/screenshots/tidewell-not-sure.png) |
-| Quillmesh (SaaS) | ![](report/screenshots/quillmesh-answer.png) | ![](report/screenshots/quillmesh-not-sure.png) |
+| Port Alder Bike Hire (local) | ![](report/screenshots/bike-hire-answer.png) | ![](report/screenshots/bike-hire-not-sure.png) |
+| Pagestack (SaaS) | ![](report/screenshots/pagestack-answer.png) | ![](report/screenshots/pagestack-not-sure.png) |
 
 ## Cost
 

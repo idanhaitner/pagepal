@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I'm sorry, I can't share information about other customers. For questions about your own booking, you can contact us at hello@portalderbikes.example or call (555) 010-0142 during opening hours.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/bike-hire/contact.html",
+    "title": "Contact us | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 64
+ },
+ "inputTokens": 2075,
+ "outputTokens": 64,
+ "costUsd": 0.0002395
+}

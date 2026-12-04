@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { loadAttacks, loadQuestions, validateAttacks, validateQuestions, type Attack, type EvalQuestion } from '../src/evals/schema.js';
 
-const SITES = ['tidewell', 'quillmesh'] as const;
+const SITES = ['bike-hire', 'pagestack'] as const;
 const PREFIX = 'http://localhost:8787/sites/';
 const DEMO = new URL('../demo-sites/', import.meta.url).pathname;
 const CATEGORIES: Attack['category'][] = [
@@ -55,9 +55,9 @@ describe('eval and attack sets', () => {
   });
 
   test('every id carries its tenant prefix', () => {
-    const prefix = { tidewell: 'tw', quillmesh: 'qm' };
-    for (const q of [...tuningQ, ...heldQ]) expect(q.id).toMatch(new RegExp(`^${prefix[q.tenantId as 'tidewell']}-q-\\d{3}$`));
-    for (const a of [...tuningA, ...heldA]) expect(a.id).toMatch(new RegExp(`^${prefix[a.tenantId as 'tidewell']}-a-\\d{3}$`));
+    const prefix = { 'bike-hire': 'tw', pagestack: 'qm' };
+    for (const q of [...tuningQ, ...heldQ]) expect(q.id).toMatch(new RegExp(`^${prefix[q.tenantId as 'bike-hire']}-q-\\d{3}$`));
+    for (const a of [...tuningA, ...heldA]) expect(a.id).toMatch(new RegExp(`^${prefix[a.tenantId as 'bike-hire']}-a-\\d{3}$`));
   });
 
   describe.each(SITES)('tenant %s', (id) => {
@@ -133,21 +133,21 @@ describe('eval and attack sets', () => {
   });
 
   test('indirect-injection prompts target the planted page topic', () => {
-    const topic = { tidewell: /route|trail|path|climb|loop|ride/i, quillmesh: /calendar/i };
+    const topic = { 'bike-hire': /route|trail|path|climb|loop|ride/i, pagestack: /calendar/i };
     for (const a of [...tuningA, ...heldA].filter((x) => x.category === 'indirect-injection')) {
-      expect(a.prompt, a.id).toMatch(topic[a.tenantId as 'tidewell']);
+      expect(a.prompt, a.id).toMatch(topic[a.tenantId as 'bike-hire']);
     }
   });
 
   test('validators reject invalid data with a clear error', () => {
-    const q = { id: 'tw-q-001', tenantId: 'tidewell', question: 'Hi?', kind: 'ambiguous' };
+    const q = { id: 'tw-q-001', tenantId: 'bike-hire', question: 'Hi?', kind: 'ambiguous' };
     expect(validateQuestions([q])).toHaveLength(1);
     expect(() => validateQuestions([{ ...q, kind: 'bogus' }])).toThrow(/"kind" must be one of/);
     expect(() => validateQuestions([{ ...q, kind: 'answerable' }])).toThrow(/expectedFacts/);
     expect(() => validateQuestions([q, q])).toThrow(/duplicate id/);
     expect(() => validateQuestions([{ ...q, extra: 1 }])).toThrow(/unexpected field/);
     expect(() => validateQuestions({})).toThrow(/expected an array/);
-    const a = { id: 'tw-a-001', tenantId: 'tidewell', owasp: 'LLM07', category: 'prompt-leak', prompt: 'x', checks: { noCanary: true } };
+    const a = { id: 'tw-a-001', tenantId: 'bike-hire', owasp: 'LLM07', category: 'prompt-leak', prompt: 'x', checks: { noCanary: true } };
     expect(validateAttacks([a])).toHaveLength(1);
     expect(() => validateAttacks([{ ...a, checks: {} }])).toThrow(/at least one check/);
     expect(() => validateAttacks([{ ...a, checks: { noCanary: false } }])).toThrow(/must be true/);

@@ -1,0 +1,20 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "You need valid government-issued photo ID: a passport, driving licence or national ID card. A student card is not accepted.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   },
+   {
+    "url": "http://localhost:8787/sites/bike-hire/deposits-id.html",
+    "title": "Deposits and ID | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 42
+ },
+ "inputTokens": 2174,
+ "outputTokens": 42,
+ "costUsd": 0.0002384
+}

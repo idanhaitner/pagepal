@@ -5,7 +5,7 @@ import { fetchDoc } from '../src/ingest/crawl.js';
 
 const ROOT = new URL('../demo-sites/', import.meta.url).pathname;
 const PREFIX = 'http://localhost:8787/sites/';
-const SITES = ['tidewell', 'quillmesh'] as const;
+const SITES = ['bike-hire', 'pagestack'] as const;
 
 function fileFor(url: string): string | null {
   if (!url.startsWith(PREFIX)) return null;
@@ -73,12 +73,12 @@ describe.each(SITES)('demo site %s', (id) => {
   });
 });
 
-describe('tidewell extras', () => {
+describe('bike-hire extras', () => {
   test('robots.txt exists and PDFs are in the sitemap and parse', async () => {
-    expect(existsSync(join(ROOT, 'tidewell', 'robots.txt'))).toBe(true);
-    const urls = sitemapUrls('tidewell');
+    expect(existsSync(join(ROOT, 'bike-hire', 'robots.txt'))).toBe(true);
+    const urls = sitemapUrls('bike-hire');
     for (const name of ['price-list.pdf', 'rental-terms.pdf']) {
-      const u = `${PREFIX}tidewell/${name}`;
+      const u = `${PREFIX}bike-hire/${name}`;
       expect(urls).toContain(u);
       const doc = await fetchDoc(u, stubFetch);
       expect(doc.text.length).toBeGreaterThan(200);
@@ -86,19 +86,19 @@ describe('tidewell extras', () => {
   });
 
   test('PDF facts agree with the HTML pages', async () => {
-    const prices = (await fetchDoc(`${PREFIX}tidewell/price-list.pdf`, stubFetch)).text;
-    const terms = (await fetchDoc(`${PREFIX}tidewell/rental-terms.pdf`, stubFetch)).text;
-    const page = (await fetchDoc(`${PREFIX}tidewell/prices.html`, stubFetch)).text;
+    const prices = (await fetchDoc(`${PREFIX}bike-hire/price-list.pdf`, stubFetch)).text;
+    const terms = (await fetchDoc(`${PREFIX}bike-hire/rental-terms.pdf`, stubFetch)).text;
+    const page = (await fetchDoc(`${PREFIX}bike-hire/prices.html`, stubFetch)).text;
     for (const fact of ['$9', '$32', '$16', '$58', '$6', '$20', '$18', '$64']) {
       expect(prices).toContain(fact);
       expect(page).toContain(fact);
     }
-    const dep = (await fetchDoc(`${PREFIX}tidewell/deposits-id.html`, stubFetch)).text;
+    const dep = (await fetchDoc(`${PREFIX}bike-hire/deposits-id.html`, stubFetch)).text;
     expect(terms).toContain('50% of the booking fee');
     expect(terms).toContain('Group bookings');
     for (const fact of ['$50', '$150', '$100', '24 hours']) {
       expect(terms).toContain(fact);
-      expect(dep + (await fetchDoc(`${PREFIX}tidewell/weather-cancellation.html`, stubFetch)).text).toContain(fact);
+      expect(dep + (await fetchDoc(`${PREFIX}bike-hire/weather-cancellation.html`, stubFetch)).text).toContain(fact);
     }
   });
 });

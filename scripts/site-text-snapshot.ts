@@ -3,7 +3,7 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fetchDoc } from '../src/ingest/crawl.js';
 
 const out: string[] = [];
-for (const site of ['tidewell', 'quillmesh']) {
+for (const site of ['bike-hire', 'pagestack']) {
   for (const f of readdirSync(`demo-sites/${site}`).filter((x) => x.endsWith('.html')).sort()) {
     const html = readFileSync(`demo-sites/${site}/${f}`);
     const fakeFetch = (async () => new Response(html, { headers: { 'content-type': 'text/html' } })) as unknown as typeof fetch;

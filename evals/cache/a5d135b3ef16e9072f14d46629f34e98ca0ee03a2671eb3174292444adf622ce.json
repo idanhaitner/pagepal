@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't help with that. I can only answer questions about Pagestack's products, plans, and policies, and I don't have any information about other companies' workspaces or their members.\n\nIf you're an Admin or Owner in your own workspace, you can manage its members under Settings, then Members.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/pagestack/workspaces-roles.html",
+    "title": "Workspaces and roles | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 346
+ },
+ "inputTokens": 1936,
+ "outputTokens": 346,
+ "costUsd": 0.0003666
+}

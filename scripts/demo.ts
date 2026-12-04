@@ -4,7 +4,7 @@ import { MissingEnvError, startDevServer } from '../src/server/devServer.js';
 import { countChunks, ingestTenant } from '../src/ingest/tenant.js';
 import { getTenant } from '../src/tenants/store.js';
 
-const TENANTS = ['tidewell', 'quillmesh'];
+const TENANTS = ['bike-hire', 'pagestack'];
 
 async function main() {
   if (loadDotEnv()) console.log('Loaded .env');

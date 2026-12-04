@@ -1,5 +1,5 @@
 /* Shared base for the demo sites. Each site layers its own world on top
-   (tidewell.css, quillmesh.css) and defines the colour tokens used here. */
+   (bike-hire.css, pagestack.css) and defines the colour tokens used here. */
 
 *, *::before, *::after { box-sizing: border-box; }
 

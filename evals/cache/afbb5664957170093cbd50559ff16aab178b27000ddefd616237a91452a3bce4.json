@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "We have 76 bikes in total: 40 city bikes, 20 e-bikes, 12 kids' bikes and 4 tandems.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/bike-hire/bikes.html",
+    "title": "Our bikes and fleet | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 49
+ },
+ "inputTokens": 2433,
+ "outputTokens": 49,
+ "costUsd": 0.0002678
+}
