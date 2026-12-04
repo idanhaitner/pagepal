@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { LANGS, STRINGS, pickLang, fromBusiness } from '../widget/src/i18n.js';
+import { LANGS, STRINGS, pickLang, fromBusiness, isRtl } from '../widget/src/i18n.js';
 import { parseConfig } from '../widget/src/config.js';
 import { renderMessage } from '../widget/src/render.js';
 import { mountWidget } from '../widget/src/widget.js';
@@ -128,5 +128,237 @@ describe('bundle has no HTML sinks for i18n strings', () => {
       const src = readFileSync(`widget/src/${f}.ts`, 'utf8');
       for (const bad of ['innerHTML', 'outerHTML', 'insertAdjacentHTML', 'document.write']) expect(src).not.toContain(bad);
     }
+  });
+});
+
+describe('pickLang: tags, legacy codes and garbage', () => {
+  it('region tags map to the primary language', () => {
+    expect(pickLang('pt-BR')).toBe('pt');
+    expect(pickLang('he-IL')).toBe('he');
+    expect(pickLang('PT_br')).toBe('pt');
+    expect(pickLang(null, ['pt-BR'])).toBe('pt');
+    expect(pickLang(null, ['he-IL'])).toBe('he');
+    expect(pickLang(null, ['de-AT', 'en-US'])).toBe('de');
+    expect(pickLang(null, ['nl-BE'])).toBe('nl');
+  });
+  it('the legacy Hebrew code iw is Hebrew', () => {
+    expect(pickLang('iw')).toBe('he');
+    expect(pickLang('iw-IL')).toBe('he');
+    expect(pickLang(null, ['iw'])).toBe('he');
+    expect(pickLang(null, ['ja', 'iw-IL'])).toBe('he');
+  });
+  it('an unsupported first browser language falls through to the next supported one', () => {
+    expect(pickLang(null, ['ja-JP', 'ru', 'it-IT', 'fr'])).toBe('it');
+    expect(pickLang(null, ['zh-Hans-CN', 'es-MX'])).toBe('es');
+  });
+  it('data-lang beats the browser, in any case and with whitespace', () => {
+    expect(pickLang('  FR ', ['he'])).toBe('fr');
+    expect(pickLang('en', ['he'])).toBe('en');
+  });
+  it('garbage data-lang is ignored, never thrown on', () => {
+    for (const g of ['', '   ', '-', '--', '_', '<script>', "'; drop", 'english', 'xx-yy', '😀', '\u0000', '__proto__', 'constructor', 'toString', 'length', '0', 'a'.repeat(5000)]) {
+      expect(pickLang(g, [])).toBe('en');
+      expect(pickLang(g, ['es'])).toBe('es');
+    }
+  });
+  it('garbage browser languages are skipped', () => {
+    expect(pickLang(null, ['', '-', '__proto__', 'constructor', undefined as unknown as string, null as unknown as string, 'de'])).toBe('de');
+    expect(pickLang(null, ['', '*'])).toBe('en');
+  });
+  it('only Hebrew is rtl', () => {
+    for (const l of LANGS) expect(isRtl(l)).toBe(l === 'he');
+  });
+});
+
+describe('string tables: placeholders and plain text', () => {
+  it('no string holds markup, and only "from" holds a template', () => {
+    for (const l of LANGS)
+      for (const [k, v] of Object.entries(STRINGS[l])) {
+        expect(v, `${l}.${k}`).not.toMatch(/[<>]/);
+        if (k !== 'from') expect(v, `${l}.${k}`).not.toContain('{');
+      }
+  });
+  it('"from" has exactly one {name}', () => {
+    for (const l of LANGS) expect(STRINGS[l].from.split('{name}').length - 1, l).toBe(1);
+  });
+  it('every language except English differs from English for the visible UI strings', () => {
+    for (const l of LANGS.filter((x) => x !== 'en'))
+      for (const k of ['hello', 'placeholder', 'send', 'notSure', 'emailBtn'] as const) expect(STRINGS[l][k], `${l}.${k}`).not.toBe(STRINGS.en[k]);
+  });
+  it('fromBusiness is literal for every language and tricky name', () => {
+    for (const l of LANGS)
+      for (const name of ['{name}', '$&', '$1', "$'", '$`', 'A $& B', '<b>x</b>', 'Café 日本 שלום', '']) {
+        const out = fromBusiness(STRINGS[l], name);
+        expect(out).toBe(STRINGS[l].from.replace('{name}', () => name));
+        expect(out.endsWith(name) || out.includes(name)).toBe(true);
+      }
+  });
+});
+
+describe('every language renders every string in the widget', () => {
+  const json = (status: number, body: unknown) =>
+    Promise.resolve(new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } }));
+  const mount = (lang: string, extra: Record<string, string> = {}) =>
+    mountWidget({
+      tenant: 'bike-hire',
+      api: 'http://localhost:8787',
+      origin: ORIGIN,
+      theme: parseConfig((n) => (n === 'data-lang' ? lang : n === 'data-suggest' ? 'One?|Two?' : (extra[n] ?? null))),
+    })!;
+  const ask = async (h: ReturnType<typeof mount>, q: string) => {
+    h.input.value = q;
+    h.form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+    await vi.waitFor(() => expect(h.input.disabled).toBe(false));
+  };
+  let fetchMock: ReturnType<typeof vi.fn>;
+  beforeEach(() => {
+    document.body.replaceChildren();
+    sessionStorage.clear();
+    fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+  });
+
+  for (const l of LANGS) {
+    const t = STRINGS[l];
+    it(`${l}: static chrome shows its own strings and no raw "{" or "undefined"`, () => {
+      const h = mount(l);
+      const r = h.root;
+      expect(h.panel.getAttribute('dir')).toBe(l === 'he' ? 'rtl' : 'ltr');
+      expect(h.launcher.getAttribute('aria-label')).toBe(t.open);
+      expect(h.launcher.textContent).toBe(t.launcher);
+      expect(r.querySelector('.hdr .st')?.textContent).toBe(t.status);
+      expect(r.querySelector('.x')?.getAttribute('aria-label')).toBe(t.close);
+      expect(r.querySelector('.chips')?.getAttribute('aria-label')).toBe(t.suggested);
+      expect(r.querySelector('label.sr')?.textContent).toBe(t.question);
+      expect(h.input.placeholder).toBe(t.placeholder);
+      expect(r.querySelector('.send')?.getAttribute('aria-label')).toBe(t.send);
+      const hi = [...r.querySelectorAll('.m.hi > p')].map((p) => p.textContent);
+      expect(hi).toEqual([t.hello, t.how]);
+      const all = r.textContent ?? '';
+      expect(all).not.toMatch(/undefined|\{name\}|\[object/);
+      // every non-empty attribute the widget sets is non-empty text
+      for (const a of r.querySelectorAll('[aria-label]')) expect(a.getAttribute('aria-label')!.trim()).not.toBe('');
+    });
+
+    it(`${l}: typing indicator, error messages and the email flow use the language`, async () => {
+      const h = mount(l);
+      fetchMock.mockImplementationOnce(() => new Promise<Response>((res) => setTimeout(() => res(new Response(JSON.stringify({ status: 'answered', text: 'ok', sources: [] }), { status: 200 })), 20)));
+      h.input.value = 'q1';
+      h.form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+      expect(h.messages.querySelector('.typing .sr')?.textContent).toBe(t.typing);
+      await vi.waitFor(() => expect(h.input.disabled).toBe(false));
+
+      fetchMock.mockImplementationOnce(() => json(429, {}));
+      await ask(h, 'q2');
+      fetchMock.mockImplementationOnce(() => json(400, {}));
+      await ask(h, 'q3');
+      fetchMock.mockImplementationOnce(() => json(500, {}));
+      await ask(h, 'q4');
+      for (const s of [t.rate, t.short, t.generic]) expect(h.messages.textContent).toContain(s);
+
+      fetchMock.mockImplementationOnce(() => json(503, { status: 'answered', text: 'x', sources: [] }));
+      await ask(h, 'q5');
+      expect(h.messages.textContent).toContain(t.unavailable);
+      expect(h.messages.textContent).toContain(t.email);
+      expect(h.messages.textContent).toContain(t.emailBtn);
+
+      const f = h.messages.querySelector('form.ho') as HTMLFormElement;
+      const email = f.querySelector('input') as HTMLInputElement;
+      email.value = 'a@b.co';
+      fetchMock.mockImplementationOnce(() => json(500, {}));
+      f.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+      await vi.waitFor(() => expect(f.querySelector('.err')?.textContent).toBe(t.hoFail));
+      fetchMock.mockImplementationOnce(() => json(202, {}));
+      f.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+      await vi.waitFor(() => expect(h.messages.textContent).toContain(t.thanks));
+    });
+
+    it(`${l}: a not_sure answer, live and after a restore, shows the localized text, not the server's`, async () => {
+      fetchMock.mockImplementation(() => json(200, { status: 'not_sure', text: 'SERVER TEXT', sources: [] }));
+      const h = mount(l);
+      await ask(h, 'שאלה? question?');
+      expect(h.messages.textContent).toContain(t.notSure);
+      expect(h.messages.textContent).not.toContain('SERVER TEXT');
+      document.body.replaceChildren();
+      const h2 = mount(l);
+      const bot = h2.messages.querySelector('.m.bot')!;
+      expect(bot.textContent).toContain(t.notSure);
+      expect(bot.textContent).not.toContain('SERVER TEXT');
+      expect(h2.messages.querySelector('.m.user')?.textContent).toBe('שאלה? question?');
+      expect(h2.root.querySelector('.chips')).toBeNull();
+    });
+
+    it(`${l}: a restored conversation in another language than the tab's keeps its answers and localizes the chrome`, async () => {
+      fetchMock.mockImplementation(() => json(200, { status: 'answered', text: 'Mountain bikes are $12 [1]', sources: [{ kind: 'owner', url: null, title: 'Café {name} $&' }] }));
+      await ask(mount(l), 'price?');
+      document.body.replaceChildren();
+      const other = LANGS[(LANGS.indexOf(l) + 1) % LANGS.length]!;
+      const h2 = mount(other);
+      expect(h2.messages.textContent).toContain('Mountain bikes are $12');
+      expect(h2.messages.querySelector('.srcs')?.textContent).toBe(fromBusiness(STRINGS[other], 'Café {name} $&'));
+    });
+
+    it(`${l}: owner label with {name} and $& in the business name stays literal`, () => {
+      for (const name of ['{name}', '$&', 'Shop {name} $& $1']) {
+        const el = document.createElement('div');
+        renderMessage(el, { status: 'answered', text: 'hi', sources: [{ kind: 'owner', url: null, title: name }] }, ORIGIN, '', t);
+        expect(el.querySelector('.srcs')?.textContent).toBe(t.from.replace('{name}', () => name));
+      }
+      const e2 = document.createElement('div');
+      renderMessage(e2, { status: 'answered', text: 'hi', sources: [{ kind: 'owner', url: null, title: '' }] }, ORIGIN, '$&', t);
+      expect(e2.querySelector('.srcs')?.textContent).toBe(t.from.replace('{name}', () => '$&'));
+      const e3 = document.createElement('div');
+      renderMessage(e3, { status: 'answered', text: 'hi', sources: [{ kind: 'owner', url: null, title: '' }] }, ORIGIN, '', t);
+      expect(e3.querySelector('.srcs')?.textContent).toBe(t.from.replace('{name}', () => t.biz));
+    });
+  }
+
+  it('rtl panel: a bubble mixing Hebrew, a price and an English product name keeps dir=auto per bubble', async () => {
+    const text = 'המחיר של Mountain Bike Pro הוא $12 ליום';
+    fetchMock.mockImplementationOnce(() => json(200, { status: 'answered', text, sources: [{ url: 'https://shop.example/bikes', title: 'Bikes' }] }));
+    const h = mount('he');
+    await ask(h, 'כמה עולה Mountain Bike Pro?');
+    expect(h.panel.getAttribute('dir')).toBe('rtl');
+    const bubbles = [...h.root.querySelectorAll('.m:not(.typing)')];
+    expect(bubbles.length).toBe(3); // intro, user, bot
+    for (const b of bubbles) expect(b.getAttribute('dir')).toBe('auto');
+    const bot = h.messages.querySelector('.m.bot')!;
+    expect(bot.querySelector('p')?.textContent).toBe(text);
+    expect(bot.textContent).toContain('$12');
+    expect(bot.textContent).toContain('Mountain Bike Pro');
+    // the panel itself is not forced onto the bubble: bubbles never set dir to rtl/ltr
+    expect(bubbles.some((b) => b.getAttribute('dir') === 'rtl' || b.getAttribute('dir') === 'ltr')).toBe(false);
+    // restored bubbles keep dir=auto too
+    document.body.replaceChildren();
+    const h2 = mount('he');
+    for (const b of h2.root.querySelectorAll('.m:not(.typing)')) expect(b.getAttribute('dir')).toBe('auto');
+  });
+
+  it('ltr panel: a Hebrew answer still gets dir=auto on its bubble', async () => {
+    fetchMock.mockImplementationOnce(() => json(200, { status: 'answered', text: 'שלום, אנחנו פתוחים', sources: [] }));
+    const h = mount('en');
+    await ask(h, 'hours?');
+    expect(h.panel.getAttribute('dir')).toBe('ltr');
+    expect(h.messages.querySelector('.m.bot')?.getAttribute('dir')).toBe('auto');
+  });
+
+  it('user and bot bubbles carry the visitor text as text, in every script', async () => {
+    for (const q of ['<b>שלום</b>', 'مرحبا', 'Привет', '你好', '😀']) {
+      fetchMock.mockImplementationOnce(() => json(200, { status: 'answered', text: q, sources: [] }));
+      const h = mount('en');
+      await ask(h, q);
+      expect(h.messages.querySelector('.m.user')?.textContent).toBe(q);
+      expect(h.messages.querySelector('.m.user b')).toBeNull();
+      expect(h.messages.querySelector('.m.bot b')).toBeNull();
+      document.body.replaceChildren();
+      sessionStorage.clear();
+    }
+  });
+
+  it('data-lang with a region tag or iw sets the panel language and direction', () => {
+    expect(mount('pt-BR').launcher.getAttribute('aria-label')).toBe(STRINGS.pt.open);
+    const he = mount('iw');
+    expect(he.launcher.getAttribute('aria-label')).toBe(STRINGS.he.open);
+    expect(he.panel.getAttribute('dir')).toBe('rtl');
   });
 });

@@ -114,12 +114,18 @@ export const STRINGS = Object.fromEntries(
 
 const isLang = (s: string): s is Lang => (LANGS as readonly string[]).includes(s);
 
-/** `data-lang` if supported; else the first supported primary subtag in `navigator.languages`; else English. */
+/** Primary subtag of a BCP 47 tag ("pt-BR" -> "pt"), with the legacy Hebrew code "iw" mapped to "he". */
+const primary = (tag: unknown): string => {
+  const p = String(tag ?? '').trim().toLowerCase().split(/[-_]/)[0]!;
+  return p === 'iw' ? 'he' : p;
+};
+
+/** `data-lang` if supported (a region tag like "pt-BR" counts); else the first supported language in `navigator.languages`; else English. */
 export function pickLang(attr: string | null, navLangs: readonly string[] = []): Lang {
-  const a = (attr ?? '').trim().toLowerCase();
+  const a = primary(attr);
   if (isLang(a)) return a;
   for (const n of navLangs) {
-    const p = String(n).toLowerCase().split(/[-_]/)[0]!;
+    const p = primary(n);
     if (isLang(p)) return p;
   }
   return 'en';
