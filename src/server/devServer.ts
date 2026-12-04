@@ -18,7 +18,7 @@ export class MissingEnvError extends Error {
   override name = 'MissingEnvError';
 }
 
-export type DevServer = { db: Db; embedder: Embedder; port: number; fakeAi: boolean; close(): Promise<void> };
+export type DevServer = { db: Db; embedder: Embedder; port: number; address: string; fakeAi: boolean; close(): Promise<void> };
 
 /**
  * Opens the database, seeds tenants and serves the app + demo sites. Reads DATA_DIR, PORT, EMBED_DIM,
@@ -71,16 +71,19 @@ export async function startDevServer(opts: { env?: NodeJS.ProcessEnv; log?: (m: 
     });
     const port = Number(env.PORT ?? 8787);
     const server = await new Promise<ReturnType<typeof serve>>((resolve, reject) => {
-      const s = serve({ fetch: app.fetch, port }, () => {
+      // Loopback only (security scan VS-01): the Gate B server holds real keys and must not be reachable from the LAN.
+      const s = serve({ fetch: app.fetch, port, hostname: '127.0.0.1' }, () => {
         log(`listening on http://localhost:${port}`);
         resolve(s);
       });
       s.once('error', reject);
     });
+    const bound = server.address();
     return {
       db,
       embedder,
       port,
+      address: typeof bound === 'object' && bound ? bound.address : '',
       fakeAi,
       async close() {
         await new Promise<void>((r) => {
