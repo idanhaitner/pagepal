@@ -22,16 +22,18 @@ async function main() {
   const days = daysArg === undefined ? 7 : Number(daysArg);
   if (!Number.isFinite(days) || days <= 0) die('days must be a positive number');
 
+  const fake = process.env.DEMO_FAKE_AI === '1';
+  const apiKey = process.env.VOYAGE_API_KEY;
+  if (!fake && !apiKey) die('VOYAGE_API_KEY is not set (or set DEMO_FAKE_AI=1 for the offline embedder)');
+
   mkdirSync('./data', { recursive: true });
   const db = await openDb('./data/pg');
   const dim = Number(process.env.EMBED_DIM ?? 1024);
   let embedder: Embedder;
-  if (process.env.DEMO_FAKE_AI === '1') {
+  if (fake) {
     embedder = createFakeEmbedder(dim);
   } else {
-    const apiKey = process.env.VOYAGE_API_KEY;
-    if (!apiKey) die('VOYAGE_API_KEY is not set (or set DEMO_FAKE_AI=1 for the offline embedder)');
-    embedder = createBudgetedVoyageEmbedder({ db, apiKey, model: process.env.VOYAGE_MODEL ?? 'voyage-3.5-lite', dim, budgetUsd: voyageBudgetUsd() });
+    embedder = createBudgetedVoyageEmbedder({ db, apiKey: apiKey!, model: process.env.VOYAGE_MODEL ?? 'voyage-3.5-lite', dim, budgetUsd: voyageBudgetUsd() });
   }
   try {
     const raw = JSON.parse(readFileSync(new URL('../config/tenants.json', import.meta.url), 'utf8')) as unknown;

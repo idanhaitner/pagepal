@@ -6,6 +6,8 @@ import { createOwnerLink, OWNER_LINK_DAYS } from './ownerLinks.js';
 
 // eslint-disable-next-line no-control-regex
 const flat = (s: string) => s.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, ' ').replace(/ {2,}/g, ' ').trim();
+/** Markdown output: backslash-escape every Markdown special (and @, and the colon of ://) in visitor-derived text so it renders as plain text, never a link, image or autolink. */
+const md_ = (s: string) => s.replace(/[\\`*_{}[\]()#+\-.!|<>~@]/g, '\\$&').replace(/:\/\//g, '\\://');
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
 /** Weekly digest of questions the bot could not answer. Creates an owner link only when the tenant has the gap fixer on and there are gaps. */
@@ -29,10 +31,10 @@ export async function buildGapDigest(
     const head = `(asked ${plural(g.count, 'time')}, ${plural(g.wordings.length, 'wording')})`;
     const also = g.wordings.map(flat).filter((w) => w && w !== label).map((w) => `"${w}"`);
     text.push(`${i + 1}. ${label}  ${head}`);
-    md.push(`${i + 1}. ${label}  ${head}`);
+    md.push(`${i + 1}. ${md_(label)}  ${head}`);
     if (also.length) {
       text.push(`   Also asked as: ${also.join(' · ')}`);
-      md.push(`   Also asked as: ${also.join(' · ')}`);
+      md.push(`   Also asked as: ${also.map(md_).join(' · ')}`);
     }
     text.push('');
     md.push('');
