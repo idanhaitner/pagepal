@@ -382,6 +382,14 @@ describe('mounted widget', () => {
     expect(JSON.parse(init.body)).toEqual({ tenantId: 'bike-hire', email: 'a@b.example', question: 'weird question' });
   });
 
+  it('off-topic not_sure (handoff false) says website-only and shows no email form', async () => {
+    fetchMock.mockImplementationOnce(() => json(200, { status: 'not_sure', text: 'x', sources: [], handoff: false }));
+    const h = mount()!;
+    await ask(h, '<scrip> </scrip>');
+    expect(h.messages.textContent).toContain('I can only help with questions about this website.');
+    expect(h.messages.querySelector('input[type=email]')).toBeNull();
+  });
+
   it('rejected fetch shows unavailable text and form, no raw error', async () => {
     fetchMock.mockImplementationOnce(() => Promise.reject(new TypeError('Failed to fetch SECRETDETAIL')));
     const h = mount()!;
