@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"All stated specifics (24-hour threshold, full refund, 50% kept, no-show full fee, group terms differ, email and phone) are supported by the documents.\"}",
+ "inputTokens": 2378,
+ "outputTokens": 66,
+ "costUsd": 0.005416
+}

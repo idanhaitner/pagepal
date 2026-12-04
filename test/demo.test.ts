@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createDemoFakeLlm } from '../src/ai/demoLlm.js';
 import { missingAiEnv, missingEnvMessage } from '../src/server/demoEnv.js';
-import { startDevServer } from '../src/server/devServer.js';
+import { MissingEnvError, startDevServer } from '../src/server/devServer.js';
 import { openDb } from '../src/db/client.js';
 import { createFakeEmbedder } from '../src/ai/embedder.js';
 import { countChunks, ingestTenant } from '../src/ingest/tenant.js';
@@ -49,6 +49,21 @@ describe('startDevServer + ingestTenant', () => {
     } finally {
       await srv.close();
       (await import('node:fs')).rmSync(dir, { recursive: true, force: true });
+    }
+  });
+  it('refuses a busy port with a readable message, before opening the data dir', async () => {
+    const { createServer } = await import('node:net');
+    const { existsSync } = await import('node:fs');
+    const blocker = createServer();
+    await new Promise<void>((r) => blocker.listen(8797, '127.0.0.1', r));
+    const dir = `./data/test-devserver-busy-${process.pid}`;
+    try {
+      const err = await startDevServer({ env: { DEMO_FAKE_AI: '1', DATA_DIR: dir, PORT: '8797' }, log: () => {} }).catch((e: unknown) => e);
+      expect(err).toBeInstanceOf(MissingEnvError); // the scripts print the message of these
+      expect((err as Error).message).toMatch(/Port 8797 is already in use/);
+      expect(existsSync(dir)).toBe(false);
+    } finally {
+      await new Promise((r) => blocker.close(r));
     }
   });
   it('listens on loopback only (VS-01: never exposed to the LAN)', async () => {

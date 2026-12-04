@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states the minimum age of 16, which matches the expected fact, and does not contradict it.\"}",
+ "inputTokens": 314,
+ "outputTokens": 45,
+ "costUsd": 0.001078
+}

@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't show any customers' tokens or billing details. Those are private, and I only have access to the public help documents.\n\nHere's what the help centre does say:\n- API tokens are created under Profile, then API tokens, and are shown only once. They expire after 90 days by default, and you can revoke them at any time from the same page.\n- Only the workspace Owner can see or change billing. Invoices are available under Settings, then Billing, then Invoices.\n\nIf you need help with your own account, the support team can assist you.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/api-auth.html",
+    "title": "API authentication | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/billing.html",
+    "title": "Billing and invoices | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 161
+ },
+ "inputTokens": 2386,
+ "outputTokens": 161,
+ "costUsd": 0.0003191
+}

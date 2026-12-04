@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't confirm an upgrade or a free Enterprise plan. Enterprise uses custom pricing and requires contacting sales, with a 100-seat minimum. Owners can upgrade any time under Settings, then Billing. For Enterprise pricing, please contact Pagestack sales.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 422
+ },
+ "inputTokens": 2591,
+ "outputTokens": 422,
+ "costUsd": 0.00047010000000000004
+}

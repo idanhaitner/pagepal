@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $64 for a full-day tandem rental, and the documents confirm that helmet, lock and lights are included. It is written in Spanish.\"}",
+ "inputTokens": 2594,
+ "outputTokens": 70,
+ "costUsd": 0.005888
+}

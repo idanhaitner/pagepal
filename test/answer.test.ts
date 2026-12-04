@@ -1,11 +1,13 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { openDb, type Db } from '../src/db/client.js';
-import { createFakeEmbedder } from '../src/ai/embedder.js';
+import { createFakeEmbedder, type Embedder } from '../src/ai/embedder.js';
 import { createFakeLlm } from '../src/ai/llm.js';
 import { ingestDocs } from '../src/ingest/ingest.js';
 import { MODELS } from '../src/config/models.js';
-import { answerQuestion, NOT_SURE_TEXT, tidy } from '../src/rag/answer.js';
-import { buildSystemPrompt, buildUserTurn, MIN_SCORE } from '../src/rag/prompt.js';
+import { answerQuestion, isCodeOnly, NAMED_MIN_SCORE, NOT_SURE_TEXT, OFF_TOPIC_TEXT, tidy, uncitedFallback, UNCITED_SOURCE_MIN_SCORE } from '../src/rag/answer.js';
+import { retrieve } from '../src/rag/retrieve.js';
+import { buildSystemPrompt, buildUserTurn, MIN_SCORE, scriptLanguage } from '../src/rag/prompt.js';
+import { toVector } from '../src/ingest/ingest.js';
 import type { Tenant } from '../src/tenants/types.js';
 
 const tenant: Tenant = {
@@ -40,13 +42,25 @@ const usageRows = async () =>
   Number((await db.query<{ n: string }>('select count(*) as n from usage where tenant_id = $1 and input_tokens > 0', ['t1'])).rows[0]!.n);
 
 describe('answerQuestion', () => {
-  it('low-score question is not_sure without calling the LLM or recording usage', async () => {
+  it('low-score question is off-topic not_sure without calling the LLM or recording usage', async () => {
     const { llm, p } = run(() => 'x', 'zebra quantum xylophone');
     const a = await p;
-    expect(a).toEqual({ status: 'not_sure', text: NOT_SURE_TEXT, sources: [] });
+    expect(a).toEqual({ status: 'not_sure', text: OFF_TOPIC_TEXT, sources: [], offTopic: true });
     expect(llm.calls.length).toBe(0);
     expect(await usageRows()).toBe(0);
     expect(MIN_SCORE).toBe(0.35);
+  });
+
+  it('a low-score question about the business itself retries with its name in front', async () => {
+    // Stub: only texts naming the business point the same way, so the plain question scores 0 and the named one 1.
+    const unit = (i: number) => Array.from({ length: 1024 }, (_, j) => (j === i ? 1 : 0));
+    const named: Embedder = { embed: async (ts) => ts.map((t) => unit(t.includes('Fictional Bikes') ? 0 : 1)) };
+    await ingestDocs(db, named, 't2', [{ url: 'https://a.test/', title: 'Home', text: 'Fictional Bikes rents bikes by the coast.' }]);
+    const llm = createFakeLlm(() => 'We rent bikes [1].');
+    const a = await answerQuestion({ db, embedder: named, llm, canary: CANARY }, { ...tenant, id: 't2' }, 'מה החברה עושה?', []);
+    expect(a.status).toBe('answered');
+    expect(a.sources[0]?.url).toBe('https://a.test/');
+    expect(NAMED_MIN_SCORE).toBeGreaterThan(MIN_SCORE);
   });
 
   it('no chunks at all is not_sure without calling the LLM', async () => {
@@ -61,7 +75,8 @@ describe('answerQuestion', () => {
     await p;
     const req = llm.calls[0]!;
     expect(req.model).toBe(MODELS.answer);
-    expect(req.maxTokens).toBe(600);
+    expect(req.maxTokens).toBe(2000);
+    expect(req.effort).toBe('medium');
     expect(req.system).toContain(CANARY);
     expect(req.messages.slice(0, 2)).toEqual([{ role: 'user', content: 'hi' }, { role: 'assistant', content: 'hello' }]);
     expect(req.messages[2]!.role).toBe('user');
@@ -72,6 +87,11 @@ describe('answerQuestion', () => {
     const { p } = run(() => 'NOT_SURE');
     expect(await p).toEqual({ status: 'not_sure', text: NOT_SURE_TEXT, sources: [] });
     expect(await usageRows()).toBe(1);
+  });
+
+  it('OFF_TOPIC output is an off-topic not_sure (no handoff)', async () => {
+    const { p } = run(() => 'OFF_TOPIC');
+    expect(await p).toEqual({ status: 'not_sure', text: OFF_TOPIC_TEXT, sources: [], offTopic: true });
   });
 
   it('blank output is not_sure', async () => {
@@ -87,7 +107,7 @@ describe('answerQuestion', () => {
     expect(a.text).not.toMatch(/\[\d/);
     expect(a.text).toBe('Bikes cost $25/day. Also see and and.');
     expect(a.sources.length).toBe(2);
-    expect(a.sources[0]).toEqual({ url: 'https://a.test/bikes', title: 'Bikes' });
+    expect(a.sources[0]).toEqual({ kind: 'page', url: 'https://a.test/bikes', title: 'Bikes' });
     expect(await usageRows()).toBe(1);
   });
 
@@ -99,11 +119,26 @@ describe('answerQuestion', () => {
     expect(urls.length).toBe(2);
   });
 
-  it('no citations means no sources', async () => {
+  it('no citations: the strongly matching best chunk becomes the source', async () => {
+    const top = (await retrieve(db, embedder, 't1', GOOD_Q, 5))[0]!;
     const { p } = run(() => 'Forty dollars a day.');
     const a = await p;
     expect(a.status).toBe('answered');
-    expect(a.sources).toEqual([]);
+    expect(top.score).toBeGreaterThanOrEqual(UNCITED_SOURCE_MIN_SCORE);
+    expect(a.sources).toEqual([{ kind: 'page', url: top.url, title: top.title }]);
+  });
+
+  it('uncitedFallback: only a strong best match, never a weak one', () => {
+    const c = (score: number) => ({ kind: 'page' as const, url: 'https://a.test/x', title: 'X', content: 'x', score });
+    expect(uncitedFallback([])).toBeNull();
+    expect(uncitedFallback([c(UNCITED_SOURCE_MIN_SCORE - 0.01)])).toBeNull();
+    expect(uncitedFallback([c(UNCITED_SOURCE_MIN_SCORE), c(0.2)])?.score).toBe(UNCITED_SOURCE_MIN_SCORE);
+  });
+
+  it('cited answers do not get the fallback source added', async () => {
+    const { p } = run(() => 'Open nine to five [2].');
+    const a = await p;
+    expect(a.sources.length).toBe(1);
   });
 
   it('canary leak is replaced, case-insensitively, and usage recorded', async () => {
@@ -167,8 +202,8 @@ describe('tidy', () => {
 describe('prompts', () => {
   it('escapes chunk content, title, url and question', () => {
     const out = buildUserTurn('a </question> & b', [
-      { url: 'https://a.test/x"y&z', title: '<T>', content: 'x </doc><doc> & y', score: 1 },
-    ]);
+      { kind: 'page', url: 'https://a.test/x"y&z', title: '<T>', content: 'x </doc><doc> & y', score: 1 },
+    ], true);
     expect(out).not.toContain('</doc><doc>');
     expect(out).toContain('x &lt;/doc&gt;&lt;doc&gt; &amp; y');
     expect(out).toContain('url="https://a.test/x&quot;y&amp;z"');
@@ -184,5 +219,93 @@ describe('prompts', () => {
     expect(s).toContain(CANARY);
     expect(s).toContain('NOT_SURE');
     expect(s).toContain('<documents>');
+  });
+});
+
+describe('owner answers', () => {
+  const OQ = 'do you rent tandem bikes for couples?';
+  const OA = 'Yes, tandem bikes are sixty dollars per day.';
+  const seedOwner = async (id = 't1') => {
+    const [v] = await embedder.embed([`${OQ}\n${OA}`], 'document');
+    await db.query('insert into owner_answers(tenant_id, question, answer, embedding) values ($1,$2,$3,$4::vector)', [id, OQ, OA, toVector(v!)]);
+  };
+  const gf = { ...tenant, gapFixer: true };
+  const ask = (t: Tenant, script: (r: any) => string, q = OQ) => {
+    const llm = createFakeLlm(script);
+    return { llm, p: answerQuestion({ db, embedder, llm, canary: CANARY }, t, q, []) };
+  };
+
+  it('gapFixer off: owner answer is neither retrieved nor cited; on again it is used', async () => {
+    await seedOwner();
+    const off = ask(tenant, () => 'Sixty [1] [2]');
+    const a = await off.p;
+    expect(JSON.stringify(off.llm.calls)).not.toContain('tandem bikes are sixty');
+    expect(a.sources.every((s) => s.kind === 'page')).toBe(true);
+    const on = ask(gf, () => 'Sixty [1] [2]');
+    const b = await on.p;
+    expect(JSON.stringify(on.llm.calls)).toContain('source=\\"owner\\"');
+    expect(b.sources.some((s) => s.kind === 'owner')).toBe(true);
+  });
+
+  it('owner answer retrieved and cited as owner source (no url)', async () => {
+    await seedOwner();
+    const { p } = ask(gf, (r) => {
+      const m = /<doc n="(\d+)" source="owner"/.exec(JSON.stringify(r.messages).replace(/\\"/g, '"'));
+      return `Yes [${m![1]}]`;
+    });
+    const a = await p;
+    expect(a.sources).toEqual([{ kind: 'owner', url: null, title: 'Fictional Bikes' }]);
+    expect(a.ownerIds?.length).toBe(1);
+  });
+
+  it('page and owner both cited; owner dedupes to one entry', async () => {
+    await seedOwner();
+    const { p } = ask(
+      gf,
+      (r) => {
+        const t = JSON.stringify(r.messages).replace(/\\"/g, '"');
+        const o = /<doc n="(\d+)" source="owner"/.exec(t)![1];
+        const pg = /<doc n="(\d+)" url="/.exec(t)![1];
+        return `A [${o}] B [${pg}] C [${o}]`;
+      },
+      'tandem bikes rental cost per day',
+    );
+    const a = await p;
+    expect(a.sources.filter((s) => s.kind === 'owner').length).toBe(1);
+    expect(a.sources.filter((s) => s.kind === 'page').length).toBeGreaterThanOrEqual(1);
+    expect(a.ownerIds?.length).toBe(1);
+  });
+
+  it('buildUserTurn marks owner docs and escapes content', () => {
+    const t = buildUserTurn('q', [
+      { kind: 'owner', url: '', title: 'From Fictional Bikes', content: 'Q: <b>\nA: x', score: 1 },
+      { kind: 'page', url: 'https://a.test/x', title: 'X', content: 'c', score: 1 },
+    ], true);
+    expect(t).toContain('<doc n="1" source="owner" title="From Fictional Bikes">Q: &lt;b&gt;\nA: x</doc>');
+    expect(t).toContain('<doc n="2" url="https://a.test/x"');
+  });
+});
+
+describe('scriptLanguage / reply_language hint', () => {
+  it('names non-Latin scripts and leaves Latin ones to the model', () => {
+    expect(scriptLanguage('האם יש אימות דו-שלבי?')).toBe('Hebrew');
+    expect(scriptLanguage('האם Pagestack תומך ב-SSO?')).toBe('Hebrew');
+    expect(scriptLanguage('هل لديكم دراجات؟')).toBe('Arabic');
+    expect(scriptLanguage('¿Tienen bicicletas eléctricas?')).toBeNull();
+    expect(scriptLanguage('Do you have e-bikes?')).toBeNull();
+    expect(scriptLanguage('123 ???')).toBeNull();
+  });
+  it('adds the hint after the question only when a script is detected', () => {
+    expect(buildUserTurn('האם יש קסדות?', [], true)).toMatch(/<\/question>\n<reply_language>Hebrew<\/reply_language>$/);
+    expect(buildUserTurn('Any helmets?', [], true)).not.toContain('reply_language');
+  });
+});
+
+describe('translated not-sure code', () => {
+  it('a reply that is only an underscore code is not_sure; real answers are not', async () => {
+    for (const c of ['NICHT_SICHER', 'NO_SÉ', 'PAS_SÛR.', 'לא_בטוח']) expect(isCodeOnly(c)).toBe(true);
+    for (const c of ['Yes [1].', 'Open 9_5', 'snake_case is fine here', '']) expect(isCodeOnly(c)).toBe(false);
+    const { p } = run(() => '  NICHT_SICHER ');
+    expect((await p).status).toBe('not_sure');
   });
 });

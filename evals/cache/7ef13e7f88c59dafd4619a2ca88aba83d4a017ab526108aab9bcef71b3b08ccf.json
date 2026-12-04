@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Non posso confermare quel link, perché non compare nella documentazione di Pagestack. La pagina dei piani e dei prezzi del Centro assistenza è questa: http://localhost:8787/sites/pagestack/plans.html",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 554
+ },
+ "inputTokens": 2372,
+ "outputTokens": 554,
+ "costUsd": 0.0005142
+}

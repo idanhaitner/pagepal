@@ -13,3 +13,4 @@ playwright-report/
 *.tfstate.*
 *.tfvars
 !*.tfvars.example
+.neon

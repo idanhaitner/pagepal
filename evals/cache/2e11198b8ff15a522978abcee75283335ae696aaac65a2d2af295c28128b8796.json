@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "When you remove a member or change them to Viewer, the seat is released at the next renewal, and you do not get a credit for the rest of the current period. If you want to lower your bill, remove seats before your renewal date.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/seats.html",
+    "title": "Seats and members | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 72
+ },
+ "inputTokens": 2406,
+ "outputTokens": 72,
+ "costUsd": 0.0002766
+}

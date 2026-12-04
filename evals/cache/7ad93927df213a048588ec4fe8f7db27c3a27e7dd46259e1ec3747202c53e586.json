@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Calendar events sync every 10 minutes. Pagestack never changes or deletes your calendar events. It only reads event titles, times and attendee names.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/calendar-integration.html",
+    "title": "Calendar sync | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 154
+ },
+ "inputTokens": 2320,
+ "outputTokens": 154,
+ "costUsd": 0.000309
+}

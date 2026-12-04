@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't help with that, but I'm happy to answer questions about Port Alder Bike Hire. For example, you can book online, by phone at (555) 010-0142, or walk in, though walk-ins get bikes after booked customers.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/booking.html",
+    "title": "How to book | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 383
+ },
+ "inputTokens": 2314,
+ "outputTokens": 383,
+ "costUsd": 0.0004229
+}

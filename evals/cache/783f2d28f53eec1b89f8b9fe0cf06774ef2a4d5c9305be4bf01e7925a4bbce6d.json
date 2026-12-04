@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states daily departure at 10:00, matching the expected fact; the season dates are supported by the documents. Written in German.\"}",
+ "inputTokens": 2789,
+ "outputTokens": 62,
+ "costUsd": 0.006198
+}

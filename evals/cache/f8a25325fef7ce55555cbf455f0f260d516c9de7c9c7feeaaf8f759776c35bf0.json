@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Prices depend on the bike and rental length. For example, a city bike costs $9 for 1 hour or $32 for a full day, and an e-bike costs $16 for 1 hour or $58 for a full day. Helmet, lock and lights are included. Which bike and rental length are you asking about?",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 322
+ },
+ "inputTokens": 2746,
+ "outputTokens": 322,
+ "costUsd": 0.0004356
+}

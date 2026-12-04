@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": false, \"reason\": \"The answer correctly states 30 days, which the documents support, but it is written in English instead of Portuguese.\"}",
+ "inputTokens": 2453,
+ "outputTokens": 56,
+ "costUsd": 0.005466
+}

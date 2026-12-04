@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"Answer states Viewers and Commenters are free, consistent with the expected fact and supported by the documents.\"}",
+ "inputTokens": 2231,
+ "outputTokens": 48,
+ "costUsd": 0.004942
+}

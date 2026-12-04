@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states SSO is available on Business and Enterprise, matching the expected fact. The SAML 2.0 and OpenID Connect detail is supported by the documents. Written in Spanish.\"}",
+ "inputTokens": 2351,
+ "outputTokens": 85,
+ "costUsd": 0.005552
+}

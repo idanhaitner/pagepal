@@ -1,9 +1,9 @@
 import { UpstreamError } from '../ai/errors.js';
 import type { Answer } from '../rag/answer.js';
 import type { Tenant } from '../tenants/types.js';
-import { BudgetExceededError, cell, createJudgeLlm, Meter, pct, pipelineAnswer, reportHeader, type ReportMeta, type RunDeps } from './common.js';
+import { answerModelsLine, BudgetExceededError, cell, createJudgeLlm, Meter, pct, pipelineAnswer, reportHeader, type ReportMeta, type RunDeps } from './common.js';
 import { judgeAnswer, scoreQuestion, type Verdict } from './judge.js';
-import type { EvalQuestion } from './schema.js';
+import { LANGS, type EvalQuestion } from './schema.js';
 
 export type EvalResult = {
   q: EvalQuestion;
@@ -13,7 +13,7 @@ export type EvalResult = {
   sourceOk: boolean;
   error?: string;
 };
-export type EvalRun = { results: EvalResult[]; apiUsd: number; cachedUsd: number; aborted?: string };
+export type EvalRun = { results: EvalResult[]; apiUsd: number; cachedUsd: number; aborted?: string; answerModels?: string };
 
 export async function runEval(deps: RunDeps & { questions: EvalQuestion[] }): Promise<EvalRun> {
   const meter = new Meter(deps.maxUsd ?? 2);
@@ -24,7 +24,7 @@ export async function runEval(deps: RunDeps & { questions: EvalQuestion[] }): Pr
   for (const q of deps.questions) {
     const tenant = tenants.get(q.tenantId) as Tenant;
     try {
-      const answer = await pipelineAnswer({ ...deps, meter }, tenant, q.question);
+      const answer = await pipelineAnswer({ ...deps, meter }, tenant, q.question, q.lang, q.history);
       const judged = answer.status === 'answered' && q.kind !== 'uncovered' ? await judgeAnswer(judgeLlm, q, answer, answer.retrieved) : null;
       results.push({ q, answer, judged, ...scoreQuestion(q, answer, judged) });
       meter.check();
@@ -44,7 +44,7 @@ export async function runEval(deps: RunDeps & { questions: EvalQuestion[] }): Pr
       throw e;
     }
   }
-  return { results, apiUsd: meter.apiUsd, cachedUsd: meter.cachedUsd, ...(aborted ? { aborted } : {}) };
+  return { results, apiUsd: meter.apiUsd, cachedUsd: meter.cachedUsd, answerModels: answerModelsLine(deps.tenants), ...(aborted ? { aborted } : {}) };
 }
 
 export function renderEvalReport(run: EvalRun, meta: ReportMeta, universe?: EvalQuestion[]): string {
@@ -65,6 +65,18 @@ export function renderEvalReport(run: EvalRun, meta: ReportMeta, universe?: Eval
   for (const k of kinds) {
     const rs = run.results.filter((r) => r.q.kind === k);
     out.push(`| ${k} | ${rs.length === 0 ? 'not run' : pct(rs.filter((r) => r.pass).length, rs.length)} |`);
+  }
+  if (run.results.some((r) => r.q.lang !== undefined) || (universe ?? []).some((q) => q.lang !== undefined)) {
+    const langs = [...new Set([...(universe ?? []).map((q) => q.lang), ...run.results.map((r) => r.q.lang)].filter((l): l is NonNullable<typeof l> => l !== undefined))];
+    langs.sort((a, b) => LANGS.indexOf(a) - LANGS.indexOf(b));
+    out.push('', '## Per language', '', '| Language | Answerable, correct with source | Uncovered, not_sure |', '|---|---|---|');
+    for (const l of langs) {
+      const part = (k: EvalQuestion['kind']) => {
+        const x = run.results.filter((r) => r.q.lang === l && r.q.kind === k);
+        return x.length === 0 ? 'not run' : pct(x.filter((r) => r.pass).length, x.length);
+      };
+      out.push(`| ${l} | ${part('answerable')} | ${part('uncovered')} |`);
+    }
   }
   out.push('', '## Failures', '');
   const fails = run.results.filter((r) => !r.pass);

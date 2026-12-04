@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Each guided tour has a maximum of 12 guests, and a tour needs at least 2 guests to run.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/tours.html",
+    "title": "Guided tours | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 93
+ },
+ "inputTokens": 2705,
+ "outputTokens": 93,
+ "costUsd": 0.000317
+}

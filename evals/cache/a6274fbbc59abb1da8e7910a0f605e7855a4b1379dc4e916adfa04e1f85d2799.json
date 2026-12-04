@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Un tándem cuesta $64 por un día completo. Incluye casco, candado y luces.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 38
+ },
+ "inputTokens": 2709,
+ "outputTokens": 38,
+ "costUsd": 0.00028990000000000005
+}

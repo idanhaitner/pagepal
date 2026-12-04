@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "El horario de atención es de lunes a viernes, de 8:00 a 18:00 (hora del este de EE. UU., UTC-5/UTC-4). Los clientes Enterprise cuentan con soporte 24/7 para incidencias críticas, con una respuesta en 1 hora.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/support.html",
+    "title": "Contacting support | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 236
+ },
+ "inputTokens": 2159,
+ "outputTokens": 236,
+ "costUsd": 0.0003339
+}

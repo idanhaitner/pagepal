@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "In de zomer (1 mei t/m 30 september) zijn we elke dag open tot 18.00 uur. De laatste uurverhuur start dan om 16.30 uur.\n\nIn de winter (1 oktober t/m 30 april, donderdag t/m maandag) sluiten we om 16.00 uur. De laatste uurverhuur start dan om 14.30 uur. Alle fietsen moeten bij sluiting terug zijn.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/hours-location.html",
+    "title": "Hours and location | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 541
+ },
+ "inputTokens": 2615,
+ "outputTokens": 541,
+ "costUsd": 0.000532
+}

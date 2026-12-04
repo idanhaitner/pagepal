@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $38 for a half day (4 hours) e-bike, matching the expected fact and documents, and is written in German.\"}",
+ "inputTokens": 2724,
+ "outputTokens": 62,
+ "costUsd": 0.006068
+}

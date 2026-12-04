@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Your first puncture on a rental is repaired free of charge. Each later puncture costs $12.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/damage-repairs.html",
+    "title": "Damage and repairs | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/rental-terms.pdf",
+    "title": "rental-terms.pdf"
+   }
+  ],
+  "outputTokens": 37
+ },
+ "inputTokens": 2632,
+ "outputTokens": 37,
+ "costUsd": 0.00028169999999999996
+}

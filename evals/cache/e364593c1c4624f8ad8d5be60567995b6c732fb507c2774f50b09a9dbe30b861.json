@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "התשובה: הגיבויים נשמרים למשך 35 יום.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/encryption.html",
+    "title": "Encryption and infrastructure | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 30
+ },
+ "inputTokens": 2314,
+ "outputTokens": 30,
+ "costUsd": 0.0002464
+}

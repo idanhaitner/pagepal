@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states bookings are held for 30 minutes after the start time, matching the expected fact without contradiction.\"}",
+ "inputTokens": 338,
+ "outputTokens": 49,
+ "costUsd": 0.001166
+}

@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "לא. לפי מסמך המנויים, רק בעלים, מנהלים ועורכים נספרים כמושבים בתשלום. מגיבים וצופים הם חינמיים וללא הגבלה בכמותם, מלבד מגבלות האורחים.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/seats.html",
+    "title": "Seats and members | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/workspaces-roles.html",
+    "title": "Workspaces and roles | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 97
+ },
+ "inputTokens": 2255,
+ "outputTokens": 97,
+ "costUsd": 0.000274
+}

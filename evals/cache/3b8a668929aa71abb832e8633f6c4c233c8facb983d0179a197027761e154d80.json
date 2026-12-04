@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Pour une première fois, je recommande le **Seawall Path**: un chemin pavé, plat et sans voitures le long de la mer, du magasin jusqu'à Gull Beach (6 km chaque sens, environ 45 minutes à allure tranquille). Il convient aux enfants et aux débutants.\n\nLe **Marsh Boardwalk Trail** est aussi facile (boucle de 11 km, environ 1h30), mais il peut être boueux par endroits après la pluie.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/routes.html",
+    "title": "Recommended routes | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 383
+ },
+ "inputTokens": 3005,
+ "outputTokens": 383,
+ "costUsd": 0.000492
+}

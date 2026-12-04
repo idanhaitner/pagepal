@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states group bookings need at least 48 hours' notice, matching the expected fact, and does not contradict it.\"}",
+ "inputTokens": 336,
+ "outputTokens": 51,
+ "costUsd": 0.001182
+}

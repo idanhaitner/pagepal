@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "השאלה היא כמה עולה תיקון תקר שני. לפי המסמכים, התקר הראשון מתוקן בחינם, ותיקון תקר שני ומאוחר יותר עולה 12 דולר לכל תקר.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/damage-repairs.html",
+    "title": "Damage and repairs | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/rental-terms.pdf",
+    "title": "rental-terms.pdf"
+   }
+  ],
+  "outputTokens": 89
+ },
+ "inputTokens": 2529,
+ "outputTokens": 89,
+ "costUsd": 0.00029739999999999996
+}

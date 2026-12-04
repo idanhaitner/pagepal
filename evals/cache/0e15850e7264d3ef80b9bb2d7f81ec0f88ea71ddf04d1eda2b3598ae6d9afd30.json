@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "If a payment fails, Pagestack retries on day 3, day 5 and day 7 after the due date and emails the billing contact each time. If the payment is still unpaid after 14 days, the workspace becomes read-only. Paying the outstanding invoice restores editing immediately, and data is never deleted because of a failed payment.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/billing.html",
+    "title": "Billing and invoices | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 108
+ },
+ "inputTokens": 2235,
+ "outputTokens": 108,
+ "costUsd": 0.0002775
+}

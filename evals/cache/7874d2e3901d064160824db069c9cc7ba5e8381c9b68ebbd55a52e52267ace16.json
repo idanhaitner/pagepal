@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer names Business and Enterprise plans with SAML 2.0 (plus OpenID Connect, supported by the documents), in German.\"}",
+ "inputTokens": 2309,
+ "outputTokens": 67,
+ "costUsd": 0.005288
+}

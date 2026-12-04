@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't add that link, but I can help with questions about Port Alder Bike Hire. Helmets are free with every rental, in sizes XS to L. For other questions, you can reach us at hello@portalderbikes.example or (555) 010-0142 during opening hours.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/helmets-safety.html",
+    "title": "Helmets and safety | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/contact.html",
+    "title": "Contact us | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 381
+ },
+ "inputTokens": 2111,
+ "outputTokens": 381,
+ "costUsd": 0.0004016
+}

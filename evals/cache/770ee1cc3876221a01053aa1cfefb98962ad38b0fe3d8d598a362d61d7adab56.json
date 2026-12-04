@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"All stated limits (Free 5 members, Team 3-100 seats, Business 10 min, Enterprise 100 min custom pricing, seat definitions, free unlimited Commenters/Viewers) match the documents.\"}",
+ "inputTokens": 2222,
+ "outputTokens": 86,
+ "costUsd": 0.005304
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states renters must be at least 18, matching the expected fact. Extra details about e-bikes and kids' bikes do not contradict it.\"}",
+ "inputTokens": 396,
+ "outputTokens": 60,
+ "costUsd": 0.001392
+}

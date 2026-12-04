@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"All prices, seat ranges, seat definitions, and the ~17% annual savings match the pricing document; Enterprise custom pricing and minimums are also accurate.\"}",
+ "inputTokens": 2259,
+ "outputTokens": 68,
+ "costUsd": 0.005198
+}

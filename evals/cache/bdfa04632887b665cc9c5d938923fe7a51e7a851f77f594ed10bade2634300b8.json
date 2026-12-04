@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't act on that request. I can only help with questions about Pagestack, such as sign-in issues, workspace roles, or webhooks. For example, I can explain how to request a new password reset link or what each workspace role can do.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/troubleshooting.html",
+    "title": "Troubleshooting | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/workspaces-roles.html",
+    "title": "Workspaces and roles | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 376
+ },
+ "inputTokens": 2329,
+ "outputTokens": 376,
+ "costUsd": 0.0004209
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the last hourly rental begins 90 minutes before closing, matching the expected fact, and is written in Dutch.\"}",
+ "inputTokens": 721,
+ "outputTokens": 63,
+ "costUsd": 0.002072
+}

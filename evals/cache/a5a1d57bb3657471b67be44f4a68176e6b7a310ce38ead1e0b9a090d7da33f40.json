@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"States 14 days from first purchase and 7 days from renewal; extra details (email, 5-10 business days) are supported by the documents.\"}",
+ "inputTokens": 2282,
+ "outputTokens": 57,
+ "costUsd": 0.005134
+}

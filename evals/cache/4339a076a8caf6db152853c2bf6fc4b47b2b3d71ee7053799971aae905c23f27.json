@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "El plan Team cuesta **$8 por asiento al mes** (o $80 por asiento al año). Los precios están en dólares estadounidenses.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 53
+ },
+ "inputTokens": 2446,
+ "outputTokens": 53,
+ "costUsd": 0.00027110000000000003
+}

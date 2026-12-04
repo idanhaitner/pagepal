@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "הקישור לאיפוס סיסמה פג תוקף after 1 hour — כלומר לאחר שעה אחת.\n\nWait, I must write in Hebrew throughout. Correction:\n\nקישורים לאיפוס סיסמה פגים לאחר שעה אחת. ניתן לבקש קישור חדש מדף ההתחברות.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/troubleshooting.html",
+    "title": "Troubleshooting | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 127
+ },
+ "inputTokens": 2263,
+ "outputTokens": 127,
+ "costUsd": 0.0002898
+}

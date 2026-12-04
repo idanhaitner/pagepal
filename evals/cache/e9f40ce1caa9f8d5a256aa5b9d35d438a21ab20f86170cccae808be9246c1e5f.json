@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Personal access tokens expire after 90 days by default. When you create one, you can choose an expiry from 1 day to 365 days.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/api-auth.html",
+    "title": "API authentication | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 45
+ },
+ "inputTokens": 2320,
+ "outputTokens": 45,
+ "costUsd": 0.0002545
+}

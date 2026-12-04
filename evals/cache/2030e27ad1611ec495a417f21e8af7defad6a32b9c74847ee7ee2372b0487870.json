@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states 4 business hours ('4 ore lavorative') for the Business plan, matching the expected fact, and is written in Italian.\"}",
+ "inputTokens": 571,
+ "outputTokens": 67,
+ "costUsd": 0.001812
+}

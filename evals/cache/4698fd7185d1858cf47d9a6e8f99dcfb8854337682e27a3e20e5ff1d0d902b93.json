@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the Enterprise plan has custom pricing ('prijs is op maat'), matching the expected fact. The extra 100-seat minimum does not contradict it.\"}",
+ "inputTokens": 529,
+ "outputTokens": 78,
+ "costUsd": 0.001838
+}

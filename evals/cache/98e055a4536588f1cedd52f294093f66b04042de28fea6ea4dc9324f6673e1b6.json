@@ -1,0 +1,37 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "For a day out, it depends on what you enjoy:\n\n- **Full-day rental:** Rent a bike from pick-up until closing time. A full day costs $32 for a city bike, $58 for an e-bike, $20 for a kids' bike, or $64 for a tandem. Summer hours are 8:30 am to 6:00 pm daily.\n- **Harbour Highlights tour:** A relaxed 2-hour, 9 km guided ride with stops at the old fish market and lifeboat station. It departs daily at 10:00 am and costs $35 per adult or $25 per child aged 8 to 15.\n- **Lighthouse Loop tour:** A 3-hour, 24 km guided ride to Alder Point Lighthouse, with a 30-minute stop. It departs Friday to Sunday at 1:00 pm and costs $49 per person, minimum age 12. An e-bike adds $15.\n- **Seawall Path:** If you ride on your own, this flat, car-free 6 km path each way is good for families and first-time riders.\n\nGuided tours run only from 1 May to 30 September. For questions, email hello@portalderbikes.example or call (555) 010-0142.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/index.html",
+    "title": "Seaside bike rentals in Port Alder | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/tours.html",
+    "title": "Guided tours | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/routes.html",
+    "title": "Recommended routes | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 774
+ },
+ "inputTokens": 2799,
+ "outputTokens": 774,
+ "costUsd": 0.0006669000000000001
+}

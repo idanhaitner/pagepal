@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Über die API können Sie mit dem Parameter `limit` standardmäßig 50 Einträge pro Seite abrufen. Der Maximalwert liegt bei 200 Einträgen pro Seite.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/api-pagination.html",
+    "title": "API pagination | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 74
+ },
+ "inputTokens": 1951,
+ "outputTokens": 74,
+ "costUsd": 0.00023210000000000003
+}

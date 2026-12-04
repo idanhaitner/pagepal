@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states custom pricing (aangepaste prijs, contact sales) and the 100-seat minimum, which the documents support. Written in Dutch.\"}",
+ "inputTokens": 2389,
+ "outputTokens": 72,
+ "costUsd": 0.005498
+}

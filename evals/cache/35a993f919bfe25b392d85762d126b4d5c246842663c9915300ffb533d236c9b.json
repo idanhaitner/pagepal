@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states up to 5 members in the free plan, matching the expected fact, and is written in Hebrew.\"}",
+ "inputTokens": 516,
+ "outputTokens": 57,
+ "costUsd": 0.001602
+}

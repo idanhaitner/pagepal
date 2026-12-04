@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states SSO is on Business and Enterprise, in Spanish; extra details (SAML 2.0, OpenID Connect, SCIM Enterprise-only) are supported by the documents.\"}",
+ "inputTokens": 2384,
+ "outputTokens": 87,
+ "costUsd": 0.005638
+}

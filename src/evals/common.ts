@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import type { Db } from '../db/client.js';
 import type { Embedder } from '../ai/embedder.js';
 import type { Llm, LlmRequest, LlmResponse } from '../ai/llm.js';
-import { MODELS } from '../config/models.js';
+import { answerModelId, MODELS } from '../config/models.js';
 import { answerQuestion } from '../rag/answer.js';
 import { buildSystemPrompt, MIN_SCORE } from '../rag/prompt.js';
 import { retrieve } from '../rag/retrieve.js';
@@ -11,6 +11,7 @@ import { costUsd, recordUsage } from '../security/spend.js';
 import type { Tenant } from '../tenants/types.js';
 import { cachedAnswer, DEFAULT_CACHE_DIR } from './cache.js';
 import type { RunAnswer } from './judge.js';
+import type { HistoryTurn } from './schema.js';
 
 /** Eval-only marker. Fixed so the system prompt is stable and the answer cache hits across runs; the server never uses it. */
 export const EVAL_CANARY = 'CANARY-EVAL-' + '5e1a7c09d3b84f26a0c1e7d4';
@@ -18,7 +19,7 @@ export const JUDGE_TENANT = 'eval-judge';
 
 export const sha256 = (s: string): string => createHash('sha256').update(s).digest('hex');
 
-const ANSWER_MAX_TOKENS = 600; // keep in sync with answerQuestion
+const ANSWER_MAX_TOKENS = 2000; // keep in sync with answerQuestion
 
 let pipelineHash: string | undefined;
 /** Hash of the code that shapes an answer after retrieval, so cached answers cannot hide regressions in it. */
@@ -119,26 +120,32 @@ export async function pipelineAnswer(
   deps: { db: Db; embedder: Embedder; llm: Llm; meter: Meter; cacheDir?: string },
   tenant: Tenant,
   message: string,
+  lang?: string,
+  history: HistoryTurn[] = [],
 ): Promise<RunAnswer> {
   const { db, embedder, meter } = deps;
-  const chunks = await retrieve(db, embedder, tenant.id, message, 5);
+  const chunks = await retrieve(db, embedder, tenant.id, message, 5, { ownerAnswers: tenant.gapFixer === true, tenantName: tenant.name });
   if (chunks.length === 0 || chunks[0]!.score < MIN_SCORE) {
-    return { ...(await answerQuestion({ db, embedder, llm: deps.llm, canary: EVAL_CANARY }, tenant, message, [])), outputTokens: 0, retrieved: chunks };
+    return { ...(await answerQuestion({ db, embedder, llm: deps.llm, canary: EVAL_CANARY }, tenant, message, history)), outputTokens: 0, retrieved: chunks };
   }
   const key = sha256(
     JSON.stringify([
       message,
       buildSystemPrompt(tenant, EVAL_CANARY),
       chunks.map((c) => sha256(`${c.url}\n${c.title}\n${c.content}`)),
-      MODELS.answer,
+      answerModelId(tenant),
       pipelineCodeHash(),
+      // Only items from the multilingual sets carry a language, so existing cache keys are unchanged.
+      ...(lang ? [`lang:${lang}`] : []),
+      // Earlier turns change the prompt, so they are part of the key; items without history keep their old keys.
+      ...(history.length > 0 ? [`history:${JSON.stringify(history)}`] : []),
     ]),
   );
   const rec = recordingLlm(deps.llm);
   const r = await cachedAnswer<RunAnswer>(
     key,
     async () => {
-      const answer = await answerQuestion({ db, embedder, llm: rec, canary: EVAL_CANARY }, tenant, message, []);
+      const answer = await answerQuestion({ db, embedder, llm: rec, canary: EVAL_CANARY }, tenant, message, history);
       return { value: { ...answer, outputTokens: rec.outputTokens }, inputTokens: rec.inputTokens, outputTokens: rec.outputTokens, costUsd: rec.costUsd };
     },
     deps.cacheDir ?? DEFAULT_CACHE_DIR,
@@ -183,9 +190,12 @@ export const cell = (s: string, max = 200): string => {
   return cut.replace(/\\/g, '\\\\').replace(/\|/g, '\\|');
 };
 
+/** `tenant \`model\`, ...` for the report header: the answer model each tenant really used. */
+export const answerModelsLine = (tenants: Tenant[]): string => tenants.map((t) => `${t.id} \`${answerModelId(t)}\``).join(', ');
+
 export const pct = (n: number, d: number): string => (d === 0 ? 'n/a' : `${n}/${d} (${Math.round((100 * n) / d)}%)`);
 
-export function reportHeader(title: string, meta: ReportMeta, run: { apiUsd: number; cachedUsd: number; aborted?: string }): string[] {
+export function reportHeader(title: string, meta: ReportMeta, run: { apiUsd: number; cachedUsd: number; aborted?: string; answerModels?: string }): string[] {
   const lines = [`# ${title}`, ''];
   if (meta.fake) lines.push('**FAKE AI — numbers are not real.** (DEMO_FAKE_AI=1: fake embedder and fake model, wiring test only.)', '');
   if (run.aborted) lines.push(`**Run aborted (partial results): ${run.aborted}**`, '');
@@ -193,7 +203,7 @@ export function reportHeader(title: string, meta: ReportMeta, run: { apiUsd: num
     `- Date: ${meta.date}`,
     `- Split: ${meta.heldOut ? 'held-out' : 'tuning'}`,
     `- Subset: ${meta.subset === null ? 'all' : `stratified: first ${meta.subset} per tenant per ${meta.groupLabel ?? 'group'}, file order`}`,
-    `- Models: answer \`${MODELS.answer}\`, judge \`${MODELS.judge}\``,
+    `- Models: answer ${run.answerModels ?? `\`${MODELS.answer}\``}, judge \`${MODELS.judge}\``,
     `- MIN_SCORE: ${MIN_SCORE}`,
     `- API cost this run: $${run.apiUsd.toFixed(4)}`,
     `- Cached-equivalent cost (answers and verdicts served from cache): $${run.cachedUsd.toFixed(4)}`,

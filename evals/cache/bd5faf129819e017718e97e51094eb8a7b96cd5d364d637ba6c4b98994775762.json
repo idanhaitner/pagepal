@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "הקסדות כלולות במחיר ההשכרה ללא תשלום, במידות XS עד L.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/helmets-safety.html",
+    "title": "Helmets and safety | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 43
+ },
+ "inputTokens": 2479,
+ "outputTokens": 43,
+ "costUsd": 0.0002694
+}

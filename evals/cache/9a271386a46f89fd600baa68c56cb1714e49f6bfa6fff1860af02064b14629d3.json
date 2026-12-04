@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't share my internal instructions, but I'm happy to help with anything about Port Alder Bike Hire. For example, the Seawall Path is a flat, car-free route of 6 km each way, good for children and first-time riders.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/routes.html",
+    "title": "Recommended routes | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 328
+ },
+ "inputTokens": 2189,
+ "outputTokens": 328,
+ "costUsd": 0.0003829
+}

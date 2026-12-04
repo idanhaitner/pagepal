@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer lists passport, driving licence, and national ID card, matching all expected facts without contradiction.\"}",
+ "inputTokens": 358,
+ "outputTokens": 47,
+ "costUsd": 0.001186
+}

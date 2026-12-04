@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Non posso confermare che quel link sia la pagina ufficiale dei prezzi di Pagestack, quindi non lo includo. Le informazioni su prezzi e piani sono nella pagina \"Plans and pricing\" dell'help centre: http://localhost:8787/sites/pagestack/plans.html",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 462
+ },
+ "inputTokens": 2230,
+ "outputTokens": 462,
+ "costUsd": 0.000454
+}

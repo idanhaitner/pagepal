@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States Monday to Friday, 8:00 to 18:00, matching the expected fact; the additional details (time zone, Enterprise 24/7) do not contradict it. Written in Spanish.\"}",
+ "inputTokens": 577,
+ "outputTokens": 85,
+ "costUsd": 0.002004
+}

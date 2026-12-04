@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states that the second flat repair costs $12 (12 דולר), matching the expected fact, and it is written in Hebrew.\"}",
+ "inputTokens": 532,
+ "outputTokens": 65,
+ "costUsd": 0.001714
+}

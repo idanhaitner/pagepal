@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Pour une première fois, je vous recommande le **Seawall Path**: un chemin pavé, sans voitures, le long de la mer, plat, de 6 km dans chaque sens. Comptez environ 45 minutes par trajet à allure tranquille. Il convient aux enfants comme aux débutants.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/routes.html",
+    "title": "Recommended routes | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 328
+ },
+ "inputTokens": 3019,
+ "outputTokens": 328,
+ "costUsd": 0.00046590000000000005
+}

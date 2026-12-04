@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "A 429 response means you've gone over your plan's rate limit. Wait for the number of seconds given in the `Retry-After` header, then retry, using exponential backoff if you keep hitting the limit.\n\nTo avoid it in future, check the `X-RateLimit-Remaining` header on responses to see how many requests you have left in the current one-minute window. Limits depend on your plan, for example 60 requests per minute on Free and 300 on Team. If you need a higher limit, Enterprise limits can be raised by agreement.\n\nWhen retrying POST requests, send an `Idempotency-Key` header so the retry is safe. Keys are remembered for 24 hours.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/troubleshooting.html",
+    "title": "Troubleshooting | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/api-limits.html",
+    "title": "API rate limits | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 327
+ },
+ "inputTokens": 2149,
+ "outputTokens": 327,
+ "costUsd": 0.0003784
+}

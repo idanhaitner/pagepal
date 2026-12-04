@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states that Owners, Admins and Editors are billed (paid) seats, matching the expected fact, and does not contradict it.\"}",
+ "inputTokens": 334,
+ "outputTokens": 57,
+ "costUsd": 0.001238
+}

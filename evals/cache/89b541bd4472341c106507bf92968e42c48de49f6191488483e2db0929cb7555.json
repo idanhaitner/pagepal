@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "No, training wheels are not available for our kids' bikes. Our kids' bikes come in 20-inch and 24-inch wheel sizes for children aged 5 to 10.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/bikes.html",
+    "title": "Our bikes and fleet | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 144
+ },
+ "inputTokens": 2637,
+ "outputTokens": 144,
+ "costUsd": 0.0003357
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer names Business and Enterprise plans and SAML 2.0; the additional OpenID Connect doesn't contradict the expected facts. Written in German.\"}",
+ "inputTokens": 550,
+ "outputTokens": 74,
+ "costUsd": 0.00184
+}

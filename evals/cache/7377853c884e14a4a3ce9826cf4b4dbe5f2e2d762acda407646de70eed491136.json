@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Je n'ai pas d'information sur les remorques pour chiens. Chez nous, les seuls passagers autorisés sont les enfants installés dans l'un de nos sièges enfant.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/helmets-safety.html",
+    "title": "Helmets and safety | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 578
+ },
+ "inputTokens": 2680,
+ "outputTokens": 578,
+ "costUsd": 0.000557
+}

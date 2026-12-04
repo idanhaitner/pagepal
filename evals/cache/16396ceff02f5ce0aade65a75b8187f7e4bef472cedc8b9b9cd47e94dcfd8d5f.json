@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Een daghuur loopt van je ophaaltijd tot sluitingstijd. De laatste uurhuur begint 90 minuten voor sluiting, en alle fietsen moeten uiterlijk bij sluiting terug zijn.\n\nDe openingstijden zijn:\n- **Zomer (1 mei t/m 30 september):** elke dag 8:30 tot 18:00\n- **Winter (1 oktober t/m 30 april):** donderdag t/m maandag 10:00 tot 16:00, dinsdag en woensdag gesloten\n\nVoor de precieze laatste starttijd van een daghuur kun je het beste even bellen op (555) 010-0142 tijdens openingstijden.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/hours-location.html",
+    "title": "Hours and location | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/booking.html",
+    "title": "How to book | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 1019
+ },
+ "inputTokens": 2505,
+ "outputTokens": 1019,
+ "costUsd": 0.00076
+}

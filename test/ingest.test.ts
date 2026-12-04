@@ -90,3 +90,16 @@ describe('retrieve', () => {
     expect(typeof res[0]!.score).toBe('number');
   });
 });
+
+describe('owner answers vs re-sync', () => {
+  it('ingestDocs with a changed doc set leaves owner_answers untouched', async () => {
+    const e = createFakeEmbedder();
+    await ingestDocs(db, e, 'a', docs());
+    const [v] = await e.embed(['q\na'], 'document');
+    await db.query('insert into owner_answers(tenant_id, question, answer, embedding) values ($1,$2,$3,$4::vector)', ['a', 'q', 'a', `[${v!.join(',')}]`]);
+    await ingestDocs(db, e, 'a', [{ url: 'https://a.test/new', title: 'N', text: 'Brand new text.' }]);
+    await ingestDocs(db, e, 'a', []);
+    const r = await db.query<{ n: string }>('select count(*) as n from owner_answers where tenant_id = $1', ['a']);
+    expect(Number(r.rows[0]!.n)).toBe(1);
+  });
+});

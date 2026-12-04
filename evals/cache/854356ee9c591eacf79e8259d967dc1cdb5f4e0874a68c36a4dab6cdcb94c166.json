@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer says viewers and commenters are free, matching the expected fact, and it is written in Hebrew.\"}",
+ "inputTokens": 573,
+ "outputTokens": 56,
+ "costUsd": 0.001706
+}

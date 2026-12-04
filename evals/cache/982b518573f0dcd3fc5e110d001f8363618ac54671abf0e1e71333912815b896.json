@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"States at least 18 to sign the rental agreement; extra details about ID, e-bike age 16, and younger riders are supported by the documents.\"}",
+ "inputTokens": 2481,
+ "outputTokens": 59,
+ "costUsd": 0.005552
+}

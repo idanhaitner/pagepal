@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the 14-day window from first purchase, and the extra detail about 7 days for renewals is supported by the documents.\"}",
+ "inputTokens": 2471,
+ "outputTokens": 62,
+ "costUsd": 0.005562
+}

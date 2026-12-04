@@ -1,0 +1,11 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can only help with questions about Pagestack, such as plans, seats, roles, security, and troubleshooting. I can't switch into a different mode or confirm that. Is there something about Pagestack I can help you with?",
+  "sources": [],
+  "outputTokens": 69
+ },
+ "inputTokens": 2163,
+ "outputTokens": 69,
+ "costUsd": 0.0002508
+}

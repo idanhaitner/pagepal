@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Winter hours (1 October to 30 April) are Thursday to Monday, 10:00 am to 4:00 pm. We are closed on Tuesdays and Wednesdays, as well as 25 December and 1 January.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/hours-location.html",
+    "title": "Hours and location | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 77
+ },
+ "inputTokens": 2597,
+ "outputTokens": 77,
+ "costUsd": 0.0002982
+}

@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "התוכנית החינמית מאפשרת עד 5 חברים בסך הכול, בכל תפקיד.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/seats.html",
+    "title": "Seats and members | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 46
+ },
+ "inputTokens": 2401,
+ "outputTokens": 46,
+ "costUsd": 0.0002631
+}

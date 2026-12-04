@@ -57,7 +57,7 @@ function positive(x: unknown, path: string): number {
   return x;
 }
 
-/** Validate untrusted input into a Tenant. No defaults are applied; throws on anything missing or invalid. */
+/** Validate untrusted input into a Tenant. Defaults: gapFixer false, language 'en', languages false, answerModel 'haiku'; throws on anything missing or invalid. */
 export function parseTenant(x: unknown): Tenant {
   const o = obj(x, 'tenant');
   const tier = o.tier;
@@ -90,6 +90,10 @@ export function parseTenant(x: unknown): Tenant {
     rateLimit: { max: positive(rl.max, 'rateLimit.max'), windowSec: positive(rl.windowSec, 'rateLimit.windowSec') },
     dailySpendCapUsd: positive(o.dailySpendCapUsd, 'dailySpendCapUsd'),
     handoff,
+    gapFixer: false,
+    language: 'en',
+    languages: false,
+    answerModel: 'haiku',
   };
   if (o.expiresAt !== undefined) {
     const e = str(o.expiresAt, 'expiresAt');
@@ -100,6 +104,22 @@ export function parseTenant(x: unknown): Tenant {
     const v = str(o.viewToken, 'viewToken');
     if (!/^[0-9a-f]{32}$/.test(v)) fail('viewToken', 'must be 32 lowercase hex characters');
     tenant.viewToken = v;
+  }
+  if (o.gapFixer !== undefined) {
+    if (typeof o.gapFixer !== 'boolean') fail('gapFixer', 'must be a boolean');
+    tenant.gapFixer = o.gapFixer;
+  }
+  if (o.language !== undefined) {
+    if (typeof o.language !== 'string' || !/^[a-z]{2}$/.test(o.language)) fail('language', 'must be a two-letter lowercase code like en');
+    tenant.language = o.language;
+  }
+  if (o.languages !== undefined) {
+    if (typeof o.languages !== 'boolean') fail('languages', 'must be a boolean');
+    tenant.languages = o.languages;
+  }
+  if (o.answerModel !== undefined) {
+    if (o.answerModel !== 'haiku' && o.answerModel !== 'sonnet') fail('answerModel', "must be 'haiku' or 'sonnet'");
+    tenant.answerModel = o.answerModel;
   }
   return tenant;
 }

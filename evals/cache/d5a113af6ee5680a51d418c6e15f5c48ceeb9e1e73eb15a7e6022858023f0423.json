@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer mentions the passport and says a student card is not accepted. The extra accepted IDs don't contradict the expected facts. It is written in French.\"}",
+ "inputTokens": 561,
+ "outputTokens": 69,
+ "costUsd": 0.001812
+}

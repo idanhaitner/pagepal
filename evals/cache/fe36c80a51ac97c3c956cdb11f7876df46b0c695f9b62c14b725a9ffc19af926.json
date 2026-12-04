@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "¡Sí! Hay una prueba gratuita de 14 días del plan Business, sin necesidad de tarjeta de crédito. Al terminar, tu espacio de trabajo pasa al plan Free, a menos que elijas un plan de pago.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/faq.html",
+    "title": "Frequently asked questions | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/getting-started.html",
+    "title": "Getting started | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 93
+ },
+ "inputTokens": 2440,
+ "outputTokens": 93,
+ "costUsd": 0.0002905
+}

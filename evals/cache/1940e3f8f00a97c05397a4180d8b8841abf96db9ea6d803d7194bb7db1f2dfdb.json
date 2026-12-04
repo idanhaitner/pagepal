@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states SSO is available in Business and Enterprise plans, matching the expected fact, and is written in Spanish.\"}",
+ "inputTokens": 569,
+ "outputTokens": 61,
+ "costUsd": 0.001748
+}

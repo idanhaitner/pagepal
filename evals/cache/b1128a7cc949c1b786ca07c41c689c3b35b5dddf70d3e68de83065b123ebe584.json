@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Het Enterprise-plan heeft een aangepaste prijs: je neemt contact op met sales voor een offerte. Het plan vereist minimaal 100 seats.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 61
+ },
+ "inputTokens": 2549,
+ "outputTokens": 61,
+ "costUsd": 0.0002854
+}

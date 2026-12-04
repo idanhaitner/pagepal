@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the US or EU choice at workspace creation, and the extra details (content, attachments and backups stay in the region; region can't be changed) are supported by the documents. It is written in French.\"}",
+ "inputTokens": 2400,
+ "outputTokens": 82,
+ "costUsd": 0.00562
+}

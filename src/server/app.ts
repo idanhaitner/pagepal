@@ -17,6 +17,8 @@ import { checkSpend } from '../security/spend.js';
 import { visitorKey } from '../security/visitor.js';
 import { getTenant, parseTenant } from '../tenants/store.js';
 import type { Tenant } from '../tenants/types.js';
+import { esc } from './esc.js';
+import { registerOwnerPage } from './ownerPage.js';
 
 export type AppDeps = {
   db: Db;
@@ -27,6 +29,8 @@ export type AppDeps = {
   visitorSecret: string;
   clientIp: (c: Context) => string;
   staticDirs?: { widget?: string; sites?: string };
+  /** Public origin of this server (PUBLIC_BASE_URL); the owner page's same-origin check uses it, never the Host header. */
+  publicBaseUrl?: string;
   /** Clock, injectable for tests. */
   now?: () => Date;
 };
@@ -174,9 +178,9 @@ export function createApp(deps: AppDeps): Hono {
         v.message,
         a.text,
         a.status === 'answered',
-        a.sources.map((s) => s.url),
+        [...a.sources.filter((s) => s.kind === 'page').map((s) => s.url as string), ...(a.ownerIds ?? []).map((id) => `owner:${id}`)],
       ]);
-      return c.json({ status: a.status, text: a.text, sources: a.sources });
+      return c.json({ status: a.status, text: a.text, sources: a.sources, ...(a.offTopic ? { handoff: false } : {}) });
     } catch (e) {
       if (e instanceof UpstreamError) return c.json(UNAVAILABLE, 503);
       console.error(`chat failed: ${e instanceof Error ? e.name : 'non-error'} tenant=${tenant.id}`);
@@ -249,10 +253,18 @@ export function createApp(deps: AppDeps): Hono {
     });
   });
 
+  // ---- private owner page ----
+  registerOwnerPage(app, {
+    db,
+    embedder: deps.embedder,
+    visitorSecret: deps.visitorSecret,
+    clientIp: deps.clientIp,
+    publicBaseUrl: deps.publicBaseUrl ?? 'http://localhost:8787',
+    now: deps.now,
+  });
+
   return app;
 }
-
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
 /** Generic starter questions that fit most business sites; the widget drops any it cannot use. */
 const PROSPECT_SUGGESTIONS = 'What do you offer?|What are your prices?|How can I contact you?';

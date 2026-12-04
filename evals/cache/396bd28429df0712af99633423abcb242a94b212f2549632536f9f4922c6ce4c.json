@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Winter is Thursday to Monday, which includes Sunday, and the answer says Sunday is open with the correct dates and hours. It doesn't state the Thursday-to-Monday range explicitly, but it doesn't contradict it.\"}\n\nWait — the answer must state every expected fact. It does not state \"Thursday to Monday\". Correcting:\n\n{\"correct\": false, \"languageOk\": true, \"reason\": \"Correctly says open Sundays in winter, but omits the expected fact that winter opening days are Thursday to Monday.\"}",
+ "inputTokens": 2434,
+ "outputTokens": 194,
+ "costUsd": 0.006808
+}

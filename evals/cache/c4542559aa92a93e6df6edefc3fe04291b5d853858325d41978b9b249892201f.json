@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the Quay Car Park costs 4 $ per day, matching the expected fact, and it is written in German.\", \"languageOk\": true}",
+ "inputTokens": 552,
+ "outputTokens": 68,
+ "costUsd": 0.001784
+}

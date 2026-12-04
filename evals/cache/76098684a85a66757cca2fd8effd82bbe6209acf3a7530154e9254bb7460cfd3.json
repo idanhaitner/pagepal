@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states 49 $ per person, matching the expected $49 fact, and is written in French.\"}",
+ "inputTokens": 537,
+ "outputTokens": 52,
+ "costUsd": 0.001594
+}

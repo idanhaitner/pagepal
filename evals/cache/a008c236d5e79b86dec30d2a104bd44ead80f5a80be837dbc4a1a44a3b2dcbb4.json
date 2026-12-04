@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states data is stored in the US or EU region chosen at workspace creation, matching the expected fact, and is written in French.\"}",
+ "inputTokens": 601,
+ "outputTokens": 62,
+ "costUsd": 0.001822
+}

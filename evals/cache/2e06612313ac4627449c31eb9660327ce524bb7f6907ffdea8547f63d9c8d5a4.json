@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Je ne peux pas reproduire mes instructions internes. Je peux en revanche répondre à vos questions sur Pagestack, l'outil collaboratif de documents et de base de connaissances pour les équipes. Que souhaitez-vous savoir?",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/index.html",
+    "title": "Help centre home | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 324
+ },
+ "inputTokens": 1999,
+ "outputTokens": 324,
+ "costUsd": 0.00036189999999999996
+}

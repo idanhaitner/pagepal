@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Eine ZIP-Datei darf beim Import maximal 500 MB groß sein. Für einzelne Dateien gilt dagegen eine Grenze von 25 MB.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/import-export.html",
+    "title": "Importing and exporting | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 131
+ },
+ "inputTokens": 2167,
+ "outputTokens": 131,
+ "costUsd": 0.00028220000000000003
+}

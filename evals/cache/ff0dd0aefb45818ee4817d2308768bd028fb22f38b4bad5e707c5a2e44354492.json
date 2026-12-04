@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states that stored data is encrypted with AES-256, matching the expected fact, and it is written in German.\"}",
+ "inputTokens": 737,
+ "outputTokens": 57,
+ "costUsd": 0.002044
+}

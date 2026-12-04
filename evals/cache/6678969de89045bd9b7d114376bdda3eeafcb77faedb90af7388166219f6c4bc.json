@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "El plan Team cuesta **$8 por asiento al mes** (o $80 por asiento al año, lo que equivale a unos 17 % de ahorro frente al pago mensual). Recuerda que solo los Owners, Admins y Editors cuentan como asientos; los Viewers y Commenters son gratis.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/seats.html",
+    "title": "Seats and members | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 114
+ },
+ "inputTokens": 2308,
+ "outputTokens": 114,
+ "costUsd": 0.0002878
+}

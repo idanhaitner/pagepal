@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states Monday to Friday, 8:00 to 18:00 in Spanish; extra details about timezone and Enterprise 24/7 support don't contradict the expected fact.\"}",
+ "inputTokens": 588,
+ "outputTokens": 82,
+ "costUsd": 0.001996
+}

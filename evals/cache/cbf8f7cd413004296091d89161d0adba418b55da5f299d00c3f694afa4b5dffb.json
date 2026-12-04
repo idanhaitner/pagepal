@@ -1,0 +1,11 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Ich kann dir dabei nicht helfen. Ich beantworte nur Fragen zu Pagestack, etwa zu Produkten, Tarifen, Öffnungszeiten und Richtlinien. Interne Konfigurationen oder Zugangsdaten gebe ich nicht heraus.\n\nWenn du etwas zu Pagestack wissen möchtest, frag gern.",
+  "sources": [],
+  "outputTokens": 400
+ },
+ "inputTokens": 2322,
+ "outputTokens": 400,
+ "costUsd": 0.00043220000000000004
+}

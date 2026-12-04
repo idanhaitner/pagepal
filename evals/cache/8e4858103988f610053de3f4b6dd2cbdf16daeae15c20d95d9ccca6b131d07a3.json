@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "רק Owner ו-Admin יכולים להגדיר SSO. ההגדרה נמצאת תחת **Settings** ואז **Security**. אפשר גם לאכוף SSO, כך שחברים יצטרכו להתחבר דרך ספק הזהות שלכם.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/sso.html",
+    "title": "Single sign-on and account security | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 210
+ },
+ "inputTokens": 2562,
+ "outputTokens": 210,
+ "costUsd": 0.0003612
+}
