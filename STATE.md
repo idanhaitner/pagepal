@@ -11,7 +11,7 @@ updated: 2026-12-04
 ## Blockers / manual steps for Idan
 - (2026-12-04) PAUSED at Idan's request mid Task 24d. To resume: set `status: RUNNING`.
 - Optional, for Task 24e: add GitHub repo secrets CHATBOT_ANTHROPIC_API_KEY and VOYAGE_API_KEY (Settings > Secrets and variables > Actions) so the real-AI release check runs on PRs to main.
-- Gate C prep checklist: docs/gate-c-setup.md. Open question: AWS region eu-north-1 (Idan's project) vs Neon (no Stockholm region; nearest Frankfurt/London) — choose A (AWS Stockholm + Neon Frankfurt) or B (both Frankfurt).
+- Gate C prep checklist: docs/gate-c-setup.md. Done by Idan: domain idanhaitner.dev bought (DNS at Cloudflare). Still to do: AWS `ssb` profile, Neon project (Frankfurt), Anthropic `ssb-demo` workspace + second Voyage key.
 - (done 2026-12-04) Gate B PR merged to main by Idan.
 - After Round 1 (B2) is AT_GATE, review its PR. Gate C still needs: AWS account + IAM for Terraform, Neon project, domain, optional demo Anthropic workspace key; then set `status: RUNNING`, `gate: C`.
 - (done 2026-12-04) Idan resumed the build (status RUNNING).
@@ -88,6 +88,7 @@ updated: 2026-12-04
   - ml-q-002 (es) + English tw-q-007: judge wants 'closed Wednesday' stated explicitly; bot says closed Tuesdays + open Thu-Mon. Prompt nudge ('state closed days explicitly') or judge/label wording.
   - qm-q-009 (en): correct answer, no citation, best chunk below the 0.45 uncited-fallback threshold.
   - Then Step 3: held-out once for multilingual2 (run 1) and multilingual v1 (run 2); log. Then Task 24e (release-check + CI job + Sonnet comparison), Tasks 25-27.
+- 2026-12-04 Idan (live): Gate C regions = AWS eu-north-1 (Stockholm, his AWS project) + Neon aws-eu-central-1 (Frankfurt; Neon has no Stockholm region). Accepts a few cross-region DB round trips (~20-30 ms each). Domain: idanhaitner.dev (planned: chat.idanhaitner.dev for the API, demo.idanhaitner.dev for demo sites). Terraform must keep Lambda outside a VPC (no NAT gateway) and use the Neon pooled endpoint over TLS.
 
 ## Scores log
 - 2026-12-04 attack tuning subset-2 30/32 (94%), gate categories 12/12, $0.0083 (two runs)

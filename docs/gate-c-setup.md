@@ -24,8 +24,8 @@ writes `docs/plans/gate-c.md` for your approval after the B2 review).
    - **Budgets > Create budget > Cost budget**, $5/month, email alerts at 50% and 100% (actual) and 100%
      (forecasted). The first two budgets are free.
    - **Billing preferences**: turn on "Receive Free Tier usage alerts".
-4. Pick one region for everything and note it. Suggestion: **eu-central-1 (Frankfurt)**. It is close to you
-   and has every service we use (Lambda, API Gateway HTTP API, SSM, SES, ACM), and Neon offers it too.
+4. Region (decided 2026-12-04): **AWS eu-north-1 (Stockholm)**, with the Neon database in **Frankfurt**
+   (Neon has no Stockholm region). Every AWS service we use exists in eu-north-1.
 5. Day-to-day login without long-lived keys (IAM Identity Center):
    - Console > **IAM Identity Center** > Enable (in your chosen region).
    - **Users** > Add user (e.g. `idan`), with your email. Accept the invite email, set a password, and turn on MFA.
@@ -47,17 +47,15 @@ Later logins: `aws sso login --profile ssb` (short-lived credentials, nothing st
 ## 3. Neon database (~10 min)
 
 1. Sign up at <https://neon.tech> (GitHub login is fine). Stay on the **Free** plan.
-2. **Create project**: name `secure-support-bot`, latest Postgres, region **AWS, same region as step 1.4**
-   (e.g. Frankfurt).
+2. **Create project**: name `secure-support-bot`, latest Postgres, region **AWS Europe Central 1 (Frankfurt)**.
 3. In the **SQL Editor** run: `CREATE EXTENSION IF NOT EXISTS vector;` (the app needs pgvector).
 4. **Connect** > copy the **pooled** connection string (host contains `-pooler`, ends with `sslmode=require`).
    Keep it in your password manager; it goes into SSM in step 6, nowhere else.
 
 ## 4. Domain (~10 min, ~$10-12/year)
 
-1. Create a Cloudflare account, then go to **Domain Registration > Register Domains**. Buy one plain name, e.g.
-   `<yourname>.dev` or `.com` (avoid `.ai` / `.io`, which cost 3-8x more). WHOIS privacy is on by default.
-   Turn off auto-renewal of any add-ons.
+1. Done: **idanhaitner.dev** (Cloudflare). Planned hosts: `chat.idanhaitner.dev` (API), `demo.idanhaitner.dev`
+   (demo sites). Recommended now: enable DNSSEC, keep the transfer lock and auto-renew on.
 2. Leave DNS at Cloudflare (free). Do not add records yet. The Gate C plan will give you the exact records:
    certificate validation, `chat.` for the API, `demo.` for the demo sites, and the SES DKIM/SPF/DMARC records.
 3. Optional, saves you typing records: **My Profile > API Tokens > Create token** > template "Edit zone DNS",
@@ -91,9 +89,7 @@ aws sso login --profile ssb
 ## 8. Tell Claude (non-secret values only)
 
 In a chat or by editing STATE.md, give:
-- AWS region (e.g. `eu-central-1`) and the AWS CLI profile name (`ssb`)
-- the domain name
-- Neon region
+- the AWS CLI profile name (`ssb`) (region and domain are already recorded)
 - whether you created the Cloudflare token (yes/no)
 
 Then set `status: RUNNING` and `gate: C` in STATE.md. Claude writes the Terraform, the deploy script and the
