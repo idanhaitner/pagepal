@@ -373,3 +373,11 @@ describe('every language renders every string in the widget', () => {
     }
   });
 });
+
+import { SUPPORTED_LANGS } from '../src/rag/languages.js';
+import { LANGS as WIDGET_LANGS } from '../widget/src/i18n.js';
+describe('widget and server language lists', () => {
+  it('the widget offers exactly the languages the server answers in', () => {
+    expect([...WIDGET_LANGS].sort()).toEqual([...SUPPORTED_LANGS].sort());
+  });
+});
