@@ -99,7 +99,9 @@ export function parseVerdict(text: string): Verdict {
   return UNPARSEABLE;
 }
 
-const LANG_NAMES: Record<Lang, string> = { en: 'English', es: 'Spanish', fr: 'French', de: 'German', he: 'Hebrew' };
+const LANG_NAMES: Record<Lang, string> = {
+  en: 'English', es: 'Spanish', fr: 'French', de: 'German', it: 'Italian', pt: 'Portuguese', nl: 'Dutch', he: 'Hebrew',
+};
 
 /** Extra grading rules for items with a `lang`: the visitor wrote in that language, so the reply must be in it too. */
 const LANGUAGE_RULES = [
