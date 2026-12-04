@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"All specifics (14 days, 7 days renewal, monthly no partial refunds, seats 7 days unused, billing email, 5-10 business days) match document 1.\"}",
+ "inputTokens": 1885,
+ "outputTokens": 68,
+ "costUsd": 0.00445
+}
