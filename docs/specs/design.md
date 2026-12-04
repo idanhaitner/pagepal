@@ -77,6 +77,7 @@ Why not the alternatives: Vercel or Cloudflare would mean leaving Idan's AWS/Ter
   - `npm test` is green; gitleaks is clean.
   - Full security scan with the `vibe-security` skill after all code is written: no open Critical or High findings; the rest documented (Idan's requirement, 2026-12-02).
   - Deliverables: `REPORT.md` (what was built, numbers, screenshots via Playwright, known gaps, cost estimate) and `npm run demo` (one command on Idan's Mac, no Docker). Then STOP.
+- **B2: Round 1 stand-out features** (added 2026-12-04, after Gate B was merged): gap fixer, visitor languages, page-aware chips. Spec `docs/specs/features-1.md`, plan `docs/plans/features-1.md`. Then STOP for review.
 - **C: live.** After Idan's manual AWS, Neon and domain setup: Terraform deploy, live demo sites, proof assets drafted (README, write-up, video script, cover image). Then STOP for review before anything goes public.
 
 ## Unattended run protocol
