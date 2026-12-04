@@ -186,6 +186,7 @@ describe('POST guards', () => {
     for (const r of rs) {
       expect(r.status).toBe(404);
       expect(await r.text()).toBe(await get404.clone().text());
+      expect([...r.headers].sort()).toEqual([...get404.headers].sort());
     }
     expect((await status(g)).status).toBe('open');
   });
@@ -249,11 +250,13 @@ describe('answer / dismiss / edit / delete', () => {
   it('rejects another tenants gap id and non-numeric ids with the same 404', async () => {
     const other = await gap(T2, 'theirs');
     const app = mkApp();
-    const ref = await (await get(app, 'nobody', token)).text();
+    const refRes = await get(app, 'nobody', token);
+    const ref = await refRes.clone().text();
     for (const gap_id of [String(other), 'abc', '', '1e3', '-1']) {
       const r = await post(app, `/o/${T1}/answer`, { t: token, gap_id, answer: 'hi' });
       expect(r.status).toBe(404);
       expect(await r.text()).toBe(ref);
+      expect([...r.headers].sort()).toEqual([...refRes.headers].sort());
     }
     const d = await post(app, `/o/${T1}/dismiss`, { t: token, gap_id: String(other) });
     expect(d.status).toBe(404);

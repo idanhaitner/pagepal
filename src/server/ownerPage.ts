@@ -11,6 +11,7 @@ import { clean } from '../gaps/text.js';
 import { checkRateLimit } from '../security/rateLimit.js';
 import { visitorKey } from '../security/visitor.js';
 import { getTenant } from '../tenants/store.js';
+import { esc } from './esc.js';
 import type { Tenant } from '../tenants/types.js';
 
 export type OwnerPageDeps = {
@@ -24,13 +25,11 @@ export type OwnerPageDeps = {
 };
 
 const TENANT_ID = /^[a-z0-9-]{1,80}$/;
+const TOKEN_SHAPE = /^[0-9a-f]{64}$/;
 const NUM_ID = /^[0-9]{1,9}$/;
 const MAX_ANSWER = 1000;
 const MAX_BODY = 8 * 1024;
 const CSP = "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'";
-
-export const esc = (s: string) =>
-  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
 const STYLE = `:root{--fg:#1d2230;--mut:#5a6275;--bg:#f6f5f2;--card:#fff;--line:#e3e1db;--acc:#1b5fd1;--bad:#a4281c}
 *{box-sizing:border-box}
@@ -49,7 +48,7 @@ button.sec{background:#fff;color:var(--fg);border-color:var(--line)}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .err{padding:12px 14px;border:1px solid var(--bad);border-radius:10px;color:var(--bad);background:#fff;margin:0 0 16px}
 .note{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:.9rem}
-.answer{margin:0 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}`;
+`;
 
 function shell(title: string, body: string): string {
   return `<!doctype html>
@@ -88,13 +87,13 @@ export async function renderOwnerPage(
       const others = g.wordings.filter((w) => w !== g.label);
       return `<section class="card">
 <h3>${esc(g.label)}</h3>
-<p class="meta">${plural(g.count)}</p>
+<p class="meta">${esc(plural(g.count))}</p>
 ${others.length ? `<ul>${others.map((w) => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}
-${form('answer', `<input type="hidden" name="gap_id" value="${g.id}">
-<label class="meta" for="a-${g.id}">Your answer</label>
-<textarea id="a-${g.id}" name="answer" maxlength="${MAX_ANSWER}" required></textarea>
+${form('answer', `<input type="hidden" name="gap_id" value="${esc(String(g.id))}">
+<label class="meta" for="a-${esc(String(g.id))}">Your answer</label>
+<textarea id="a-${esc(String(g.id))}" name="answer" maxlength="${esc(String(MAX_ANSWER))}" required></textarea>
 <div class="row"><button type="submit">Save answer</button></div>`)}
-${form('dismiss', `<input type="hidden" name="gap_id" value="${g.id}"><div class="row" style="margin-top:8px"><button class="sec" type="submit">Not relevant</button></div>`)}
+${form('dismiss', `<input type="hidden" name="gap_id" value="${esc(String(g.id))}"><div class="row" style="margin-top:8px"><button class="sec" type="submit">Not relevant</button></div>`)}
 </section>`;
     })
     .join('\n');
@@ -103,11 +102,11 @@ ${form('dismiss', `<input type="hidden" name="gap_id" value="${g.id}"><div class
     .map(
       (a) => `<section class="card">
 <h3>${esc(a.question)}</h3>
-${form('edit', `<input type="hidden" name="answer_id" value="${a.id}">
-<label class="meta" for="e-${a.id}">Answer</label>
-<textarea id="e-${a.id}" name="answer" maxlength="${MAX_ANSWER}" required>${esc(a.answer)}</textarea>
+${form('edit', `<input type="hidden" name="answer_id" value="${esc(String(a.id))}">
+<label class="meta" for="e-${esc(String(a.id))}">Answer</label>
+<textarea id="e-${esc(String(a.id))}" name="answer" maxlength="${esc(String(MAX_ANSWER))}" required>${esc(a.answer)}</textarea>
 <div class="row"><button type="submit">Save changes</button></div>`)}
-${form('delete', `<input type="hidden" name="answer_id" value="${a.id}"><div class="row" style="margin-top:8px"><button class="sec" type="submit">Delete</button></div>`)}
+${form('delete', `<input type="hidden" name="answer_id" value="${esc(String(a.id))}"><div class="row" style="margin-top:8px"><button class="sec" type="submit">Delete</button></div>`)}
 </section>`,
     )
     .join('\n');
@@ -155,11 +154,13 @@ export function registerOwnerPage(app: Hono, deps: OwnerPageDeps): void {
   /** Checks shared by every route after the rate limit: id, tenant, flag, token. */
   async function gate(c: Context, token: unknown): Promise<Tenant | null> {
     const id = c.req.param('tenantId') ?? '';
-    if (!TENANT_ID.test(id)) return null;
+    if (!TENANT_ID.test(id) || typeof token !== 'string' || !TOKEN_SHAPE.test(token)) return null;
     const now = deps.now?.() ?? new Date();
+    // Token lookup first: it binds the token to the tenant, so every well-formed request does the same work
+    // up to the first failure, whether or not the tenant exists or has the flag on.
+    if (!(await checkOwnerLink(db, id, token, now))) return null;
     const tenant = await getTenant(db, id, now);
     if (!tenant || tenant.gapFixer !== true) return null;
-    if (!(await checkOwnerLink(db, id, token, now))) return null;
     return tenant;
   }
 

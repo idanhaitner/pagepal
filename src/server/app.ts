@@ -17,6 +17,7 @@ import { checkSpend } from '../security/spend.js';
 import { visitorKey } from '../security/visitor.js';
 import { getTenant, parseTenant } from '../tenants/store.js';
 import type { Tenant } from '../tenants/types.js';
+import { esc } from './esc.js';
 import { registerOwnerPage } from './ownerPage.js';
 
 export type AppDeps = {
@@ -264,8 +265,6 @@ export function createApp(deps: AppDeps): Hono {
 
   return app;
 }
-
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
 /** Generic starter questions that fit most business sites; the widget drops any it cannot use. */
 const PROSPECT_SUGGESTIONS = 'What do you offer?|What are your prices?|How can I contact you?';
