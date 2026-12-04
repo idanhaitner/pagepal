@@ -1,7 +1,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { discoverUrls, fetchDoc, MAX_PAGES_PROSPECT, MAX_PAGES_TENANT } from '../src/ingest/crawl.js';
+import { crawlSite, discoverUrls, fetchDoc, MAX_PAGES_PROSPECT, MAX_PAGES_TENANT } from '../src/ingest/crawl.js';
 
 const ROOT = join(import.meta.dirname, 'fixtures', 'site');
 const ORIGIN = 'https://example.test';
@@ -108,5 +108,86 @@ describe('fetchDoc', () => {
       [`${ORIGIN}/r.html`]: () => new Response(null, { status: 301, headers: { location: '/about.html' } }),
     });
     expect((await fetchDoc(`${ORIGIN}/r.html`, f)).title).toBe('Acme Fixture about');
+  });
+});
+
+/** A whole fake site from a map of path -> body; everything else 404s. */
+function siteFetch(pages: Record<string, string>, seen: string[] = []): typeof fetch {
+  return (async (input: string | URL | Request) => {
+    const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input.href : input.url);
+    seen.push(url.href);
+    const body = url.origin === ORIGIN ? pages[url.pathname + url.search] : undefined;
+    if (body === undefined) return new Response('missing', { status: 404 });
+    const type = url.pathname.endsWith('.xml') ? 'application/xml' : url.pathname.endsWith('.txt') ? 'text/plain' : 'text/html';
+    return new Response(body, { status: 200, headers: { 'content-type': type } });
+  }) as typeof fetch;
+}
+const page = (title: string, body: string) => `<html><head><title>${title}</title></head><body>${body}</body></html>`;
+const urlset = (...paths: string[]) => `<urlset>${paths.map((p) => `<url><loc>${ORIGIN}${p}</loc></url>`).join('')}</urlset>`;
+
+describe('crawlSite', () => {
+  it('uses a sitemap named by robots.txt, start page first', async () => {
+    const f = siteFetch({
+      '/robots.txt': 'User-agent: *\nDisallow: /private/\nSitemap: ' + ORIGIN + '/wp-sitemap.xml\nSitemap: https://evil.test/s.xml',
+      '/wp-sitemap.xml': urlset('/a.html', '/private/x.html', '/'),
+      '/': page('Home', '<p>home</p>'),
+      '/a.html': page('A', '<p>a</p>'),
+      '/private/x.html': page('X', '<p>x</p>'),
+    });
+    const r = await crawlSite(`${ORIGIN}/`, { maxPages: 20, fetchFn: f });
+    expect(r.via).toBe('sitemap');
+    expect(r.docs.map((d) => d.url)).toEqual([`${ORIGIN}/`, `${ORIGIN}/a.html`]);
+  });
+
+  it('prefers a sitemap under the start path and keeps only pages under it', async () => {
+    const seen: string[] = [];
+    const f = siteFetch({
+      '/sitemap.xml': urlset('/other/z.html'),
+      '/docs/sitemap.xml': urlset('/docs/b.html', '/other/y.html'),
+      '/docs/': page('Docs', '<p>docs</p>'),
+      '/docs/b.html': page('B', '<p>b</p>'),
+      '/other/y.html': page('Y', '<p>y</p>'),
+    }, seen);
+    const r = await crawlSite(`${ORIGIN}/docs/`, { maxPages: 20, fetchFn: f });
+    expect(r.via).toBe('sitemap');
+    expect(r.docs.map((d) => d.url)).toEqual([`${ORIGIN}/docs/`, `${ORIGIN}/docs/b.html`]);
+    expect(seen).not.toContain(`${ORIGIN}/sitemap.xml`);
+  });
+
+  it('follows links (nav included) when there is no usable sitemap, within origin, start path and robots', async () => {
+    const seen: string[] = [];
+    const f = siteFetch({
+      '/robots.txt': 'User-agent: *\nDisallow: /docs/secret',
+      '/sitemap.xml': urlset('/elsewhere.html'), // root sitemap with nothing under /docs/
+      '/docs/': page('Docs', `<nav><a href="/docs/one/">One</a><a href="two.html#top">Two</a></nav>
+        <p>start</p><a href="https://evil.test/docs/x">x</a><a href="/blog/">blog</a><a href="/docs/secret.html">s</a>
+        <a href="/docs/style.css">css</a><a href="/docs/pic.png">png</a><a href="mailto:a@b.c">m</a>
+        <a href="javascript:alert(1)">j</a><a href="/docs/two.html">dup</a><a href="/docs/guide.pdf">pdf</a>`),
+      '/docs/one/': page('One', '<p>one</p><a href="../three.html">three</a>'),
+      '/docs/two.html': page('Two', '<p>two</p>'),
+      '/docs/three.html': page('Three', '<p>three</p>'),
+      '/docs/guide.pdf': 'not really a pdf',
+      '/blog/': page('Blog', '<p>blog</p>'),
+    }, seen);
+    const r = await crawlSite(`${ORIGIN}/docs/`, { maxPages: 20, fetchFn: f });
+    expect(r.via).toBe('links');
+    expect(r.docs.map((d) => d.url)).toEqual([`${ORIGIN}/docs/`, `${ORIGIN}/docs/one/`, `${ORIGIN}/docs/two.html`, `${ORIGIN}/docs/three.html`]);
+    expect(seen.some((u) => u.startsWith('https://evil.test') || u.includes('/blog/') || u.includes('secret') || u.endsWith('.css') || u.endsWith('.png'))).toBe(false);
+    expect(r.docs[0]!.text).not.toContain('One'); // nav text still dropped from the page text
+  });
+
+  it('stops the link crawl at maxPages', async () => {
+    const links = Array.from({ length: 30 }, (_, i) => `<a href="/p${i}.html">${i}</a>`).join('');
+    const pages: Record<string, string> = { '/': page('Home', `<p>home</p>${links}`) };
+    for (let i = 0; i < 30; i++) pages[`/p${i}.html`] = page(`P${i}`, `<p>${i}</p>`);
+    const seen: string[] = [];
+    const r = await crawlSite(`${ORIGIN}/`, { maxPages: 5, fetchFn: siteFetch(pages, seen) });
+    expect(r.docs).toHaveLength(5);
+    expect(seen.filter((u) => /\/p\d+\.html$/.test(u))).toHaveLength(4);
+  });
+
+  it('returns no docs when robots.txt disallows the start page', async () => {
+    const f = siteFetch({ '/robots.txt': 'User-agent: *\nDisallow: /', '/': page('Home', '<a href="/a.html">a</a>') });
+    expect((await crawlSite(`${ORIGIN}/`, { maxPages: 20, fetchFn: f })).docs).toEqual([]);
   });
 });
