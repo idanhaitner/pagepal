@@ -37,7 +37,7 @@ export async function retrieve(
        select 'owner', id, '', $4::text, 'Q: ' || question || E'\nA: ' || answer, embedding <=> $1::vector, 1 - (embedding <=> $1::vector)
          from owner_answers where tenant_id = $2 and embedding is not null` : ''}
      ) u order by dist limit $3`,
-    owner ? [lit, tenantId, k, `From ${opts.tenantName ?? ''}`.trim()] : [lit, tenantId, k],
+    owner ? [lit, tenantId, k, opts.tenantName?.trim() ? `From ${opts.tenantName.trim()}` : 'From this business'] : [lit, tenantId, k],
   );
   return rows.map((r) => ({
     kind: r.kind,

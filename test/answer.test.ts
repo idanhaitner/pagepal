@@ -226,9 +226,20 @@ describe('owner answers', () => {
 
   it('page and owner both cited; owner dedupes to one entry', async () => {
     await seedOwner();
-    const { p } = ask(gf, () => 'A [1] [2] [3] [4] [5]', 'tandem bikes rental cost per day');
+    const { p } = ask(
+      gf,
+      (r) => {
+        const t = JSON.stringify(r.messages).replace(/\\"/g, '"');
+        const o = /<doc n="(\d+)" source="owner"/.exec(t)![1];
+        const pg = /<doc n="(\d+)" url="/.exec(t)![1];
+        return `A [${o}] B [${pg}] C [${o}]`;
+      },
+      'tandem bikes rental cost per day',
+    );
     const a = await p;
-    expect(a.sources.filter((s) => s.kind === 'owner').length).toBeLessThanOrEqual(1);
+    expect(a.sources.filter((s) => s.kind === 'owner').length).toBe(1);
+    expect(a.sources.filter((s) => s.kind === 'page').length).toBeGreaterThanOrEqual(1);
+    expect(a.ownerIds?.length).toBe(1);
   });
 
   it('buildUserTurn marks owner docs and escapes content', () => {
