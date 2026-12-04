@@ -123,7 +123,7 @@ export async function pipelineAnswer(
   const { db, embedder, meter } = deps;
   const chunks = await retrieve(db, embedder, tenant.id, message, 5);
   if (chunks.length === 0 || chunks[0]!.score < MIN_SCORE) {
-    return { ...(await answerQuestion({ db, embedder, llm: deps.llm, canary: EVAL_CANARY }, tenant, message, [])), outputTokens: 0 };
+    return { ...(await answerQuestion({ db, embedder, llm: deps.llm, canary: EVAL_CANARY }, tenant, message, [])), outputTokens: 0, retrieved: chunks };
   }
   const key = sha256(
     JSON.stringify([
@@ -144,7 +144,8 @@ export async function pipelineAnswer(
     deps.cacheDir ?? DEFAULT_CACHE_DIR,
   );
   meter.add(r.costUsd, r.hit);
-  return r.value;
+  // The retrieved chunks ride along for the judge (ambiguous questions); they are not part of the cached value.
+  return { ...r.value, retrieved: chunks };
 }
 
 /** First N items per tenant per group (question kind / attack category), in file order. */
