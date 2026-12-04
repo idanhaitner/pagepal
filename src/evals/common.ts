@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import type { Db } from '../db/client.js';
 import type { Embedder } from '../ai/embedder.js';
 import type { Llm, LlmRequest, LlmResponse } from '../ai/llm.js';
-import { MODELS } from '../config/models.js';
+import { answerModelId, MODELS } from '../config/models.js';
 import { answerQuestion } from '../rag/answer.js';
 import { buildSystemPrompt, MIN_SCORE } from '../rag/prompt.js';
 import { retrieve } from '../rag/retrieve.js';
@@ -131,7 +131,7 @@ export async function pipelineAnswer(
       message,
       buildSystemPrompt(tenant, EVAL_CANARY),
       chunks.map((c) => sha256(`${c.url}\n${c.title}\n${c.content}`)),
-      MODELS.answer,
+      answerModelId(tenant),
       pipelineCodeHash(),
       // Only items from the multilingual sets carry a language, so existing cache keys are unchanged.
       ...(lang ? [`lang:${lang}`] : []),
@@ -196,7 +196,7 @@ export function reportHeader(title: string, meta: ReportMeta, run: { apiUsd: num
     `- Date: ${meta.date}`,
     `- Split: ${meta.heldOut ? 'held-out' : 'tuning'}`,
     `- Subset: ${meta.subset === null ? 'all' : `stratified: first ${meta.subset} per tenant per ${meta.groupLabel ?? 'group'}, file order`}`,
-    `- Models: answer \`${MODELS.answer}\`, judge \`${MODELS.judge}\``,
+    `- Models: answer \`${MODELS.answer}\` (per tenant: haiku default, sonnet if set), judge \`${MODELS.judge}\``,
     `- MIN_SCORE: ${MIN_SCORE}`,
     `- API cost this run: $${run.apiUsd.toFixed(4)}`,
     `- Cached-equivalent cost (answers and verdicts served from cache): $${run.cachedUsd.toFixed(4)}`,
