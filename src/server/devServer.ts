@@ -68,6 +68,7 @@ export async function startDevServer(opts: { env?: NodeJS.ProcessEnv; log?: (m: 
       // The socket address only: X-Forwarded-For is client-controlled and not trusted.
       clientIp: (c) => getConnInfo(c).remote.address ?? 'unknown',
       staticDirs: { widget: 'dist', sites: 'demo-sites' },
+      publicBaseUrl: env.PUBLIC_BASE_URL || 'http://localhost:8787',
     });
     const port = Number(env.PORT ?? 8787);
     const server = await new Promise<ReturnType<typeof serve>>((resolve, reject) => {

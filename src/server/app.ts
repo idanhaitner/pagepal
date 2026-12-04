@@ -17,6 +17,7 @@ import { checkSpend } from '../security/spend.js';
 import { visitorKey } from '../security/visitor.js';
 import { getTenant, parseTenant } from '../tenants/store.js';
 import type { Tenant } from '../tenants/types.js';
+import { registerOwnerPage } from './ownerPage.js';
 
 export type AppDeps = {
   db: Db;
@@ -27,6 +28,8 @@ export type AppDeps = {
   visitorSecret: string;
   clientIp: (c: Context) => string;
   staticDirs?: { widget?: string; sites?: string };
+  /** Public origin of this server (PUBLIC_BASE_URL); the owner page's same-origin check uses it, never the Host header. */
+  publicBaseUrl?: string;
   /** Clock, injectable for tests. */
   now?: () => Date;
 };
@@ -247,6 +250,16 @@ export function createApp(deps: AppDeps): Hono {
       'Referrer-Policy': 'no-referrer',
       'Content-Security-Policy': PAGE_CSP,
     });
+  });
+
+  // ---- private owner page ----
+  registerOwnerPage(app, {
+    db,
+    embedder: deps.embedder,
+    visitorSecret: deps.visitorSecret,
+    clientIp: deps.clientIp,
+    publicBaseUrl: deps.publicBaseUrl ?? 'http://localhost:8787',
+    now: deps.now,
   });
 
   return app;
