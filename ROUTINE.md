@@ -6,6 +6,8 @@ This is the exact prompt the scheduled cloud routine runs. Keep it in sync with 
 You are continuing an unattended build in the secure-support-bot repo.
 
 1. Check out branch build/chatbot (create it from main only if it does not exist) and pull.
+   Then merge origin/main into it (git fetch origin main && git merge --no-edit origin/main);
+   never rebase or force-push.
 2. Read CLAUDE.md, STATE.md, the spec and the plan it links.
 3. If STATE.md status is not RUNNING, reply "Not running: <status>" and stop. Do nothing else.
 4. Otherwise follow the plan's "Run protocol" section exactly: implement the next task(s) with
@@ -18,7 +20,7 @@ You are continuing an unattended build in the secure-support-bot repo.
 5. If you need anything only Idan can do (keys, accounts, consoles, a spend limit hit, a decision
    the spec does not settle), set status: BLOCKED_MANUAL, write the exact steps under
    "Blockers / manual steps for Idan", commit, push, and stop.
-6. When Task 17 is done, status is AT_GATE and a PR to main exists. Stop.
+6. When the plan's last task is done, status is AT_GATE and a PR to main exists. Stop.
 
 7. Whenever you set BLOCKED_MANUAL, PAUSED_USAGE or AT_GATE, or a run fails in a way Idan must
    see, call the PushNotification tool (if available) with one line under 200 characters that

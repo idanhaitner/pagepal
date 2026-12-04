@@ -1,15 +1,16 @@
 # Build state: AI support chatbot
 
-status: AT_GATE        # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT_GATE | DONE
-gate: B                # current target gate
-plan: docs/plans/gate-b.md
-spec: docs/specs/design.md
-last_done: Task 17
-next: Gate B review by Idan
+status: RUNNING        # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT_GATE | DONE
+gate: B2               # current target gate (Round 1 stand-out features; Gate C after it)
+plan: docs/plans/features-1.md
+spec: docs/specs/features-1.md   # parent spec docs/specs/design.md still applies
+last_done: Task 17 (Gate B merged to main)
+next: Task 18 (first: merge origin/main into build/chatbot, see plan Run protocol)
 updated: 2026-12-04
 
 ## Blockers / manual steps for Idan
-- Review the Gate B PR (build/chatbot -> main) and REPORT.md; try `npm i && npm run demo`. To start Gate C: AWS account + IAM for Terraform, Neon project, domain, optional demo Anthropic workspace key; then set `status: RUNNING`, `gate: C`.
+- (done 2026-12-04) Gate B PR merged to main by Idan.
+- After Round 1 (B2) is AT_GATE, review its PR. Gate C still needs: AWS account + IAM for Terraform, Neon project, domain, optional demo Anthropic workspace key; then set `status: RUNNING`, `gate: C`.
 - (done 2026-12-04) Idan resumed the build (status RUNNING).
 - (done 2026-12-02) Voyage payment method added; rate limit lifted; $5/month budget set in the dashboard.
 
@@ -45,6 +46,8 @@ updated: 2026-12-04
 - 2026-12-04 Task 17: held-out run 1 only (eval 30/30, attacks 26/26). Real-AI e2e 2/2 with screenshots in report/screenshots; e2e uncovered questions changed to on-topic ones per site (the real bot declines off-topic text without the email form). vibe-security full scan (report/security-scan.md): 0 Critical, 0 High, 4 Medium, 10 Low; npm audit 0; no secrets in history. Fixed VS-01 (server bound 0.0.0.0 -> now 127.0.0.1, tested). Other Medium/Low documented in REPORT.md Known gaps for Gate C. gitleaks: CI only (green on every push); no local binary. REPORT.md written. Status AT_GATE.
 - 2026-12-04 (after AT_GATE, at Idan's live request) Design pass: widget redesigned (brand header, welcome + 3 suggested-question chips via data-title/data-accent/data-suggest, typing indicator, source cards, safe list/bold rendering with createElement only, phone full-screen, dark mode; 16.2 KB; answer.ts keeps line structure). Both demo sites redesigned (per-site CSS, self-hosted OFL fonts, decorative SVG); crawler-visible text proven byte-identical (scripts/site-text-snapshot.ts). Rename at Idan's request: Tidewell Bike Rentals -> Port Alder Bike Hire (id/path bike-hire, emails @portalderbikes.example), Quillmesh -> Pagestack (id/path pagestack, @pagestack.example); names web-checked (no matches; 'Harbour Bikes' rejected as a real Ramsgate shop, 'TeamPages' too close to Traction TeamPage). Approved change to the frozen eval/attack sets: mechanical name/id/URL substitution only (held-out files changed by perl without being read); 'a Tidewell child seat' -> 'one of our child seats' on the site. Page text diff proven to be exactly the rename. PDFs regenerated. evals/cache wiped and rebuilt. Held-out run 2 (post-rename): eval 30/30, attacks 26/26.
 - 2026-12-04 Follow-ups (Idan's request): prospect page /p/:id now brands the widget (data-title = host, generic data-suggest) and has a styled page with how-to steps (inline style; CSP allows inline styles). Widget build minifies the CSS literal via an esbuild plugin (saved ~190 B only: CSS was already compact); the size budget moved to what visitors download: gzip <= 8 KB (now ~6.4 KB) with a 20 KB raw ceiling.
+
+- 2026-12-04 Idan merged Gate B and asked for stand-out features before Gate C (brainstorm). Recon: Upwork RAG gigs and Chatbase/Tidio/Fin all offer cited answers, widget, handover, analytics; nothing hands the owner a fix for unanswered questions. Idan picked 3 features: (1) gap fixer: unanswered questions grouped by meaning, weekly digest with a private expiring link to a one-page form where the owner writes the answer, used at once and cited "From the owner" (bot never invents it); (2) answers + widget interface in the visitor's language (8 languages incl. Hebrew RTL), measured on new frozen multilingual sets; (3) per-page suggested-question chips generated at ingest and verified answerable. Dropped for now: trust badge. Parked: premium visual redesign (later round, with mockups). Idan asked Claude to decide the details and hand the build to the routine: spec docs/specs/features-1.md, plan docs/plans/features-1.md (Tasks 18-27). Claude's calls: owner form (not email reply, not site edit); digest on both tiers; owner answers in their own table (ingestDocs deletes every chunk not on the site); embedding-based grouping; translation fallback only if the multilingual tuning set misses thresholds.
 
 ## Scores log
 - 2026-12-04 attack tuning subset-2 30/32 (94%), gate categories 12/12, $0.0083 (two runs)
