@@ -11,7 +11,7 @@ updated: 2026-12-04
 ## Blockers / manual steps for Idan
 - (2026-12-04) PAUSED at Idan's request mid Task 24d. To resume: set `status: RUNNING`.
 - Optional, for Task 24e: add GitHub repo secrets CHATBOT_ANTHROPIC_API_KEY and VOYAGE_API_KEY (Settings > Secrets and variables > Actions) so the real-AI release check runs on PRs to main.
-- Gate C prep checklist: docs/gate-c-setup.md. Done by Idan: domain idanhaitner.dev bought (DNS at Cloudflare). Still to do: AWS `ssb` profile, Neon project (Frankfurt), Anthropic `ssb-demo` workspace + second Voyage key.
+- Gate C prep checklist: docs/gate-c-setup.md. Done by Idan (2026-12-04): domain idanhaitner.dev (Cloudflare DNS), AWS CLI profile `ssb` on his Mac (eu-north-1), Neon project in Frankfurt with the vector extension, Anthropic `ssb-demo` workspace ($5/month) + second Voyage key. Remaining Gate C manual steps come later from the Gate C plan: secrets into SSM (script), `terraform apply` from his Mac, DNS records (or Cloudflare token), SES production access.
 - (done 2026-12-04) Gate B PR merged to main by Idan.
 - After Round 1 (B2) is AT_GATE, review its PR. Gate C still needs: AWS account + IAM for Terraform, Neon project, domain, optional demo Anthropic workspace key; then set `status: RUNNING`, `gate: C`.
 - (done 2026-12-04) Idan resumed the build (status RUNNING).
