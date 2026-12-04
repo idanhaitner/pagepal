@@ -6,7 +6,7 @@ export type Lang = (typeof LANGS)[number];
 
 const KEYS = [
   'hello', 'how', 'status', 'launcher', 'open', 'close', 'suggested', 'question', 'placeholder', 'send', 'typing',
-  'email', 'emailBtn', 'thanks', 'hoFail', 'unavailable', 'rate', 'short', 'generic', 'notSure', 'biz', 'from',
+  'email', 'emailBtn', 'thanks', 'hoFail', 'unavailable', 'rate', 'short', 'generic', 'notSure', 'biz', 'from', 'offTopic',
 ] as const;
 export type Strings = Record<(typeof KEYS)[number], string>;
 
@@ -22,6 +22,7 @@ const ROWS: Record<Lang, string[]> = {
     "You're sending messages too fast. Please try again in a few minutes.",
     'Please shorten your message and try again.', 'Something went wrong. Please try again.',
     "I'm not sure about that one. Leave your email and we'll get back to you.", 'this business', 'From {name}',
+    'I can only help with questions about this website.',
   ],
   es: [
     '¡Hola! Pregúntame lo que quieras sobre nosotros.',
@@ -34,6 +35,7 @@ const ROWS: Record<Lang, string[]> = {
     'Envías mensajes muy rápido. Inténtalo en unos minutos.',
     'Acorta tu mensaje e inténtalo de nuevo.', 'Algo ha salido mal. Inténtalo de nuevo.',
     'No estoy seguro de esa. Déjanos tu correo y te responderemos.', 'este negocio', 'De {name}',
+    'Solo respondo preguntas sobre este sitio.',
   ],
   fr: [
     'Bonjour ! Posez-moi vos questions sur nous.',
@@ -47,6 +49,7 @@ const ROWS: Record<Lang, string[]> = {
     'Raccourcissez votre message et réessayez.', 'Une erreur s’est produite. Veuillez réessayer.',
     'Je ne suis pas sûr de cette réponse. Laissez votre e-mail et nous vous répondrons.', 'cette entreprise',
     'De {name}',
+    'Je ne peux répondre qu’aux questions sur ce site.',
   ],
   de: [
     'Hallo! Fragen Sie mich alles über uns.',
@@ -60,6 +63,7 @@ const ROWS: Record<Lang, string[]> = {
     'Bitte kürzen Sie Ihre Nachricht und versuchen Sie es erneut.',
     'Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.',
     'Da bin ich mir nicht sicher. Hinterlassen Sie Ihre E-Mail, wir melden uns.', 'dieses Unternehmen', 'Von {name}',
+    'Ich kann nur Fragen zu dieser Website beantworten.',
   ],
   it: [
     'Ciao! Chiedimi pure qualsiasi cosa su di noi.',
@@ -72,6 +76,7 @@ const ROWS: Record<Lang, string[]> = {
     'Troppi messaggi. Riprova tra qualche minuto.',
     'Accorcia il messaggio e riprova.', 'Qualcosa è andato storto. Riprova.',
     'Non ne sono sicuro. Lascia la tua email e ti risponderemo.', 'questa attività', 'Da {name}',
+    'Posso rispondere solo a domande su questo sito.',
   ],
   pt: [
     'Olá! Pergunte-me o que quiser sobre nós.',
@@ -84,6 +89,7 @@ const ROWS: Record<Lang, string[]> = {
     'Mensagens demais. Tente novamente em alguns minutos.',
     'Encurte sua mensagem e tente novamente.', 'Algo deu errado. Tente novamente.',
     'Não tenho certeza sobre essa. Deixe seu e-mail e retornaremos.', 'esta empresa', 'De {name}',
+    'Só respondo perguntas sobre este site.',
   ],
   nl: [
     'Hoi! Vraag me gerust alles over ons.',
@@ -95,6 +101,7 @@ const ROWS: Record<Lang, string[]> = {
     'Te veel berichten. Probeer het over een paar minuten opnieuw.',
     'Maak je bericht korter en probeer het opnieuw.', 'Er ging iets mis. Probeer het opnieuw.',
     'Dat weet ik niet zeker. Laat je e-mailadres achter, we reageren zo snel mogelijk.', 'dit bedrijf', 'Van {name}',
+    'Ik beantwoord alleen vragen over deze website.',
   ],
   he: [
     'שלום! אפשר לשאול אותי כל דבר עלינו.',
@@ -105,6 +112,7 @@ const ROWS: Record<Lang, string[]> = {
     'העוזר שלנו אינו זמין כרגע. השאירו אימייל ונחזור אליכם.',
     'נשלחו יותר מדי הודעות. נסו שוב בעוד כמה דקות.', 'קצרו את ההודעה ונסו שוב.', 'משהו השתבש. נסו שוב.',
     'אין לי תשובה בטוחה לזה. השאירו אימייל ונחזור אליכם.', 'העסק', 'מאת {name}',
+    'אפשר לשאול אותי רק על האתר הזה.',
   ],
 };
 
