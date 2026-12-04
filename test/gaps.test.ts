@@ -183,4 +183,16 @@ describe('buildGapDigest', () => {
     const d = await build({ ...tenant, gapFixer: false });
     for (const s of [d.text, d.markdown]) expect(s.split('\n').filter((l) => l.startsWith('2.'))).toHaveLength(0);
   });
+  it('escapes Markdown in visitor wordings; text stays verbatim', async () => {
+    const w = '[click](https://evil.example) <https://evil.example> ![x](https://track)';
+    await add(w);
+    VECS[w] = [0, 0, 1];
+    const d = await build(tenant);
+    expect(d.text).toContain(w);
+    expect(d.markdown).not.toMatch(/(^|[^\\])\[[^\]]*\]\(/);
+    expect(d.markdown).not.toMatch(/(^|[^\\])</);
+    expect(d.markdown).not.toMatch(/(^|[^\\])!\[/);
+    expect(d.markdown).not.toMatch(/(^|[^\\])https?:\/\/evil/);
+    expect(d.markdown).toContain(d.link!); // our own link stays real
+  });
 });
