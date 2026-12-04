@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the Free plan allows up to 5 members, matching the expected fact, and is written in Portuguese.\"}",
+ "inputTokens": 486,
+ "outputTokens": 59,
+ "costUsd": 0.001562
+}

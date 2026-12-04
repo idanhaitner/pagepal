@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states free rescheduling to any day within 12 months, matching the expected fact, and is written in Portuguese.\"}",
+ "inputTokens": 562,
+ "outputTokens": 60,
+ "costUsd": 0.001724
+}

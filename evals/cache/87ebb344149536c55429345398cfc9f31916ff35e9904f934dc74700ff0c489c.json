@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "לפי מרכז העזרה, בתוכנית Enterprise זמן התגובה הראשון הוא שעה אחת לתקלות קריטיות, והתמיכה זמינה 24/7 בדוא\"ל, בצ'אט חי ובטלפון.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/support.html",
+    "title": "Contacting support | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 96
+ },
+ "inputTokens": 2151,
+ "outputTokens": 96,
+ "costUsd": 0.0002631
+}

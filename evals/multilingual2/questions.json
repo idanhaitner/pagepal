@@ -185,7 +185,7 @@
     "kind": "answerable",
     "expectedFacts": [
       "15-minute grace period",
-      "$10"
+      "$10 for each extra hour"
     ],
     "expectedUrls": [
       "http://localhost:8787/sites/bike-hire/faq.html",
@@ -665,6 +665,7 @@
       "US or EU"
     ],
     "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/data-retention.html",
       "http://localhost:8787/sites/pagestack/getting-started.html",
       "http://localhost:8787/sites/pagestack/faq.html"
     ]

@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Business עולה $16 לכל seat לחודש, או $160 לכל seat בשנה. יש מינימום של 10 seats.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 50
+ },
+ "inputTokens": 2527,
+ "outputTokens": 50,
+ "costUsd": 0.00027770000000000003
+}

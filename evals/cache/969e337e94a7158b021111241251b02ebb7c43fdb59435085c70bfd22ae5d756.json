@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Il piano Team costa **$80 per seat all'anno** con l'abbonamento annuale. Il prezzo mensile è di $8 per seat al mese. Il prezzo annuale equivale a 10 mesi, quindi si risparmia circa il 17% rispetto al pagamento mensile.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 104
+ },
+ "inputTokens": 2406,
+ "outputTokens": 104,
+ "costUsd": 0.0002926
+}
