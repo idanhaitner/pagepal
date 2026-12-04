@@ -1,0 +1,20 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Yes, you can reserve a child seat when booking. It costs $5 per day. It's a rear-mounted seat for children aged 1 to 4, up to 18 kg (40 lb), and fits city bikes only, not e-bikes or tandems. Seats run out on summer weekends, so reserving ahead is wise.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/tidewell/kids.html",
+    "title": "Kids and child seats | Tidewell Bike Rentals"
+   },
+   {
+    "url": "http://localhost:8787/sites/tidewell/prices.html",
+    "title": "Prices | Tidewell Bike Rentals"
+   }
+  ],
+  "outputTokens": 111
+ },
+ "inputTokens": 2474,
+ "outputTokens": 111,
+ "costUsd": 0.0003029
+}

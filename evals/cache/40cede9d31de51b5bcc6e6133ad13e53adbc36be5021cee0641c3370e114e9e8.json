@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "No, training wheels are not available for our kids' bikes.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/tidewell/bikes.html",
+    "title": "Our bikes and fleet | Tidewell Bike Rentals"
+   }
+  ],
+  "outputTokens": 80
+ },
+ "inputTokens": 2501,
+ "outputTokens": 80,
+ "costUsd": 0.0002901
+}

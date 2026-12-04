@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states the address 14 Harbour Row and the Quay Car Park cost of $4 per day, with no contradictions.\"}",
+ "inputTokens": 434,
+ "outputTokens": 55,
+ "costUsd": 0.001418
+}

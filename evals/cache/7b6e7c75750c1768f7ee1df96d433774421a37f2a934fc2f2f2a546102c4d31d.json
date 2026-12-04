@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states that Owners, Admins and Editors count as paid seats, matching the expected fact, and the extra detail about free roles does not contradict it.\"}",
+ "inputTokens": 335,
+ "outputTokens": 63,
+ "costUsd": 0.0013
+}

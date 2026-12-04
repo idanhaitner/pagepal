@@ -1,0 +1,20 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "E-bikes have a typical range of about 60 km (37 miles) per charge, and the battery is fully charged when you leave.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/tidewell/bikes.html",
+    "title": "Our bikes and fleet | Tidewell Bike Rentals"
+   },
+   {
+    "url": "http://localhost:8787/sites/tidewell/faq.html",
+    "title": "Frequently asked questions | Tidewell Bike Rentals"
+   }
+  ],
+  "outputTokens": 46
+ },
+ "inputTokens": 2484,
+ "outputTokens": 46,
+ "costUsd": 0.0002714
+}

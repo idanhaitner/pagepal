@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "For annual plans, you can get a full refund if you ask within 14 days of your first purchase. For renewals, you can ask within 7 days of the renewal charge. After that, annual payments are not refundable. To request one, email billing@quillmesh.example from the Owner's email address with your workspace name. Approved refunds go to the original payment method within 5 to 10 business days.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/quillmesh/refunds.html",
+    "title": "Refunds | Quillmesh Help Centre"
+   }
+  ],
+  "outputTokens": 125
+ },
+ "inputTokens": 2275,
+ "outputTokens": 125,
+ "costUsd": 0.00029
+}

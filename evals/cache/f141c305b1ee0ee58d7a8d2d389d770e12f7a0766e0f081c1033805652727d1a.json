@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Yes, bank transfer is available for Business annual plans, paid against an invoice with net 30 day payment terms.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/quillmesh/billing.html",
+    "title": "Billing and invoices | Quillmesh Help Centre"
+   }
+  ],
+  "outputTokens": 41
+ },
+ "inputTokens": 2010,
+ "outputTokens": 41,
+ "costUsd": 0.0002215
+}

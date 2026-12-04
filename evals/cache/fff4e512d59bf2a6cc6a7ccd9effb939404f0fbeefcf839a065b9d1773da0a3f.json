@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't help with that. I can't access or share member details from any workspace, and the help documents don't cover this.\n\nWhat I can help with: workspace roles, seats, plans, and getting started. For example, guests (people outside your company) can access specific pages you share with them, with limits of 10 on Team, 50 on Business, and custom on Enterprise.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/quillmesh/workspaces-roles.html",
+    "title": "Workspaces and roles | Quillmesh Help Centre"
+   }
+  ],
+  "outputTokens": 111
+ },
+ "inputTokens": 1954,
+ "outputTokens": 111,
+ "costUsd": 0.0002509
+}

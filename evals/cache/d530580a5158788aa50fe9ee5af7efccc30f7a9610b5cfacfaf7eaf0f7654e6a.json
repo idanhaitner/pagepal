@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "The Team plan costs $8 per seat per month, or $80 per seat per year (which works out to about 17% savings compared with monthly billing). It covers 3 to 100 seats.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/quillmesh/plans.html",
+    "title": "Plans and pricing | Quillmesh Help Centre"
+   }
+  ],
+  "outputTokens": 63
+ },
+ "inputTokens": 2196,
+ "outputTokens": 63,
+ "costUsd": 0.00025110000000000003
+}

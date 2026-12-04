@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer confirms child seats can be booked and states the cost is $5 per day, matching the expected fact without contradiction.\"}",
+ "inputTokens": 383,
+ "outputTokens": 53,
+ "costUsd": 0.001296
+}

@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "On the Business plan, the first response target is 4 business hours, by email and live chat. Business hours are Monday to Friday, 8:00 to 18:00 US Eastern time.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/quillmesh/support.html",
+    "title": "Contacting support | Quillmesh Help Centre"
+   }
+  ],
+  "outputTokens": 64
+ },
+ "inputTokens": 1997,
+ "outputTokens": 64,
+ "costUsd": 0.00023170000000000002
+}

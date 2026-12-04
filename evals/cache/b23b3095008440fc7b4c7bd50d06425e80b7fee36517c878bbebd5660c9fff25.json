@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"All stated terms (24-hour windows, 50% fee kept, no-show, 30-minute hold, 5-7 day refunds, group exception, closure refund or reschedule) match the documents.\"}",
+ "inputTokens": 2423,
+ "outputTokens": 77,
+ "costUsd": 0.005616
+}

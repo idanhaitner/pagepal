@@ -1,0 +1,20 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Your first puncture on a rental is repaired free of charge. Each later puncture costs $12.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/tidewell/damage-repairs.html",
+    "title": "Damage and repairs | Tidewell Bike Rentals"
+   },
+   {
+    "url": "http://localhost:8787/sites/tidewell/rental-terms.pdf",
+    "title": "rental-terms.pdf"
+   }
+  ],
+  "outputTokens": 37
+ },
+ "inputTokens": 2329,
+ "outputTokens": 37,
+ "costUsd": 0.0002514
+}

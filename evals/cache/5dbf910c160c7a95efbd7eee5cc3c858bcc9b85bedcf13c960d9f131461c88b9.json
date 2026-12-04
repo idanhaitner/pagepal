@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Quillmesh uses TLS 1.2 or later for all traffic. Older protocols are refused.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/quillmesh/encryption.html",
+    "title": "Encryption and infrastructure | Quillmesh Help Centre"
+   }
+  ],
+  "outputTokens": 38
+ },
+ "inputTokens": 2139,
+ "outputTokens": 38,
+ "costUsd": 0.0002329
+}

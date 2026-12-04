@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": false, \"reason\": \"Answer says first puncture is free and $12 applies to later ones; expected facts tie $12 to the first puncture, so it contradicts them.\"}\n\nHmm, wait—expected facts only list \"first puncture\" and \"$12\" without specifying relation. Ambiguous; the most natural reading is that the first puncture costs $12. The answer says first is free, which conflicts.",
+ "inputTokens": 344,
+ "outputTokens": 132,
+ "costUsd": 0.002008
+}

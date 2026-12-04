@@ -1,0 +1,20 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Kids' bikes cost $15 for a half day (4 hours).",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/tidewell/prices.html",
+    "title": "Prices | Tidewell Bike Rentals"
+   },
+   {
+    "url": "http://localhost:8787/sites/tidewell/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 29
+ },
+ "inputTokens": 2648,
+ "outputTokens": 29,
+ "costUsd": 0.0002793
+}

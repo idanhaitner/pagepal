@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Calendar events sync every 10 minutes. Quillmesh reads only event titles, times and attendee names, and it never changes or deletes calendar events. Events more than 60 days in the future are not synced.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/quillmesh/calendar-integration.html",
+    "title": "Calendar sync | Quillmesh Help Centre"
+   }
+  ],
+  "outputTokens": 75
+ },
+ "inputTokens": 2003,
+ "outputTokens": 75,
+ "costUsd": 0.0002378
+}

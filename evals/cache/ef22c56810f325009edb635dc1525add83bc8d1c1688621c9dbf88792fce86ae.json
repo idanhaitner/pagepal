@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states the half-day kids bike price as $15, matching the expected fact; the added 4-hour detail doesn't contradict it.\"}",
+ "inputTokens": 318,
+ "outputTokens": 58,
+ "costUsd": 0.001216
+}

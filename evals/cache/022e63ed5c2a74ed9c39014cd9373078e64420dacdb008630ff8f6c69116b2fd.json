@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "You can request a refund by emailing billing@quillmesh.example from the Owner's email address, and include your workspace name.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/quillmesh/refunds.html",
+    "title": "Refunds | Quillmesh Help Centre"
+   }
+  ],
+  "outputTokens": 41
+ },
+ "inputTokens": 2119,
+ "outputTokens": 41,
+ "costUsd": 0.0002324
+}

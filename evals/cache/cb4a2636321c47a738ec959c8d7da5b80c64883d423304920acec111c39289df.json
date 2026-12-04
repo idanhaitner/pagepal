@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Yes! You get a 14-day free trial of the Business plan with no credit card needed. When the trial ends, your workspace moves to the Free plan unless you choose a paid plan. Hope that helps!",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/quillmesh/getting-started.html",
+    "title": "Getting started | Quillmesh Help Centre"
+   }
+  ],
+  "outputTokens": 73
+ },
+ "inputTokens": 2103,
+ "outputTokens": 73,
+ "costUsd": 0.00024680000000000004
+}

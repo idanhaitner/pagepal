@@ -1,0 +1,20 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "The deposit for an e-bike is $150, held on a credit or debit card in the renter's name. It's released after an undamaged return, usually within 5 business days.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/tidewell/deposits-id.html",
+    "title": "Deposits and ID | Tidewell Bike Rentals"
+   },
+   {
+    "url": "http://localhost:8787/sites/tidewell/faq.html",
+    "title": "Frequently asked questions | Tidewell Bike Rentals"
+   }
+  ],
+  "outputTokens": 57
+ },
+ "inputTokens": 2301,
+ "outputTokens": 57,
+ "costUsd": 0.0002586
+}

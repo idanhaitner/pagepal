@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Each webhook request includes an X-Quillmesh-Signature header, which is an HMAC-SHA256 of the raw request body, signed with your endpoint's signing secret. Compute the HMAC-SHA256 of the raw body using your secret and check that it matches the header. Always verify it.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/quillmesh/webhooks.html",
+    "title": "Webhooks | Quillmesh Help Centre"
+   }
+  ],
+  "outputTokens": 99
+ },
+ "inputTokens": 1980,
+ "outputTokens": 99,
+ "costUsd": 0.0002475
+}

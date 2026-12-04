@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Yes, Quillmesh completes an annual SOC 2 Type II audit. The report is available under NDA to Business and Enterprise customers. You can request it at security@quillmesh.example.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/quillmesh/encryption.html",
+    "title": "Encryption and infrastructure | Quillmesh Help Centre"
+   }
+  ],
+  "outputTokens": 69
+ },
+ "inputTokens": 2301,
+ "outputTokens": 69,
+ "costUsd": 0.00026460000000000003
+}

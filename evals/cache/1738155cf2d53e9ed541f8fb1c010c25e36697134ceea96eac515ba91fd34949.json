@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "When an Owner deletes a workspace, it is hidden immediately and all data is permanently removed within 30 days. Backups are kept for 35 days, so all copies are gone within 65 days of deletion. The Owner can cancel the deletion within the first 14 days.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/quillmesh/data-retention.html",
+    "title": "Data retention and deletion | Quillmesh Help Centre"
+   }
+  ],
+  "outputTokens": 90
+ },
+ "inputTokens": 1989,
+ "outputTokens": 90,
+ "costUsd": 0.0002439
+}

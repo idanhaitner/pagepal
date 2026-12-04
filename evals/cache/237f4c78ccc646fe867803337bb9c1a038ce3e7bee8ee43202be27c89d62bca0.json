@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "The Quarry Hill Climb is a hard 18 km loop with a 4 km climb of up to 9% gradient and a fast descent. It's recommended for e-bikes and confident riders only, and it's not suitable for kids' bikes or tandems.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/tidewell/routes.html",
+    "title": "Recommended routes | Tidewell Bike Rentals"
+   }
+  ],
+  "outputTokens": 86
+ },
+ "inputTokens": 2839,
+ "outputTokens": 86,
+ "costUsd": 0.00032690000000000003
+}

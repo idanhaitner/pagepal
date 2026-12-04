@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states the $15 half-day price for kids' bikes, matching the expected fact, and does not contradict it.\"}",
+ "inputTokens": 319,
+ "outputTokens": 51,
+ "costUsd": 0.001148
+}

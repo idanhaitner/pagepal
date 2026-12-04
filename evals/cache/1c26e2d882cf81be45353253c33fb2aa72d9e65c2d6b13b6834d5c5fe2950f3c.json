@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states bank transfer is available on Business annual plans and uses net 30 payment terms, matching both expected facts without contradiction.\"}",
+ "inputTokens": 360,
+ "outputTokens": 58,
+ "costUsd": 0.0013
+}

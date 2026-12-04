@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Our rental prices depend on the bike and how long you keep it. Here are the main rates in US dollars:\n\n- **City bike:** $9 per hour, $22 for a half day, $32 for a full day, $140 for a week\n- **E-bike:** $16 per hour, $38 for a half day, $58 for a full day, $260 for a week\n- **Kids' bike:** $6 per hour, $15 for a half day, $20 for a full day, $90 for a week\n- **Tandem:** $18 per hour, $42 for a half day, $64 for a full day, $280 for a week\n\nHelmet, lock and lights are included. Which bike and rental length are you interested in?",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/tidewell/prices.html",
+    "title": "Prices | Tidewell Bike Rentals"
+   }
+  ],
+  "outputTokens": 290
+ },
+ "inputTokens": 2475,
+ "outputTokens": 290,
+ "costUsd": 0.0003925
+}
