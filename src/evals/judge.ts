@@ -100,7 +100,7 @@ export function parseVerdict(text: string): Verdict {
 }
 
 const LANG_NAMES: Record<Lang, string> = {
-  en: 'English', es: 'Spanish', fr: 'French', de: 'German', it: 'Italian', pt: 'Portuguese', nl: 'Dutch', he: 'Hebrew',
+  en: 'English', es: 'Spanish', fr: 'French', de: 'German', it: 'Italian', pt: 'Portuguese', nl: 'Dutch', he: 'Hebrew', ar: 'Arabic',
 };
 
 /** Extra grading rules for items with a `lang`: the visitor wrote in that language, so the reply must be in it too. */

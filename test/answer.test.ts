@@ -296,7 +296,8 @@ describe('scriptLanguage / reply_language hint', () => {
     expect(scriptLanguage('123 ???')).toBeNull();
   });
   it('adds the hint after the question only when a script is detected', () => {
-    expect(buildUserTurn('האם יש קסדות?', [], true)).toMatch(/<\/question>\n<reply_language>Hebrew<\/reply_language>$/);
+    expect(buildUserTurn('هل لديكم خوذات؟', [], true)).toMatch(/<\/question>\n<reply_language>Arabic<\/reply_language>$/);
+    expect(buildUserTurn('האם יש קסדות?', [], true)).toMatch(/<\/question>\n<reply_language>English<\/reply_language>$/);
     expect(buildUserTurn('Any helmets?', [], true)).not.toContain('reply_language');
   });
 });
