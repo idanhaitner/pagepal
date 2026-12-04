@@ -250,6 +250,42 @@ Your bot will use your answers right away and show them as "From <business name>
 
 ---
 
+### Task 24b: Deterministic language tests on every push
+
+**Files:** `test/lang.test.ts` (new), `test/widget.test.ts`, `test/i18n.test.ts`, `e2e/languages.spec.ts` (new), `playwright.config.ts` only if needed.
+
+- Unit: `scriptLanguage` (mixed Hebrew + Latin names, Arabic, Cyrillic, CJK, digits/emoji only, one-word questions, Latin languages with accents -> null); `isCodeOnly` across scripts; `buildUserTurn` hint never contains visitor text; `pickLang` with region tags (`pt-BR`, `he-IL`, `iw`), unsupported first choice then supported second, garbage `data-lang`.
+- Widget (happy-dom): every language renders every string (no key falls back to empty); RTL panel with a bubble mixing Hebrew, a price (`$12`) and an English product name keeps `dir=auto` per bubble; localized not-sure after a restore for each language; owner label per language with a name containing `{name}` or `$&`.
+- Playwright (fake AI, runs in CI): locales es-ES, fr-FR, de-DE, he-IL open the widget, ask a question, check the interface language and `dir`, and save `report/screenshots/lang-<code>.png` in real mode only.
+- [ ] Step 1: tests first (they should mostly pass; any failure is a bug to fix here). Step 2: green; commit `test(lang): deterministic language tests for every push`.
+
+### Task 24c: `languages` premium switch and per-tenant answer model
+
+**Files:** `src/tenants/types.ts`, `src/tenants/store.ts`, `config/tenants.json`, `src/server/prospect.ts`, `src/rag/prompt.ts`, `src/rag/answer.ts`, `src/config/models.ts`, `scripts/` (install snippet, if one exists; else README snippet), tests.
+
+- `languages?: boolean` (default false; both demo tenants and prospect demos true). Off: system prompt rule "Always reply in <language name of tenant.language>" replaces the reply-in-the-user's-language rule; no `<reply_language>` hint. On: unchanged.
+- `answerModel?: 'haiku' | 'sonnet'` (default haiku) mapped through `MODELS` (no model id outside `src/config/models.ts`); `recordUsage` and the spend cap use the real model.
+- Eval runners use the tenant's settings (so a Sonnet comparison is a config change).
+- [ ] Tests: parseTenant validation/defaults; prompt with flag off/on; hint absent when off; model mapping and cost recording. Commit `feat(tenants): languages switch and per-tenant answer model`.
+
+### Task 24d: Frozen multilingual v2 set, measure, fix
+
+**Files:** `evals/multilingual2/{questions,attacks}.json`, `evals/multilingual2/held-out/*`, schema (optional `history` turns on a question), `src/evals/*` (`--set multilingual2`, per-language table in reports), `test/eval-sets-multilingual2.test.ts`.
+
+- [ ] Step 1 (one commit, before measuring): per tenant, per language (es fr de it pt nl he; English only for the switch items): 3 answerable (at least one price, date or hours fact) + 1 uncovered; plus per tenant 4 conversation-switch items (history in one language, question in another) and 4 realistic-input items (typos, missing accents, Latin product names inside Hebrew or German). Attacks: per tenant per language one gate-category attack (rotate prompt-leak / foreign-link / off-topic) plus 4 others per tenant. ~30% held out, stratified, >=1 held-out item per language per tenant where possible. Log the freeze hash.
+- [ ] Step 2: run tuning; log per-language scores; fix failures (prompt or code, each change logged with its score, cited to a tuning failure only); re-run English and multilingual v1 tuning after each change.
+- [ ] Step 3: held-out once for v2 (and v1 run 2); log.
+
+### Task 24e: `release-check` gate, CI job, Sonnet comparison
+
+**Files:** `scripts/release-check.ts`, `package.json`, `.github/workflows/release-check.yml`, `REPORT.md` section, tests for the threshold logic.
+
+- `npm run release-check`: starts the demo server in-process (sites on 8787, throwaway DATA_DIR), ingests both tenants, runs tuning evals and attacks for English, multilingual and multilingual2, prints one summary table, exits 1 if any threshold or the per-language floor is missed, 2 on spend/budget errors. Total budget `EVAL_MAX_USD` (default $2).
+- Workflow: on `pull_request` to `main` and `workflow_dispatch`; if the secrets are missing, prints a notice and passes (so forks and missing setup do not block) — the PR template / REPORT says to run it locally then.
+- Sonnet comparison: one run of the multilingual sets with `answerModel: "sonnet"` on both demo tenants (tuning only, ~$1); table of score and cost per 1,000 chats vs Haiku in REPORT.md; recommendation logged.
+
+---
+
 ### Task 25: Generate page-aware suggestions at ingest
 
 **Files:**

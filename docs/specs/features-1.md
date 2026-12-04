@@ -80,6 +80,18 @@ Gate B is merged. Idan's view: the current features (cited answers, handoff, wid
 - `POST /v1/suggest {tenant, path}`: same front checks as chat (tenant, origin), its own rate-limit bucket (30 per 600 s per visitor), no AI call. Path matched to a stored URL on an allowed origin, ignoring query and hash, with `/` and `/index.html` equal.
 - Widget: asks once on open; per-page chips win, `data-suggest` is the fallback, `data-suggest-mode="static"` turns the lookup off. Failure leaves the fallback in place silently.
 
+## Feature 2 hardening and premium switch (Idan, 2026-12-04)
+
+Idan sees multilingual answers as a main advantage over other bots and as a premium-tier feature, and expects it to be the most fragile one. Decisions:
+
+- **Testing is a release gate.** Every published update must pass the language tests:
+  - Free deterministic tests on every push (CI): script/language detection, translated not-sure codes, widget strings, RTL layout with numbers and prices, localized restore, owner label, Playwright in es, fr, de and he with a screenshot per language.
+  - Real-AI regression: `npm run release-check` runs the English and multilingual tuning sets (evals and attacks) and exits non-zero below any threshold; a GitHub Actions job runs it on every PR to `main` when the repo secrets `CHATBOT_ANTHROPIC_API_KEY` and `VOYAGE_API_KEY` exist (Idan adds them), capped by `EVAL_MAX_USD`.
+- **A second frozen multilingual set (`evals/multilingual2/`)** written before measuring, covering what v1 does not: all 8 widget languages (adds it, pt, nl), a language switch inside one conversation (history in one language, question in another), realistic input (typos, missing accents, English product names inside a foreign sentence, Hebrew mixed with Latin), price/date/hour facts, and gate-category attacks in every language. ~30% held out. It also replaces looking at the v1 held-out miss (decision 2, option B).
+- **Thresholds:** the Gate B thresholds per set, plus a per-language floor: no language below 80% answerable-with-source on the combined tuning sets.
+- **Premium switch:** tenant flag `languages` (default `false`; demo tenants and prospect demos `true`). Off: the bot always replies in the tenant's `language`, the script hint is not used, and the install snippet sets `data-lang` to the site language. On: today's behaviour.
+- **Answer model per tenant:** `answerModel` `"haiku"` (default) or `"sonnet"`, for a possible premium option. The spend cap applies as usual. Sonnet is offered only if one measured comparison on the multilingual sets shows a real gain (Sonnet costs ~20x per chat). Customers bringing their own Anthropic key is out of scope (secret storage; later).
+
 ## Constraints
 
 Everything in `CLAUDE.md` and the parent spec: keys server-side only, every public endpoint rate-limited, every AI call counted in the spend cap, no raw IPs, demo cost under ~$10/month, fictional businesses only, held-out sets never read while tuning. Widget gzip budget 8 KB; if i18n pushes it over, raise to 9 KB and log it.

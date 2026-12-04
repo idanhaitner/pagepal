@@ -5,7 +5,7 @@ gate: B2               # current target gate (Round 1 stand-out features; Gate C
 plan: docs/plans/features-1.md
 spec: docs/specs/features-1.md   # parent spec docs/specs/design.md still applies
 last_done: Task 23
-next: Task 24
+next: Task 24b
 updated: 2026-12-04
 
 ## Blockers / manual steps for Idan
