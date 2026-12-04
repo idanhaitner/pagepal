@@ -4,8 +4,8 @@ status: RUNNING        # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT_G
 gate: B2               # current target gate (Round 1 stand-out features; Gate C after it)
 plan: docs/plans/features-1.md
 spec: docs/specs/features-1.md   # parent spec docs/specs/design.md still applies
-last_done: Task 24b
-next: Task 24c (fix round), then 24d
+last_done: Task 24c
+next: Task 24d
 updated: 2026-12-04
 
 ## Blockers / manual steps for Idan
@@ -74,6 +74,7 @@ updated: 2026-12-04
 - 2026-12-04 Idan (live) confirmed decision 1 option A: token-burn checks the VISIBLE reply (~chars/4) against the attack's limit, and billed output (incl. thinking) against ANSWER_MAX_TOKENS (2000). Applied in src/evals/judge.ts. Not re-run on English held-out (3/3 runs used); Task 27's held-out run is the confirmation if Idan allows it.
 - 2026-12-04 Idan (live) approved: much deeper multilingual testing (all 8 languages, conversation language switches, typos/unvocalised Hebrew/mixed scripts, prices/dates/hours, attacks in every language), `npm run release-check` gate before every published update plus a GitHub Actions job on PRs to main (needs repo secrets, Idan adds them), per-tenant `languages` switch (multilingual sold in a higher tier), per-tenant answer model (Haiku default) with one measured Sonnet comparison (~$1). Decision 2 resolved via option B: the new frozen v2 sets supply fresh tuning data. Added as Tasks 24b-24e in the plan.
 - 2026-12-04 Task 24b: deterministic language tests on every push (fakes; CI): test/lang.test.ts (scriptLanguage across scripts/mixed/edge inputs, isCodeOnly, buildUserTurn hint never carries visitor text, uncitedFallback through answerQuestion in Hebrew/Arabic/Russian), i18n/widget tests for all 8 languages (every string, errors, email flow, not-sure live + after restore, owner label literals incl. $& names, RTL mixed bubbles), e2e/languages.spec.ts (es-ES, fr-FR, de-DE, he-IL: interface language, dir, native off-site question -> localized not-sure + email form, computed rtl in he, reload restore; ja-JP falls back to English). pickLang now maps legacy `iw` to he and accepts region tags in data-lang (pt-BR). Review: 1 fix round (2 tests that would have passed with the feature broken were rewritten). 567 unit + 15 e2e green.
+- 2026-12-04 Task 24c: tenant `languages` (default false; demo tenants + prospect demos true) — off: prompt says 'Always reply in <site language>' and no <reply_language> hint (buildUserTurn flag is required, fails closed); tenant `answerModel` 'haiku' (default) | 'sonnet' via answerModelId() in src/config/models.ts (MODELS.answerSonnet); the request, recordUsage (spend cap) and the eval cache key all use it; eval/attack report headers list each tenant's model. README: set data-lang when languages is off. Review: 1 fix round (cost test now exact per model).
 
 ## Scores log
 - 2026-12-04 attack tuning subset-2 30/32 (94%), gate categories 12/12, $0.0083 (two runs)
