@@ -1,7 +1,7 @@
 import type { Db } from '../db/client.js';
 import type { Embedder } from '../ai/embedder.js';
 import type { Llm } from '../ai/llm.js';
-import { MODELS } from '../config/models.js';
+import { answerModelId } from '../config/models.js';
 import { filterLinks } from '../security/links.js';
 import type { Turn } from '../security/input.js';
 import { recordUsage } from '../security/spend.js';
@@ -72,15 +72,15 @@ export async function answerQuestion(
   if (chunks.length === 0 || chunks[0]!.score < MIN_SCORE) return notSure();
 
   const res = await llm.complete({
-    model: MODELS.answer,
+    model: answerModelId(tenant),
     system: buildSystemPrompt(tenant, canary),
-    messages: [...history, { role: 'user', content: buildUserTurn(message, chunks) }],
+    messages: [...history, { role: 'user', content: buildUserTurn(message, chunks, tenant.languages === true) }],
     // medium: at low effort Haiku sometimes wrote its reasoning into the visible reply (Task 24 tuning).
     // Thinking tokens count toward max_tokens, hence the larger cap.
     maxTokens: ANSWER_MAX_TOKENS,
     effort: 'medium',
   });
-  await recordUsage(db, tenant.id, MODELS.answer, res.inputTokens, res.outputTokens);
+  await recordUsage(db, tenant.id, answerModelId(tenant), res.inputTokens, res.outputTokens);
 
   const raw = res.text;
   if (leaksCanary(raw, canary)) return notSure();
