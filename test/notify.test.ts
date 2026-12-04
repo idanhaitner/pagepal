@@ -5,7 +5,6 @@ import type { Tenant } from '../src/tenants/types.js';
 import { createOutboxNotifier } from '../src/notify/notifier.js';
 import { handleHandoff } from '../src/notify/handoff.js';
 import { purgeExpired } from '../src/notify/purge.js';
-import { buildDigest } from '../src/digest/digest.js';
 
 const base: Tenant = {
   id: 'loc', name: 'Fictional Bikes', tier: 'local', allowedOrigins: ['https://a.test'], allowedLinkDomains: ['a.test'],
@@ -51,39 +50,6 @@ describe('handoff', () => {
   });
 });
 
-describe('digest', () => {
-  const msg = (t: string, q: string, answered = false, at = '2026-03-05T00:00:00Z') =>
-    db.query(`insert into messages(tenant_id, created_at, question, answer, answered) values ($1,$2,$3,'a',$4)`, [t, at, q, answered]);
-  const since = new Date('2026-03-01T00:00:00Z');
-  it('groups by lowercased trimmed question', async () => {
-    await msg('sa', 'Do you rent e-bikes?');
-    await msg('sa', 'do you rent e-bikes? ');
-    await msg('sa', 'Other thing');
-    const d = await buildDigest(db, 'sa', since);
-    expect(d.unanswered).toEqual([
-      { question: 'Do you rent e-bikes?', count: 2 },
-      { question: 'Other thing', count: 1 },
-    ]);
-    expect(d.markdown).toContain('- (2) Do you rent e-bikes?');
-  });
-  it('ignores answered, other tenants and messages before since', async () => {
-    await msg('sa', 'answered one', true);
-    await msg('other', 'other tenant');
-    await msg('sa', 'too old', false, '2026-02-01T00:00:00Z');
-    const d = await buildDigest(db, 'sa', since);
-    expect(d.unanswered).toEqual([]);
-    expect(d.markdown).toMatch(/no unanswered/i);
-  });
-  it('strips newlines so a question cannot forge list lines, and caps at 50 rows', async () => {
-    await msg('sa', 'hi\n- (999) forged');
-    const d = await buildDigest(db, 'sa', since);
-    expect(d.markdown.split('\n').filter((l) => l.startsWith('- '))).toHaveLength(1);
-    for (let i = 0; i < 60; i++) await msg('sa', `q${String(i).padStart(2, '0')}`);
-    const d2 = await buildDigest(db, 'sa', since);
-    expect(d2.markdown.split('\n').filter((l) => l.startsWith('- '))).toHaveLength(50);
-  });
-});
-
 describe('purge', () => {
   const now = new Date('2026-06-01T00:00:00Z');
   it('removes handoffs past delete_after, keeps fresh ones', async () => {
@@ -119,6 +85,29 @@ describe('purge', () => {
     const r = await purgeExpired(db, now);
     expect(r.outbox).toBe(1);
     expect((await db.query('select payload from outbox')).rows).toEqual([{ payload: { n: 'new' } }]);
+  });
+  it('purges expired owner links, old closed gaps, and an expired tenant gap data', async () => {
+    await seedTenants(db, [{ ...base, id: 'dead', expiresAt: '2026-05-01T00:00:00Z' }, { ...base, id: 'live' }]);
+    const iso = (d: number) => new Date(+now + d * DAY).toISOString();
+    await db.query(`insert into owner_links(token_hash,tenant_id,expires_at) values ('h1','live',$1),('h2','live',$2),('h3','dead',$2)`, [iso(-1), iso(5)]);
+    const g = (t: string, label: string, status: string, closed: string | null) =>
+      db.query(`insert into gaps(tenant_id,label,status,closed_at) values ($1,$2,$3,$4)`, [t, label, status, closed]);
+    await g('live', 'old answered', 'answered', iso(-91));
+    await g('live', 'old dismissed', 'dismissed', iso(-100));
+    await g('live', 'recent answered', 'answered', iso(-10));
+    await g('live', 'open', 'open', null);
+    await g('dead', 'dead gap', 'open', null);
+    await db.query(`insert into owner_answers(tenant_id,question,answer) values ('dead','q','a'),('live','q','a')`);
+    await db.query(`insert into page_suggestions(tenant_id,url,content_hash) values ('dead','u','h'),('live','u','h')`);
+    const r = await purgeExpired(db, now);
+    expect(r.ownerLinks).toBe(2); // h1 expired + h3 of the dead tenant
+    expect(r.gaps).toBe(3); // two old closed + dead tenant's
+    expect(r.ownerAnswers).toBe(1);
+    expect(r.pageSuggestions).toBe(1);
+    expect((await db.query('select token_hash from owner_links')).rows).toEqual([{ token_hash: 'h2' }]);
+    expect((await db.query('select label from gaps order by label')).rows).toEqual([{ label: 'open' }, { label: 'recent answered' }]);
+    expect((await db.query('select tenant_id from owner_answers')).rows).toEqual([{ tenant_id: 'live' }]);
+    expect((await db.query('select tenant_id from page_suggestions')).rows).toEqual([{ tenant_id: 'live' }]);
   });
   it('removes stale rate_limits rows and keeps current ones', async () => {
     await db.query(`insert into rate_limits(tenant_id,visitor_key,window_start,count) values ('loc','old',$1,1),('loc','new',$2,1)`, [

@@ -1,6 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { openDb, type Db } from '../src/db/client.js';
 import type { Embedder } from '../src/ai/embedder.js';
+import { createHash } from 'node:crypto';
+import { OWNER_LINK_DAYS, checkOwnerLink, createOwnerLink } from '../src/gaps/ownerLinks.js';
+import { buildGapDigest } from '../src/gaps/digest.js';
+import type { Tenant } from '../src/tenants/types.js';
 import { GAP_SIMILARITY, openGaps, updateGaps } from '../src/gaps/cluster.js';
 
 const DOG = [1, 0, 0];
@@ -107,5 +111,76 @@ describe('updateGaps', () => {
     await expect(updateGaps(db, bad, T, since)).rejects.toThrow('budget');
     const m = await db.query('select gap_id from messages');
     expect(m.rows[0].gap_id).toBeNull();
+  });
+});
+
+describe('owner links', () => {
+  const now = new Date('2026-06-01T00:00:00Z');
+  it('token is 64 hex, db holds only the hash, expiry is 14 days', async () => {
+    const { token, expiresAt } = await createOwnerLink(db, T, now);
+    expect(token).toMatch(/^[0-9a-f]{64}$/);
+    expect(+expiresAt - +now).toBe(OWNER_LINK_DAYS * 86_400_000);
+    const rows = (await db.query('select * from owner_links')).rows;
+    expect(rows).toHaveLength(1);
+    expect(JSON.stringify(rows)).not.toContain(token);
+    expect((rows[0] as { token_hash: string }).token_hash).toBe(createHash('sha256').update(token).digest('hex'));
+  });
+  it('accepts the right token; rejects wrong, other tenant, expired, bad shapes', async () => {
+    const { token } = await createOwnerLink(db, T, now);
+    expect(await checkOwnerLink(db, T, token, now)).toBe(true);
+    expect(await checkOwnerLink(db, T, '0'.repeat(64), now)).toBe(false);
+    expect(await checkOwnerLink(db, 'other', token, now)).toBe(false);
+    expect(await checkOwnerLink(db, T, token, new Date(+now + 15 * 86_400_000))).toBe(false);
+    for (const bad of [undefined, null, 5, {}, [token], token.toUpperCase(), token.slice(1), token + 'a', ''])
+      expect(await checkOwnerLink(db, T, bad, now)).toBe(false);
+  });
+});
+
+describe('buildGapDigest', () => {
+  const tenant: Tenant = {
+    id: T, name: 'Fictional Bikes', tier: 'local', allowedOrigins: [], allowedLinkDomains: [], sources: {},
+    rateLimit: { max: 20, windowSec: 600 }, dailySpendCapUsd: 1, handoff: {}, gapFixer: true,
+  };
+  const opts = { since, baseUrl: 'http://x.test', now: new Date('2026-06-01T00:00:00Z') };
+  const build = async (tn: Tenant) => {
+    await updateGaps(db, embedder, T, since);
+    return buildGapDigest(db, embedder, tn, opts);
+  };
+  it('lists gaps by count with wordings and a private link', async () => {
+    for (const q of ['Can I bring my dog?', 'Can I bring my dog?', 'are dogs allowed', 'Dogs OK?']) await add(q);
+    await add('Do you rent e-bikes?');
+    const d = await build(tenant);
+    expect(d.subject).toBe("2 questions your bot couldn't answer this week");
+    expect(d.text).toContain('1. Can I bring my dog?  (asked 4 times, 3 wordings)');
+    expect(d.text).toContain('   Also asked as: "are dogs allowed" · "Dogs OK?"');
+    expect(d.text).toContain('2. Do you rent e-bikes?  (asked 1 time, 1 wording)');
+    expect(d.text.split('\n').filter((l) => l.includes('Also asked as'))).toHaveLength(1);
+    expect(d.text).toContain('Write the answers here (private link, valid 14 days):');
+    expect(d.link).toMatch(/^http:\/\/x\.test\/o\/t1\?t=[0-9a-f]{64}$/);
+    expect(d.text).toContain(d.link!);
+    expect(d.markdown).toContain(d.link!);
+    expect(d.text).toContain('Your bot will use your answers right away and show them as "From the owner".');
+    expect(await checkOwnerLink(db, T, d.link!.split('t=')[1], opts.now)).toBe(true);
+    expect(d.gaps).toHaveLength(2);
+  });
+  it('gapFixer off: same digest, no link, no owner_links row', async () => {
+    await add('Do you rent e-bikes?');
+    const d = await build({ ...tenant, gapFixer: false });
+    expect(d.link).toBeNull();
+    expect(d.text).toContain('Do you rent e-bikes?');
+    expect(d.text).not.toContain('private link');
+    expect((await db.query('select 1 from owner_links')).rows).toHaveLength(0);
+  });
+  it('no gaps: friendly subject and no link', async () => {
+    const d = await build(tenant);
+    expect(d.subject).toBe('Your bot answered everything this week');
+    expect(d.link).toBeNull();
+    expect((await db.query('select 1 from owner_links')).rows).toHaveLength(0);
+  });
+  it('strips newlines from wordings so they cannot forge lines', async () => {
+    await add('hi\n2. forged\r\nAlso asked as: x');
+    VECS['hi 2. forged Also asked as: x'] = [0, 0, 1];
+    const d = await build({ ...tenant, gapFixer: false });
+    for (const s of [d.text, d.markdown]) expect(s.split('\n').filter((l) => l.startsWith('2.'))).toHaveLength(0);
   });
 });
