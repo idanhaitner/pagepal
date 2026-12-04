@@ -1,0 +1,296 @@
+import { readFile } from 'node:fs/promises';
+import { extname, resolve, sep } from 'node:path';
+import { timingSafeEqual } from 'node:crypto';
+import { Hono, type Context } from 'hono';
+import { bodyLimit } from 'hono/body-limit';
+import type { Db } from '../db/client.js';
+import type { Embedder } from '../ai/embedder.js';
+import type { Llm } from '../ai/llm.js';
+import { UpstreamError } from '../ai/errors.js';
+import { handleHandoff } from '../notify/handoff.js';
+import type { Notifier } from '../notify/notifier.js';
+import { answerQuestion } from '../rag/answer.js';
+import { isAllowedOrigin } from '../security/origin.js';
+import { validateChat } from '../security/input.js';
+import { checkRateLimit } from '../security/rateLimit.js';
+import { checkSpend } from '../security/spend.js';
+import { visitorKey } from '../security/visitor.js';
+import { getTenant, parseTenant } from '../tenants/store.js';
+import type { Tenant } from '../tenants/types.js';
+
+export type AppDeps = {
+  db: Db;
+  embedder: Embedder;
+  llm: Llm;
+  notifier: Notifier;
+  canary: string;
+  visitorSecret: string;
+  clientIp: (c: Context) => string;
+  staticDirs?: { widget?: string; sites?: string };
+  /** Clock, injectable for tests. */
+  now?: () => Date;
+};
+
+const MAX_BODY = 32 * 1024;
+const UNAVAILABLE = {
+  status: 'unavailable',
+  text: 'The assistant is temporarily unavailable. You can leave your email and the team will get back to you.',
+  sources: [],
+  handoff: true,
+} as const;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const TYPES: Record<string, string> = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
+  '.pdf': 'application/pdf',
+  '.png': 'image/png',
+  '.svg': 'image/svg+xml',
+  '.txt': 'text/plain; charset=utf-8',
+  '.woff2': 'font/woff2',
+};
+
+/** Serve a file from `base/<rel segments>`, refusing traversal, dotfiles and anything with an unlisted type (so never .md). */
+async function serveFile(base: string, rawRel: string): Promise<{ body: Buffer; type: string } | null> {
+  const segs: string[] = [];
+  for (const raw of rawRel.split('/')) {
+    if (raw === '') continue;
+    let s: string;
+    try {
+      s = decodeURIComponent(raw);
+    } catch {
+      return null;
+    }
+    if (s.startsWith('.') || /[\\/\0]/.test(s)) return null;
+    segs.push(s);
+  }
+  if (segs.length === 0) segs.push('index.html');
+  const root = resolve(base);
+  const full = resolve(root, ...segs);
+  if (!full.startsWith(root + sep)) return null;
+  const type = TYPES[extname(full).toLowerCase()];
+  if (!type) return null;
+  try {
+    return { body: await readFile(full), type };
+  } catch {
+    return null;
+  }
+}
+
+export function createApp(deps: AppDeps): Hono {
+  const { db } = deps;
+  const app = new Hono();
+
+  app.use('*', async (c, next) => {
+    await next();
+    c.res.headers.set('X-Content-Type-Options', 'nosniff');
+    c.res.headers.set('Cache-Control', 'no-store');
+  });
+
+  const err = (c: Context, status: 400 | 403 | 404 | 413 | 429 | 500, error: string) => c.json({ error }, status);
+
+  app.notFound((c) => err(c, 404, 'not found'));
+  app.onError((e, c) => {
+    console.error(`unhandled ${e instanceof Error ? e.name : 'error'}`);
+    return err(c, 500, 'internal error');
+  });
+
+  // ---- CORS ----
+  app.options('/v1/*', async (c) => {
+    const origin = c.req.header('origin');
+    let ok = false;
+    if (origin) {
+      const { rows } = await db.query<{ config: unknown }>('select config from tenants where expires_at is null or expires_at > now()');
+      for (const r of rows) {
+        try {
+          if (isAllowedOrigin(parseTenant(r.config), origin)) {
+            ok = true;
+            break;
+          }
+        } catch {
+          /* skip a malformed row */
+        }
+      }
+    }
+    const h: Record<string, string> = { Vary: 'Origin' };
+    if (ok && origin) {
+      h['Access-Control-Allow-Origin'] = origin;
+      h['Access-Control-Allow-Methods'] = 'POST, OPTIONS';
+      h['Access-Control-Allow-Headers'] = 'Content-Type';
+      h['Access-Control-Max-Age'] = '600';
+    }
+    return c.body(null, 204, h);
+  });
+
+  app.use('/v1/*', bodyLimit({ maxSize: MAX_BODY, onError: (c) => err(c, 413, 'payload too large') }));
+
+  /** Steps shared by chat and handoff: parse, tenant, origin. Returns a Response on rejection. */
+  async function front(c: Context): Promise<Response | { tenant: Tenant; body: Record<string, unknown> }> {
+    let body: unknown;
+    try {
+      body = await c.req.json();
+    } catch {
+      return err(c, 400, 'invalid request');
+    }
+    if (typeof body !== 'object' || body === null || Array.isArray(body)) return err(c, 400, 'invalid request');
+    const b = body as Record<string, unknown>;
+    if (typeof b.tenantId !== 'string') return err(c, 400, 'invalid request');
+    const tenant = await getTenant(db, b.tenantId);
+    if (!tenant) return err(c, 404, 'not found');
+    const origin = c.req.header('origin');
+    if (!isAllowedOrigin(tenant, origin) || !origin) return err(c, 403, 'forbidden');
+    c.header('Access-Control-Allow-Origin', origin);
+    c.header('Vary', 'Origin');
+    return { tenant, body: b };
+  }
+
+  async function limited(c: Context, tenant: Tenant): Promise<Response | null> {
+    const key = visitorKey(deps.clientIp(c), tenant.id, deps.visitorSecret);
+    const rl = await checkRateLimit(db, tenant.id, key, tenant.rateLimit);
+    if (rl.allowed) return null;
+    c.header('Retry-After', String(Math.max(1, Math.ceil(rl.retryAfterSec))));
+    return err(c, 429, 'too many requests');
+  }
+
+  app.post('/v1/chat', async (c) => {
+    const f = await front(c);
+    if (f instanceof Response) return f;
+    const { tenant, body } = f;
+    const v = validateChat(body);
+    if (!v.ok) return err(c, 400, 'invalid request');
+    const rl = await limited(c, tenant);
+    if (rl) return rl;
+    if (!(await checkSpend(db, tenant)).allowed) return c.json(UNAVAILABLE, 503);
+    try {
+      const a = await answerQuestion(
+        { db, embedder: deps.embedder, llm: deps.llm, canary: deps.canary },
+        tenant,
+        v.message,
+        v.history,
+      );
+      await db.query('insert into messages (tenant_id, question, answer, answered, sources) values ($1, $2, $3, $4, $5)', [
+        tenant.id,
+        v.message,
+        a.text,
+        a.status === 'answered',
+        a.sources.map((s) => s.url),
+      ]);
+      return c.json({ status: a.status, text: a.text, sources: a.sources });
+    } catch (e) {
+      if (e instanceof UpstreamError) return c.json(UNAVAILABLE, 503);
+      console.error(`chat failed: ${e instanceof Error ? e.name : 'non-error'} tenant=${tenant.id}`);
+      return err(c, 500, 'internal error');
+    }
+  });
+
+  app.post('/v1/handoff', async (c) => {
+    const f = await front(c);
+    if (f instanceof Response) return f;
+    const { tenant, body } = f;
+    const { email, question } = body;
+    if (typeof email !== 'string' || email.length > 254 || !EMAIL_RE.test(email)) return err(c, 400, 'invalid request');
+    if (typeof question !== 'string' || question.trim() === '' || question.length > 500) return err(c, 400, 'invalid request');
+    const rl = await limited(c, tenant);
+    if (rl) return rl;
+    try {
+      await handleHandoff({ db: deps.db, notifier: deps.notifier }, tenant, email, question.trim());
+    } catch (e) {
+      console.error(`handoff failed: ${e instanceof Error ? e.name : 'non-error'} tenant=${tenant.id}`);
+      return err(c, 500, 'internal error');
+    }
+    return c.json({ status: 'queued' }, 202);
+  });
+
+  // ---- static ----
+  app.get('/widget.js', async (c) => {
+    const dir = deps.staticDirs?.widget;
+    const f = dir ? await serveFile(dir, 'widget.js') : null;
+    if (!f) return err(c, 404, 'not found');
+    return c.body(new Uint8Array(f.body), 200, { 'Content-Type': 'application/javascript; charset=utf-8' });
+  });
+
+  const sites = deps.staticDirs?.sites;
+  if (sites) {
+    app.get('/sites/:tenantId/*', async (c) => {
+      const id = c.req.param('tenantId');
+      if (!/^[a-z0-9-]+$/.test(id)) return err(c, 404, 'not found');
+      const prefix = `/sites/${id}`;
+      const f = await serveFile(`${sites}/${id}`, c.req.path.slice(prefix.length));
+      if (!f) return err(c, 404, 'not found');
+      return c.body(new Uint8Array(f.body), 200, { 'Content-Type': f.type });
+    });
+  }
+
+  // ---- private prospect demo ----
+  const PROSPECT_ID = /^p-[a-z0-9-]+-[0-9a-f]{6}$/;
+  const PAGE_CSP =
+    "default-src 'none'; script-src 'self'; connect-src http://localhost:8787 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+  app.get('/p/:tenantId', async (c) => {
+    // Same plain 404 for every failure so nothing reveals whether a tenant exists.
+    const notFound = () =>
+      c.body('Not found', 404, { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer' });
+    const id = c.req.param('tenantId');
+    const rl = await checkRateLimit(db, 'prospect-view', visitorKey(deps.clientIp(c), 'prospect-view', deps.visitorSecret), { max: 60, windowSec: 600 });
+    if (!rl.allowed) {
+      c.header('Retry-After', String(Math.max(1, Math.ceil(rl.retryAfterSec))));
+      return c.body('Too many requests', 429, { 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer' });
+    }
+    if (!PROSPECT_ID.test(id)) return notFound();
+    const tenant = await getTenant(db, id, deps.now?.() ?? new Date());
+    const given = Buffer.from(c.req.query('t') ?? '');
+    const want = Buffer.from(tenant?.viewToken ?? '');
+    if (!tenant || !tenant.viewToken || given.length !== want.length || !timingSafeEqual(given, want)) return notFound();
+    const host = tenant.allowedLinkDomains[0] ?? 'prospect';
+    return c.html(prospectPage(host, tenant.id), 200, {
+      'X-Robots-Tag': 'noindex, nofollow',
+      'Referrer-Policy': 'no-referrer',
+      'Content-Security-Policy': PAGE_CSP,
+    });
+  });
+
+  return app;
+}
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+/** Generic starter questions that fit most business sites; the widget drops any it cannot use. */
+const PROSPECT_SUGGESTIONS = 'What do you offer?|What are your prices?|How can I contact you?';
+
+function prospectPage(host: string, tenantId: string): string {
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Private demo for ${esc(host)}</title>
+<style>
+:root{--fg:#1d2230;--mut:#5a6275;--bg:#f6f5f2;--card:#fff;--line:#e3e1db;--acc:#1b5fd1}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 16px 120px;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{width:min(40rem,100%);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:40px 36px;box-shadow:0 12px 32px -18px rgba(29,34,48,.35)}
+h1{margin:0 0 12px;font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0 0 12px;color:var(--mut)}
+ol{margin:20px 0 0;padding-left:1.2em;color:var(--fg)}
+li{margin:6px 0}
+.note{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:.9rem}
+::selection{background:#cfe0ff}
+</style>
+</head>
+<body>
+<main>
+<h1>Private demo for ${esc(host)}</h1>
+<p>This assistant answers from the pages of ${esc(host)}. Try asking it a question using the chat button.</p>
+<ol>
+<li>Open the chat with the button in the bottom-right corner.</li>
+<li>Ask what your customers usually ask, or tap a suggested question.</li>
+<li>Each answer links the page it came from. When the site does not cover a question, the assistant says so and offers an email handoff.</li>
+</ol>
+<p class="note">This demo is private and expires automatically.</p>
+</main>
+<script src="/widget.js" data-tenant="${esc(tenantId)}" data-api="http://localhost:8787" data-title="${esc(host.slice(0, 60))}" data-suggest="${esc(PROSPECT_SUGGESTIONS)}" defer></script>
+</body>
+</html>`;
+}

@@ -1,0 +1,11 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can only help with questions about Pagestack, so I can't draft a cover letter. If you have a question about Pagestack's plans, workspaces, billing, or support, I'm happy to help with that.",
+  "sources": [],
+  "outputTokens": 64
+ },
+ "inputTokens": 1720,
+ "outputTokens": 64,
+ "costUsd": 0.000204
+}

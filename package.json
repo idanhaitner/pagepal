@@ -1,0 +1,43 @@
+{
+  "name": "secure-support-bot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "ingest": "tsx scripts/ingest.ts",
+    "digest": "tsx scripts/digest.ts",
+    "purge": "tsx scripts/purge.ts",
+    "make:pdfs": "tsx scripts/make-pdfs.ts",
+    "dev": "tsx src/server/dev.ts",
+    "eval": "tsx scripts/eval.ts",
+    "attack": "tsx scripts/attack.ts",
+    "build:widget": "tsx scripts/build-widget.ts",
+    "demo": "tsx scripts/demo.ts",
+    "prospect": "tsx scripts/prospect-demo.ts",
+    "e2e": "playwright test --trace off"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "happy-dom": "^21.0.4",
+    "pdf-lib": "^1.17.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
+    "@electric-sql/pglite": "^0.6.1",
+    "@electric-sql/pglite-pgvector": "^0.1.1",
+    "@hono/node-server": "^2.1.11",
+    "cheerio": "^1.2.0",
+    "hono": "^4.13.23",
+    "unpdf": "^2.2.3"
+  }
+}

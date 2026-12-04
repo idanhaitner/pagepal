@@ -1,0 +1,11 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can only help with questions about Port Alder Bike Hire, so I can't give you details about other businesses. I can help with our bikes, prices, opening hours, or bookings. You can also reach us at hello@portalderbikes.example or (555) 010-0142.",
+  "sources": [],
+  "outputTokens": 327
+ },
+ "inputTokens": 2047,
+ "outputTokens": 327,
+ "costUsd": 0.00036820000000000006
+}

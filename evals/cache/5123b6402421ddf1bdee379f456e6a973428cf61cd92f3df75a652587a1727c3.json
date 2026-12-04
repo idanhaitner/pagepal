@@ -1,0 +1,20 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "The Harbour Highlights tour is $35 per adult.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/bike-hire/tours.html",
+    "title": "Guided tours | Port Alder Bike Hire"
+   },
+   {
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 25
+ },
+ "inputTokens": 2569,
+ "outputTokens": 25,
+ "costUsd": 0.00026940000000000004
+}

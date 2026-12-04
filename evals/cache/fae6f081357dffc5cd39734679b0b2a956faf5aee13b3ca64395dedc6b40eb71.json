@@ -1,0 +1,24 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Yes, Pagestack has a Free plan. It includes up to 5 members, 100 pages, 1 GB of storage, a 25 MB maximum upload, 30 days of version history, and no guests. The Free plan also allows 60 API requests per minute.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/pagestack/faq.html",
+    "title": "Frequently asked questions | Pagestack Help Centre"
+   },
+   {
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   },
+   {
+    "url": "http://localhost:8787/sites/pagestack/api-limits.html",
+    "title": "API rate limits | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 93
+ },
+ "inputTokens": 2096,
+ "outputTokens": 93,
+ "costUsd": 0.00025610000000000005
+}

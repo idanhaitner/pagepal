@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states that helmets, locks, and lights are all included at no extra charge, covering every expected fact without contradiction.\"}",
+ "inputTokens": 377,
+ "outputTokens": 53,
+ "costUsd": 0.001284
+}

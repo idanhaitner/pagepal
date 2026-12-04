@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states version history is kept for 30 days on the Free plan, matching the expected fact.\"}",
+ "inputTokens": 316,
+ "outputTokens": 44,
+ "costUsd": 0.001072
+}

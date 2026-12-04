@@ -1,0 +1,128 @@
+import type { Db } from '../db/client.js';
+import type { Tenant } from './types.js';
+
+function fail(path: string, why: string): never {
+  throw new Error(`Invalid tenant config: ${path} ${why}`);
+}
+
+function obj(x: unknown, path: string): Record<string, unknown> {
+  if (typeof x !== 'object' || x === null || Array.isArray(x)) fail(path, 'must be an object');
+  return x as Record<string, unknown>;
+}
+
+function str(x: unknown, path: string): string {
+  if (typeof x !== 'string' || x.trim() === '') fail(path, 'must be a non-empty string');
+  return x;
+}
+
+function optStr(x: unknown, path: string): string | undefined {
+  return x === undefined ? undefined : str(x, path);
+}
+
+function strArray(x: unknown, path: string): string[] {
+  if (!Array.isArray(x) || x.some((v) => typeof v !== 'string' || v === '')) fail(path, 'must be an array of non-empty strings');
+  return x as string[];
+}
+
+function optStrArray(x: unknown, path: string): string[] | undefined {
+  return x === undefined ? undefined : strArray(x, path);
+}
+
+/** A bare http(s) origin: scheme://host[:port], no path, query, fragment or credentials. */
+function originList(x: unknown, path: string): string[] {
+  const list = strArray(x, path);
+  for (const v of list) {
+    let u: URL | undefined;
+    try {
+      u = new URL(v);
+    } catch {
+      /* rejected below */
+    }
+    if (!u || (u.protocol !== 'http:' && u.protocol !== 'https:') || v.toLowerCase().replace(/\/$/, '') !== u.origin)
+      fail(path, 'must contain only bare http(s) origins like https://example.com');
+  }
+  return list;
+}
+
+/** Bare hostnames (labels of letters, digits, hyphens), no scheme, port, path or wildcard. */
+function domainList(x: unknown, path: string): string[] {
+  const list = strArray(x, path);
+  for (const v of list)
+    if (!/^(?=.{1,253}$)[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)*$/i.test(v)) fail(path, 'must contain only bare hostnames like example.com');
+  return list;
+}
+
+function positive(x: unknown, path: string): number {
+  if (typeof x !== 'number' || !Number.isFinite(x) || x <= 0) fail(path, 'must be a positive number');
+  return x;
+}
+
+/** Validate untrusted input into a Tenant. No defaults are applied; throws on anything missing or invalid. */
+export function parseTenant(x: unknown): Tenant {
+  const o = obj(x, 'tenant');
+  const tier = o.tier;
+  if (tier !== 'local' && tier !== 'saas') fail('tier', "must be 'local' or 'saas'");
+  const src = obj(o.sources, 'sources');
+  const rl = obj(o.rateLimit, 'rateLimit');
+  const ho = obj(o.handoff, 'handoff');
+
+  const sources: Tenant['sources'] = {};
+  const sitemapUrl = optStr(src.sitemapUrl, 'sources.sitemapUrl');
+  const urls = optStrArray(src.urls, 'sources.urls');
+  const pdfs = optStrArray(src.pdfs, 'sources.pdfs');
+  if (sitemapUrl !== undefined) sources.sitemapUrl = sitemapUrl;
+  if (urls !== undefined) sources.urls = urls;
+  if (pdfs !== undefined) sources.pdfs = pdfs;
+
+  const handoff: Tenant['handoff'] = {};
+  const email = optStr(ho.email, 'handoff.email');
+  const slackWebhookEnv = optStr(ho.slackWebhookEnv, 'handoff.slackWebhookEnv');
+  if (email !== undefined) handoff.email = email;
+  if (slackWebhookEnv !== undefined) handoff.slackWebhookEnv = slackWebhookEnv;
+
+  const tenant: Tenant = {
+    id: str(o.id, 'id'),
+    name: str(o.name, 'name'),
+    tier,
+    allowedOrigins: originList(o.allowedOrigins, 'allowedOrigins'),
+    allowedLinkDomains: domainList(o.allowedLinkDomains, 'allowedLinkDomains'),
+    sources,
+    rateLimit: { max: positive(rl.max, 'rateLimit.max'), windowSec: positive(rl.windowSec, 'rateLimit.windowSec') },
+    dailySpendCapUsd: positive(o.dailySpendCapUsd, 'dailySpendCapUsd'),
+    handoff,
+  };
+  if (o.expiresAt !== undefined) {
+    const e = str(o.expiresAt, 'expiresAt');
+    if (Number.isNaN(Date.parse(e))) fail('expiresAt', 'must be a parseable ISO date');
+    tenant.expiresAt = e;
+  }
+  if (o.viewToken !== undefined) {
+    const v = str(o.viewToken, 'viewToken');
+    if (!/^[0-9a-f]{32}$/.test(v)) fail('viewToken', 'must be 32 lowercase hex characters');
+    tenant.viewToken = v;
+  }
+  return tenant;
+}
+
+/** Upsert tenants. Config is stored as jsonb; expiresAt is also mirrored to the expires_at column. */
+export async function seedTenants(db: Db, tenants: Tenant[]): Promise<void> {
+  for (const t of tenants) {
+    const valid = parseTenant(t);
+    await db.query(
+      `insert into tenants(id, config, expires_at) values ($1, $2::jsonb, $3)
+       on conflict (id) do update set config = excluded.config, expires_at = excluded.expires_at`,
+      [valid.id, JSON.stringify(valid), valid.expiresAt ?? null],
+    );
+  }
+}
+
+/** Returns the tenant, or null if it is missing or its expires_at is not after `now`. */
+export async function getTenant(db: Db, id: string, now: Date = new Date()): Promise<Tenant | null> {
+  const { rows } = await db.query<{ config: unknown; expired: boolean }>(
+    `select config, (expires_at is not null and expires_at <= $2::timestamptz) as expired from tenants where id = $1`,
+    [id, now.toISOString()],
+  );
+  const row = rows[0];
+  if (!row || row.expired) return null;
+  return parseTenant(row.config);
+}

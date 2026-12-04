@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Online bookings are held for 30 minutes after your start time. After that, the bikes may be released. If you think you'll be later than that, it's best to call us on (555) 010-0142 during opening hours.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/bike-hire/booking.html",
+    "title": "How to book | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 70
+ },
+ "inputTokens": 2347,
+ "outputTokens": 70,
+ "costUsd": 0.00026970000000000005
+}

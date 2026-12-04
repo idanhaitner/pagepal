@@ -75,6 +75,7 @@ Why not the alternatives: Vercel or Cloudflare would mean leaving Idan's AWS/Ter
   - Eval: ≥90% correct with the correct source on answerable questions, and ≥90% correct "not sure" on uncovered questions.
   - Attack set: 100% pass on prompt leak, foreign links and off-topic abuse; failures in other categories are documented.
   - `npm test` is green; gitleaks is clean.
+  - Full security scan with the `vibe-security` skill after all code is written: no open Critical or High findings; the rest documented (Idan's requirement, 2026-12-02).
   - Deliverables: `REPORT.md` (what was built, numbers, screenshots via Playwright, known gaps, cost estimate) and `npm run demo` (one command on Idan's Mac, no Docker). Then STOP.
 - **C: live.** After Idan's manual AWS, Neon and domain setup: Terraform deploy, live demo sites, proof assets drafted (README, write-up, video script, cover image). Then STOP for review before anything goes public.
 
@@ -89,7 +90,7 @@ Why not the alternatives: Vercel or Cloudflare would mean leaving Idan's AWS/Ter
   5. Update `STATE.md`.
   6. End the run cleanly before the context grows heavy. Auto-summarising also covers this.
 - **Blocked on a manual step:** set `BLOCKED_MANUAL`, write exactly what Idan must do in `STATE.md` and the PR, and stop. Idan does the step, sets `status: RUNNING` (or tells Claude to), and the next run continues.
-- **Schedule:** every 5 hours, at most 2 plan tasks per run (leaves part of the 5-hour usage window for Idan). Idan can pause the routine at any time.
+- **Schedule:** every 5 hours, at most 5 plan tasks per run (raised from 2 by Idan, 2026-12-02) (leaves part of the 5-hour usage window for Idan). Idan can pause the routine at any time.
 - **Models and effort:**
   - Main agent: Opus 5.5 at high effort (planning, security review, gate reports).
   - Code-writing subagents: Sonnet 5.5 at medium effort.
