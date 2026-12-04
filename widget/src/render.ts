@@ -1,12 +1,19 @@
 // Safe rendering: text nodes and createElement only. Never use HTML-string APIs.
+// Supports a small markdown subset: paragraphs, line breaks, - / * / 1. lists, # headings (shown bold) and **bold**.
+import { ICONS, icon } from './icons.js';
+
 export interface WidgetAnswer {
   status: 'answered' | 'not_sure' | 'unavailable';
   text: string;
   sources: { url: string; title: string }[];
   handoff?: boolean;
 }
+type Source = WidgetAnswer['sources'][number];
 
-const TOKEN = /\[([^\[\]]{1,200})\]\(([^()\s]{1,2000})\)|\[(\d{1,3})\]/g;
+const INLINE = /\*\*([^*\n]{1,300}?)\*\*|\[([^\[\]]{1,200})\]\(([^()\s]{1,2000})\)|\[(\d{1,3})\]/g;
+const UL = /^[-*\u2022]\s+(.+)$/;
+const OL = /^(\d{1,3})[.)]\s+(.+)$/;
+const HEAD = /^#{1,6}\s+(.+)$/;
 
 function parseWebUrl(u: string): URL | null {
   try {
@@ -15,10 +22,6 @@ function parseWebUrl(u: string): URL | null {
   } catch {
     return null;
   }
-}
-
-function hostOf(u: string): string | null {
-  return parseWebUrl(u)?.hostname ?? null;
 }
 
 function makeLink(url: URL, label: string): HTMLAnchorElement {
@@ -30,47 +33,112 @@ function makeLink(url: URL, label: string): HTMLAnchorElement {
   return a;
 }
 
+function inline(into: HTMLElement, s: string, sources: Source[], allowed: Set<string>): void {
+  let last = 0;
+  for (const m of s.matchAll(INLINE)) {
+    const idx = m.index ?? 0;
+    if (idx > last) into.append(s.slice(last, idx));
+    last = idx + m[0].length;
+    if (m[1] !== undefined) {
+      const b = document.createElement('strong');
+      inline(b, m[1], sources, allowed);
+      into.append(b);
+    } else if (m[4] !== undefined) {
+      const src = sources[Number(m[4]) - 1];
+      const url = src ? parseWebUrl(String(src.url)) : null;
+      into.append(url ? makeLink(url, m[0]) : m[0]);
+    } else {
+      const url = parseWebUrl(m[3]!);
+      into.append(url && allowed.has(url.hostname) ? makeLink(url, m[2]!) : m[2]!);
+    }
+  }
+  if (last < s.length) into.append(s.slice(last));
+}
+
+/** Append formatted text blocks (p / ul / ol) to `container`. */
+function blocks(container: HTMLElement, text: string, sources: Source[], allowed: Set<string>): void {
+  let list: HTMLOListElement | HTMLUListElement | null = null;
+  let para: HTMLParagraphElement | null = null;
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line) {
+      list = para = null;
+      continue;
+    }
+    const ul = UL.exec(line);
+    const ol = ul ? null : OL.exec(line);
+    if (ul || ol) {
+      const tag = ul ? 'ul' : 'ol';
+      if (!list || list.localName !== tag) {
+        list = document.createElement(tag);
+        if (ol && ol[1] !== '1') (list as HTMLOListElement).start = Number(ol[1]);
+        container.append(list);
+      }
+      const li = document.createElement('li');
+      inline(li, ul ? ul[1]! : ol![2]!, sources, allowed);
+      list.append(li);
+      para = null;
+      continue;
+    }
+    list = null;
+    const h = HEAD.exec(line);
+    if (h) {
+      const p = document.createElement('p');
+      const b = document.createElement('strong');
+      inline(b, h[1]!, sources, allowed);
+      p.append(b);
+      container.append(p);
+      para = null;
+      continue;
+    }
+    if (para) para.append(document.createElement('br'));
+    else container.append((para = document.createElement('p')));
+    inline(para, line, sources, allowed);
+  }
+}
+
+/** Short, readable location for a source card: the path (plus host when it is another site). */
+function shortPath(url: URL, ownHost: string | null): string {
+  const path = decodeURI(url.pathname).replace(/\/index\.html?$/i, '/');
+  return url.hostname === ownHost ? path : url.hostname + path;
+}
+
 export function renderMessage(container: HTMLElement, answer: WidgetAnswer, allowedOrigin: string): void {
   const sources = Array.isArray(answer.sources) ? answer.sources : [];
   const allowed = new Set<string>();
-  const own = hostOf(allowedOrigin);
+  const own = parseWebUrl(allowedOrigin)?.hostname ?? null;
   if (own) allowed.add(own);
   for (const s of sources) {
-    const h = hostOf(String(s?.url));
+    const h = parseWebUrl(String(s?.url))?.hostname;
     if (h) allowed.add(h);
   }
-  const text = String(answer.text ?? '');
-  const p = document.createElement('p');
-  let last = 0;
-  for (const m of text.matchAll(TOKEN)) {
-    const idx = m.index ?? 0;
-    if (idx > last) p.append(document.createTextNode(text.slice(last, idx)));
-    last = idx + m[0].length;
-    if (m[3] !== undefined) {
-      const src = sources[Number(m[3]) - 1];
-      const url = src ? parseWebUrl(String(src.url)) : null;
-      p.append(url ? makeLink(url, m[0]) : document.createTextNode(m[0]));
-    } else {
-      const label = m[1]!;
-      const url = parseWebUrl(m[2]!);
-      p.append(url && allowed.has(url.hostname) ? makeLink(url, label) : document.createTextNode(label));
-    }
-  }
-  if (last < text.length) p.append(document.createTextNode(text.slice(last)));
-  container.append(p);
+  blocks(container, String(answer.text ?? ''), sources, allowed);
 
-  const items = sources.flatMap((s) => {
+  const seen = new Set<string>();
+  const cards = document.createElement('div');
+  cards.className = 'srcs';
+  for (const s of sources) {
     const url = parseWebUrl(String(s?.url));
-    return url ? [{ url, title: String(s.title || url.hostname) }] : [];
-  });
-  if (items.length) {
-    const ul = document.createElement('ul');
-    ul.className = 'sources';
-    for (const it of items) {
-      const li = document.createElement('li');
-      li.append(makeLink(it.url, it.title));
-      ul.append(li);
+    if (!url || seen.has(url.href)) continue;
+    seen.add(url.href);
+    const a = makeLink(url, '');
+    a.className = 'src';
+    const t = document.createElement('span');
+    t.className = 't';
+    t.textContent = String(s.title || url.hostname).slice(0, 120);
+    const p = document.createElement('span');
+    p.className = 'p';
+    let path: string;
+    try {
+      path = shortPath(url, own);
+    } catch {
+      path = url.pathname;
     }
-    container.append(ul);
+    p.textContent = path;
+    const txt = document.createElement('span');
+    txt.append(t, p);
+    a.append(icon(ICONS.page, 16), txt);
+    cards.append(a);
   }
+  if (seen.size) container.append(cards);
 }

@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { buildWidget } from '../scripts/build-widget.js';
 import { renderMessage, type WidgetAnswer } from '../widget/src/render.js';
 import { mountWidget } from '../widget/src/widget.js';
+import { contrast, DARK_BG, DEFAULT_ACCENT, parseConfig } from '../widget/src/config.js';
 
 const ORIGIN = 'https://shop.example';
 const ans = (text: string, sources: { url: string; title: string }[] = []): WidgetAnswer => ({
@@ -41,7 +42,8 @@ describe('renderMessage', () => {
     expect(a.getAttribute('rel')).toContain('noreferrer');
     expect(a.getAttribute('target')).toBe('_blank');
     expect(a.getAttribute('href')).toBe('https://shop.example/faq');
-    expect(a.textContent).toBe('FAQ');
+    expect(a.querySelector('.t')?.textContent).toBe('FAQ');
+    expect(a.querySelector('.p')?.textContent).toBe('/faq');
   });
   it('markdown link to foreign host renders label only', () => {
     const el = render(ans('See [here](https://evil.example/x) now'));
@@ -63,6 +65,78 @@ describe('renderMessage', () => {
     expect(links.length).toBe(2); // marker + source list
     expect(el.textContent).toContain('[3]');
   });
+  it('formats paragraphs, lists and bold with elements only', () => {
+    const el = render(ans('Prices:\n\n- **E-bike** $45\n- City $25\n\n1. Bring ID\n2. Card\nLine two\n### Tip\n**x <b>y</b>**'));
+    expect([...el.children].map((c) => c.localName)).toEqual(['p', 'ul', 'ol', 'p', 'p', 'p']);
+    expect(el.querySelectorAll('ul li').length).toBe(2);
+    expect(el.querySelector('ul li strong')?.textContent).toBe('E-bike');
+    expect(el.querySelectorAll('ol li').length).toBe(2);
+    expect(el.children[3]!.textContent).toBe('Line two');
+    expect(el.children[4]!.querySelector('strong')?.textContent).toBe('Tip');
+    expect(el.querySelector('b')).toBeNull();
+    expect(el.children[5]!.querySelector('strong')?.textContent).toBe('x <b>y</b>');
+  });
+  it('keeps link rules inside list items and bold', () => {
+    const el = render(ans('- [ok](https://shop.example/a)\n- [bad](https://evil.example/b)\n**[x](javascript:alert(1))**'));
+    const links = [...el.querySelectorAll('a')].map((a) => a.getAttribute('href'));
+    expect(links).toEqual(['https://shop.example/a']);
+    expect(el.textContent).toContain('bad');
+  });
+  it('numbered list keeps its start number; line breaks stay in one paragraph', () => {
+    const el = render(ans('3. third\n\na\nb'));
+    expect((el.querySelector('ol') as HTMLOListElement).start).toBe(3);
+    expect(el.querySelectorAll('p br').length).toBe(1);
+  });
+  it('source cards: one per allowed url, deduped, foreign host shown in path', () => {
+    const el = render(
+      ans('hi', [
+        { url: 'https://shop.example/sites/x/index.html', title: 'Home' },
+        { url: 'https://shop.example/sites/x/index.html', title: 'Home' },
+        { url: 'https://docs.other.example/p', title: 'P' },
+        { url: 'ftp://shop.example/f', title: 'F' },
+      ]),
+    );
+    const cards = [...el.querySelectorAll('a.src')];
+    expect(cards.length).toBe(2);
+    expect(cards[0]!.querySelector('.p')?.textContent).toBe('/sites/x/');
+    expect(cards[1]!.querySelector('.p')?.textContent).toBe('docs.other.example/p');
+    expect(cards[0]!.querySelector('svg')).not.toBeNull();
+  });
+});
+
+describe('parseConfig', () => {
+  const cfg = (o: Record<string, string>) => parseConfig((n) => o[n] ?? null);
+  it('defaults', () => {
+    const t = cfg({});
+    expect(t.title).toBe('Support');
+    expect(t.acc).toBe(DEFAULT_ACCENT);
+    expect(t.accFg).toBe('#ffffff');
+    expect(t.suggest).toEqual([]);
+  });
+  it('title is cleaned and capped at 60', () => {
+    expect(cfg({ 'data-title': '  Tidewell \n Bike\u0000 Rentals ' }).title).toBe('Tidewell Bike Rentals');
+    expect(cfg({ 'data-title': 'x'.repeat(90) }).title.length).toBe(60);
+    expect(cfg({ 'data-title': '​  ' }).title).toBe('Support');
+  });
+  it('accent accepts only #rrggbb', () => {
+    for (const bad of ['red', '#fff', '#12345g', 'url(x)', '#123456;background:url(//e)', 'rgb(1,2,3)', ' #1234567'])
+      expect(cfg({ 'data-accent': bad }).acc).toBe(DEFAULT_ACCENT);
+    expect(cfg({ 'data-accent': '#0B6E6E' }).acc).toBe('#0b6e6e');
+  });
+  it('text on accent and links always reach 4.5:1', () => {
+    for (const acc of ['#0b6e6e', '#5b3fd6', '#ffd400', '#000000', '#ffffff', '#777777', '#1b5fd1', '#ff00ff']) {
+      const t = cfg({ 'data-accent': acc });
+      expect(contrast(t.acc, t.accFg)).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(t.link, '#ffffff')).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(t.linkDark, DARK_BG)).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(cfg({ 'data-accent': '#ffd400' }).accFg).not.toBe('#ffffff');
+  });
+  it('suggestions: max 3, trimmed, empty or >80 chars dropped', () => {
+    const long = 'q'.repeat(81);
+    expect(cfg({ 'data-suggest': ' a? | |' + long + '|b|c|d' }).suggest).toEqual(['a?', 'b', 'c']);
+    expect(cfg({ 'data-suggest': '' }).suggest).toEqual([]);
+  });
 });
 
 describe('bundle', () => {
@@ -73,7 +147,11 @@ describe('bundle', () => {
   });
   it('is small and secret/innerHTML free', () => {
     expect(Buffer.byteLength(code)).toBeLessThan(20 * 1024);
-    for (const bad of ['ANTHROPIC', 'sk-ant', 'innerHTML']) expect(code).not.toContain(bad);
+    expect(Buffer.byteLength(code)).toBeLessThanOrEqual(16 * 1024);
+    for (const bad of ['ANTHROPIC', 'sk-ant', 'innerHTML', 'outerHTML', 'insertAdjacentHTML', 'document.write', 'srcdoc', 'DOMParser', 'createContextualFragment', 'eval(', '@import', 'url('])
+      expect(code).not.toContain(bad);
+    expect(code).toContain('mode:"closed"');
+    expect(new Set(code.match(/https?:\/\/[^"'`\s)]*/g))).toEqual(new Set(['http://www.w3.org/2000/svg'])); // no external resources
   });
 });
 
@@ -111,6 +189,62 @@ describe('mounted widget', () => {
     h.panel.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     expect(h.launcher.getAttribute('aria-expanded')).toBe('false');
     expect(h.root.activeElement).toBe(h.launcher);
+  });
+
+  it('welcome and chips: a chip sends its question, then chips go', async () => {
+    fetchMock.mockImplementation(() => json(200, { status: 'answered', text: 'ok', sources: [] }));
+    const h = mountWidget({
+      tenant: 'tidewell',
+      api: 'http://localhost:8787',
+      origin: ORIGIN,
+      theme: parseConfig((n) => ({ 'data-title': 'Tidewell <b>x</b>', 'data-suggest': 'One?|Two?' })[n] ?? null),
+    })!;
+    expect(h.root.querySelector('h2')?.textContent).toBe('Tidewell <b>x</b>');
+    expect(h.root.querySelector('h2 b')).toBeNull();
+    const chips = [...h.root.querySelectorAll('button.chip')] as HTMLButtonElement[];
+    expect(chips.map((c) => c.textContent)).toEqual(['One?', 'Two?']);
+    chips[1]!.click();
+    await vi.waitFor(() => expect(h.messages.querySelector('.m.bot')).not.toBeNull());
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body).message).toBe('Two?');
+    expect(h.root.querySelector('button.chip')).toBeNull();
+    expect(h.messages.querySelector('.typing')).toBeNull();
+  });
+
+  it('shows a typing indicator while waiting', async () => {
+    let resolve!: (r: Response) => void;
+    fetchMock.mockImplementationOnce(() => new Promise<Response>((r) => (resolve = r)));
+    const h = mount()!;
+    h.input.value = 'hi';
+    h.form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+    expect(h.messages.querySelector('.typing')).not.toBeNull();
+    resolve(new Response(JSON.stringify({ status: 'answered', text: 'ok', sources: [] }), { status: 200 }));
+    await vi.waitFor(() => expect(h.input.disabled).toBe(false));
+    expect(h.messages.querySelector('.typing')).toBeNull();
+  });
+
+  it('close button and Escape from anywhere close and return focus', () => {
+    const h = mount()!;
+    const close = h.root.querySelector('button.x') as HTMLButtonElement;
+    expect(close.getAttribute('aria-label')).toBe('Close chat');
+    h.launcher.click();
+    close.click();
+    expect(h.launcher.getAttribute('aria-expanded')).toBe('false');
+    expect(h.root.activeElement).toBe(h.launcher);
+    h.launcher.click();
+    h.input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    expect(h.launcher.getAttribute('aria-expanded')).toBe('false');
+    h.launcher.click();
+    h.launcher.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    expect(h.launcher.getAttribute('aria-expanded')).toBe('false');
+    expect(h.root.activeElement).toBe(h.launcher);
+  });
+
+  it('caps assistant history turns at 2000 chars', async () => {
+    fetchMock.mockImplementation(() => json(200, { status: 'answered', text: 'y'.repeat(3000), sources: [] }));
+    const h = mount()!;
+    await ask(h, 'a');
+    await ask(h, 'b');
+    expect(JSON.parse(fetchMock.mock.calls[1][1].body).history[1].content.length).toBe(2000);
   });
 
   it('posts expected body with history capped at 10; no storage', async () => {
