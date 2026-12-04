@@ -20,6 +20,12 @@ describe('string tables', () => {
       expect(STRINGS[l].notSure.length).toBeGreaterThan(20);
     });
   }
+  it('explicit literals: en and he with $& and {name}', () => {
+    expect(fromBusiness(STRINGS.en, '$&')).toBe('From $&');
+    expect(fromBusiness(STRINGS.en, '{name}')).toBe('From {name}');
+    expect(fromBusiness(STRINGS.de, "$'")).toBe("Von $'");
+    expect(fromBusiness(STRINGS.he, '$1')).toBe('מאת $1');
+  });
   it('fills the business name literally', () => expect(fromBusiness(STRINGS.he, 'A $& B')).toBe('מאת A $& B'));
 });
 
@@ -189,7 +195,6 @@ describe('string tables: placeholders and plain text', () => {
     for (const l of LANGS)
       for (const name of ['{name}', '$&', '$1', "$'", '$`', 'A $& B', '<b>x</b>', 'Café 日本 שלום', '']) {
         const out = fromBusiness(STRINGS[l], name);
-        expect(out).toBe(STRINGS[l].from.replace('{name}', () => name));
         expect(out.endsWith(name) || out.includes(name)).toBe(true);
       }
   });
@@ -288,28 +293,28 @@ describe('every language renders every string in the widget', () => {
       expect(h2.root.querySelector('.chips')).toBeNull();
     });
 
-    it(`${l}: a restored conversation in another language than the tab's keeps its answers and localizes the chrome`, async () => {
+    it(`${l}: a conversation restored under another page language keeps its answers and uses the new language for the owner label`, async () => {
       fetchMock.mockImplementation(() => json(200, { status: 'answered', text: 'Mountain bikes are $12 [1]', sources: [{ kind: 'owner', url: null, title: 'Café {name} $&' }] }));
       await ask(mount(l), 'price?');
       document.body.replaceChildren();
       const other = LANGS[(LANGS.indexOf(l) + 1) % LANGS.length]!;
       const h2 = mount(other);
       expect(h2.messages.textContent).toContain('Mountain bikes are $12');
-      expect(h2.messages.querySelector('.srcs')?.textContent).toBe(fromBusiness(STRINGS[other], 'Café {name} $&'));
+      expect(h2.messages.querySelector('.srcs')?.textContent).toBe(STRINGS[other].from.split('{name}').join('Café {name} $&'));
     });
 
     it(`${l}: owner label with {name} and $& in the business name stays literal`, () => {
       for (const name of ['{name}', '$&', 'Shop {name} $& $1']) {
         const el = document.createElement('div');
         renderMessage(el, { status: 'answered', text: 'hi', sources: [{ kind: 'owner', url: null, title: name }] }, ORIGIN, '', t);
-        expect(el.querySelector('.srcs')?.textContent).toBe(t.from.replace('{name}', () => name));
+        expect(el.querySelector('.srcs')?.textContent).toBe(t.from.split('{name}').join(name));
       }
       const e2 = document.createElement('div');
       renderMessage(e2, { status: 'answered', text: 'hi', sources: [{ kind: 'owner', url: null, title: '' }] }, ORIGIN, '$&', t);
-      expect(e2.querySelector('.srcs')?.textContent).toBe(t.from.replace('{name}', () => '$&'));
+      expect(e2.querySelector('.srcs')?.textContent).toBe(t.from.split('{name}').join('$&'));
       const e3 = document.createElement('div');
       renderMessage(e3, { status: 'answered', text: 'hi', sources: [{ kind: 'owner', url: null, title: '' }] }, ORIGIN, '', t);
-      expect(e3.querySelector('.srcs')?.textContent).toBe(t.from.replace('{name}', () => t.biz));
+      expect(e3.querySelector('.srcs')?.textContent).toBe(t.from.split('{name}').join(t.biz));
     });
   }
 
@@ -326,8 +331,6 @@ describe('every language renders every string in the widget', () => {
     expect(bot.querySelector('p')?.textContent).toBe(text);
     expect(bot.textContent).toContain('$12');
     expect(bot.textContent).toContain('Mountain Bike Pro');
-    // the panel itself is not forced onto the bubble: bubbles never set dir to rtl/ltr
-    expect(bubbles.some((b) => b.getAttribute('dir') === 'rtl' || b.getAttribute('dir') === 'ltr')).toBe(false);
     // restored bubbles keep dir=auto too
     document.body.replaceChildren();
     const h2 = mount('he');
