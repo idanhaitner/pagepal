@@ -1,0 +1,31 @@
+{
+  "note": "Fixture for tuning GAP_SIMILARITY. Fictional businesses: Port Alder Bike Hire (local) and Pagestack (saas).",
+  "pairs": [
+    ["Can I bring my dog on the guided ride?", "Are dogs allowed on your tours?"],
+    ["Do you rent e-bikes?", "Do you have electric bikes for hire?"],
+    ["What time do you open on Sundays?", "Are you open on a Sunday, and when?"],
+    ["Is there a deposit for bike hire?", "Do I have to leave a security deposit when renting?"],
+    ["Can I get a refund if it rains?", "What happens to my booking if the weather is bad?"],
+    ["Do you provide helmets?", "Is a helmet included with the rental?"],
+    ["Does Pagestack have an API?", "Can I integrate with Pagestack programmatically through a REST API?"],
+    ["How do I reset my password?", "I forgot my password, how can I change it?"],
+    ["Do you support single sign-on?", "Can we log in with our company SSO?"],
+    ["Where is my data stored?", "In which region do you host customer data?"],
+    ["How can I cancel my subscription?", "I want to stop paying, how do I end my plan?"],
+    ["Is there a free trial?", "Can I try Pagestack for free before buying?"]
+  ],
+  "nonPairs": [
+    ["Can I bring my dog on the guided ride?", "Do you rent e-bikes?"],
+    ["What time do you open on Sundays?", "Is there a deposit for bike hire?"],
+    ["Do you provide helmets?", "Can I get a refund if it rains?"],
+    ["Is there a deposit for bike hire?", "Where is my data stored?"],
+    ["Does Pagestack have an API?", "How can I cancel my subscription?"],
+    ["How do I reset my password?", "Do you support single sign-on?"],
+    ["Is there a free trial?", "Where is my data stored?"],
+    ["Do you rent e-bikes?", "Do you provide helmets?"],
+    ["How can I cancel my subscription?", "Is there a free trial?"],
+    ["Can I get a refund if it rains?", "How can I cancel my subscription?"],
+    ["What time do you open on Sundays?", "Do you support single sign-on?"],
+    ["Does Pagestack have an API?", "Where is my data stored?"]
+  ]
+}
