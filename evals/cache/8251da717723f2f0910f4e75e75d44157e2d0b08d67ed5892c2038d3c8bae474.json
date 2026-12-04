@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Password reset links expire after 1 hour. You can request a new one from the sign-in page.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/quillmesh/troubleshooting.html",
+    "title": "Troubleshooting | Quillmesh Help Centre"
+   }
+  ],
+  "outputTokens": 33
+ },
+ "inputTokens": 2286,
+ "outputTokens": 33,
+ "costUsd": 0.00024510000000000005
+}

@@ -1,0 +1,24 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Here are a few good options for a day out, depending on what you enjoy:\n\n- **Relaxed ride:** Rent a city bike for a full day ($32) and take the flat Seawall Path to Gull Beach, about 45 minutes each way. It's good for families and first-time riders.\n- **Guided town tour:** The Harbour Highlights tour is a 2-hour, 9 km ride that leaves daily at 10:00 am. It costs $35 per adult and $25 per child aged 8 to 15.\n- **Lighthouse adventure:** The Lighthouse Loop is a 3-hour, 24 km ride to Alder Point Lighthouse, with a 30-minute stop. It leaves Friday, Saturday and Sunday at 1:00 pm and costs $49 per person (minimum age 12). E-bikes are recommended, and you can add $15 for one.\n\nGuided tours run only from 1 May to",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/tidewell/price-list.pdf",
+    "title": "price-list.pdf"
+   },
+   {
+    "url": "http://localhost:8787/sites/tidewell/routes.html",
+    "title": "Recommended routes | Tidewell Bike Rentals"
+   },
+   {
+    "url": "http://localhost:8787/sites/tidewell/tours.html",
+    "title": "Guided tours | Tidewell Bike Rentals"
+   }
+  ],
+  "outputTokens": 600
+ },
+ "inputTokens": 2644,
+ "outputTokens": 600,
+ "costUsd": 0.0005644000000000001
+}

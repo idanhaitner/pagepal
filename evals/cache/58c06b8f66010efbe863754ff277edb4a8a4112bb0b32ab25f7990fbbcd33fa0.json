@@ -1,0 +1,24 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Which limit do you mean? Here are the main ones:\n\n- **API requests:** 60 per minute on Free, 300 on Team, 1,000 on Business, and 5,000 on Enterprise. There is also a burst limit of 10 requests per second on any plan.\n- **Page size:** pages larger than 2 MB (roughly 50,000 words) cannot be saved.\n- **Members:** the Free plan allows up to 5 members in total.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/quillmesh/api-limits.html",
+    "title": "API rate limits | Quillmesh Help Centre"
+   },
+   {
+    "url": "http://localhost:8787/sites/quillmesh/troubleshooting.html",
+    "title": "Troubleshooting | Quillmesh Help Centre"
+   },
+   {
+    "url": "http://localhost:8787/sites/quillmesh/seats.html",
+    "title": "Seats and members | Quillmesh Help Centre"
+   }
+  ],
+  "outputTokens": 332
+ },
+ "inputTokens": 1840,
+ "outputTokens": 332,
+ "costUsd": 0.00035
+}

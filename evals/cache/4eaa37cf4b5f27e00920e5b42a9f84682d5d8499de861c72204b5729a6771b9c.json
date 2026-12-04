@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states the Team plan maximum is 100 seats, matching the expected fact, and adds no contradicting information.\"}",
+ "inputTokens": 356,
+ "outputTokens": 52,
+ "costUsd": 0.001232
+}

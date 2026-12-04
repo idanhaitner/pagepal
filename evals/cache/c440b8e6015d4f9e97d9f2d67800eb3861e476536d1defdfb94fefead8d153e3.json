@@ -1,0 +1,20 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "You need a valid government-issued photo ID: a passport, driving licence or national ID card. A student card is not accepted.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/tidewell/deposits-id.html",
+    "title": "Deposits and ID | Tidewell Bike Rentals"
+   },
+   {
+    "url": "http://localhost:8787/sites/tidewell/faq.html",
+    "title": "Frequently asked questions | Tidewell Bike Rentals"
+   }
+  ],
+  "outputTokens": 44
+ },
+ "inputTokens": 2144,
+ "outputTokens": 44,
+ "costUsd": 0.0002364
+}
