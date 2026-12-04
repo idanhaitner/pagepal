@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states 1,000 requests per minute (as 1.000) for Business; extra details about per-workspace rolling window and 10 req/s burst limit are supported by documents.\"}",
+ "inputTokens": 2304,
+ "outputTokens": 79,
+ "costUsd": 0.005398
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states $49 per person for the Lighthouse Loop, with minimum age 12 and $15 e-bike supplement, all supported by the documents; written in French.\"}",
+ "inputTokens": 2666,
+ "outputTokens": 76,
+ "costUsd": 0.006092
+}

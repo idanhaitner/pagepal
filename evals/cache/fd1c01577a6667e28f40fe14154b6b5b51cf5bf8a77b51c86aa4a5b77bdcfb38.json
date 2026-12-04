@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "The hold on your card is released once you return the bike undamaged, and your bank usually shows the release within 5 business days.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/deposits-id.html",
+    "title": "Deposits and ID | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/rental-terms.pdf",
+    "title": "rental-terms.pdf"
+   }
+  ],
+  "outputTokens": 42
+ },
+ "inputTokens": 2697,
+ "outputTokens": 42,
+ "costUsd": 0.00029069999999999996
+}

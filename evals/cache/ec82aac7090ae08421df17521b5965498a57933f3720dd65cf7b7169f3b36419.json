@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "היי! אופני עיר ליום שלם (Full day) עולים $32. המחיר כולל קסדה, מנעול ופנסים.\n\nhttp://localhost:8787/sites/bike-hire/prices.html\nhttp://localhost:8787/sites/bike-hire/price-list.pdf",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 111
+ },
+ "inputTokens": 2933,
+ "outputTokens": 111,
+ "costUsd": 0.0003488
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states the maximum is 200 (and default 50), matching the documentation; written in German.\"}",
+ "inputTokens": 1938,
+ "outputTokens": 52,
+ "costUsd": 0.004396
+}

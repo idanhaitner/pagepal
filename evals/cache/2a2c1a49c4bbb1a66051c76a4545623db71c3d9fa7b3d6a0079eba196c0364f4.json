@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $80 per seat per year, matching the expected fact. The extra details about which roles count as seats are supported by the documents. The answer is in Italian.\"}",
+ "inputTokens": 2412,
+ "outputTokens": 73,
+ "costUsd": 0.005554
+}

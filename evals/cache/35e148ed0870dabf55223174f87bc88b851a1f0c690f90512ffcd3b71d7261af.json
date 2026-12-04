@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "No, Viewers are free. Only Owners, Admins and Editors count as paid seats, and Commenters and Viewers don't.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/faq.html",
+    "title": "Frequently asked questions | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/workspaces-roles.html",
+    "title": "Workspaces and roles | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 48
+ },
+ "inputTokens": 2555,
+ "outputTokens": 48,
+ "costUsd": 0.0002795
+}

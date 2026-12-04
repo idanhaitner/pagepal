@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the 16+ e-bike age requirement, and the extra detail that signing the rental agreement requires 18+ is supported by the documents. It is written in French.\"}",
+ "inputTokens": 2634,
+ "outputTokens": 76,
+ "costUsd": 0.006028
+}

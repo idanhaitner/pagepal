@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "התוכנית Business עולה 16 דולר לחודש לכל מושב (seat), או 160 דולר לשנה לכל מושב.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 81
+ },
+ "inputTokens": 5393,
+ "outputTokens": 81,
+ "costUsd": 0.0005798
+}

@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "A tandem for a week costs $280.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 19
+ },
+ "inputTokens": 2900,
+ "outputTokens": 19,
+ "costUsd": 0.0002995
+}

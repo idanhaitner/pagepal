@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States Monday to Friday 8:00-18:00 (US Eastern); the Enterprise 24/7 critical-issue detail is supported by the documents.\"}",
+ "inputTokens": 2214,
+ "outputTokens": 73,
+ "costUsd": 0.005158
+}

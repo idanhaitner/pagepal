@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "תיקון תקר שני ומאוחר יותר עולה **12 דולר** לכל תקר.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/damage-repairs.html",
+    "title": "Damage and repairs | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 120
+ },
+ "inputTokens": 2661,
+ "outputTokens": 120,
+ "costUsd": 0.0003261
+}

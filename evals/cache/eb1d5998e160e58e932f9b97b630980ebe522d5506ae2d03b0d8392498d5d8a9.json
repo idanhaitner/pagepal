@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states Viewers and Commenters are free, and the extra detail about Owners, Admins and Editors being paid seats is supported by the documents.\"}",
+ "inputTokens": 2239,
+ "outputTokens": 62,
+ "costUsd": 0.005098
+}

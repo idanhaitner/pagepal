@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Nuestro equipo de soporte atiende de lunes a viernes, de 8:00 a 18:00 (hora del este de EE. UU., UTC-5/UTC-4). Para el plan Enterprise, el soporte por correo, chat en vivo y teléfono está disponible 24/7 para incidencias críticas.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/support.html",
+    "title": "Contacting support | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 116
+ },
+ "inputTokens": 2285,
+ "outputTokens": 116,
+ "costUsd": 0.0002865
+}

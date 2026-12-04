@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"States 15% off for 20 bikes; extra details (30% booking fee, 48 hours' notice) are supported by the group bookings document.\"}",
+ "inputTokens": 2365,
+ "outputTokens": 59,
+ "costUsd": 0.00532
+}

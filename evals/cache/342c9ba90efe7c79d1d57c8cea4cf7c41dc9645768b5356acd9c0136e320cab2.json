@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states minimum age 12 for the Lighthouse Loop tour, matching the expected fact and documents, and it is written in Hebrew.\"}",
+ "inputTokens": 2638,
+ "outputTokens": 70,
+ "costUsd": 0.005976
+}

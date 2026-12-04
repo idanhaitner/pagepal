@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"States winter opening Thursday to Monday, so Sundays open; hours and closed days match the documents.\", \"languageOk\": true}",
+ "inputTokens": 2460,
+ "outputTokens": 55,
+ "costUsd": 0.00547
+}

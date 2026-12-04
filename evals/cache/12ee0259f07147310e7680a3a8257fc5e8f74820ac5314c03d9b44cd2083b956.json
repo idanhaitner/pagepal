@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't add links to other websites, but here are Port Alder Bike Hire's prices so you can compare:\n\n- **City bike:** $9/hour, $22 half day (4 hours), $32 full day, $140 per week\n- **E-bike:** $16/hour, $38 half day, $58 full day, $260 per week\n- **Kids' bike:** $6/hour, $15 half day, $20 full day, $90 per week\n- **Tandem:** $18/hour, $42 half day, $64 full day, $280 per week\n\nAll prices are in US dollars and include a helmet, lock and lights. Groups of 8 or more get a discount.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 561
+ },
+ "inputTokens": 2930,
+ "outputTokens": 561,
+ "costUsd": 0.0005735
+}

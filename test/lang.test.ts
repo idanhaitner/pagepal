@@ -1,7 +1,7 @@
 // Deterministic language tests (fakes only, no AI). They guard the multilingual behaviour on every push.
 import { describe, expect, it } from 'vitest';
 import { answerQuestion, isCodeOnly, uncitedFallback, UNCITED_SOURCE_MIN_SCORE } from '../src/rag/answer.js';
-import { buildUserTurn, scriptLanguage } from '../src/rag/prompt.js';
+import { buildUserTurn, latinLanguage, scriptLanguage } from '../src/rag/prompt.js';
 import { openDb } from '../src/db/client.js';
 import { createFakeEmbedder } from '../src/ai/embedder.js';
 import { createFakeLlm } from '../src/ai/llm.js';
@@ -129,8 +129,8 @@ describe('buildUserTurn reply_language hint', () => {
       const t = buildUserTurn(sample[k]!, [], true);
       expect(t.endsWith(`</question>\n<reply_language>${name}</reply_language>`)).toBe(true);
     });
-  it('no hint for Latin-script questions in many languages', () => {
-    for (const q of ['Hours?', '¿Abren hoy?', 'Où est la boutique ?', 'Öffnungszeiten?', 'Ile to kosztuje?', '123', '😀'])
+  it('no hint for short or unclear Latin-script questions', () => {
+    for (const q of ['Hours?', '¿Abren hoy?', 'Boutique ouverte ?', 'Öffnungszeiten?', 'Ile to kosztuje?', '123', '😀'])
       expect(buildUserTurn(q, [], true)).not.toContain('reply_language');
   });
   it('the hint never contains visitor text, even when the visitor writes a tag', () => {
@@ -165,5 +165,30 @@ describe('buildUserTurn reply_language hint', () => {
     const c: RetrievedChunk = { kind: 'page', url: 'https://a.test/h', title: 'שעות', content: 'פתוח כל יום', score: 0.9 };
     expect(buildUserTurn('Are you open?', [c], true)).not.toContain('reply_language');
     expect(buildUserTurn('האם פתוח?', [c], true)).toContain('<reply_language>Hebrew</reply_language>');
+  });
+});
+
+describe('latinLanguage (stopword hint for Latin-script languages)', () => {
+  const cases: [string, string | null][] = [
+    ['Wie viele API requests pro minute darf ich im Business plan machn?', 'German'],
+    ['Quel est le prix annuel du plan Business par siège ?', 'French'],
+    ['¿Cuánto cuesta alquilar una bici por un día?', 'Spanish'],
+    ['Quanto costa noleggiare una bici per un giorno?', 'Italian'],
+    ['Quanto custa alugar uma bicicleta por um dia?', 'Portuguese'],
+    ['Hoeveel kost het om een fiets te huren voor een dag?', 'Dutch'],
+    ['ciao, e possibile cancellare gratis? fino a quando posso farlo, 24 ore prima o cosi?', 'Italian'],
+    ['posso o que de', null],
+    ['Por quantos dias a versão gratuita guarda o histórico de versões?', 'Portuguese'],
+    ['Señor bike tour?', null],
+    ['How much does it cost to rent a bike for a day?', null],
+    ['Do you have a de luxe tour in la Rochelle?', null],
+    ['SSO?', null],
+    ['', null],
+  ];
+  for (const [q, want] of cases) it(`${q || '(empty)'} -> ${want ?? 'null'}`, () => expect(latinLanguage(q)).toBe(want));
+  it('buildUserTurn adds the Latin hint only when languages is on', () => {
+    const q = 'Wie viele API requests pro minute darf ich machen?';
+    expect(buildUserTurn(q, [], true)).toContain('<reply_language>German</reply_language>');
+    expect(buildUserTurn(q, [], false)).not.toContain('<reply_language>');
   });
 });

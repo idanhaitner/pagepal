@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer mentions waiting per the Retry-After header and using exponential backoff, and contradicts neither expected fact.\"}",
+ "inputTokens": 437,
+ "outputTokens": 53,
+ "costUsd": 0.001404
+}

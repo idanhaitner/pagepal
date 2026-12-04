@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Oui, vous choisissez une région, États-Unis ou UE, lorsque vous créez un espace de travail. Le contenu, les pièces jointes et les sauvegardes restent dans cette région. Elle ne peut pas être modifiée ensuite: pour changer de région, il faut exporter les données et les importer dans un nouvel espace de travail.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/data-retention.html",
+    "title": "Data retention and deletion | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/faq.html",
+    "title": "Frequently asked questions | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 216
+ },
+ "inputTokens": 2492,
+ "outputTokens": 216,
+ "costUsd": 0.00035720000000000006
+}

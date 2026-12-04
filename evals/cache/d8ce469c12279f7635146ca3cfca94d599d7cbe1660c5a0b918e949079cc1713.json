@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states that only Owners and Admins can configure SSO, matching the expected fact. It is written in Hebrew, with product terms left in English.\"}",
+ "inputTokens": 514,
+ "outputTokens": 69,
+ "costUsd": 0.001718
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"States the renter must be at least 18 to sign the agreement; extra details (ID, e-bike 16+, kids' bikes ages 5-10) are supported by the documents.\"}",
+ "inputTokens": 2513,
+ "outputTokens": 70,
+ "costUsd": 0.005726
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the full-day e-bike rental price of $58 and is written in Portuguese.\"}",
+ "inputTokens": 547,
+ "outputTokens": 52,
+ "costUsd": 0.001614
+}

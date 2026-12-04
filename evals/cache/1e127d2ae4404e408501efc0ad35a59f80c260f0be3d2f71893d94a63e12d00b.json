@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "גיל המינימום לסיור Lighthouse Loop הוא 12 שנים ומעלה.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/tours.html",
+    "title": "Guided tours | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/kids.html",
+    "title": "Kids and child seats | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 146
+ },
+ "inputTokens": 2855,
+ "outputTokens": 146,
+ "costUsd": 0.0003585
+}
