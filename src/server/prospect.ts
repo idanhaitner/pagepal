@@ -2,7 +2,7 @@ import { randomBytes } from 'node:crypto';
 import { isIP } from 'node:net';
 import type { Db } from '../db/client.js';
 import type { Embedder } from '../ai/embedder.js';
-import { discoverUrls, fetchDoc, MAX_PAGES_PROSPECT, type Doc } from '../ingest/crawl.js';
+import { crawlSite, MAX_PAGES_PROSPECT } from '../ingest/crawl.js';
 import { ingestDocs } from '../ingest/ingest.js';
 import { assertPublicUrl, defaultResolver, guardedFetch, type Resolver } from '../security/ssrf.js';
 import { seedTenants } from '../tenants/store.js';
@@ -23,7 +23,8 @@ const slug = (host: string) => host.toLowerCase().replace(/[^a-z0-9]+/g, '-').re
 
 /**
  * Create a private, expiring demo tenant for a prospect's site, ingest up to MAX_PAGES_PROSPECT pages
- * (robots respected, same-origin only, every fetch SSRF-guarded) and return the private URL.
+ * (sitemap if one is found, else links from the start URL; robots respected, same origin and under
+ * the start URL's directory only, every fetch SSRF-guarded) and return the private URL.
  * The prospect's name/URL lives only in the database (data/ is gitignored), never in the repo.
  */
 export async function createProspectDemo(rawUrl: string, deps: ProspectDeps): Promise<{ url: string; tenantId: string; pages: number }> {
@@ -40,20 +41,7 @@ export async function createProspectDemo(rawUrl: string, deps: ProspectDeps): Pr
   const fetchFn = guardedFetch(deps.fetchFn ?? fetch, resolver);
   const now = (deps.now ?? (() => new Date()))();
 
-  let found: string[] = [];
-  try {
-    found = await discoverUrls({ sitemapUrl: `${start.origin}/sitemap.xml`, urls: [start.href] }, { maxPages: MAX_PAGES_PROSPECT, fetchFn });
-  } catch {
-    found = await discoverUrls({ urls: [start.href] }, { maxPages: MAX_PAGES_PROSPECT, fetchFn });
-  }
-  const docs: Doc[] = [];
-  for (const u of found.slice(0, MAX_PAGES_PROSPECT)) {
-    try {
-      docs.push(await fetchDoc(u, fetchFn));
-    } catch (err) {
-      console.error(`skip page: ${err instanceof Error ? err.name : 'error'}`);
-    }
-  }
+  const { docs } = await crawlSite(start.href, { maxPages: MAX_PAGES_PROSPECT, fetchFn });
   if (docs.length === 0) throw new Error('No pages could be fetched (blocked by robots.txt, errors, or a non-public address)');
 
   const tenantId = `p-${slug(host)}-${randomBytes(3).toString('hex')}`;

@@ -96,7 +96,7 @@
     <div style="margin-top:16pt" class="grid2">
       <div class="card">
         <h2 class="ct">This revision</h2>
-        <p class="meta" style="margin:0">Revision 1 · 2026-12-04<br>
+        <p class="meta" style="margin:0">Revision 2 · 2026-12-05<br>
         Build state: Gate B passed and merged. Gate B2 (stand-out features) in progress at Task 24d. Gate C (live on AWS) not started.<br>
         Source of truth: <code>STATE.md</code>, <code>REPORT.md</code>, <code>evals/*-report*.md</code>, <code>src/</code>.</p>
       </div>
@@ -138,6 +138,7 @@
 <table>
   <tr><th style="width:15%">Date</th><th style="width:15%">Milestone</th><th>What changed in this handbook</th></tr>
   <tr><td>2026-12-04</td><td>Rev 1 (B2, Task 24d)</td><td>First version. Covers Gate B (local product, security baseline, evals) and the Gate B2 work so far: gap fixer, 8-language widget, multilingual answers, <code>languages</code> and <code>answerModel</code> switches, chat kept across pages, off-topic handling. Costs measured from 976 cached real answers. Gate C (hosting) costs are estimates from published prices.</td></tr>
+  <tr><td>2026-12-05</td><td>Rev 2 (prospect crawl)</td><td>Prospect demos no longer need a sitemap at the site root: robots.txt <code>Sitemap:</code> lines and a sitemap under the start path are tried first, then links are followed from the start page (sections 2, 6.5, 8, 15.4, 16).</td></tr>
 </table>
 <p class="meta">Next expected updates: end of Gate B2 (page-aware chips, release check, final scores), Gate C (live hosting, real email, measured AWS bill), and the first real customer.</p>
 
@@ -202,7 +203,7 @@
   <tr><td>Per-business answer model</td><td>Haiku 5.5 (default) or Sonnet 5.5 (premium option). Sonnet only offered if a measured comparison shows a real gain.</td><td>Switch <span class="pill done">Built</span>; comparison <span class="pill wip">B2 Task 24e</span></td></tr>
   <tr><td>Page-aware suggestion chips</td><td><code>POST /v1/suggest</code> + per-page chips.</td><td><span class="pill wip">B2 Tasks 25-26</span></td></tr>
   <tr><td>Release check</td><td><code>npm run release-check</code> (real-AI regression gate) + GitHub Actions job on PRs to main.</td><td><span class="pill wip">B2 Task 24e</span></td></tr>
-  <tr><td>Prospect demo</td><td>URL in, private 7-day demo out, SSRF-guarded crawl, token-protected page.</td><td><span class="pill done">Built</span> (local)</td></tr>
+  <tr><td>Prospect demo</td><td>URL in, private 7-day demo out: sitemap if one is found, else follows links from the start page; SSRF-guarded crawl, token-protected page.</td><td><span class="pill done">Built</span> (local)</td></tr>
   <tr><td>Hosting on AWS</td><td>Lambda + API Gateway (Stockholm), Neon Postgres (Frankfurt), SES, SSM, Terraform; <code>chat.idanhaitner.dev</code>, <code>demo.idanhaitner.dev</code>.</td><td><span class="pill plan">Gate C</span></td></tr>
   <tr><td>Scheduled re-sync</td><td>Re-crawl on a schedule so the bot follows site changes (today: run <code>npm run ingest</code> by hand).</td><td><span class="pill plan">Gate C</span></td></tr>
   <tr><td>Not planned now</td><td>Admin dashboard and logins, CRM handoff, bot actions (bookings, orders), OCR of scanned PDFs, sites that render content with JavaScript only, customers bringing their own AI key into the shared deployment.</td><td>—</td></tr>
@@ -360,7 +361,8 @@
 <ol class="steps">
   <li><code>npm run prospect -- https://their-site.com</code> on the Mac.</li>
   <li>Creates tenant <code>p-&lt;slug&gt;-&lt;6 hex&gt;</code>: local tier, $0.50/day cap, expires in 7 days, gap fixer and languages on.</li>
-  <li>Crawls up to 20 pages (sitemap first, start page fallback, robots respected, SSRF guard), ingests, prints a private URL <code>/p/&lt;id&gt;?t=&lt;token&gt;</code> (noindex, no-referrer, strict CSP).</li>
+  <li>Finds pages: a sitemap named in robots.txt, then <code>&lt;start path&gt;/sitemap.xml</code>, then <code>/sitemap.xml</code>; with none, follows links (menus included) breadth-first from the start page. Same site, under the start URL's directory, robots.txt respected, asset files skipped, SSRF guard on every fetch.</li>
+  <li>Reads up to 20 pages, ingests, prints a private URL <code>/p/&lt;id&gt;?t=&lt;token&gt;</code> (noindex, no-referrer, strict CSP).</li>
   <li>Today the link works only on the Mac (record a video or screen-share). Hosted links come with Gate C.</li>
 </ol>
 
@@ -434,7 +436,7 @@
   <tr><th style="width:32%">Requirement</th><th>Why / detail</th></tr>
   <tr><td>A public website with the answers on it</td><td>The bot only knows what is on the pages (and PDFs, owner answers). Thin sites give thin answers.</td></tr>
   <tr><td>Content in the served HTML or in text PDFs</td><td>The crawler does not run JavaScript, and scanned (image) PDFs have no text. Workarounds: server-rendered pages, a sitemap of pre-rendered pages, or text PDFs.</td></tr>
-  <tr><td>A sitemap.xml or a URL list, same domain</td><td>Discovery; PDFs must be on the same origin as the sitemap. Up to 200 pages (raise only by plan).</td></tr>
+  <tr><td>A sitemap.xml or a URL list, same domain</td><td>Discovery for a customer's bot; PDFs must be on the same origin as the sitemap. Up to 200 pages (raise only by plan). Prospect demos need neither: they follow links when there is no sitemap.</td></tr>
   <tr><td>robots.txt that allows the pages</td><td>The crawler obeys Disallow rules for <code>User-agent: *</code>.</td></tr>
   <tr><td>Ability to add a script tag site-wide</td><td>Their site builder's custom-code area, or temporary editor access for you.</td></tr>
   <tr><td>Every domain the widget runs on</td><td>Exact origins incl. <code>www.</code> and staging, e.g. <code>https://www.example.com</code>. Others are refused (403).</td></tr>
@@ -700,6 +702,7 @@
 <h3>15.4 Common support cases</h3>
 <table>
   <tr><th style="width:32%">Situation</th><th>Fix</th></tr>
+  <tr><td>Prospect demo knows only one page</td><td>The start page has no links to the rest of the site in its HTML (links built by JavaScript), or the pages sit outside the start URL's directory. Start from a page that links to the content, or the site root.</td></tr>
   <tr><td>Bot says "not sure" to something on the site</td><td>Check the page is in the sitemap, not blocked by robots, not JS-rendered; re-ingest. Or the owner writes an owner answer.</td></tr>
   <tr><td>Bot gives an outdated answer</td><td>Re-ingest after the site change (scheduled at Gate C).</td></tr>
   <tr><td>Widget doesn't appear</td><td>Script tag placement; CSP <code>script-src</code>; correct <code>data-tenant</code>.</td></tr>
