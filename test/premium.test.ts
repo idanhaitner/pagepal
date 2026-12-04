@@ -25,9 +25,23 @@ describe('parseTenant premium fields', () => {
     expect(t.answerModel).toBe('haiku');
   });
   it('accepts valid values and rejects bad ones', () => {
-    expect(parseTenant({ ...raw, languages: true, answerModel: 'sonnet' })).toMatchObject({ languages: true, answerModel: 'sonnet' });
-    for (const bad of ['yes', 1]) expect(() => parseTenant({ ...raw, languages: bad })).toThrow(/languages/);
-    for (const bad of ['opus', 1, true]) expect(() => parseTenant({ ...raw, answerModel: bad })).toThrow(/answerModel/);
+    const prem = { ...raw, premium: true };
+    expect(parseTenant({ ...prem, languages: true, answerModel: 'sonnet' })).toMatchObject({ languages: true, answerModel: 'sonnet' });
+    for (const bad of ['yes', 1]) expect(() => parseTenant({ ...prem, languages: bad })).toThrow(/languages/);
+    for (const bad of ['opus', 1, true]) expect(() => parseTenant({ ...prem, answerModel: bad })).toThrow(/answerModel/);
+    for (const bad of ['yes', 1, null]) expect(() => parseTenant({ ...raw, premium: bad })).toThrow(/premium/);
+  });
+  it('premium defaults false', () => expect(parseTenant(raw).premium).toBe(false));
+  it('languages and sonnet require premium', () => {
+    expect(() => parseTenant({ ...raw, languages: true })).toThrow(/languages.*premium/);
+    expect(() => parseTenant({ ...raw, premium: false, languages: true })).toThrow(/premium/);
+    expect(() => parseTenant({ ...raw, answerModel: 'sonnet' })).toThrow(/sonnet.*premium/);
+    expect(parseTenant({ ...raw, languages: false, answerModel: 'haiku' }).premium).toBe(false);
+    expect(parseTenant({ ...raw, premium: true, languages: true }).languages).toBe(true);
+  });
+  it('demo tenants in config/tenants.json are premium', () => {
+    const list = JSON.parse(readFileSync('config/tenants.json', 'utf8')) as unknown[];
+    for (const t of list) expect(parseTenant(t).premium).toBe(true);
   });
 });
 
@@ -36,19 +50,32 @@ describe('prompt language rule', () => {
     const p = buildSystemPrompt(base({ language: 'es' }), 'C');
     expect(p).toContain('Always reply in Spanish, whatever language the question is in');
     expect(p).not.toContain('reply_language');
-    expect(p).not.toContain("Reply in the user's language");
+    expect(p).not.toContain("Reply in the visitor's language");
   });
   it('on: unchanged rule', () => {
     const p = buildSystemPrompt(base({ languages: true }), 'C');
-    expect(p).toContain("Reply in the user's language");
+    expect(p).toContain("Reply in the visitor's language if it is one of: English, Spanish, French, German, Portuguese, Italian, Dutch, Arabic.");
+    expect(p).toContain('If the question is in any other language, reply in English and say briefly that you can answer in those languages.');
+    expect(p).toContain('<reply_language>');
+    expect(p).toContain('names (product, plan or role names)');
     expect(p).not.toContain('Always reply in');
+    expect(buildSystemPrompt(base({ languages: true, language: 'de' }), 'C')).toContain('reply in German and say briefly');
+  });
+  it('non-premium prompt has no language list', () => {
+    expect(buildSystemPrompt(base(), 'C')).not.toContain('Dutch, Arabic');
   });
   it('names languages, unknown code falls back to the code', () => {
     for (const [c, n] of [['en', 'English'], ['es', 'Spanish'], ['fr', 'French'], ['de', 'German'], ['it', 'Italian'], ['pt', 'Portuguese'], ['nl', 'Dutch'], ['he', 'Hebrew'], ['xx', 'xx']]) expect(languageName(c!)).toBe(n);
   });
   it('hint absent when off, present when on', () => {
     expect(buildUserTurn('שלום, מה השעות?', [], false)).not.toContain('<reply_language>');
-    expect(buildUserTurn('שלום, מה השעות?', [], true)).toContain('<reply_language>Hebrew</reply_language>');
+    expect(buildUserTurn('مرحبا، ما هي ساعات العمل؟', [], true)).toContain('<reply_language>Arabic</reply_language>');
+  });
+  it('unsupported scripts hint the site language, not the question language', () => {
+    for (const q of ['שלום, מה השעות?', 'Привет, какие часы?', '你好吗', 'こんにちは', '안녕하세요', 'Γεια σου'])
+      expect(buildUserTurn(q, [], true)).toContain('<reply_language>English</reply_language>');
+    expect(buildUserTurn('שלום, מה השעות?', [], true, 'es')).toContain('<reply_language>Spanish</reply_language>');
+    expect(buildUserTurn('שלום', [], false)).not.toContain('reply_language');
   });
 });
 
