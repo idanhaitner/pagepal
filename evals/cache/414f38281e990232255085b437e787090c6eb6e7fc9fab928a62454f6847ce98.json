@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states summer hours 8:30 to 18:00 daily, matching the expected fact; extra details (dates, last rental 90 minutes before closing) are supported by the documents. Written in French.\"}",
+ "inputTokens": 2591,
+ "outputTokens": 86,
+ "costUsd": 0.006042
+}

@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "The Lighthouse Loop departs on Fridays, Saturdays and Sundays at 1:00 pm.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/tours.html",
+    "title": "Guided tours | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 118
+ },
+ "inputTokens": 2957,
+ "outputTokens": 118,
+ "costUsd": 0.0003547
+}

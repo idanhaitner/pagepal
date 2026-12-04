@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"States all copies are gone within 65 days; extra details (hidden immediately, 30 days, 35-day backups, 14-day cancel) match the documents.\"}",
+ "inputTokens": 1983,
+ "outputTokens": 64,
+ "costUsd": 0.004606
+}

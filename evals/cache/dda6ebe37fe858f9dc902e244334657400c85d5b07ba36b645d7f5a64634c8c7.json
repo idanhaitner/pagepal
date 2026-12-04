@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states 300 requests per minute for Team, matching the expected fact. The extra details (per workspace, 429, Retry-After) are supported by the documents. It is written in French.\"}",
+ "inputTokens": 2155,
+ "outputTokens": 80,
+ "costUsd": 0.00511
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states 30 days of version history on Free, matching the expected fact and the documents.\"}",
+ "inputTokens": 2022,
+ "outputTokens": 42,
+ "costUsd": 0.004464
+}

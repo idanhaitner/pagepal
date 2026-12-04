@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "No, a student card is not accepted as ID. You need a passport, driving licence or national ID card.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/deposits-id.html",
+    "title": "Deposits and ID | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 35
+ },
+ "inputTokens": 2376,
+ "outputTokens": 35,
+ "costUsd": 0.0002551
+}

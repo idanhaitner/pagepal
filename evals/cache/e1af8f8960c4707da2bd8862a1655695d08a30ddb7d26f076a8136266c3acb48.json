@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"All stated specifics (24-hour refund rule, 50% kept, no-show, weather rescheduling up to 2 hours, group 30% fee refundable 7 days ahead) match the documents.\"}",
+ "inputTokens": 2353,
+ "outputTokens": 78,
+ "costUsd": 0.005486
+}

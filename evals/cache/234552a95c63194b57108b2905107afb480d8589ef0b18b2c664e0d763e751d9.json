@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states the deposit release usually shows within 5 business days, matching the expected fact and supported by the documents.\"}",
+ "inputTokens": 2324,
+ "outputTokens": 50,
+ "costUsd": 0.005148
+}

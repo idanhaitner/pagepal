@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Our rental prices in US dollars, including helmet, lock and lights, are:\n\n- **City bike:** $9 per hour, $32 for a full day\n- **E-bike:** $16 per hour, $58 for a full day\n- **Kids' bike:** $6 per hour, $20 for a full day\n- **Tandem:** $18 per hour, $64 for a full day\n\nLet me know which bike you're interested in and I can give you more details.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 337
+ },
+ "inputTokens": 2746,
+ "outputTokens": 337,
+ "costUsd": 0.00044310000000000004
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": false, \"reason\": \"Facts are correct (free cancellation more than 24 hours before), but the answer is written in Portuguese, not Italian.\"}",
+ "inputTokens": 2634,
+ "outputTokens": 62,
+ "costUsd": 0.005888
+}

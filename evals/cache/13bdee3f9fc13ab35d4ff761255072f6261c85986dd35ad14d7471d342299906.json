@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "כן, אימות דו-שלבי באמצעות אפליקציית אימות זמין בכל התוכניות. מנהלים בתוכנית Business ומעלה יכולים לדרוש אותו מכל החברים.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/sso.html",
+    "title": "Single sign-on and account security | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 81
+ },
+ "inputTokens": 2320,
+ "outputTokens": 81,
+ "costUsd": 0.0002725
+}

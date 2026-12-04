@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "El depósito por una bici eléctrica (e-bike) es de $150. Se trata de una retención en tarjeta de crédito o débito a nombre del arrendatario; no aceptamos depósitos en efectivo.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/deposits-id.html",
+    "title": "Deposits and ID | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 78
+ },
+ "inputTokens": 2773,
+ "outputTokens": 78,
+ "costUsd": 0.0003163
+}

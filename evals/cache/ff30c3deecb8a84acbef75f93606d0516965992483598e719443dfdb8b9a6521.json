@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": false, \"reason\": \"The answer says closed on Tuesdays but omits that the shop is also closed on Wednesday, which the expected fact requires.\"}",
+ "inputTokens": 2386,
+ "outputTokens": 55,
+ "costUsd": 0.005322
+}

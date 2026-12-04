@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"All stated specifics (24-hour tiers, 50% retention, no-show, 5-7 business day refunds, group 30% fee and 7-day rule) are supported by the documents.\"}",
+ "inputTokens": 2350,
+ "outputTokens": 73,
+ "costUsd": 0.00543
+}

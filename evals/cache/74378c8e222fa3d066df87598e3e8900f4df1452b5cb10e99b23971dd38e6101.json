@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states 15% discount for 16+ bikes, which applies to 20 bikes; extra details (max 30, 48 hours, email) are supported by the documents.\", \"languageOk\": true}",
+ "inputTokens": 2647,
+ "outputTokens": 76,
+ "costUsd": 0.006054
+}

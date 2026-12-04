@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer says Viewers and Commenters are free, and the documents support the extra details about unlimited numbers and guest limits. It is written in Hebrew.\"}",
+ "inputTokens": 2396,
+ "outputTokens": 72,
+ "costUsd": 0.005512
+}

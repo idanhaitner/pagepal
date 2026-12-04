@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"States the maximum page size is 200; the extra details (default 50, limit parameter) are supported by the documents.\"}",
+ "inputTokens": 1634,
+ "outputTokens": 49,
+ "costUsd": 0.003758
+}

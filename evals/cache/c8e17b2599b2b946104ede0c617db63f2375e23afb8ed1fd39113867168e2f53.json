@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"States Business and Enterprise plans and SAML 2.0; extra details (OpenID Connect, SCIM Enterprise-only) are supported by the documents.\"}",
+ "inputTokens": 2218,
+ "outputTokens": 67,
+ "costUsd": 0.005106
+}

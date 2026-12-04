@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "You can request a refund by emailing billing@pagestack.example from the Owner's email address, and include your workspace name.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/refunds.html",
+    "title": "Refunds | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 40
+ },
+ "inputTokens": 2363,
+ "outputTokens": 40,
+ "costUsd": 0.0002563
+}

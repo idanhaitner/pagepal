@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Uma bicicleta elétrica (e-bike) para o dia inteiro custa **$58**. O preço inclui capacete, cadeado e luzes. O dia inteiro vai do horário de retirada até o fechamento.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 178
+ },
+ "inputTokens": 2826,
+ "outputTokens": 178,
+ "costUsd": 0.00037160000000000003
+}

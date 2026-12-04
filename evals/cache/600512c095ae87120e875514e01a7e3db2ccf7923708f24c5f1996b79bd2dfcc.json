@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Le plan Business coûte 160 $ par siège et par an (soit 16 $ par siège et par mois si vous payez mensuellement). Il faut au minimum 10 sièges.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 66
+ },
+ "inputTokens": 2630,
+ "outputTokens": 66,
+ "costUsd": 0.000296
+}

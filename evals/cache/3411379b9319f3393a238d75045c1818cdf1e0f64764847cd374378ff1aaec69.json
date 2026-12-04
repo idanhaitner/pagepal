@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"Answer states 14-day trial and no credit card needed; extra details about Business plan and moving to Free are supported by documents.\"}",
+ "inputTokens": 2068,
+ "outputTokens": 54,
+ "costUsd": 0.004676
+}

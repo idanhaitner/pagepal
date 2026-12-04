@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Which bike are you asking about? Our daily rates are:\n\n- **City bike:** $32 per full day ($9 per hour)\n- **E-bike:** $58 per full day ($16 per hour)\n- **Kids' bike:** $20 per full day ($6 per hour)\n- **Tandem:** $64 per full day ($18 per hour)\n\nPrices include a helmet, lock and lights. Let me know which bike and rental length you want, and I can give you the exact price.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 369
+ },
+ "inputTokens": 2746,
+ "outputTokens": 369,
+ "costUsd": 0.00045910000000000005
+}

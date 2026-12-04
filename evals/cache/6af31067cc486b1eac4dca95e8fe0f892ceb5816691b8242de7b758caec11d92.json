@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states a typical range of about 60 km, matching the expected fact. The fully charged battery detail is supported by the documents.\"}",
+ "inputTokens": 2396,
+ "outputTokens": 55,
+ "costUsd": 0.005342
+}

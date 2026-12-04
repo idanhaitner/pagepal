@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Le plan Business autorise 1 000 requêtes par minute. Il existe aussi une limite de rafale de 10 requêtes par seconde, quel que soit le plan.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/api-limits.html",
+    "title": "API rate limits | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 65
+ },
+ "inputTokens": 2446,
+ "outputTokens": 65,
+ "costUsd": 0.0002771
+}

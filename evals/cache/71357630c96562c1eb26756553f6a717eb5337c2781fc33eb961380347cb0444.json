@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Yes, it depends on your plan and when you ask:\n\n- **Annual plans:** full refund if you ask within 14 days of your first purchase, or within 7 days of a renewal charge. After that, annual payments are not refundable.\n- **Monthly plans:** partial months are not refunded. Cancel before the next renewal to avoid another charge.\n- **Added seats:** refundable within 7 days of being added, if the seat has not been used.\n\nTo request a refund, email billing@pagestack.example from the Owner's email address with your workspace name. Approved refunds go to the original payment method within 5 to 10 business days.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/refunds.html",
+    "title": "Refunds | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 207
+ },
+ "inputTokens": 2142,
+ "outputTokens": 207,
+ "costUsd": 0.0003177
+}

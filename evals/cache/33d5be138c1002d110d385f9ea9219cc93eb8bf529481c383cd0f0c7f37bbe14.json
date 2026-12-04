@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states free cancellation more than 24 hours before start; extra details (50% retained, no-show, reschedule, groups) are supported by documents. Written in French.\"}",
+ "inputTokens": 2720,
+ "outputTokens": 75,
+ "costUsd": 0.00619
+}
