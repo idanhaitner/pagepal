@@ -48,6 +48,7 @@ const TYPES: Record<string, string> = {
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
   '.txt': 'text/plain; charset=utf-8',
+  '.woff2': 'font/woff2',
 };
 
 /** Serve a file from `base/<rel segments>`, refusing traversal, dotfiles and anything with an unlisted type (so never .md). */
