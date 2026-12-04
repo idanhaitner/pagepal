@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states the tour departs daily at 10:00, matching the expected fact; the added season dates do not contradict it. Written in German.\"}",
+ "inputTokens": 531,
+ "outputTokens": 65,
+ "costUsd": 0.001712
+}

@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "ןכן, קסדה כלולה בכל השכרה ללא תשלום, במידות XS עד L. הצוות יתאים לכם את הקסדה לפני היציאה.\n\nלילדים עד גיל 4 בכיסא ילדים, יש קסדות XS קטנות ללא תשלום.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/helmets-safety.html",
+    "title": "Helmets and safety | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/kids.html",
+    "title": "Kids and child seats | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 113
+ },
+ "inputTokens": 2680,
+ "outputTokens": 113,
+ "costUsd": 0.0003245
+}

@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Il piano Team costa 8 $ per seat al mese (80 $ per seat all'anno, con circa il 17% di risparmio rispetto al pagamento mensile). Ricorda che un seat è un Owner, Admin o Editor; Viewer e Commenter sono gratuiti.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/seats.html",
+    "title": "Seats and members | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 103
+ },
+ "inputTokens": 2658,
+ "outputTokens": 103,
+ "costUsd": 0.0003173
+}

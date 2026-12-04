@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"All specifics (24-hour rule, 50% fee kept, no-show, 30-minute hold, 5-7 business day refunds, group 30% fee and 7-day rule, storm closure options) match the documents.\"}",
+ "inputTokens": 2386,
+ "outputTokens": 83,
+ "costUsd": 0.005602
+}

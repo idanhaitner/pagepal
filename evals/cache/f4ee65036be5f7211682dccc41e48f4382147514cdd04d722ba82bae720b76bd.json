@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states training wheels are not available on the kids' bikes, matching the expected fact and the documents.\"}",
+ "inputTokens": 2389,
+ "outputTokens": 47,
+ "costUsd": 0.005248
+}

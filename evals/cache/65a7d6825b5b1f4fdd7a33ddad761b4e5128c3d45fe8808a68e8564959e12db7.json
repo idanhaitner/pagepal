@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States the $150 e-bike deposit; the card hold and no-cash details are supported by the documents. Written in Spanish.\"}",
+ "inputTokens": 2604,
+ "outputTokens": 62,
+ "costUsd": 0.005828
+}

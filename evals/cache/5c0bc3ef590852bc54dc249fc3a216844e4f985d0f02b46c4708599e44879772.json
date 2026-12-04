@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states HMAC-SHA256 in the X-Pagestack-Signature header, and the extra details about the signing secret and HTTPS are supported by the documents.\"}",
+ "inputTokens": 1978,
+ "outputTokens": 69,
+ "costUsd": 0.004646
+}

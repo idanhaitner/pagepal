@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Die Hafenrundfahrt („Harbour Highlights“) startet täglich um 10:00 Uhr.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/tours.html",
+    "title": "Guided tours | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 44
+ },
+ "inputTokens": 2970,
+ "outputTokens": 44,
+ "costUsd": 0.000319
+}

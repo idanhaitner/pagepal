@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"All listed hourly and full-day prices match the price table in doc 1, and the answer correctly notes that helmet, lock and lights are included.\"}",
+ "inputTokens": 2392,
+ "outputTokens": 59,
+ "costUsd": 0.005374
+}

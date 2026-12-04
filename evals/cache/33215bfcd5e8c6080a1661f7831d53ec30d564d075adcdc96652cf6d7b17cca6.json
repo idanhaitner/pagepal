@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Oui, pour une réservation individuelle: l'annulation est gratuite et vous êtes intégralement remboursé des frais de réservation si vous annulez plus de 24 heures avant l'heure de début. Passé ce délai, Port Alder conserve 50 % des frais de réservation, et en cas de non-présentation, la totalité. Les réservations de groupe (8 vélos ou plus) suivent des conditions différentes.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/weather-cancellation.html",
+    "title": "Weather and cancellation | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/rental-terms.pdf",
+    "title": "rental-terms.pdf"
+   }
+  ],
+  "outputTokens": 160
+ },
+ "inputTokens": 2770,
+ "outputTokens": 160,
+ "costUsd": 0.000357
+}

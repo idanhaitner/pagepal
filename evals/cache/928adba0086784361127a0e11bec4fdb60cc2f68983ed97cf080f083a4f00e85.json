@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"Answer states Business annual plans can pay by bank transfer with net 30 terms, and the extra detail about the Owner is supported by the documents.\"}",
+ "inputTokens": 1966,
+ "outputTokens": 61,
+ "costUsd": 0.004542
+}

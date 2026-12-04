@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states a 4 business hour first response for Business, and the extra details on channels and hours match the documents. It is written in Italian.\"}",
+ "inputTokens": 2137,
+ "outputTokens": 64,
+ "costUsd": 0.004914
+}

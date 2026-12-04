@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states 30 days restorability and permanent deletion afterwards, matching the documents, and is written in German.\"}",
+ "inputTokens": 2122,
+ "outputTokens": 58,
+ "costUsd": 0.004824
+}

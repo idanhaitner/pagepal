@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states 1,000 requests per minute for Business; extra details (per workspace, rolling window, 10 req/s burst) are supported by the documents. Written in French.\"}",
+ "inputTokens": 2311,
+ "outputTokens": 77,
+ "costUsd": 0.005392
+}

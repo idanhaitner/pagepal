@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states the maximum is 200 per page, matching the expected fact; the default of 50 doesn't contradict it. Written in German.\"}",
+ "inputTokens": 530,
+ "outputTokens": 66,
+ "costUsd": 0.00172
+}

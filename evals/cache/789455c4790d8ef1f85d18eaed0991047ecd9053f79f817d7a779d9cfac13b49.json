@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states no credit is given for the rest of the period, and the extra details about seat release at renewal and removing seats before renewal are supported by the documents.\"}",
+ "inputTokens": 2110,
+ "outputTokens": 62,
+ "costUsd": 0.00484
+}

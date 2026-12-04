@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states helmets are free with every rental, matching the expected fact. The XS to L sizes are supported by the documents, and the answer is in Hebrew.\"}",
+ "inputTokens": 2457,
+ "outputTokens": 73,
+ "costUsd": 0.005644
+}

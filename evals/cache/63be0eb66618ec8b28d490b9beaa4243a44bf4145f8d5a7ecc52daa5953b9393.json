@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $15 for a kids' bike half day, matching the documents, and is written in Dutch.\"}",
+ "inputTokens": 2743,
+ "outputTokens": 55,
+ "costUsd": 0.006036
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"All prices, extras, and deposit figures match the documents. The deposit range of $50 to $150 is accurate, and the answer ends by asking which bike or length the visitor wants.\"}",
+ "inputTokens": 2488,
+ "outputTokens": 72,
+ "costUsd": 0.005696
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"States $16 per hour for e-bikes; extra figures (half day $38, full day $58, week $260, helmet/lock/lights included) match the documents.\"}",
+ "inputTokens": 2577,
+ "outputTokens": 64,
+ "costUsd": 0.005794
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states backups are kept 35 days, matching the expected fact. Extra details (every 6 hours, 65 days after workspace deletion) are supported by the documents.\"}",
+ "inputTokens": 2196,
+ "outputTokens": 77,
+ "costUsd": 0.005162
+}

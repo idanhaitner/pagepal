@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer gives 10% for 8-15 bikes and 15% for 16 or more, matching the documents, and is written in Italian.\"}",
+ "inputTokens": 2448,
+ "outputTokens": 65,
+ "costUsd": 0.005546
+}

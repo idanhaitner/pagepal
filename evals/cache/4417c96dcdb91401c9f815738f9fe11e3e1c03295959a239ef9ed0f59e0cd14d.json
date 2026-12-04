@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer gives $64 for a full-day tandem, matching the expected fact and supported by the documents. It is written in French.\"}",
+ "inputTokens": 2748,
+ "outputTokens": 61,
+ "costUsd": 0.006106
+}

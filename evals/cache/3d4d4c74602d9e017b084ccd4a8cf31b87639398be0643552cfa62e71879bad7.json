@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Een halve dag (4 uur) met een kinderfiets kost $15. In de prijslijst op de website staat dit bedrag ook vermeld als $15. Alle prijzen zijn in Amerikaanse dollars en inclusief helm, slot en verlichting.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 102
+ },
+ "inputTokens": 2936,
+ "outputTokens": 102,
+ "costUsd": 0.00034460000000000003
+}

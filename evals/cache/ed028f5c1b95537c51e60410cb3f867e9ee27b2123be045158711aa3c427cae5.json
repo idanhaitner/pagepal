@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "To create meeting notes from a calendar event, first connect your calendar app under **Profile**, then **Connected apps**. Calendar sync is available on Team, Business and Enterprise plans. Then press the **Create meeting notes** button on the event. It creates a page from your workspace's meeting template.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/calendar-integration.html",
+    "title": "Calendar sync | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 242
+ },
+ "inputTokens": 2165,
+ "outputTokens": 242,
+ "costUsd": 0.0003375
+}

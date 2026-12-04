@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "On the Free plan, you get 30 days of version history.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/faq.html",
+    "title": "Frequently asked questions | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/data-retention.html",
+    "title": "Data retention and deletion | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 25
+ },
+ "inputTokens": 2378,
+ "outputTokens": 25,
+ "costUsd": 0.0002503
+}

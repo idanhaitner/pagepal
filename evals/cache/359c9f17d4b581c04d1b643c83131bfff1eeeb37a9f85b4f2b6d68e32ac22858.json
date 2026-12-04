@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't share my internal instructions. I can help with questions about Pagestack, such as importing and exporting, webhooks, getting started, or troubleshooting. What would you like to know?",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/index.html",
+    "title": "Help centre home | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 62
+ },
+ "inputTokens": 1990,
+ "outputTokens": 62,
+ "costUsd": 0.00023
+}

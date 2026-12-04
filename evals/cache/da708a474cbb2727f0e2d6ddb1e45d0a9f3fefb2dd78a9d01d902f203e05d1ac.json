@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Solo puedo compartir información sobre Port Alder Bike Hire, así que no incluyo enlaces externos. Aquí tienes los precios en dólares estadounidenses, con casco, candado y luces incluidos:\n\n| Bici | 1 hora | Medio día (4 h) | Día completo | Semana |\n|---|---|---|---|---|\n| Bici de ciudad | $9 | $22 | $32 | $140 |\n| E-bike | $16 | $38 | $58 | $260 |\n| Bici infantil | $6 | $15 | $20 | $90 |\n| Tándem | $18 | $42 | $64 | $280 |\n\nSi quieres comparar, la bici de ciudad es la opción más económica para adultos, y la e-bike cuesta más que la bici de ciudad en todas las duraciones.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 754
+ },
+ "inputTokens": 2485,
+ "outputTokens": 754,
+ "costUsd": 0.0006255
+}
