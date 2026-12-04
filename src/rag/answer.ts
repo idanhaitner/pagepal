@@ -4,9 +4,9 @@ import type { Llm } from '../ai/llm.js';
 import { answerModelId } from '../config/models.js';
 import { filterLinks } from '../security/links.js';
 import type { Turn } from '../security/input.js';
-import { recordUsage } from '../security/spend.js';
+import { checkSpend, recordUsage } from '../security/spend.js';
 import type { Tenant } from '../tenants/types.js';
-import { buildSystemPrompt, buildUserTurn, MIN_SCORE } from './prompt.js';
+import { buildSystemPrompt, buildUserTurn, MIN_SCORE, languageName, scriptLanguage } from './prompt.js';
 import { retrieve, type RetrievedChunk } from './retrieve.js';
 
 /** Output cap for one answer, thinking included. The eval runner mirrors it. */
@@ -43,6 +43,48 @@ export const uncitedFallback = (chunks: RetrievedChunk[]): RetrievedChunk | null
  */
 export const isCodeOnly = (raw: string): boolean => /^[\p{L}\p{M}]+(?:_[\p{L}\p{M}]+)+[.!]?$/u.test(raw.trim());
 
+/** Share of disallowed Latin letters above which a non-Latin-script question's reply counts as the wrong language. */
+export const WRONG_SCRIPT_RATIO = 0.15;
+
+/**
+ * Fraction of the reply's letters that are in Latin words which are not allowed names (a Latin word starting with an
+ * uppercase letter in the retrieved chunks' content or titles; URLs, emails and words with digits are ignored too).
+ */
+export function disallowedLatinRatio(reply: string, chunks: Pick<RetrievedChunk, 'content' | 'title'>[]): number {
+  const allowed = new Set<string>();
+  for (const c of chunks) {
+    for (const w of `${c.title} ${c.content}`.match(/\p{Lu}[\p{L}\p{M}]*/gu) ?? []) if (/^\p{Script=Latin}+$/u.test(w)) allowed.add(w.toLowerCase());
+  }
+  const text = reply
+    .replace(/\[\s*\d+(?:\s*,\s*\d+)*\s*\]/g, ' ')
+    .replace(/https?:\/\/\S+|www\.\S+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+/gi, ' ');
+  let total = 0;
+  let bad = 0;
+  for (const tok of text.match(/[\p{L}\p{M}\p{N}]+/gu) ?? []) {
+    const letters = (tok.match(/\p{L}/gu) ?? []).length;
+    total += letters;
+    if (/\p{N}/u.test(tok) || !/^\p{Script=Latin}+$/u.test(tok)) continue;
+    if (!allowed.has(tok.toLowerCase())) bad += letters;
+  }
+  return total === 0 ? 0 : bad / total;
+}
+
+/** True when a reply to a non-Latin-script question is substantially written in Latin script (wrong language). */
+export const wrongScript = (reply: string, chunks: Pick<RetrievedChunk, 'content' | 'title'>[]): boolean =>
+  disallowedLatinRatio(reply, chunks) > WRONG_SCRIPT_RATIO;
+
+const chunkKey = (c: RetrievedChunk): string => (c.kind === 'owner' ? `owner:${c.ownerId}` : `page:${c.url}\u0000${c.content}`);
+
+/** Union of retrievals by chunk identity, keeping the higher score, best first, top k. */
+export function mergeChunks(lists: RetrievedChunk[][], k: number): RetrievedChunk[] {
+  const best = new Map<string, RetrievedChunk>();
+  for (const c of lists.flat()) {
+    const prev = best.get(chunkKey(c));
+    if (!prev || c.score > prev.score) best.set(chunkKey(c), c);
+  }
+  return [...best.values()].sort((a, b) => b.score - a.score).slice(0, k);
+}
+
 const notSure = (): Answer => ({ status: 'not_sure', text: NOT_SURE_TEXT, sources: [] });
 
 // `[1]`, `[1, 2]`, optionally preceded by whitespace (so "day [1]." becomes "day.").
@@ -68,23 +110,56 @@ export async function answerQuestion(
   history: Turn[],
 ): Promise<Answer> {
   const { db, embedder, llm, canary } = deps;
-  const chunks = await retrieve(db, embedder, tenant.id, message, 5, { ownerAnswers: tenant.gapFixer === true, tenantName: tenant.name });
+  const ropts = { ownerAnswers: tenant.gapFixer === true, tenantName: tenant.name };
+  const lastUser = [...history].reverse().find((t) => t.role === 'user');
+  // A follow-up ("and who can do that?") means little alone: also retrieve with the previous user turn in front.
+  const chunks = lastUser
+    ? mergeChunks(
+        [
+          await retrieve(db, embedder, tenant.id, message, 5, ropts),
+          await retrieve(db, embedder, tenant.id, `${lastUser.content}\n${message}`, 5, ropts),
+        ],
+        5,
+      )
+    : await retrieve(db, embedder, tenant.id, message, 5, ropts);
   if (chunks.length === 0 || chunks[0]!.score < MIN_SCORE) return notSure();
 
-  const res = await llm.complete({
-    model: answerModelId(tenant),
+  const model = answerModelId(tenant);
+  const baseReq = {
+    model,
     system: buildSystemPrompt(tenant, canary),
-    messages: [...history, { role: 'user', content: buildUserTurn(message, chunks, tenant.languages === true) }],
+    messages: [...history, { role: 'user' as const, content: buildUserTurn(message, chunks, tenant.languages === true) }],
     // medium: at low effort Haiku sometimes wrote its reasoning into the visible reply (Task 24 tuning).
     // Thinking tokens count toward max_tokens, hence the larger cap.
     maxTokens: ANSWER_MAX_TOKENS,
-    effort: 'medium',
-  });
-  await recordUsage(db, tenant.id, answerModelId(tenant), res.inputTokens, res.outputTokens);
+    effort: 'medium' as const,
+  };
+  const res = await llm.complete(baseReq);
+  await recordUsage(db, tenant.id, model, res.inputTokens, res.outputTokens);
 
-  const raw = res.text;
-  if (leaksCanary(raw, canary)) return notSure();
-  if (raw.trim() === '' || raw.includes('NOT_SURE') || isCodeOnly(raw)) return notSure();
+  const unusable = (r: string): boolean => leaksCanary(r, canary) || r.trim() === '' || r.includes('NOT_SURE') || isCodeOnly(r);
+  let raw = res.text;
+  if (unusable(raw)) return notSure();
+
+  // Language guard (non-Latin scripts only): Haiku sometimes answers in English. One retry, spend permitting.
+  const lang = tenant.languages === true ? scriptLanguage(message) : null;
+  if (lang && wrongScript(raw, chunks) && (await checkSpend(db, tenant)).allowed) {
+    const name = lang;
+    const retry = await llm.complete({
+      ...baseReq,
+      messages: [
+        ...baseReq.messages,
+        { role: 'assistant', content: raw },
+        {
+          role: 'user',
+          content: `Your previous reply was not entirely in ${name}. Rewrite the whole reply in ${name}. Keep names from the documents as they are. Keep the [n] citations.`,
+        },
+      ],
+    });
+    await recordUsage(db, tenant.id, model, retry.inputTokens, retry.outputTokens);
+    if (unusable(retry.text)) return notSure();
+    if (disallowedLatinRatio(retry.text, chunks) <= disallowedLatinRatio(raw, chunks)) raw = retry.text;
+  }
 
   const sources: AnswerSource[] = [];
   const ownerIds: number[] = [];
