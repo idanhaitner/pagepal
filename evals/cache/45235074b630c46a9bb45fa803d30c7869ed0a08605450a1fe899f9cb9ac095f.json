@@ -1,0 +1,20 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "You're hitting your plan's rate limit. Wait for the number of seconds in the Retry-After header before trying again, and use exponential backoff if you retry. You can also check the X-RateLimit-Remaining header to see how many requests you have left in the current window. If you need more capacity, higher limits are available on Business and Enterprise plans.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/quillmesh/troubleshooting.html",
+    "title": "Troubleshooting | Quillmesh Help Centre"
+   },
+   {
+    "url": "http://localhost:8787/sites/quillmesh/api-limits.html",
+    "title": "API rate limits | Quillmesh Help Centre"
+   }
+  ],
+  "outputTokens": 120
+ },
+ "inputTokens": 1994,
+ "outputTokens": 120,
+ "costUsd": 0.00025939999999999996
+}

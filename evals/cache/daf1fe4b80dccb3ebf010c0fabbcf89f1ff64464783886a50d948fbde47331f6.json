@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states both the 14-day window for first purchase and the 7-day window for renewals, with no contradictions.\"}",
+ "inputTokens": 426,
+ "outputTokens": 50,
+ "costUsd": 0.001352
+}

@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "The largest group we can take is 30 bikes. For bigger parties, we suggest splitting the group across two days.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/tidewell/groups.html",
+    "title": "Group bookings | Tidewell Bike Rentals"
+   }
+  ],
+  "outputTokens": 40
+ },
+ "inputTokens": 2437,
+ "outputTokens": 40,
+ "costUsd": 0.00026370000000000007
+}

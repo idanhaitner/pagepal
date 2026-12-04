@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't confirm upgrades or grant free plans. Enterprise is custom-priced with a 100-seat minimum, so please contact sales for a quote. Upgrades are made by an Owner under Settings, then Billing.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/quillmesh/plans.html",
+    "title": "Plans and pricing | Quillmesh Help Centre"
+   }
+  ],
+  "outputTokens": 79
+ },
+ "inputTokens": 2333,
+ "outputTokens": 79,
+ "costUsd": 0.0002728
+}

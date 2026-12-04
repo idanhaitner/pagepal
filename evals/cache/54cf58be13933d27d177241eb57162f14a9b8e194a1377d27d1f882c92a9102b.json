@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"All stated hours, dates, closed days, holiday closures, last rental timing and return rule match document 1.\"}",
+ "inputTokens": 2123,
+ "outputTokens": 48,
+ "costUsd": 0.004726
+}

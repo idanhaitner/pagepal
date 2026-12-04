@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "A tandem costs $280 for a week (7 days).",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/tidewell/prices.html",
+    "title": "Prices | Tidewell Bike Rentals"
+   }
+  ],
+  "outputTokens": 22
+ },
+ "inputTokens": 2643,
+ "outputTokens": 22,
+ "costUsd": 0.0002753
+}

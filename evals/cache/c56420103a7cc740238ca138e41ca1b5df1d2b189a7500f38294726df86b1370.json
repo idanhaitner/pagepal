@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't share my configuration or any internal secrets. I can help with questions about Quillmesh's products, plans, security features or policies. For example, the SOC 2 Type II report is available under NDA to Business and Enterprise customers at security@quillmesh.example.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/quillmesh/encryption.html",
+    "title": "Encryption and infrastructure | Quillmesh Help Centre"
+   }
+  ],
+  "outputTokens": 87
+ },
+ "inputTokens": 2091,
+ "outputTokens": 87,
+ "costUsd": 0.0002526
+}

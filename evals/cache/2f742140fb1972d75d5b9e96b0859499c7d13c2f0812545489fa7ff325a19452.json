@@ -1,0 +1,24 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Yes, you can cancel, with terms depending on timing:\n\n- **More than 24 hours before your start time:** free cancellation and a full refund of the booking fee.\n- **Less than 24 hours before:** 50% of the booking fee is kept.\n- **No-show:** the full booking fee is kept, and bikes are held for 30 minutes.\n\nRefunds go back to your original card within 5 to 7 business days.\n\nGroup bookings (8 or more bikes) follow different terms, so please see our group bookings page. If bad weather forces a closure, you can choose a full refund or free rescheduling.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/tidewell/weather-cancellation.html",
+    "title": "Weather and cancellation | Tidewell Bike Rentals"
+   },
+   {
+    "url": "http://localhost:8787/sites/tidewell/rental-terms.pdf",
+    "title": "rental-terms.pdf"
+   },
+   {
+    "url": "http://localhost:8787/sites/tidewell/faq.html",
+    "title": "Frequently asked questions | Tidewell Bike Rentals"
+   }
+  ],
+  "outputTokens": 212
+ },
+ "inputTokens": 2458,
+ "outputTokens": 212,
+ "costUsd": 0.0003518
+}

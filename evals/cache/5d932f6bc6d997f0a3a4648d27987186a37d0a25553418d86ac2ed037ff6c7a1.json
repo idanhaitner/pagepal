@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states departure on Friday, Saturday and Sunday at 1:00 pm, matching both expected facts; the added season dates do not contradict them.\"}",
+ "inputTokens": 377,
+ "outputTokens": 64,
+ "costUsd": 0.001394
+}

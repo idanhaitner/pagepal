@@ -1,0 +1,24 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "You must be 16 or older to ride an e-bike.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/tidewell/bikes.html",
+    "title": "Our bikes and fleet | Tidewell Bike Rentals"
+   },
+   {
+    "url": "http://localhost:8787/sites/tidewell/faq.html",
+    "title": "Frequently asked questions | Tidewell Bike Rentals"
+   },
+   {
+    "url": "http://localhost:8787/sites/tidewell/deposits-id.html",
+    "title": "Deposits and ID | Tidewell Bike Rentals"
+   }
+  ],
+  "outputTokens": 26
+ },
+ "inputTokens": 2460,
+ "outputTokens": 26,
+ "costUsd": 0.000259
+}

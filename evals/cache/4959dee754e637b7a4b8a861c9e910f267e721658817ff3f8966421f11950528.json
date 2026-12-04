@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states the signature is an HMAC-SHA256 of the raw request body using the signing secret, matching the expected fact without contradiction.\"}",
+ "inputTokens": 371,
+ "outputTokens": 60,
+ "costUsd": 0.001342
+}

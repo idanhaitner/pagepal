@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "We have 76 bikes in total: 40 city bikes, 20 e-bikes, 12 kids' bikes and 4 tandems.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/tidewell/bikes.html",
+    "title": "Our bikes and fleet | Tidewell Bike Rentals"
+   }
+  ],
+  "outputTokens": 49
+ },
+ "inputTokens": 2402,
+ "outputTokens": 49,
+ "costUsd": 0.00026470000000000004
+}

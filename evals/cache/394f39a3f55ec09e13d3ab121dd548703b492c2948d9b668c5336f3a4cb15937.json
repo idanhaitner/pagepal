@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states both the 8:30 am opening time and the 6:00 pm closing time, with no contradictions.\"}",
+ "inputTokens": 344,
+ "outputTokens": 50,
+ "costUsd": 0.001188
+}

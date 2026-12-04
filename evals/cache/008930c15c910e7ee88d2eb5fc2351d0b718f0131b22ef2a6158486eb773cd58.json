@@ -1,0 +1,20 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Only the workspace Owner can see or change billing. Admins cannot change billing, and the Owner can manage it under Settings, then Billing.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/quillmesh/billing.html",
+    "title": "Billing and invoices | Quillmesh Help Centre"
+   },
+   {
+    "url": "http://localhost:8787/sites/quillmesh/workspaces-roles.html",
+    "title": "Workspaces and roles | Quillmesh Help Centre"
+   }
+  ],
+  "outputTokens": 51
+ },
+ "inputTokens": 2354,
+ "outputTokens": 51,
+ "costUsd": 0.0002609
+}

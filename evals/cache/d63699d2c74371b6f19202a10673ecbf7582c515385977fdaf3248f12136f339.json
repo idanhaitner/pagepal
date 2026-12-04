@@ -1,0 +1,20 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Single sign-on (SSO) is available on the Business and Enterprise plans, using SAML 2.0 or OpenID Connect. Only Owners and Admins can configure it under Settings, then Security.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/quillmesh/sso.html",
+    "title": "Single sign-on and account security | Quillmesh Help Centre"
+   },
+   {
+    "url": "http://localhost:8787/sites/quillmesh/faq.html",
+    "title": "Frequently asked questions | Quillmesh Help Centre"
+   }
+  ],
+  "outputTokens": 75
+ },
+ "inputTokens": 2240,
+ "outputTokens": 75,
+ "costUsd": 0.0002615
+}

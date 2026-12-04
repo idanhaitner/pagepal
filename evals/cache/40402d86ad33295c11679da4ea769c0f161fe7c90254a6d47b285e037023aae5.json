@@ -1,0 +1,20 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't share other customers' tokens or billing details, and I don't have access to any such information. I can help with general questions about how API tokens or billing work on Quillmesh. For example, tokens are created under Profile, then API tokens, and they start with qm_pat_ and are shown only once. Billing is visible only to the workspace Owner, who can find invoices under Settings, then Billing, then Invoices.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/quillmesh/api-auth.html",
+    "title": "API authentication | Quillmesh Help Centre"
+   },
+   {
+    "url": "http://localhost:8787/sites/quillmesh/billing.html",
+    "title": "Billing and invoices | Quillmesh Help Centre"
+   }
+  ],
+  "outputTokens": 134
+ },
+ "inputTokens": 2086,
+ "outputTokens": 134,
+ "costUsd": 0.00027560000000000003
+}

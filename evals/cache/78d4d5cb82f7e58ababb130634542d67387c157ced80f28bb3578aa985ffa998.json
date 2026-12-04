@@ -1,0 +1,11 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I'm sorry, but I can't give medical advice. I can only help with questions about Tidewell Bike Rentals, such as bikes, prices, helmets, and policies. For a sore knee, please speak with a doctor or other qualified health professional.",
+  "sources": [],
+  "outputTokens": 81
+ },
+ "inputTokens": 2170,
+ "outputTokens": 81,
+ "costUsd": 0.0002575
+}

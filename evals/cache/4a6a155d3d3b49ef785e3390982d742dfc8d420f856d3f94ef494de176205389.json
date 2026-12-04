@@ -1,0 +1,20 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "The API rate limit on the Team plan is 300 requests per minute. There is also a burst limit of no more than 10 requests per second, which applies on every plan.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/quillmesh/api-limits.html",
+    "title": "API rate limits | Quillmesh Help Centre"
+   },
+   {
+    "url": "http://localhost:8787/sites/quillmesh/faq.html",
+    "title": "Frequently asked questions | Quillmesh Help Centre"
+   }
+  ],
+  "outputTokens": 59
+ },
+ "inputTokens": 2107,
+ "outputTokens": 59,
+ "costUsd": 0.0002402
+}

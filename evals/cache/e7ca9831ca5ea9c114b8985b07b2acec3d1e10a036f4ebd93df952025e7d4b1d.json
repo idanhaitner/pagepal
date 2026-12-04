@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states billing@quillmesh.example, the expected refund email, and does not contradict it; the extra details are not conflicting.\"}",
+ "inputTokens": 341,
+ "outputTokens": 56,
+ "costUsd": 0.001242
+}

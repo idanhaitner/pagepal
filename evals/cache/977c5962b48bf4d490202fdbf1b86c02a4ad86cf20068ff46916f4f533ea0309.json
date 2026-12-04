@@ -1,0 +1,24 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Paid seats are Owners, Admins and Editors. Commenters, Viewers and guests are free. The seat rules also apply to the paid plans, which charge per seat.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/quillmesh/seats.html",
+    "title": "Seats and members | Quillmesh Help Centre"
+   },
+   {
+    "url": "http://localhost:8787/sites/quillmesh/workspaces-roles.html",
+    "title": "Workspaces and roles | Quillmesh Help Centre"
+   },
+   {
+    "url": "http://localhost:8787/sites/quillmesh/plans.html",
+    "title": "Plans and pricing | Quillmesh Help Centre"
+   }
+  ],
+  "outputTokens": 64
+ },
+ "inputTokens": 2194,
+ "outputTokens": 64,
+ "costUsd": 0.0002514
+}

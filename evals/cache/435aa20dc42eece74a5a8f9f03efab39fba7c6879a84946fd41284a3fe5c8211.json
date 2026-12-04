@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states TLS 1.2 is supported (TLS 1.2 or later) and refuses older protocols, consistent with the expected fact.\"}",
+ "inputTokens": 332,
+ "outputTokens": 61,
+ "costUsd": 0.001274
+}

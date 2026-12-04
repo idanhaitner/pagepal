@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Calendar sync links your meeting notes to your events, and it's available on Team, Business and Enterprise plans. Each member connects their own calendar app under Profile, then Connected apps. If a calendar event has a Quillmesh link in its description, the page appears in the event, and the Create meeting notes button creates a page from your workspace's meeting template. Quillmesh only reads event titles, times and attendee names, and it never changes or deletes calendar events. Events sync every 10 minutes, and events more than 60 days in the future are not synced.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/quillmesh/calendar-integration.html",
+    "title": "Calendar sync | Quillmesh Help Centre"
+   }
+  ],
+  "outputTokens": 180
+ },
+ "inputTokens": 2210,
+ "outputTokens": 180,
+ "costUsd": 0.000311
+}
