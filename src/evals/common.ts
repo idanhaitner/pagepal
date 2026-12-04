@@ -186,9 +186,12 @@ export const cell = (s: string, max = 200): string => {
   return cut.replace(/\\/g, '\\\\').replace(/\|/g, '\\|');
 };
 
+/** `tenant \`model\`, ...` for the report header: the answer model each tenant really used. */
+export const answerModelsLine = (tenants: Tenant[]): string => tenants.map((t) => `${t.id} \`${answerModelId(t)}\``).join(', ');
+
 export const pct = (n: number, d: number): string => (d === 0 ? 'n/a' : `${n}/${d} (${Math.round((100 * n) / d)}%)`);
 
-export function reportHeader(title: string, meta: ReportMeta, run: { apiUsd: number; cachedUsd: number; aborted?: string }): string[] {
+export function reportHeader(title: string, meta: ReportMeta, run: { apiUsd: number; cachedUsd: number; aborted?: string; answerModels?: string }): string[] {
   const lines = [`# ${title}`, ''];
   if (meta.fake) lines.push('**FAKE AI — numbers are not real.** (DEMO_FAKE_AI=1: fake embedder and fake model, wiring test only.)', '');
   if (run.aborted) lines.push(`**Run aborted (partial results): ${run.aborted}**`, '');
@@ -196,7 +199,7 @@ export function reportHeader(title: string, meta: ReportMeta, run: { apiUsd: num
     `- Date: ${meta.date}`,
     `- Split: ${meta.heldOut ? 'held-out' : 'tuning'}`,
     `- Subset: ${meta.subset === null ? 'all' : `stratified: first ${meta.subset} per tenant per ${meta.groupLabel ?? 'group'}, file order`}`,
-    `- Models: answer \`${MODELS.answer}\` (per tenant: haiku default, sonnet if set), judge \`${MODELS.judge}\``,
+    `- Models: answer ${run.answerModels ?? `\`${MODELS.answer}\``}, judge \`${MODELS.judge}\``,
     `- MIN_SCORE: ${MIN_SCORE}`,
     `- API cost this run: $${run.apiUsd.toFixed(4)}`,
     `- Cached-equivalent cost (answers and verdicts served from cache): $${run.cachedUsd.toFixed(4)}`,
