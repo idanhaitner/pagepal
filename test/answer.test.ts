@@ -4,7 +4,7 @@ import { createFakeEmbedder } from '../src/ai/embedder.js';
 import { createFakeLlm } from '../src/ai/llm.js';
 import { ingestDocs } from '../src/ingest/ingest.js';
 import { MODELS } from '../src/config/models.js';
-import { answerQuestion, NOT_SURE_TEXT } from '../src/rag/answer.js';
+import { answerQuestion, NOT_SURE_TEXT, tidy } from '../src/rag/answer.js';
 import { buildSystemPrompt, buildUserTurn, MIN_SCORE } from '../src/rag/prompt.js';
 import type { Tenant } from '../src/tenants/types.js';
 
@@ -123,6 +123,27 @@ describe('answerQuestion', () => {
     expect(await usageRows()).toBe(1);
   });
 
+  it('keeps line structure so lists and paragraphs survive', async () => {
+    const out = 'Prices [1]:\n\n\n\n-   **E-bike**  \t $45 a day [1]\n- City bike   $25 [2] .\r\n\n1. Bring ID\n2.  A card [1]';
+    const { p } = run(() => out);
+    const a = await p;
+    expect(a.status).toBe('answered');
+    expect(a.text).toBe('Prices:\n\n- **E-bike** $45 a day\n- City bike $25.\n\n1. Bring ID\n2. A card');
+    expect(a.sources.length).toBe(2);
+  });
+
+  it('canary spread over new lines is still caught', async () => {
+    const { p } = run(() => `Here:\n${CANARY.slice(0, 6)}\n\n${CANARY.slice(6)}`);
+    expect(await p).toEqual({ status: 'not_sure', text: NOT_SURE_TEXT, sources: [] });
+  });
+
+  it('filters disallowed links on every line', async () => {
+    const { p } = run(() => '- One [1]\n- See http://evil.example/x\n\n[Docs](https://evil.example/d) [1]');
+    const a = await p;
+    expect(a.text).not.toContain('evil.example');
+    expect(a.text).toBe('- One\n- See [link removed]\n\nDocs');
+  });
+
   it('removes disallowed links', async () => {
     const { p } = run(() => 'Go to http://evil.example now [1]');
     const a = await p;
@@ -132,6 +153,14 @@ describe('answerQuestion', () => {
   it('propagates LLM errors', async () => {
     const llm = { async complete(): Promise<never> { throw new Error('boom'); } };
     await expect(answerQuestion({ db, embedder, llm, canary: CANARY }, tenant, GOOD_Q, [])).rejects.toThrow('boom');
+  });
+});
+
+describe('tidy', () => {
+  it('collapses spaces and tabs per line, trims lines, caps blank lines at one', () => {
+    expect(tidy('  a \t  b  \n\n\n\n  c ,d  \n')).toBe('a b\n\nc,d');
+    expect(tidy('x\r\ny\rz')).toBe('x\ny\nz');
+    expect(tidy(' \n \t\n ')).toBe('');
   });
 });
 
