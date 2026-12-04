@@ -121,8 +121,9 @@ export function renderMessage(
     const h = parseWebUrl(String(s?.url))?.hostname;
     if (h) allowed.add(h);
   }
-  // A not-sure answer always shows the localized text (with its email offer), never the server's wording.
-  blocks(container, answer.status === 'not_sure' ? str.notSure : String(answer.text ?? ''), sources, allowed);
+  // A not-sure answer always shows the localized text (with its email offer, unless off-topic), never the server's wording.
+  const notSure = answer.handoff === false ? str.offTopic : str.notSure;
+  blocks(container, answer.status === 'not_sure' ? notSure : String(answer.text ?? ''), sources, allowed);
 
   const seen = new Set<string>();
   const cards = document.createElement('div');

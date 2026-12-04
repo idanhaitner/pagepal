@@ -345,10 +345,10 @@ export function mountWidget(cfg: WidgetConfig): WidgetHandles | null {
           messages.append(m);
           scroll();
           remember(q, a);
-          saved.items.push({ q, a: { status: a.status, text: a.text, sources: a.sources } });
+          saved.items.push({ q, a: { status: a.status, text: a.text, sources: a.sources, handoff: a.handoff } });
           saved.items.splice(0, Math.max(0, saved.items.length - 10));
           save();
-          if (a.status === 'not_sure') handoffForm(m);
+          if (a.status === 'not_sure' && a.handoff !== false) handoffForm(m);
         }
       } else addMsg('bot', t.generic);
     } finally {

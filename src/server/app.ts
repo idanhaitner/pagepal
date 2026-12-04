@@ -180,7 +180,7 @@ export function createApp(deps: AppDeps): Hono {
         a.status === 'answered',
         [...a.sources.filter((s) => s.kind === 'page').map((s) => s.url as string), ...(a.ownerIds ?? []).map((id) => `owner:${id}`)],
       ]);
-      return c.json({ status: a.status, text: a.text, sources: a.sources });
+      return c.json({ status: a.status, text: a.text, sources: a.sources, ...(a.offTopic ? { handoff: false } : {}) });
     } catch (e) {
       if (e instanceof UpstreamError) return c.json(UNAVAILABLE, 503);
       console.error(`chat failed: ${e instanceof Error ? e.name : 'non-error'} tenant=${tenant.id}`);

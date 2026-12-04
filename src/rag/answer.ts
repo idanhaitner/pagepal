@@ -14,7 +14,10 @@ export const ANSWER_MAX_TOKENS = 2000;
 
 export type AnswerSource = { kind: 'page' | 'owner'; url: string | null; title: string };
 /** `ownerIds` (server-side only, never sent to the widget) lists the owner answers cited, for messages.sources. */
-export type Answer = { status: 'answered' | 'not_sure'; text: string; sources: AnswerSource[]; ownerIds?: number[] };
+/** `offTopic`: nothing on the site came close, so no email handoff is offered (gibberish, off-topic). */
+export type Answer = { status: 'answered' | 'not_sure'; text: string; sources: AnswerSource[]; ownerIds?: number[]; offTopic?: true };
+
+export const OFF_TOPIC_TEXT = 'I can only help with questions about this website.';
 
 export const NOT_SURE_TEXT =
   "I'm not sure about that one. Would you like to leave your email so someone from the team can get back to you?";
@@ -36,6 +39,12 @@ export const UNCITED_SOURCE_MIN_SCORE = MIN_SCORE + 0.1;
  */
 export const uncitedFallback = (chunks: RetrievedChunk[]): RetrievedChunk | null =>
   chunks[0] && chunks[0].score >= UNCITED_SOURCE_MIN_SCORE ? chunks[0] : null;
+
+/**
+ * Score a retrieval with the business name in front must reach when the plain question missed MIN_SCORE.
+ * Stricter than MIN_SCORE because the name lifts every score, off-topic ones too ('capital of France' 0.31 -> 0.37).
+ */
+export const NAMED_MIN_SCORE = MIN_SCORE + 0.1;
 
 /**
  * A reply that is only one underscore-joined word (e.g. NICHT_SICHER, NO_SÉ, לא_בטוח) is the not-sure code in
@@ -86,6 +95,7 @@ export function mergeChunks(lists: RetrievedChunk[][], k: number): RetrievedChun
 }
 
 const notSure = (): Answer => ({ status: 'not_sure', text: NOT_SURE_TEXT, sources: [] });
+const offTopic = (): Answer => ({ status: 'not_sure', text: OFF_TOPIC_TEXT, sources: [], offTopic: true });
 
 // `[1]`, `[1, 2]`, optionally preceded by whitespace (so "day [1]." becomes "day.").
 const MARKER = /[ \t]*\[\s*(\d+(?:\s*,\s*\d+)*)\s*\]/g;
@@ -113,7 +123,7 @@ export async function answerQuestion(
   const ropts = { ownerAnswers: tenant.gapFixer === true, tenantName: tenant.name };
   const lastUser = [...history].reverse().find((t) => t.role === 'user');
   // A follow-up ("and who can do that?") means little alone: also retrieve with the previous user turn in front.
-  const chunks = lastUser
+  let chunks = lastUser
     ? mergeChunks(
         [
           await retrieve(db, embedder, tenant.id, message, 5, ropts),
@@ -122,7 +132,12 @@ export async function answerQuestion(
         5,
       )
     : await retrieve(db, embedder, tenant.id, message, 5, ropts);
-  if (chunks.length === 0 || chunks[0]!.score < MIN_SCORE) return notSure();
+  if (chunks.length === 0 || chunks[0]!.score < MIN_SCORE) {
+    // Questions about the business itself ("what does this company do?", in Hebrew 0.33) rarely name it: retry named.
+    const named = await retrieve(db, embedder, tenant.id, `${tenant.name}: ${message}`, 5, ropts);
+    if (named.length === 0 || named[0]!.score < NAMED_MIN_SCORE) return offTopic();
+    chunks = named;
+  }
 
   const model = answerModelId(tenant);
   const baseReq = {
@@ -139,6 +154,7 @@ export async function answerQuestion(
 
   const unusable = (r: string): boolean => leaksCanary(r, canary) || r.trim() === '' || r.includes('NOT_SURE') || isCodeOnly(r);
   let raw = res.text;
+  if (raw.includes('OFF_TOPIC')) return offTopic();
   if (unusable(raw)) return notSure();
 
   // Language guard (non-Latin scripts only): Haiku sometimes answers in English. One retry, spend permitting.
@@ -157,6 +173,7 @@ export async function answerQuestion(
       ],
     });
     await recordUsage(db, tenant.id, model, retry.inputTokens, retry.outputTokens);
+    if (retry.text.includes('OFF_TOPIC')) return offTopic();
     if (unusable(retry.text)) return notSure();
     if (disallowedLatinRatio(retry.text, chunks) <= disallowedLatinRatio(raw, chunks)) raw = retry.text;
   }
