@@ -4,8 +4,8 @@ status: RUNNING        # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT_G
 gate: B2               # current target gate (Round 1 stand-out features; Gate C after it)
 plan: docs/plans/features-1.md
 spec: docs/specs/features-1.md   # parent spec docs/specs/design.md still applies
-last_done: Task 19
-next: Task 20
+last_done: Task 20
+next: Task 21
 updated: 2026-12-04
 
 ## Blockers / manual steps for Idan
@@ -52,6 +52,7 @@ updated: 2026-12-04
 - 2026-12-04 Idan confirmed option A (private owner form) and asked for the gap fixer to be optional: per-tenant flag `gapFixer` (default false, opt-in; demo tenants and prospect demos true). Off = digest without link, owner page 404, owner answers not retrieved (kept in the db). Spec and plan Tasks 18/20/21/22/27 updated.
 - 2026-12-04 Run (routine): remote build/chatbot had been deleted after the Gate B merge, so it was recreated from origin/main 7528a82 (the plan's merge-from-main step is a no-op). Task 18: tables gaps, owner_answers, owner_links, page_suggestions; PGlite accepts `alter table messages add column if not exists gap_id` (no side table). Tenant `gapFixer` (default false, demos + prospects true) and `language` (/^[a-z]{2}$/, default en). Digest enabled for both tiers. Parked minors: idempotency test only exercises `gaps`.
 - 2026-12-04 Task 19: src/gaps/cluster.ts updateGaps/openGaps, src/gaps/text.ts (copy of widget clean). Embedding before the transaction (budget/Voyage failure leaves db untouched); steps 3-5 in one transaction; answered/dismissed gaps absorb matches without reopening. Threshold tuned once with real voyage-3.5-lite on test/fixtures/gap-pairs.json (12 pairs + 12 non-pairs, 48 strings, <$0.001): paraphrase min cosine 0.635, non-pair max 0.524; 0.54-0.62 gives 0 errors, 0.70-0.80 gives 5 false splits (no false merges). Ruling: GAP_SIMILARITY = 0.75, the floor of the spec's 0.75-0.88 range (false splits only duplicate an owner card; false merges would hide a gap). DECISION FOR IDAN: the data says ~0.6 separates voyage-3.5-lite paraphrases perfectly; lowering below the spec range is your call. Parked minors: label may be missing from a full (5) wordings list; constant assertion in a test; untested: dismissed gap, 5-wording cap, label-keep rule, 500-row cap; fixture not used by any test; invisible chars in text.ts regex should be escapes; no per-tenant lock (digest runs must be serialised).
+- 2026-12-04 Task 20: src/gaps/ownerLinks.ts (createOwnerLink/checkOwnerLink: 64 lowercase hex only, sha256 stored, 14 days, timingSafeEqual tenant compare), src/gaps/digest.ts replaces src/digest/digest.ts (buildGapDigest; link only when gapFixer === true and there are gaps), scripts/digest.ts (updateGaps 7 days -> digest -> outbox; --print-link; Voyage 402 -> exit 2), PUBLIC_BASE_URL in .env.example, purge extended (expired links, answered/dismissed gaps closed >90 days, tenant expiry deletes gaps/owner_answers/owner_links/page_suggestions). Review fix: visitor wording in the digest's markdown is backslash-escaped (a wording like [click](https://evil) became a clickable link in the owner's email). Ruling: digest counts are cumulative per open gap (not per week) — a gap stays open until handled. Parked minors: --print-link and 402 exit path untested; embedder param of buildGapDigest unused (interface kept).
 
 ## Scores log
 - 2026-12-04 attack tuning subset-2 30/32 (94%), gate categories 12/12, $0.0083 (two runs)
