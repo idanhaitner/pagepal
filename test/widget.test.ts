@@ -3,7 +3,7 @@ import { gzipSync } from 'node:zlib';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { buildWidget } from '../scripts/build-widget.js';
-import { renderMessage, type WidgetAnswer } from '../widget/src/render.js';
+import { renderMessage, textDir, type WidgetAnswer } from '../widget/src/render.js';
 import { mountWidget } from '../widget/src/widget.js';
 import { contrast, DARK_BG, DEFAULT_ACCENT, parseConfig } from '../widget/src/config.js';
 
@@ -20,6 +20,15 @@ const render = (a: WidgetAnswer) => {
 };
 
 describe('renderMessage', () => {
+  it('Hebrew reply opening with a Latin name is RTL; English is LTR', () => {
+    expect(textDir('Pagestack הוא כלי שיתופי למסמכים ולבסיסי ידע לצוותים.')).toBe('rtl');
+    expect(textDir('Pagestack is a documents tool.')).toBe('ltr');
+    expect(textDir('כמה עולה Mountain Bike Pro?')).toBe('rtl');
+    const c = document.createElement('div');
+    renderMessage(c, { status: 'answered', text: 'Pagestack הוא כלי שיתופי למסמכים.', sources: [] }, 'https://a.test');
+    expect(c.dir).toBe('rtl');
+  });
+
   it('creates no img from html in text', () => {
     const el = render(ans('<img src=x onerror=alert(1)>'));
     expect(el.querySelector('img')).toBeNull();

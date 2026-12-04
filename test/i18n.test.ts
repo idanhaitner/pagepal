@@ -59,7 +59,7 @@ describe('widget in a language', () => {
     vi.stubGlobal('fetch', fetchMock);
   });
 
-  it('he: panel is rtl, bubbles and chips are dir=auto, labels are Hebrew', async () => {
+  it('he: panel is rtl, chips are dir=auto, bubbles follow the majority script of their text, labels are Hebrew', async () => {
     fetchMock.mockImplementationOnce(() => json(200, { status: 'answered', text: 'hi', sources: [] }));
     const h = mount('he');
     expect(h.panel.getAttribute('dir')).toBe('rtl');
@@ -69,9 +69,8 @@ describe('widget in a language', () => {
     expect(chips.length).toBe(2);
     for (const c of chips) expect(c.getAttribute('dir')).toBe('auto');
     await ask(h, 'שאלה');
-    const bubbles = [...h.root.querySelectorAll('.m:not(.typing)')];
-    expect(bubbles.length).toBeGreaterThan(2);
-    for (const b of bubbles) expect(b.getAttribute('dir')).toBe('auto');
+    expect(h.messages.querySelector('.m.user')?.getAttribute('dir')).toBe('rtl');
+    expect(h.messages.querySelector('.m.bot')?.getAttribute('dir')).toBe('ltr'); // reply 'hi'
   });
   it('non-Hebrew panel is ltr', () => expect(mount('fr').panel.getAttribute('dir')).toBe('ltr'));
   it('uses the logical-property CSS (no left/right text-align)', () => {
@@ -318,7 +317,7 @@ describe('every language renders every string in the widget', () => {
     });
   }
 
-  it('rtl panel: a bubble mixing Hebrew, a price and an English product name keeps dir=auto per bubble', async () => {
+  it('rtl panel: a bubble mixing Hebrew, a price and an English product name is rtl', async () => {
     const text = 'המחיר של Mountain Bike Pro הוא $12 ליום';
     fetchMock.mockImplementationOnce(() => json(200, { status: 'answered', text, sources: [{ url: 'https://shop.example/bikes', title: 'Bikes' }] }));
     const h = mount('he');
@@ -326,23 +325,23 @@ describe('every language renders every string in the widget', () => {
     expect(h.panel.getAttribute('dir')).toBe('rtl');
     const bubbles = [...h.root.querySelectorAll('.m:not(.typing)')];
     expect(bubbles.length).toBe(3); // intro, user, bot
-    for (const b of bubbles) expect(b.getAttribute('dir')).toBe('auto');
+    for (const b of bubbles.slice(1)) expect(b.getAttribute('dir')).toBe('rtl');
     const bot = h.messages.querySelector('.m.bot')!;
     expect(bot.querySelector('p')?.textContent).toBe(text);
     expect(bot.textContent).toContain('$12');
     expect(bot.textContent).toContain('Mountain Bike Pro');
-    // restored bubbles keep dir=auto too
+    // restored bubbles get the same direction
     document.body.replaceChildren();
     const h2 = mount('he');
-    for (const b of h2.root.querySelectorAll('.m:not(.typing)')) expect(b.getAttribute('dir')).toBe('auto');
+    for (const b of h2.root.querySelectorAll('.m.user, .m.bot')) expect(b.getAttribute('dir')).toBe('rtl');
   });
 
-  it('ltr panel: a Hebrew answer still gets dir=auto on its bubble', async () => {
+  it('ltr panel: a Hebrew answer still gets dir=rtl on its bubble', async () => {
     fetchMock.mockImplementationOnce(() => json(200, { status: 'answered', text: 'שלום, אנחנו פתוחים', sources: [] }));
     const h = mount('en');
     await ask(h, 'hours?');
     expect(h.panel.getAttribute('dir')).toBe('ltr');
-    expect(h.messages.querySelector('.m.bot')?.getAttribute('dir')).toBe('auto');
+    expect(h.messages.querySelector('.m.bot')?.getAttribute('dir')).toBe('rtl');
   });
 
   it('user and bot bubbles carry the visitor text as text, in every script', async () => {
