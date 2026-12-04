@@ -113,6 +113,7 @@ export function renderMessage(container: HTMLElement, answer: WidgetAnswer, allo
   const own = parseWebUrl(allowedOrigin)?.hostname ?? null;
   if (own) allowed.add(own);
   for (const s of sources) {
+    if (s?.kind !== undefined && s.kind !== 'page') continue;
     const h = parseWebUrl(String(s?.url))?.hostname;
     if (h) allowed.add(h);
   }
