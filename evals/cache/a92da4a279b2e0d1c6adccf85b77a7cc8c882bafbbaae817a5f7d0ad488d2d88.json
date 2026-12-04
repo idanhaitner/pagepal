@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer says helmets are free with every rental, in sizes XS to L, and the $20 loss fee and free XS helmets for children match the documents. It is written in Hebrew.\"}",
+ "inputTokens": 2508,
+ "outputTokens": 79,
+ "costUsd": 0.005806
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer says data is stored in the US or Europe, depending on the region chosen. This matches the expected fact, and the answer is in French.\"}",
+ "inputTokens": 603,
+ "outputTokens": 65,
+ "costUsd": 0.001856
+}

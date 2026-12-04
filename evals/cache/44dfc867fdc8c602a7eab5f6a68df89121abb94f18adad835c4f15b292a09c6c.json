@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states 1 hour for critical issues (24/7) on Enterprise, matching the expected fact and the documents, and is written in Hebrew.\"}",
+ "inputTokens": 2135,
+ "outputTokens": 71,
+ "costUsd": 0.00498
+}

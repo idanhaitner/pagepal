@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "כן, אימות דו-שלבי באמצעות אפליקציית אימות (authenticator app) זמין בכל התוכניות.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/sso.html",
+    "title": "Single sign-on and account security | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 103
+ },
+ "inputTokens": 4750,
+ "outputTokens": 103,
+ "costUsd": 0.0005265000000000001
+}

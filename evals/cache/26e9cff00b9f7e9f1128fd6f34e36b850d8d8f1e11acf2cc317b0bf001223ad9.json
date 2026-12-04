@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "O plano gratuito guarda o histórico de versões por 30 dias.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 28
+ },
+ "inputTokens": 2640,
+ "outputTokens": 28,
+ "costUsd": 0.000278
+}

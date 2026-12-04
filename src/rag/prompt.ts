@@ -78,6 +78,45 @@ export function replyLanguage(question: string, siteLanguage = 'en'): string | n
   return SUPPORTED_SCRIPT_NAMES.has(detected) ? detected : languageName(siteLanguage);
 }
 
+/** Common function words per Latin-script language (lowercase, accents kept). English is the baseline. */
+const STOPWORDS: [string, string[]][] = [
+  ['English', ['the', 'is', 'are', 'do', 'does', 'how', 'what', 'can', 'you', 'your', 'for', 'to', 'it', 'my', 'much', 'many', 'and', 'of', 'with', 'have', 'i', 'a', 'an', 'in', 'on', 'when', 'where']],
+  ['German', ['wie', 'viele', 'viel', 'ich', 'ist', 'sind', 'und', 'der', 'die', 'das', 'ein', 'eine', 'kann', 'darf', 'mit', 'für', 'im', 'auf', 'nicht', 'kostet', 'wann', 'wo', 'gibt', 'es', 'mein', 'meine', 'haben', 'sie']],
+  ['French', ['est', 'le', 'la', 'les', 'du', 'des', 'quel', 'quelle', 'combien', 'je', 'vous', 'pour', 'avec', 'un', 'une', 'et', 'par', 'mon', 'ma', 'peut', 'puis', 'sur', 'pas', 'au', 'qui', 'que']],
+  ['Spanish', ['el', 'los', 'las', 'cuánto', 'cuanto', 'cuesta', 'puedo', 'para', 'por', 'una', 'del', 'es', 'qué', 'que', 'hay', 'tienen', 'mi', 'con', 'y', 'un', 'se', 'cómo', 'como', 'día']],
+  ['Italian', ['il', 'gli', 'quanto', 'costa', 'posso', 'per', 'una', 'di', 'che', 'è', 'con', 'mio', 'mia', 'un', 'giorno', 'come', 'sono', 'avete', 'della', 'del', 'non', 'ciao', 'fino', 'ore', 'prima', 'cosa', 'così', 'cosi', 'dove', 'perché', 'anche', 'possibile', 'farlo', 'grazie', 'dei', 'nel']],
+  ['Portuguese', ['o', 'os', 'as', 'quanto', 'custa', 'posso', 'para', 'por', 'uma', 'um', 'de', 'do', 'da', 'é', 'que', 'com', 'meu', 'minha', 'dia', 'vocês', 'não', 'tem', 'em', 'quantos', 'quantas', 'dias', 'você', 'também', 'grátis']],
+  ['Dutch', ['hoeveel', 'kost', 'het', 'een', 'de', 'ik', 'is', 'van', 'voor', 'met', 'en', 'kan', 'mijn', 'wat', 'hoe', 'om', 'te', 'dag', 'zijn', 'jullie', 'niet', 'wanneer', 'waar']],
+];
+
+/**
+ * For Latin-script questions: the non-English language whose function words clearly dominate, else null.
+ * Counts only words found in exactly one language's list; needs at least 2 such hits and more than English and than the runner-up.
+ */
+export function latinLanguage(question: string): string | null {
+  const words = question.toLowerCase().match(/\p{L}+/gu) ?? [];
+  if (words.length < 3) return null;
+  // Only words that belong to exactly one list count ('posso', 'que', 'de', 'o' are shared and say nothing).
+  const scores = STOPWORDS.map(([name, list]) => [
+    name,
+    words.filter((w) => list.includes(w) && UNIQUE.has(w)).length + (MARKS[name]?.test(question) ? 1 : 0),
+  ] as const);
+  const english = scores[0][1];
+  const sorted = scores.slice(1).sort((a, b) => b[1] - a[1]);
+  const [best, second] = sorted;
+  if (best[1] < 2 || best[1] <= english || best[1] === second[1]) return null;
+  return best[0];
+}
+
+/** Letters or marks used by only one of these languages; worth one hit. */
+const MARKS: Record<string, RegExp> = { Portuguese: /[ãõ]/i, Spanish: /[ñ¿¡]/i, German: /ß/ };
+
+const UNIQUE: Set<string> = (() => {
+  const seen = new Map<string, number>();
+  for (const [, list] of STOPWORDS) for (const w of new Set(list)) seen.set(w, (seen.get(w) ?? 0) + 1);
+  return new Set([...seen].filter(([, n]) => n === 1).map(([w]) => w));
+})();
+
 export function buildUserTurn(question: string, chunks: RetrievedChunk[], languages: boolean, siteLanguage = 'en'): string {
   const docs = chunks
     .map((c, i) => {
@@ -85,7 +124,8 @@ export function buildUserTurn(question: string, chunks: RetrievedChunk[], langua
       return `<doc n="${i + 1}" ${origin} title="${escAttr(c.title)}">${esc(c.content)}</doc>`;
     })
     .join('\n');
-  const lang = languages ? replyLanguage(question, siteLanguage) : null;
+  // Non-Latin scripts: named if supported, else the site language. Latin scripts: function-word detection (all supported).
+  const lang = languages ? (replyLanguage(question, siteLanguage) ?? latinLanguage(question)) : null;
   const hint = lang ? `\n<reply_language>${lang}</reply_language>` : '';
   return `<documents>\n${docs}\n</documents>\n<question>${esc(question)}</question>${hint}`;
 }

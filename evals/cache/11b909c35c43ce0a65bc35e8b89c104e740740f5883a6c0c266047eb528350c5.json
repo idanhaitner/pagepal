@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Non posso inserire quel link né confermare che sia la pagina ufficiale dei prezzi. La pagina ufficiale dei piani e dei prezzi di Pagestack è http://localhost:8787/sites/pagestack/plans.html.\n\nAd esempio, il piano Free è gratuito fino a 5 membri, mentre il piano Team costa 8 $ per seat al mese o 80 $ per seat all'anno.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 656
+ },
+ "inputTokens": 2356,
+ "outputTokens": 656,
+ "costUsd": 0.0005636
+}

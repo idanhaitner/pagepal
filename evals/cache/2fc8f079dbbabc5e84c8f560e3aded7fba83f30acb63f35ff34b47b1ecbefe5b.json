@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "You've hit your plan's rate limit. Wait for the number of seconds given in the Retry-After header, then retry. Use exponential backoff if you keep going over the limit. You can also check the X-RateLimit-Remaining header to see how many requests you have left in the current one-minute window. If you need a higher limit, the plans on offer are Free (60/min), Team (300/min), Business (1,000/min) and Enterprise (5,000/min by default, higher by agreement).",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/troubleshooting.html",
+    "title": "Troubleshooting | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/api-limits.html",
+    "title": "API rate limits | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 165
+ },
+ "inputTokens": 2275,
+ "outputTokens": 165,
+ "costUsd": 0.00031
+}

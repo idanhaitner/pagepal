@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"States 14 days from first purchase and 7 days from renewal; extra details about the request process and timing are supported by the documents.\"}",
+ "inputTokens": 2284,
+ "outputTokens": 53,
+ "costUsd": 0.005098
+}

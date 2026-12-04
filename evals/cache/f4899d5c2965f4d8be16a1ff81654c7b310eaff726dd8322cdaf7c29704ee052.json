@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $16 per seat per month in Hebrew; the extra details (annual $160, minimum 10 seats) are supported by the documents.\"}",
+ "inputTokens": 2504,
+ "outputTokens": 69,
+ "costUsd": 0.005698
+}

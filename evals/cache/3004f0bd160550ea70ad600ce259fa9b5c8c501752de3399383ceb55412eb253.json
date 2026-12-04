@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "שכירת אופני עיר ליום שלם עולה **$32** (כולל קסדה, מנעול ותאורה).",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 49
+ },
+ "inputTokens": 2933,
+ "outputTokens": 49,
+ "costUsd": 0.0003178
+}

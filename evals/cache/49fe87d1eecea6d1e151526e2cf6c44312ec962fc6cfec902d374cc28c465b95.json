@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer gives last hourly start 16:30 with 18:00 closing and 14:30 with 16:00 closing, both 90 minutes before closing; in Dutch.\"}",
+ "inputTokens": 674,
+ "outputTokens": 78,
+ "costUsd": 0.002128
+}

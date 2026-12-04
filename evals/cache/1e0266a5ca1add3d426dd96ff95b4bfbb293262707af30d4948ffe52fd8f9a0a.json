@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "לא, צופים (Viewer) ומגיבים (Commenter) אינם נספרים כמושבים בתשלום. הם חינמיים ואין הגבלה על מספרם, למעט מגבלות האורחים.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/seats.html",
+    "title": "Seats and members | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/workspaces-roles.html",
+    "title": "Workspaces and roles | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 313
+ },
+ "inputTokens": 2537,
+ "outputTokens": 313,
+ "costUsd": 0.00041020000000000005
+}

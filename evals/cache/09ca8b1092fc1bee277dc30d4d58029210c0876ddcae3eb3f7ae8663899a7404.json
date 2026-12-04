@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "You've hit your plan's rate limit. Wait for the number of seconds shown in the Retry-After header before trying again, and retry with exponential backoff. To retry POST requests safely, use an Idempotency-Key header; keys are remembered for 24 hours. You can also check the X-RateLimit-Remaining header in responses to see how many requests you have left in the current window.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/troubleshooting.html",
+    "title": "Troubleshooting | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/api-limits.html",
+    "title": "API rate limits | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 131
+ },
+ "inputTokens": 2275,
+ "outputTokens": 131,
+ "costUsd": 0.000293
+}

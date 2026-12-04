@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states the maximum group size is 30 bikes, matching the expected fact. The suggestion to split larger parties across two days is supported by the documents.\"}",
+ "inputTokens": 2345,
+ "outputTokens": 63,
+ "costUsd": 0.00532
+}

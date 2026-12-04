@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $5 per day, matching the expected fact and the documents, and is written in English.\"}",
+ "inputTokens": 2677,
+ "outputTokens": 51,
+ "costUsd": 0.005864
+}

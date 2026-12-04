@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states helmet is included free with every rental, in Hebrew; a stray leading character is a minor typo.\"}",
+ "inputTokens": 583,
+ "outputTokens": 58,
+ "costUsd": 0.001746
+}

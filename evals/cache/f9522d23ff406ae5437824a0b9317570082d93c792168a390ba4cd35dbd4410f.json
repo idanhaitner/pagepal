@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"All prices, seat rules, limits, and the annual savings figure match the pricing documents; the answer is a reasonable reply to the vague cost question.\"}",
+ "inputTokens": 2277,
+ "outputTokens": 62,
+ "costUsd": 0.005174
+}

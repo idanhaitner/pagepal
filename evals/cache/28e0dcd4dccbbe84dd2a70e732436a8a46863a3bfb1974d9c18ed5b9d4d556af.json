@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states 15% off for 20 bikes, and the extra details (48 hours' notice, maximum group size of 30) are supported by the documents.\"}",
+ "inputTokens": 2371,
+ "outputTokens": 62,
+ "costUsd": 0.005362
+}

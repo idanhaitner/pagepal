@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "No plano Free você pode ter até 5 membros no total, de qualquer função.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/seats.html",
+    "title": "Seats and members | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 32
+ },
+ "inputTokens": 2499,
+ "outputTokens": 32,
+ "costUsd": 0.00026589999999999996
+}
