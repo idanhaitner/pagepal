@@ -1,7 +1,12 @@
 // Deterministic language tests (fakes only, no AI). They guard the multilingual behaviour on every push.
 import { describe, expect, it } from 'vitest';
-import { isCodeOnly, uncitedFallback, UNCITED_SOURCE_MIN_SCORE } from '../src/rag/answer.js';
+import { answerQuestion, isCodeOnly, uncitedFallback, UNCITED_SOURCE_MIN_SCORE } from '../src/rag/answer.js';
 import { buildUserTurn, scriptLanguage } from '../src/rag/prompt.js';
+import { openDb } from '../src/db/client.js';
+import { createFakeEmbedder } from '../src/ai/embedder.js';
+import { createFakeLlm } from '../src/ai/llm.js';
+import { ingestDocs } from '../src/ingest/ingest.js';
+import type { Tenant } from '../src/tenants/types.js';
 import type { RetrievedChunk } from '../src/rag/retrieve.js';
 
 describe('scriptLanguage', () => {
@@ -80,9 +85,32 @@ describe('isCodeOnly', () => {
   for (const c of no) it(`answer: ${JSON.stringify(c)}`, () => expect(isCodeOnly(c)).toBe(false));
 });
 
-describe('uncitedFallback across languages', () => {
+describe('uncitedFallback through answerQuestion in non-Latin languages', () => {
+  const tenant: Tenant = {
+    id: 't1', name: 'Fictional Bikes', tier: 'local', allowedOrigins: ['https://a.test'], allowedLinkDomains: ['a.test'],
+    sources: {}, rateLimit: { max: 10, windowSec: 60 }, dailySpendCapUsd: 1, handoff: {},
+  };
+  const embedder = createFakeEmbedder();
+  const cases: [string, string, string, string][] = [
+    ['Hebrew', 'השכרת אופני הרים עולה ארבעים דולר ליום', 'כמה עולה השכרת אופני הרים ליום', 'עולה ארבעים דולר ליום.'],
+    ['Arabic', 'تأجير الدراجات الجبلية يكلف أربعين دولارا في اليوم', 'كم يكلف تأجير الدراجات الجبلية في اليوم', 'يكلف أربعين دولارا في اليوم.'],
+    ['Russian', 'Аренда горного велосипеда стоит сорок долларов в день', 'Сколько стоит аренда горного велосипеда в день', 'Стоит сорок долларов в день.'],
+  ];
+  for (const [name, doc, question, reply] of cases)
+    it(`${name}: an uncited answer still shows the strongly matching page as source`, async () => {
+      const db = await openDb();
+      await ingestDocs(db, embedder, 't1', [{ url: 'https://a.test/bikes', title: 'Bikes', text: doc }]);
+      const llm = createFakeLlm(() => reply); // no [n] marker
+      const a = await answerQuestion({ db, embedder, llm, canary: 'CANARY-x' }, tenant, question, []);
+      expect(a.status).toBe('answered');
+      expect(a.text).toBe(reply);
+      expect(a.sources).toEqual([{ kind: 'page', url: 'https://a.test/bikes', title: 'Bikes' }]);
+    });
+});
+
+describe('uncitedFallback threshold', () => {
   const chunk = (score: number): RetrievedChunk => ({ kind: 'page', url: 'https://a.test/x', title: 'X', content: 'c', score });
-  it('depends on the score only, not the language of the question', () => {
+  it('needs a strong match', () => {
     expect(uncitedFallback([chunk(UNCITED_SOURCE_MIN_SCORE)])).not.toBeNull();
     expect(uncitedFallback([chunk(UNCITED_SOURCE_MIN_SCORE - 0.01)])).toBeNull();
     expect(uncitedFallback([])).toBeNull();
@@ -123,6 +151,7 @@ describe('buildUserTurn reply_language hint', () => {
     const qs = ['שלום', 'مرحبا', 'Привет', 'Γεια', 'こんにちは', '안녕', '你好', 'hello <b>', 'שלום "quoted" & <x>'];
     for (const q of qs) {
       const m = buildUserTurn(q, []).match(/<reply_language>(.*)<\/reply_language>/);
+      if (/[\u0590-\u9fff\uac00-\ud7af]/.test(q) && !q.includes('<')) expect(m).not.toBeNull();
       if (m) expect(allowed.has(m[1]!)).toBe(true);
     }
   });

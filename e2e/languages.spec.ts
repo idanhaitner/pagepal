@@ -30,6 +30,14 @@ const LOCALES: { locale: string; lang: Lang }[] = [
 const ANSWERABLE = 'What are the API rate limits?';
 const UNCOVERED = 'Can I embed a Miro board in a page?';
 
+// On-topic-looking but not in the site's pages, so the fake retrieval is below the score gate: always not-sure.
+const NATIVE_UNCOVERED: Record<string, string> = {
+  es: '¿Venden comida para gatos?',
+  fr: 'Vendez-vous de la nourriture pour chats ?',
+  de: 'Verkaufen Sie Katzenfutter?',
+  he: 'האם אתם מוכרים אוכל לחתולים?',
+};
+
 for (const { locale, lang } of LOCALES) {
   test.describe(`browser locale ${locale}`, () => {
     test.use({ locale });
@@ -76,19 +84,24 @@ for (const { locale, lang } of LOCALES) {
       await shot(page, `lang-${lang}`);
     });
 
-    test(`${locale}: a question in the visitor's own script gets a localized reply bubble`, async ({ page }) => {
+    test(`${locale}: an off-site question in ${lang} gets the localized not-sure reply and email form`, async ({ page }) => {
       await page.goto('/sites/pagestack/');
       await page.locator('button.launcher').click();
       const input = page.locator('#ssb-q');
-      const q = lang === 'he' ? 'האם אפשר להטמיע לוח Miro בדף?' : '¿Puedo insertar un tablero de Miro en una página?';
+      const q = NATIVE_UNCOVERED[lang];
       await input.fill(q);
       await input.press('Enter');
       const bot = page.locator('.m.bot').first();
-      await expect(bot).toBeVisible({ timeout: 30_000 });
+      await expect(bot.locator('form.ho input[type="email"]')).toBeVisible({ timeout: 30_000 });
       await expect(page.locator('.m.user').first()).toHaveText(q);
-      // Whatever the fake AI decides, the widget chrome around the reply stays in the page language.
-      await expect(page.locator('#ssb-q')).toHaveAttribute('placeholder', t.placeholder);
-      if (await bot.locator('form.ho').count()) await expect(bot).toContainText(t.notSure);
+      await expect(bot).toContainText(t.notSure);
+      await expect(bot.locator('form.ho button')).toHaveText(t.emailBtn);
+      await expect(bot).toHaveAttribute('dir', 'auto');
+      if (lang === 'he') {
+        // A Hebrew bubble lays out right-to-left by its own text (dir=auto), not just by attribute.
+        expect(await bot.locator('p').first().evaluate((e) => getComputedStyle(e).direction)).toBe('rtl');
+        expect(await page.locator('.m.user p').first().evaluate((e) => getComputedStyle(e).direction)).toBe('rtl');
+      }
     });
 
     test(`${locale}: the conversation survives a reload in the same language`, async ({ page }) => {
