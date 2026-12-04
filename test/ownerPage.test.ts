@@ -86,7 +86,7 @@ describe('GET /o/:tenantId', () => {
     expect(html).toContain('can I bring a dog');
     expect(html).toContain('maxlength="1000"');
     expect(html).toContain('2030-01-15'); // OWNER_LINK_DAYS after NOW
-    expect(html).toContain('From the owner');
+    expect(html).toContain('From Biz ');
     expect(html).not.toMatch(/<script/i);
     expect(html).not.toMatch(/\son[a-z]+\s*=/i);
   });

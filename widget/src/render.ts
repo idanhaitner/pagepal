@@ -5,7 +5,8 @@ import { ICONS, icon } from './icons.js';
 export interface WidgetAnswer {
   status: 'answered' | 'not_sure' | 'unavailable';
   text: string;
-  sources: { url: string; title: string }[];
+  /** `kind` is absent on the old shape (treated as a page); unknown kinds are ignored. */
+  sources: { kind?: string; url: string | null; title: string }[];
   handoff?: boolean;
 }
 type Source = WidgetAnswer['sources'][number];
@@ -103,7 +104,10 @@ function shortPath(url: URL, ownHost: string | null): string {
   return url.hostname === ownHost ? path : url.hostname + path;
 }
 
-export function renderMessage(container: HTMLElement, answer: WidgetAnswer, allowedOrigin: string): void {
+/** One template so it can be localized later: "From {name}". */
+const fromOwner = (name: string): string => `From ${name}`;
+
+export function renderMessage(container: HTMLElement, answer: WidgetAnswer, allowedOrigin: string, fallbackName = ''): void {
   const sources = Array.isArray(answer.sources) ? answer.sources : [];
   const allowed = new Set<string>();
   const own = parseWebUrl(allowedOrigin)?.hostname ?? null;
@@ -117,7 +121,18 @@ export function renderMessage(container: HTMLElement, answer: WidgetAnswer, allo
   const seen = new Set<string>();
   const cards = document.createElement('div');
   cards.className = 'srcs';
+  let ownerShown = false;
   for (const s of sources) {
+    if (s?.kind === 'owner') {
+      if (ownerShown) continue;
+      ownerShown = true;
+      const lab = document.createElement('div');
+      lab.className = 'src owner';
+      lab.textContent = fromOwner(String(s.title ?? '').trim().slice(0, 120) || fallbackName || 'this business');
+      cards.append(lab);
+      continue;
+    }
+    if (s?.kind !== undefined && s.kind !== 'page') continue;
     const url = parseWebUrl(String(s?.url));
     if (!url || seen.has(url.href)) continue;
     seen.add(url.href);
@@ -140,5 +155,5 @@ export function renderMessage(container: HTMLElement, answer: WidgetAnswer, allo
     a.append(icon(ICONS.page, 16), txt);
     cards.append(a);
   }
-  if (seen.size) container.append(cards);
+  if (seen.size || ownerShown) container.append(cards);
 }
