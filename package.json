@@ -16,9 +16,12 @@
     "dev": "tsx src/server/dev.ts",
     "eval": "tsx scripts/eval.ts",
     "attack": "tsx scripts/attack.ts",
-    "build:widget": "tsx scripts/build-widget.ts"
+    "build:widget": "tsx scripts/build-widget.ts",
+    "demo": "tsx scripts/demo.ts",
+    "e2e": "playwright test --trace off"
   },
   "devDependencies": {
+    "@playwright/test": "^1.63.0",
     "@types/node": "^26.6.11",
     "esbuild": "^0.28.2",
     "happy-dom": "^21.0.4",

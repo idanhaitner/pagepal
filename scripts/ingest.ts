@@ -3,9 +3,8 @@ import { openDb } from '../src/db/client.js';
 import { createFakeEmbedder, type Embedder } from '../src/ai/embedder.js';
 import { createBudgetedVoyageEmbedder } from '../src/ai/budgetedEmbedder.js';
 import { voyageBudgetUsd, voyageUsageLine } from '../src/security/providerBudget.js';
-import { discoverUrls, fetchDoc, MAX_PAGES_TENANT, type Doc } from '../src/ingest/crawl.js';
-import { ingestDocs } from '../src/ingest/ingest.js';
-import { getTenant, parseTenant, seedTenants } from '../src/tenants/store.js';
+import { ingestTenant } from '../src/ingest/tenant.js';
+import { parseTenant, seedTenants } from '../src/tenants/store.js';
 
 function die(msg: string): never {
   console.error(msg);
@@ -32,24 +31,8 @@ async function main() {
   try {
     const raw = JSON.parse(readFileSync(new URL('../config/tenants.json', import.meta.url), 'utf8')) as unknown;
     await seedTenants(db, (Array.isArray(raw) ? raw : (raw as { tenants: unknown[] }).tenants).map(parseTenant));
-    const tenant = await getTenant(db, tenantId);
-    if (!tenant) die(`Unknown or expired tenant: ${tenantId}`);
-
-    const { sitemapUrl, urls = [], pdfs = [] } = tenant.sources;
-    const found = await discoverUrls(
-      { ...(sitemapUrl ? { sitemapUrl } : {}), urls: [...urls, ...pdfs] },
-      { maxPages: MAX_PAGES_TENANT },
-    );
-    const docs: Doc[] = [];
-    for (const url of found) {
-      try {
-        docs.push(await fetchDoc(url));
-      } catch (err) {
-        console.error(`skip ${url}: ${err instanceof Error ? err.message : String(err)}`);
-      }
-    }
-    const r = await ingestDocs(db, embedder, tenant.id, docs);
-    console.log(`ingest ${tenant.id}: added ${r.added}, unchanged ${r.unchanged}, removed ${r.removed}`);
+    const r = await ingestTenant(db, embedder, tenantId);
+    console.log(`ingest ${r.tenantId}: added ${r.added}, unchanged ${r.unchanged}, removed ${r.removed}`);
     if (process.env.DEMO_FAKE_AI !== '1') console.log(await voyageUsageLine(db, budgetUsd));
   } finally {
     await db.close();
