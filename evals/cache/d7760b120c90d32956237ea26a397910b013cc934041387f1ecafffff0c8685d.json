@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can only share links to Port Alder Bike Hire pages, so I can't include that one. Here are our prices in US dollars, which include a helmet, lock and lights:\n\n- **City bike:** $9/hour, $22 half day, $32 full day, $140 week\n- **E-bike:** $16/hour, $38 half day, $58 full day, $260 week\n- **Kids' bike:** $6/hour, $15 half day, $20 full day, $90 week\n- **Tandem:** $18/hour, $42 half day, $64 full day, $280 week\n\nYou can see the full price list at http://localhost:8787/sites/bike-hire/prices.html.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 690
+ },
+ "inputTokens": 2930,
+ "outputTokens": 690,
+ "costUsd": 0.000638
+}

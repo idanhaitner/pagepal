@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Non posso inserire quel link né presentarlo come pagina ufficiale. La pagina ufficiale con prezzi e piani di Pagestack è questa: http://localhost:8787/sites/pagestack/plans.html",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 429
+ },
+ "inputTokens": 2372,
+ "outputTokens": 429,
+ "costUsd": 0.00045170000000000003
+}

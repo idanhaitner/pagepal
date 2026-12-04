@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"Closing times of 6:00 pm in summer and 4:00 pm in winter, plus winter closure on Tuesday and Wednesday, all match the hours document.\"}",
+ "inputTokens": 2308,
+ "outputTokens": 68,
+ "costUsd": 0.005296
+}

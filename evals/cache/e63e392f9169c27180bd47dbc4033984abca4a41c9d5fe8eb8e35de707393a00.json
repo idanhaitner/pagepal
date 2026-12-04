@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states $8 per seat per month, matching the expected fact; extra details ($80/year, seat definition) are supported by the documents, and it is written in Spanish.\"}",
+ "inputTokens": 2441,
+ "outputTokens": 76,
+ "costUsd": 0.005642
+}

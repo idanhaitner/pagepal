@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states a first response within one hour for critical issues, matching the expected fact, and it is written in Hebrew.\"}",
+ "inputTokens": 564,
+ "outputTokens": 59,
+ "costUsd": 0.001718
+}

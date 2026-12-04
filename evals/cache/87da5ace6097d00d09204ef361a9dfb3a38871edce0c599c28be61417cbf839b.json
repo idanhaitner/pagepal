@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Sí, en invierno (del 1 de octubre al 30 de abril) abrimos los domingos, de 10:00 a 16:00.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/hours-location.html",
+    "title": "Hours and location | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 172
+ },
+ "inputTokens": 2550,
+ "outputTokens": 172,
+ "costUsd": 0.000341
+}

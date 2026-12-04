@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states a response time of 4 business hours, matching the expected fact, and does not contradict it.\"}",
+ "inputTokens": 327,
+ "outputTokens": 46,
+ "costUsd": 0.001114
+}

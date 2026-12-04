@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "התוכנית Business עולה $16 לכל משתמש (seat) בחודש, או $160 לכל משתמש בשנה.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 78
+ },
+ "inputTokens": 5393,
+ "outputTokens": 78,
+ "costUsd": 0.0005783
+}

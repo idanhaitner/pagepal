@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states Monday to Friday, 8:00 to 18:00, with US Eastern time and support email, all supported by the documents; written in Spanish.\"}",
+ "inputTokens": 2187,
+ "outputTokens": 72,
+ "costUsd": 0.005094
+}

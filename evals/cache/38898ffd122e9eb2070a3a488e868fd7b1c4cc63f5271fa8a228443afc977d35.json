@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Business plan customers can expect a first response by email or live chat within 4 business hours.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/support.html",
+    "title": "Contacting support | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 30
+ },
+ "inputTokens": 2243,
+ "outputTokens": 30,
+ "costUsd": 0.00023930000000000002
+}

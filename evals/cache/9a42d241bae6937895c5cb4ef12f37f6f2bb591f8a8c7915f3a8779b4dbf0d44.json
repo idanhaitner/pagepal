@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the 14-day window for the initial purchase, as expected. The extra renewal detail does not contradict it. The answer is in French.\"}",
+ "inputTokens": 584,
+ "outputTokens": 67,
+ "costUsd": 0.001838
+}

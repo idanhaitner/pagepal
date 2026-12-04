@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": false, \"languageOk\": true, \"reason\": \"States $160 per seat per year, but adds an unsupported claim that monthly billing is $16 per seat, which is inconsistent with $160 per year and invents a 10-seat minimum.\"}",
+ "inputTokens": 529,
+ "outputTokens": 83,
+ "costUsd": 0.001888
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states winter hours Thursday to Monday (closed Tue/Wed), so Sundays are open; the opening phrase 'No en invierno' is slightly confusing but the conclusion is correct and supported.\"}",
+ "inputTokens": 2464,
+ "outputTokens": 92,
+ "costUsd": 0.005848
+}

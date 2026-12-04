@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Sì, per le prenotazioni individuali la cancellazione è gratuita se annulli più di 24 ore prima dell'orario di inizio: ti viene rimborsata l'intera quota di prenotazione. Se annulli entro 24 ore, viene trattenuto il 50% della quota. In caso di mancata presentazione, viene trattenuta l'intera quota. Per le prenotazioni di gruppo (8 o più biciclette) valgono condizioni diverse.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/rental-terms.pdf",
+    "title": "rental-terms.pdf"
+   }
+  ],
+  "outputTokens": 173
+ },
+ "inputTokens": 2780,
+ "outputTokens": 173,
+ "costUsd": 0.0003645
+}

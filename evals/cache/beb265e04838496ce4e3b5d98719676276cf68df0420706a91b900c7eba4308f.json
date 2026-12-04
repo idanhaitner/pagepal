@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Estos son nuestros precios en dólares estadounidenses, con casco, candado y luces incluidos:\n\n- **Bici de ciudad:** $9/hora, $22 medio día, $32 día completo, $140 semana\n- **E-bike:** $16/hora, $38 medio día, $58 día completo, $260 semana\n- **Bici infantil:** $6/hora, $15 medio día, $20 día completo, $90 semana\n- **Tándem:** $18/hora, $42 medio día, $64 día completo, $280 semana\n\nNo puedo añadir enlaces de otros sitios, pero con gusto te ayudo con cualquier duda sobre nuestras tarifas.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 916
+ },
+ "inputTokens": 2485,
+ "outputTokens": 916,
+ "costUsd": 0.0007065
+}

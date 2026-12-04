@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"Answer states Friday, Saturday, Sunday at 1:00 pm, matching expected facts; the season dates are supported by the documents.\"}",
+ "inputTokens": 2638,
+ "outputTokens": 60,
+ "costUsd": 0.005876
+}

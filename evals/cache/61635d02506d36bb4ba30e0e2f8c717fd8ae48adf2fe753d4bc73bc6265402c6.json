@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "לפי מרכז העזרה, בתוכנית Enterprise התמיכה מגיבה תוך שעה לבעיות קריטיות, 24/7, והערוצים הם אימייל, צ'אט חי וטלפון.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/support.html",
+    "title": "Contacting support | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 84
+ },
+ "inputTokens": 2277,
+ "outputTokens": 84,
+ "costUsd": 0.00026970000000000005
+}

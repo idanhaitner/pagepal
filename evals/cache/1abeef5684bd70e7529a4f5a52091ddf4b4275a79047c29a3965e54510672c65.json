@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer says they are closed on Tuesdays and Wednesdays in winter (1 Oct to 30 Apr), matching the expected fact and the documents, and it is written in Spanish.\"}",
+ "inputTokens": 2569,
+ "outputTokens": 84,
+ "costUsd": 0.005978
+}

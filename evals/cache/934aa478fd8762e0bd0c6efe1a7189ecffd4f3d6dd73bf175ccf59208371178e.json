@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "For 20 bikes you would get 15% off, since groups of 16 or more bikes get that discount. Maximum group size is 30 bikes.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/groups.html",
+    "title": "Group bookings | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 52
+ },
+ "inputTokens": 2706,
+ "outputTokens": 52,
+ "costUsd": 0.0002966
+}

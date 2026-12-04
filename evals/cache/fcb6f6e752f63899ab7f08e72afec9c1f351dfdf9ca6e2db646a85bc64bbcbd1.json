@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $140 per week for a city bike, includes helmet, lock and lights as documents support, and is written in Spanish.\"}",
+ "inputTokens": 2733,
+ "outputTokens": 63,
+ "costUsd": 0.006096
+}

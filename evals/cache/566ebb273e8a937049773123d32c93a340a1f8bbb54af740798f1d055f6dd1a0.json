@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"Answer states bank transfer is available for Business annual plans with net 30 terms; extra detail about Owner billing is supported by the documents.\"}",
+ "inputTokens": 1967,
+ "outputTokens": 59,
+ "costUsd": 0.004524
+}

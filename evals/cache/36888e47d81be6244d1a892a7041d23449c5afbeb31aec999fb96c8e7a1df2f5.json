@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"Answer states $8 per seat per month, and the extra $80 per seat per year annual price is supported by the pricing document.\"}",
+ "inputTokens": 2111,
+ "outputTokens": 53,
+ "costUsd": 0.004752
+}

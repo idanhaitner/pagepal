@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "לפי כללי הרכיבה שלנו, הנוסעים היחידים המותרים על אופניים הם ילדים בכיסא ילדים שלנו בלבד. לכן אי אפשר לקחת כלב כנוסע על האופניים.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/helmets-safety.html",
+    "title": "Helmets and safety | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 791
+ },
+ "inputTokens": 2900,
+ "outputTokens": 791,
+ "costUsd": 0.0006855
+}

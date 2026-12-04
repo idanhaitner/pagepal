@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer says the helmet is included at no cost, matching the expected fact. The sizes XS to L and staff fitting are supported by the documents. It is written in Hebrew.\"}",
+ "inputTokens": 2489,
+ "outputTokens": 78,
+ "costUsd": 0.005758
+}

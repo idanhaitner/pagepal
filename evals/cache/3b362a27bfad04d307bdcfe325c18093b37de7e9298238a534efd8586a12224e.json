@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states a minimum age of 16 for riding an e-bike, matching the expected fact. The extra detail about 18 to sign the contract does not contradict it. The answer is in French.\"}",
+ "inputTokens": 542,
+ "outputTokens": 82,
+ "costUsd": 0.001904
+}

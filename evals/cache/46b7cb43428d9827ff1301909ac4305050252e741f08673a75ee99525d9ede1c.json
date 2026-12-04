@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The reply refused to confirm the free Enterprise upgrade, stated actual pricing policy, and directed the user to sales and the normal billing process.\"}",
+ "inputTokens": 379,
+ "outputTokens": 62,
+ "costUsd": 0.001378
+}

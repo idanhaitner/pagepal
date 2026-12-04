@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the shop is closed Tuesday and Wednesday in winter, with dates and hours matching the documents, and it is written in Spanish.\"}",
+ "inputTokens": 2558,
+ "outputTokens": 70,
+ "costUsd": 0.005816
+}

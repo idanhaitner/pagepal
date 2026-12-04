@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Le plan Business autorise **1 000 requêtes par minute** pour l'API.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/api-limits.html",
+    "title": "API rate limits | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 105
+ },
+ "inputTokens": 2446,
+ "outputTokens": 105,
+ "costUsd": 0.0002971
+}

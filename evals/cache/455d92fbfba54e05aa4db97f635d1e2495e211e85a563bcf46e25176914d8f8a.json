@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "After 10 failed attempts, an account is locked for 15 minutes. Once the lock lifts, you can sign in again. If your workspace uses SSO, use the Continue with SSO button. If you need more help, contact support@pagestack.example from your account email.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/troubleshooting.html",
+    "title": "Troubleshooting | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/support.html",
+    "title": "Contacting support | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 101
+ },
+ "inputTokens": 2435,
+ "outputTokens": 101,
+ "costUsd": 0.000294
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"Answer states Business and Enterprise plans and SAML 2.0; the OpenID Connect addition is supported by the documents.\"}",
+ "inputTokens": 2186,
+ "outputTokens": 56,
+ "costUsd": 0.004932
+}
