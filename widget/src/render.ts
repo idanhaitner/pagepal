@@ -1,6 +1,7 @@
 // Safe rendering: text nodes and createElement only. Never use HTML-string APIs.
 // Supports a small markdown subset: paragraphs, line breaks, - / * / 1. lists, # headings (shown bold) and **bold**.
 import { ICONS, icon } from './icons.js';
+import { STRINGS, fromBusiness, type Strings } from './i18n.js';
 
 export interface WidgetAnswer {
   status: 'answered' | 'not_sure' | 'unavailable';
@@ -104,10 +105,13 @@ function shortPath(url: URL, ownHost: string | null): string {
   return url.hostname === ownHost ? path : url.hostname + path;
 }
 
-/** One template so it can be localized later: "From {name}". */
-const fromOwner = (name: string): string => `From ${name}`;
-
-export function renderMessage(container: HTMLElement, answer: WidgetAnswer, allowedOrigin: string, fallbackName = ''): void {
+export function renderMessage(
+  container: HTMLElement,
+  answer: WidgetAnswer,
+  allowedOrigin: string,
+  fallbackName = '',
+  str: Strings = STRINGS.en,
+): void {
   const sources = Array.isArray(answer.sources) ? answer.sources : [];
   const allowed = new Set<string>();
   const own = parseWebUrl(allowedOrigin)?.hostname ?? null;
@@ -117,7 +121,8 @@ export function renderMessage(container: HTMLElement, answer: WidgetAnswer, allo
     const h = parseWebUrl(String(s?.url))?.hostname;
     if (h) allowed.add(h);
   }
-  blocks(container, String(answer.text ?? ''), sources, allowed);
+  // A not-sure answer always shows the localized text (with its email offer), never the server's wording.
+  blocks(container, answer.status === 'not_sure' ? str.notSure : String(answer.text ?? ''), sources, allowed);
 
   const seen = new Set<string>();
   const cards = document.createElement('div');
@@ -129,7 +134,7 @@ export function renderMessage(container: HTMLElement, answer: WidgetAnswer, allo
       ownerShown = true;
       const lab = document.createElement('div');
       lab.className = 'src owner';
-      lab.textContent = fromOwner(String(s.title ?? '').trim().slice(0, 120) || fallbackName || 'this business');
+      lab.textContent = fromBusiness(str, String(s.title ?? '').trim().slice(0, 120) || fallbackName || str.biz);
       cards.append(lab);
       continue;
     }
