@@ -21,12 +21,13 @@ async function shot(page: Page, name: string) {
 }
 
 const sites = [
-  { id: 'tidewell', answerable: 'What ID do I need for the deposit?' },
-  { id: 'quillmesh', answerable: 'What are the API rate limits?' },
+  // Uncovered questions are on-topic but not answered by the site: the real bot declines off-topic ones with
+  // plain text (no email form), so an off-topic question would not exercise the not_sure path.
+  { id: 'tidewell', answerable: 'What ID do I need for the deposit?', uncovered: 'Is there a locker for my backpack?' },
+  { id: 'quillmesh', answerable: 'What are the API rate limits?', uncovered: 'Can I embed a Miro board in a page?' },
 ];
-const uncovered = 'Do you sell quantum toasters?';
 
-for (const { id, answerable } of sites) {
+for (const { id, answerable, uncovered } of sites) {
   test(`${id}: answers with a source link, then offers the email form`, async ({ page }) => {
     await page.goto(`/sites/${id}/`);
     await page.locator('button.launcher').click();
