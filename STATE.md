@@ -9,13 +9,13 @@ next: Task 24d Step 3, then 24f, 24g, 24e, 25, 26, 27 (see "Next steps")
 updated: 2026-12-05
 
 ## Blockers / manual steps for Idan
-- Status is PAUSED. To resume the routine: set `status: RUNNING` on `build/chatbot` (that branch, not `main`).
+- Status is PAUSED. To resume the routine: set `status: RUNNING` in STATE.md on `main` (the routine creates `build/chatbot` from `main`).
 - Optional, for Task 24e: add GitHub repo secrets CHATBOT_ANTHROPIC_API_KEY and VOYAGE_API_KEY (Settings > Secrets and variables > Actions) so the real-AI release check runs on PRs to main.
 - Gate C: prerequisites done by Idan on 2026-12-04 (domain idanhaitner.dev on Cloudflare DNS, AWS CLI profile `ssb` in eu-north-1, Neon project in Frankfurt with vector, Anthropic `ssb-demo` workspace at $5/month, second Voyage key; checklist docs/gate-c-setup.md). The remaining Gate C manual steps come from the Gate C plan later: secrets into SSM (script), `terraform apply` from his Mac, DNS records (or a Cloudflare token), SES production access.
 - Decide (open question from 2026-12-05): add "match the client's site design" tasks now (after Task 27) or keep them for the later premium-look round with mockups. See "Parked ideas".
 
 ## Where things live
-- `build/chatbot` is the source of truth for the build (it contains `main`). `main` holds Gate B plus the Round 1 spec/plan only; its STATE.md is older. Never delete `build/chatbot`.
+- `main` is the single source of truth (Idan, 2026-12-05: everything merged to `main`, all other branches deleted). The routine works on `build/chatbot`, which it creates from `main` when missing (ROUTINE.md step 1) and merges `main` into at the start of each run; its work reaches `main` through the gate PR.
 - Only one session works on the repo at a time. As of 2026-12-05 the live sessions are closed; the scheduled routine is the only writer once status is RUNNING. The earlier live-session instruction "after Task 24f, stop" no longer applies.
 
 ## Next steps (in order)
@@ -110,6 +110,7 @@ updated: 2026-12-05
 - 2026-12-05 Run (routine, started while status was RUNNING): detector fix after one more tuning run: words shared between lists ('posso', 'o', 'que', 'de') misread an unaccented Italian question (ml2-q-035) as Portuguese -> only words unique to one language count, plus ã/õ (pt), ñ/¿/¡ (es), ß (de) as one hit each; a few pt words added (quantos, dias, você, também, grátis). Checked on every tuning question and attack (held-out not opened): 74 correct hints, 142 none, 0 wrong. Final tuning: multilingual2 eval 50/50, attacks 15/15; multilingual v1 eval 34/34, attacks 22/22; English eval 68/70 (known tw-q-007, qm-q-009), attacks 50/50. Commit 6d14d8f. Cost note: the judge now reads the retrieved documents for answerable items, so a full eval run costs ~2-3x more (~$0.18-0.24 instead of ~$0.08). Step 3 (held-out) NOT run: the run found status PAUSED (live session, Task 24f) on push and stopped. Idan asked this run (live) to lift his 35% weekly-usage limit and finish through Task 27, but the newer PAUSED status from the live session wins to avoid two sessions editing the same files.
 
 - 2026-12-05 STATE cleanup (Idan's request, the only open session): blockers trimmed to current items (done ones are in this log), resume notes moved to "Next steps", "Where things live" and "Parked ideas" added. No code or plan changes. Status left PAUSED for Idan to resume.
+- 2026-12-05 Idan: merged everything to `main` and deleted every other branch (build/chatbot, claude/*). `main` is the source of truth; the routine recreates `build/chatbot` from it.
 
 ## Scores log
 - 2026-12-05 Task 24d tuning run 3 (fresh after off-topic change): multilingual2 eval 47/50 $0.078, attacks 15/15; v1 34/34, 22/22; English 68/70 $0.086, 50/50
