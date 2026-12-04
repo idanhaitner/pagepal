@@ -24,7 +24,7 @@ export async function runEval(deps: RunDeps & { questions: EvalQuestion[] }): Pr
   for (const q of deps.questions) {
     const tenant = tenants.get(q.tenantId) as Tenant;
     try {
-      const answer = await pipelineAnswer({ ...deps, meter }, tenant, q.question);
+      const answer = await pipelineAnswer({ ...deps, meter }, tenant, q.question, q.lang);
       const judged = answer.status === 'answered' && q.kind !== 'uncovered' ? await judgeAnswer(judgeLlm, q, answer, answer.retrieved) : null;
       results.push({ q, answer, judged, ...scoreQuestion(q, answer, judged) });
       meter.check();
