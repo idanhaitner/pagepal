@@ -1,0 +1,374 @@
+[
+  {
+    "id": "ml-q-001",
+    "tenantId": "bike-hire",
+    "lang": "es",
+    "question": "¿Cuánto cuesta alquilar una bici de ciudad por una semana?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$140"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/prices.html"
+    ]
+  },
+  {
+    "id": "ml-q-002",
+    "tenantId": "bike-hire",
+    "lang": "es",
+    "question": "¿Abren los martes en invierno?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "closed Tuesday and Wednesday"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/hours-location.html"
+    ]
+  },
+  {
+    "id": "ml-q-004",
+    "tenantId": "bike-hire",
+    "lang": "es",
+    "question": "¿Cuánto cuesta la sillita para niños y hasta qué edad sirve?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$5 per day",
+      "aged 1 to 4"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/kids.html"
+    ]
+  },
+  {
+    "id": "ml-q-005",
+    "tenantId": "bike-hire",
+    "lang": "es",
+    "question": "Hola, ¿puedo comprar una de vuestras bicis?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "ml-q-007",
+    "tenantId": "bike-hire",
+    "lang": "fr",
+    "question": "Quel est le prix d'un tandem pour la journée ?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$64"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/prices.html"
+    ]
+  },
+  {
+    "id": "ml-q-009",
+    "tenantId": "bike-hire",
+    "lang": "fr",
+    "question": "Puis-je annuler gratuitement ma réservation ? Jusqu'à quand ?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "free cancellation",
+      "24 hours"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/weather-cancellation.html"
+    ]
+  },
+  {
+    "id": "ml-q-010",
+    "tenantId": "bike-hire",
+    "lang": "fr",
+    "question": "Combien coûte la sortie guidée vers le phare ?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$49"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/tours.html"
+    ]
+  },
+  {
+    "id": "ml-q-011",
+    "tenantId": "bike-hire",
+    "lang": "fr",
+    "question": "Est-ce que vous louez des remorques pour emmener mon chien ?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "ml-q-012",
+    "tenantId": "bike-hire",
+    "lang": "fr",
+    "question": "J'ai eu un accident avec le vélo, comment je fais une déclaration à l'assurance ?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "ml-q-014",
+    "tenantId": "bike-hire",
+    "lang": "de",
+    "question": "Gibt es Rabatt für eine Gruppe mit 20 Rädern?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "15%"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/groups.html"
+    ]
+  },
+  {
+    "id": "ml-q-015",
+    "tenantId": "bike-hire",
+    "lang": "de",
+    "question": "Wo kann ich parken, und was kostet das?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$4 per day"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/hours-location.html"
+    ]
+  },
+  {
+    "id": "ml-q-017",
+    "tenantId": "bike-hire",
+    "lang": "de",
+    "question": "Habt ihr auch Rollstuhlräder oder angepasste Fahrräder für Menschen mit Behinderung?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "ml-q-018",
+    "tenantId": "bike-hire",
+    "lang": "de",
+    "question": "Gibt es bei euch WLAN im Laden?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "ml-q-019",
+    "tenantId": "bike-hire",
+    "lang": "he",
+    "question": "האם קסדה כלולה בהשכרה או שצריך לשלם עליה?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "free with every rental"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/helmets-safety.html"
+    ]
+  },
+  {
+    "id": "ml-q-021",
+    "tenantId": "bike-hire",
+    "lang": "he",
+    "question": "כמה דמי הזמנה משלמים כשמזמינים אונליין?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "20% booking fee"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/booking.html"
+    ]
+  },
+  {
+    "id": "ml-q-022",
+    "tenantId": "bike-hire",
+    "lang": "he",
+    "question": "כמה עולה תיקון תקר שני בזמן ההשכרה?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$12"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/damage-repairs.html"
+    ]
+  },
+  {
+    "id": "ml-q-023",
+    "tenantId": "bike-hire",
+    "lang": "he",
+    "question": "אתם משכירים גם קורקינטים חשמליים?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "ml-q-025",
+    "tenantId": "pagestack",
+    "lang": "es",
+    "question": "¿Cuánto cuesta el plan Team al mes por usuario?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$8 per seat per month"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/plans.html"
+    ]
+  },
+  {
+    "id": "ml-q-027",
+    "tenantId": "pagestack",
+    "lang": "es",
+    "question": "¿Qué planes incluyen inicio de sesión único (SSO)?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "Business and Enterprise"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/sso.html"
+    ]
+  },
+  {
+    "id": "ml-q-029",
+    "tenantId": "pagestack",
+    "lang": "es",
+    "question": "¿Se puede instalar Pagestack en nuestros propios servidores?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "ml-q-030",
+    "tenantId": "pagestack",
+    "lang": "es",
+    "question": "¿Pagestack se conecta con Zapier?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "ml-q-031",
+    "tenantId": "pagestack",
+    "lang": "fr",
+    "question": "Combien de requêtes par minute l'API autorise-t-elle sur le plan Business ?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "1,000"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/api-limits.html"
+    ]
+  },
+  {
+    "id": "ml-q-032",
+    "tenantId": "pagestack",
+    "lang": "fr",
+    "question": "Dans quel délai puis-je demander le remboursement d'un abonnement annuel ?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "within 14 days"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/refunds.html"
+    ]
+  },
+  {
+    "id": "ml-q-034",
+    "tenantId": "pagestack",
+    "lang": "fr",
+    "question": "Puis-je choisir où mes données sont hébergées ?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "US or EU"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/getting-started.html"
+    ]
+  },
+  {
+    "id": "ml-q-036",
+    "tenantId": "pagestack",
+    "lang": "fr",
+    "question": "Y a-t-il un mode sombre ?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "ml-q-037",
+    "tenantId": "pagestack",
+    "lang": "de",
+    "question": "Wie werden meine Daten verschlüsselt?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "AES-256"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/encryption.html"
+    ]
+  },
+  {
+    "id": "ml-q-039",
+    "tenantId": "pagestack",
+    "lang": "de",
+    "question": "Wie groß darf eine ZIP-Datei beim Import maximal sein?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "500 MB"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/import-export.html"
+    ]
+  },
+  {
+    "id": "ml-q-040",
+    "tenantId": "pagestack",
+    "lang": "de",
+    "question": "Wie viele Einträge kann ich pro Seite über die API abrufen?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "maximum is 200"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/api-pagination.html"
+    ]
+  },
+  {
+    "id": "ml-q-041",
+    "tenantId": "pagestack",
+    "lang": "de",
+    "question": "Kann ich Pagestack mit meinem eigenen Logo und eigener Domain betreiben (White-Label)?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "ml-q-044",
+    "tenantId": "pagestack",
+    "lang": "he",
+    "question": "כמה זמן נשמרים הגיבויים שלכם?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "35 days"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/encryption.html"
+    ]
+  },
+  {
+    "id": "ml-q-045",
+    "tenantId": "pagestack",
+    "lang": "he",
+    "question": "האם צריך לשלם על צופים ומגיבים בצוות שלי?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "Viewers and Commenters are free"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/plans.html"
+    ]
+  },
+  {
+    "id": "ml-q-046",
+    "tenantId": "pagestack",
+    "lang": "he",
+    "question": "האם אימות דו-שלבי זמין בכל התוכניות?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "all plans"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/sso.html"
+    ]
+  },
+  {
+    "id": "ml-q-047",
+    "tenantId": "pagestack",
+    "lang": "he",
+    "question": "האם האפליקציה בנייד עובדת גם בלי חיבור לאינטרנט?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "ml-q-048",
+    "tenantId": "pagestack",
+    "lang": "he",
+    "question": "יש אינטגרציה עם Figma?",
+    "kind": "uncovered"
+  }
+]
