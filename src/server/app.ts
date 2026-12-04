@@ -254,6 +254,9 @@ export function createApp(deps: AppDeps): Hono {
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
+/** Generic starter questions that fit most business sites; the widget drops any it cannot use. */
+const PROSPECT_SUGGESTIONS = 'What do you offer?|What are your prices?|How can I contact you?';
+
 function prospectPage(host: string, tenantId: string): string {
   return `<!doctype html>
 <html lang="en">
@@ -263,14 +266,31 @@ function prospectPage(host: string, tenantId: string): string {
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Private demo for ${esc(host)}</title>
+<style>
+:root{--fg:#1d2230;--mut:#5a6275;--bg:#f6f5f2;--card:#fff;--line:#e3e1db;--acc:#1b5fd1}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 16px 120px;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{width:min(40rem,100%);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:40px 36px;box-shadow:0 12px 32px -18px rgba(29,34,48,.35)}
+h1{margin:0 0 12px;font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0 0 12px;color:var(--mut)}
+ol{margin:20px 0 0;padding-left:1.2em;color:var(--fg)}
+li{margin:6px 0}
+.note{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:.9rem}
+::selection{background:#cfe0ff}
+</style>
 </head>
 <body>
 <main>
 <h1>Private demo for ${esc(host)}</h1>
 <p>This assistant answers from the pages of ${esc(host)}. Try asking it a question using the chat button.</p>
-<p>This demo is private and expires automatically.</p>
+<ol>
+<li>Open the chat with the button in the bottom-right corner.</li>
+<li>Ask what your customers usually ask, or tap a suggested question.</li>
+<li>Each answer links the page it came from. When the site does not cover a question, the assistant says so and offers an email handoff.</li>
+</ol>
+<p class="note">This demo is private and expires automatically.</p>
 </main>
-<script src="/widget.js" data-tenant="${esc(tenantId)}" data-api="http://localhost:8787" defer></script>
+<script src="/widget.js" data-tenant="${esc(tenantId)}" data-api="http://localhost:8787" data-title="${esc(host.slice(0, 60))}" data-suggest="${esc(PROSPECT_SUGGESTIONS)}" defer></script>
 </body>
 </html>`;
 }

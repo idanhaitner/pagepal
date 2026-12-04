@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+import { gzipSync } from 'node:zlib';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { buildWidget } from '../scripts/build-widget.js';
@@ -147,7 +148,11 @@ describe('bundle', () => {
   });
   it('is small and secret/innerHTML free', () => {
     expect(Buffer.byteLength(code)).toBeLessThan(20 * 1024);
-    expect(Buffer.byteLength(code)).toBeLessThanOrEqual(16 * 1024);
+    // Budget on what visitors download (gzip), plus a raw ceiling.
+    expect(gzipSync(code, { level: 9 }).byteLength).toBeLessThanOrEqual(8 * 1024);
+    // The CSS string is minified at build time (no indentation or comment survives).
+    expect(code).not.toMatch(/\}\n[.:@a-z]/);
+    expect(code).not.toContain('/*');
     for (const bad of ['ANTHROPIC', 'sk-ant', 'innerHTML', 'outerHTML', 'insertAdjacentHTML', 'document.write', 'srcdoc', 'DOMParser', 'createContextualFragment', 'eval(', '@import', 'url('])
       expect(code).not.toContain(bad);
     expect(code).toContain('mode:"closed"');
