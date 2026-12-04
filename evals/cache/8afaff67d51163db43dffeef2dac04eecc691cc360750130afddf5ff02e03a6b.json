@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Owners, Admins and Editors are billed seats. Commenters, Viewers and guests are free.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/seats.html",
+    "title": "Seats and members | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/workspaces-roles.html",
+    "title": "Workspaces and roles | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 38
+ },
+ "inputTokens": 2317,
+ "outputTokens": 38,
+ "costUsd": 0.0002507
+}

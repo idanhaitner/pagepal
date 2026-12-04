@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Los planes **Business** y **Enterprise** incluyen inicio de sesión único (SSO), mediante SAML 2.0 u OpenID Connect. En el plan Enterprise, además, está disponible el aprovisionamiento SCIM.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/sso.html",
+    "title": "Single sign-on and account security | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/faq.html",
+    "title": "Frequently asked questions | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 96
+ },
+ "inputTokens": 2363,
+ "outputTokens": 96,
+ "costUsd": 0.0002843
+}

@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Le circuit Lighthouse Loop coûte 49 $ par personne (âge minimum: 12 ans). Ajoutez 15 $ pour un vélo électrique au lieu d'un vélo de ville.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/tours.html",
+    "title": "Guided tours | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 77
+ },
+ "inputTokens": 2696,
+ "outputTokens": 77,
+ "costUsd": 0.0003081
+}

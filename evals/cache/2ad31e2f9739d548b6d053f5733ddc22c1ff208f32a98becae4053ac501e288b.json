@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Una bici de ciudad cuesta $140 por semana (7 días).",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 31
+ },
+ "inputTokens": 2803,
+ "outputTokens": 31,
+ "costUsd": 0.00029580000000000003
+}

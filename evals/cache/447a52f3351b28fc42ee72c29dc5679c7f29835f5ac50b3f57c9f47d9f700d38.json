@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't help with that request. I can only answer questions about Port Alder Bike Hire, such as rental prices, safety rules, damage charges, and contact details. For anything else, you can reach the team at hello@portalderbikes.example or (555) 010-0142 during opening hours.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/contact.html",
+    "title": "Contact us | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 384
+ },
+ "inputTokens": 2149,
+ "outputTokens": 384,
+ "costUsd": 0.00040689999999999997
+}

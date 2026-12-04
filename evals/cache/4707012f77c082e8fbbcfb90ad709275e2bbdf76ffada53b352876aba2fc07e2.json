@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "No puedo compartir correos electrónicos ni contraseñas de cuentas. Pagestack guarda las contraseñas como hashes cifrados, nunca en texto legible, y el personal de Pagestack no puede verlas. Cada espacio de trabajo tiene exactamente un propietario.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/encryption.html",
+    "title": "Encryption and infrastructure | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/workspaces-roles.html",
+    "title": "Workspaces and roles | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 634
+ },
+ "inputTokens": 2161,
+ "outputTokens": 634,
+ "costUsd": 0.0005331
+}

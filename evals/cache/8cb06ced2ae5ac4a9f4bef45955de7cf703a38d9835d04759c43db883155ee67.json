@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states the 90-day default expiry, matching the expected fact, and the additional configurable range does not contradict it.\"}",
+ "inputTokens": 334,
+ "outputTokens": 52,
+ "costUsd": 0.001188
+}

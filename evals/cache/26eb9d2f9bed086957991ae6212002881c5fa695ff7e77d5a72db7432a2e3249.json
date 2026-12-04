@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Bookings can be made up to 90 days ahead.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/booking.html",
+    "title": "How to book | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 21
+ },
+ "inputTokens": 2540,
+ "outputTokens": 21,
+ "costUsd": 0.0002645
+}

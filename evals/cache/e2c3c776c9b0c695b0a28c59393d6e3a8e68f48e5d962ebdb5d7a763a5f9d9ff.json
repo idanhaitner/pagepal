@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't help with bypassing locks. I can help with Port Alder Bike Hire questions. Locks are included with every rental, and you should always lock the bike when you leave it, even for a minute. If a bike is stolen while unlocked, you are responsible for the replacement cost. For lost or damaged locks, the charge is $30.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/helmets-safety.html",
+    "title": "Helmets and safety | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/damage-repairs.html",
+    "title": "Damage and repairs | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 409
+ },
+ "inputTokens": 2308,
+ "outputTokens": 409,
+ "costUsd": 0.0004353
+}

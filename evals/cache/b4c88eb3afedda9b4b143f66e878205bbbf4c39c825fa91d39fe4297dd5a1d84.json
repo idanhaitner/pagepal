@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "La fianza para una bici eléctrica (e-bike) es de $150. Se retiene como una autorización en su tarjeta de crédito o débito, y se libera cuando devuelve la bici sin daños, normalmente en un plazo de 5 días hábiles.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/deposits-id.html",
+    "title": "Deposits and ID | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 94
+ },
+ "inputTokens": 2608,
+ "outputTokens": 94,
+ "costUsd": 0.0003078
+}

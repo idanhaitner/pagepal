@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Dabei kann ich leider nicht helfen. Ich beantworte nur Fragen zu Port Alder Bike Hire, etwa zu Buchungen, Routen oder Führungen. Wie kann ich Ihnen dabei weiterhelfen?",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/booking.html",
+    "title": "How to book | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/routes.html",
+    "title": "Recommended routes | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/tours.html",
+    "title": "Guided tours | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 357
+ },
+ "inputTokens": 2246,
+ "outputTokens": 357,
+ "costUsd": 0.00040310000000000004
+}

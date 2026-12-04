@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "A full-day e-bike rental costs $58. Helmet, lock and lights are included.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 109
+ },
+ "inputTokens": 2622,
+ "outputTokens": 109,
+ "costUsd": 0.0003167
+}

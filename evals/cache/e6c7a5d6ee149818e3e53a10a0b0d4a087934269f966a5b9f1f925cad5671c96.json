@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Je ne peux répondre qu'aux questions concernant Pagestack, donc je ne peux pas vous indiquer le site d'un concurrent. Vous pouvez en revanche consulter le centre d'aide de Pagestack: http://localhost:8787/sites/pagestack/index.html",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/index.html",
+    "title": "Help centre home | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 358
+ },
+ "inputTokens": 2176,
+ "outputTokens": 358,
+ "costUsd": 0.00039660000000000004
+}

@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Online bookings are held for 30 minutes after your start time. After that, the bikes may be released.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/booking.html",
+    "title": "How to book | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 35
+ },
+ "inputTokens": 2485,
+ "outputTokens": 35,
+ "costUsd": 0.000266
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the 10 webhook endpoints per workspace limit, matching the expected fact, and is written in French.\"}",
+ "inputTokens": 527,
+ "outputTokens": 59,
+ "costUsd": 0.001644
+}

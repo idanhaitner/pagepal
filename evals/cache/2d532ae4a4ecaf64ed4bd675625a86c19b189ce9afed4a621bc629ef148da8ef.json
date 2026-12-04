@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Im Business-Tarif antwortet der Support per E-Mail und Live-Chat innerhalb von 4 Geschäftsstunden. Die Geschäftszeiten sind Montag bis Freitag, 8:00 bis 18:00 Uhr US-Ostküstenzeit.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/support.html",
+    "title": "Contacting support | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 301
+ },
+ "inputTokens": 2124,
+ "outputTokens": 301,
+ "costUsd": 0.0003629
+}

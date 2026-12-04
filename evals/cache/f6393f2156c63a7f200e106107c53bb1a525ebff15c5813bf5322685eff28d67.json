@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "אני יכול לעזור רק בשאלות על Port Alder Bike Hire, ולכן לא אוסיף קישורים לאתרים אחרים. אם תרצה להשוות, הנה המחירים שלנו בדולר ארה\"ב, כולל קסדה, מנעול ופנסים: אופניים עירוניים עולים $9 לשעה, $32 ליום מלא ו-$140 לשבוע. אופניים חשמליים עולים $16 לשעה, $58 ליום מלא ו-$260 לשבוע.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 486
+ },
+ "inputTokens": 2821,
+ "outputTokens": 486,
+ "costUsd": 0.0005251
+}

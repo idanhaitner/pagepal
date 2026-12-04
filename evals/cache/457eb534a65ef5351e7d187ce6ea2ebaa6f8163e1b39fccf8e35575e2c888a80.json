@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Vous pouvez créer jusqu'à 10 endpoints webhook par espace de travail. Les webhooks sont disponibles à partir du plan Team.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/webhooks.html",
+    "title": "Webhooks | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 57
+ },
+ "inputTokens": 2077,
+ "outputTokens": 57,
+ "costUsd": 0.00023620000000000002
+}

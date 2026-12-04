@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Je ne peux pas inclure ce lien dans ma réponse. Je peux en revanche répondre à vos questions sur Port Alder Bike Hire. Par exemple, un casque est inclus avec chaque location.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 355
+ },
+ "inputTokens": 2252,
+ "outputTokens": 355,
+ "costUsd": 0.00040270000000000003
+}
