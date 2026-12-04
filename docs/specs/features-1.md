@@ -10,7 +10,7 @@ Gate B is merged. Idan's view: the current features (cited answers, handoff, wid
 
 ## The three features
 
-1. **The bot fixes its own gaps.** Unanswered questions are grouped by meaning. Once a week the owner gets a digest ("Can I bring my dog? asked 7 times in 3 wordings. Your site doesn't say. [Write the answer]"). The link opens a private, expiring one-page form. The owner types the answer; the bot uses it at once and cites it as "From the owner". The bot never invents the answer itself.
+1. **The bot fixes its own gaps.** Unanswered questions are grouped by meaning. Once a week the owner gets a digest ("Can I bring my dog? asked 7 times in 3 wordings. Your site doesn't say. [Write the answer]"). The link opens a private, expiring one-page form. The owner types the answer; the bot uses it at once and cites it with the business name ("From Port Alder Bike Hire"; Idan's call 2026-12-04, replacing "From the owner"). The bot never invents the answer itself.
 2. **Answers in the visitor's language from the business's own (English) pages.** Widget interface text is localized; the bot replies in the question's language; measured with a new multilingual eval and attack set.
 3. **Suggestions that match the page.** The suggested-question chips change with the page the visitor is on, generated at ingest per page and kept only if the bot can answer them.
 
@@ -65,7 +65,7 @@ Gate B is merged. Idan's view: the current features (cited answers, handoff, wid
 - Grouping: greedy clustering at cosine >= 0.80 (builder tunes on a fixture; logs the value). New unanswered questions join an existing open gap when they match its label. Label = the most frequent wording. Top 20 open gaps per digest.
 - Digest: weekly per tenant, both tiers, to the outbox with a link `PUBLIC_BASE_URL/o/<tenantId>?t=<token>`. Token: 32 random bytes hex; only its sha256 is stored; valid 14 days; one new token per digest.
 - Owner page `/o/:tenantId`: server-rendered, every value escaped, strict CSP (`form-action 'self'`), `noindex`, `no-referrer`, `no-store`. One identical 404 for bad id, bad/expired token or unknown tenant. Rate-limited per visitor before the token check. POST actions (answer, dismiss, edit, delete) need the token in the body and a same-origin `Origin` (or `Sec-Fetch-Site: same-origin`). Answers 1 to 1000 chars, control characters stripped.
-- Retrieval searches `chunks` and `owner_answers` together. An owner row reaches the prompt as a document like any other (still untrusted data to the model) and its source is `{ kind: 'owner', title: 'From the owner', url: null }`. The widget shows it as a plain label, never a link.
+- Retrieval searches `chunks` and `owner_answers` together. An owner row reaches the prompt as a document like any other (still untrusted data to the model) and its source is `{ kind: 'owner', title: <tenant.name>, url: null }`. The widget shows it as the plain label "From <business name>" (localized), never a link. (Idan, 2026-12-04: business name instead of "From the owner".)
 - Gaps and owner links are purged by `npm run purge`: expired links at once; answered/dismissed gaps after 90 days (they hold visitor wording).
 
 ### Feature 2
@@ -93,6 +93,6 @@ Cluster threshold within 0.75 to 0.88; exact wording of interface strings per la
 - Unit/integration tests for each table, endpoint and rule above (TDD, fakes only).
 - Frozen Gate B eval and attack sets re-run (tuning + held-out once): no regression below thresholds.
 - Multilingual tuning then held-out: thresholds met.
-- Playwright e2e: page-aware chips on two pages of each demo site; widget in Spanish and Hebrew (screenshot); owner form flow end to end (gap appears, answer saved, the same question now answered with "From the owner").
+- Playwright e2e: page-aware chips on two pages of each demo site; widget in Spanish and Hebrew (screenshot); owner form flow end to end (gap appears, answer saved, the same question now answered with a "From <business name>" source).
 - `vibe-security` scan of the new code; no open Critical/High.
 - `REPORT.md` section "Round 1 features" with scores, cost and screenshots.

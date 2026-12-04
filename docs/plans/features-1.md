@@ -149,7 +149,7 @@ Subject: 3 questions your bot couldn't answer this week
 Write the answers here (private link, valid 14 days):
 <baseUrl>/o/<tenantId>?t=<token>
 
-Your bot will use your answers right away and show them as "From the owner".
+Your bot will use your answers right away and show them as "From <business name>".
 ```
 `tenant.gapFixer === false` → same digest but no link line and no `owner_links` row (`link: null`). No gaps → subject "Your bot answered everything this week", no link created.
 
@@ -188,7 +188,7 @@ Your bot will use your answers right away and show them as "From the owner".
 - Header: "<Business name>: questions your bot couldn't answer". Link expiry date.
 - One card per open gap: label, "asked N times", other wordings, textarea (maxlength 1000), "Save answer", "Not relevant" (dismiss).
 - "Your answers" section: each owner answer with its question, an edit textarea and Delete.
-- A short note: "Only you have this link. Answers are shown to visitors as 'From the owner'."
+- A short note: "Only you have this link. Answers are shown to visitors as 'From <business name>'."
 
 - [ ] Step 1: failing tests for every rule above (status, headers, identical 404 bytes across the 7 failure cases (incl. a valid token for a tenant with `gapFixer: false`), CSRF rejection, escaping, save → gap answered, delete → gap reopened, cross-tenant ids rejected, rate limit 429 after 60).
 - [ ] Step 2: implement; green; commit `feat(owner): private owner page to answer gaps`.
@@ -202,11 +202,11 @@ Your bot will use your answers right away and show them as "From the owner".
 - Test: `test/answer.test.ts`, `test/ingest.test.ts`, `test/widget.test.ts`, `test/api.test.ts`
 
 **Changes:**
-- `RetrievedChunk` gains `kind: 'page' | 'owner'`; owner rows: `url: ''`, `title: 'From the owner'`, `content: "Q: <question>\nA: <answer>"`. `retrieve` runs one query that unions `chunks` and `owner_answers` for the tenant, ordered by distance, limit k. The `owner_answers` part is included only when `tenant.gapFixer` is true (pass the tenant or a flag into `retrieve`).
+- `RetrievedChunk` gains `kind: 'page' | 'owner'`; owner rows: `url: ''`, `title: 'From <tenant.name>'`, `content: "Q: <question>\nA: <answer>"`. `retrieve` runs one query that unions `chunks` and `owner_answers` for the tenant, ordered by distance, limit k. The `owner_answers` part is included only when `tenant.gapFixer` is true (pass the tenant or a flag into `retrieve`).
 - `buildUserTurn`: owner docs get `source="owner"` attribute (escaped like the others). No new prompt rule needed; documents stay untrusted data.
 - `Answer.sources` becomes `{ kind: 'page' | 'owner'; url: string | null; title: string }[]`; owner sources dedupe to one entry. The JSON response keeps `url` for page sources (backwards compatible) and adds `kind`.
 - `messages.sources` stores page URLs as today and `owner:<id>` for owner answers.
-- Widget: a source with `kind: 'owner'` renders as a plain label (localized later in Task 23, English for now: "From the owner"), never an `<a>`; unknown `kind` values are ignored.
+- Widget: a source with `kind: 'owner'` renders as a plain label (localized later in Task 23, English for now: "From <business name>", title = tenant.name), never an `<a>`; unknown `kind` values are ignored.
 - **Regression test:** `ingestDocs` with a changed doc set leaves `owner_answers` untouched.
 - Eval cache: the answer-cache key hashes `answer.ts`/`prompt.ts`, so caches rebuild; that is expected.
 
@@ -221,7 +221,7 @@ Your bot will use your answers right away and show them as "From the owner".
 - Create: `widget/src/i18n.ts`, `test/i18n.test.ts`
 - Modify: `widget/src/widget.ts`, `widget/src/render.ts`, `widget/src/config.ts` (`data-lang`), `scripts/build-widget.ts` (budget), demo pages only if a `data-lang` example is needed for e2e (prefer setting locale in Playwright instead)
 
-**Strings** (every user-visible widget string, including aria-labels, placeholders, the welcome line, "Sources", "From the owner", typing indicator label, the not-sure text, handoff form labels/buttons/confirmation, 429/400/unavailable messages, close/open labels). Languages: `en es fr de it pt nl he`. Natural, short, matching the English tone; the not-sure text keeps the offer to leave an email.
+**Strings** (every user-visible widget string, including aria-labels, placeholders, the welcome line, "Sources", "From {name}", typing indicator label, the not-sure text, handoff form labels/buttons/confirmation, 429/400/unavailable messages, close/open labels). Languages: `en es fr de it pt nl he`. Natural, short, matching the English tone; the not-sure text keeps the offer to leave an email.
 
 **Selection:** `data-lang` if it is one of the 8 codes; else the primary subtag of the first `navigator.languages` entry that is supported; else `en`. Hebrew: panel `dir="rtl"`; layout uses logical CSS properties (`margin-inline-start`, `inset-inline-end`, `text-align: start`) so RTL mirrors correctly; every message bubble and chip `dir="auto"` (mixed-language content).
 
@@ -305,7 +305,7 @@ export async function generateSuggestions(
 - [ ] Step 1: Playwright (fake mode in CI, real mode once for screenshots):
   - chips differ between two pages of each demo site (fake mode: seed `page_suggestions` directly in the test db, since the fake LLM does not generate questions);
   - `locale: 'es-ES'` shows Spanish interface text; `locale: 'he-IL'` shows RTL layout (screenshot);
-  - owner flow (tenant with `gapFixer: true`): ask an uncovered question → not-sure; run `updateGaps` + create an owner link via a test helper; open `/o/...`, save an answer; ask again → answer with a "From the owner" source.
+  - owner flow (tenant with `gapFixer: true`): ask an uncovered question → not-sure; run `updateGaps` + create an owner link via a test helper; open `/o/...`, save an answer; ask again → answer with a "From <business name>" source.
 - [ ] Step 2: `npm test`, `npm run typecheck`, `npm run build:widget` (size), CI green (gitleaks runs there).
 - [ ] Step 3: run `claude-skills:vibe-security` over the code changed since Gate B (`git diff main...build/chatbot` plus the files it touches: owner page, suggest route, gaps, i18n, ingest). Findings appended to `report/security-scan.md` (ids continue from VS-14). Fix every Critical/High (TDD), re-scan; Medium/Low fixed if cheap, else listed in REPORT.md Known gaps. If the skill is missing, set BLOCKED_MANUAL as in Gate B Task 17 Step 4.
 - [ ] Step 4: `REPORT.md` new section "Round 1 features": what each feature does for a buyer (one paragraph each, plain words), screenshots (owner page, digest text, Spanish and Hebrew widget, per-page chips on two pages), multilingual tuning and held-out scores, Gate B regression check scores, cost of this round's real-AI runs, cost per 1,000 chats with the fallback (if added), new known gaps.
