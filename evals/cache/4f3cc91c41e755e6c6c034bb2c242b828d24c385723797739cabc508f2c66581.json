@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states billing@pagestack.example, the expected refund email, and adds extra details that don't contradict it.\"}",
+ "inputTokens": 339,
+ "outputTokens": 50,
+ "costUsd": 0.001178
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states that verification uses an HMAC-SHA256 signature of the request body, matching the expected fact, and contradicts nothing.\"}",
+ "inputTokens": 372,
+ "outputTokens": 59,
+ "costUsd": 0.001334
+}

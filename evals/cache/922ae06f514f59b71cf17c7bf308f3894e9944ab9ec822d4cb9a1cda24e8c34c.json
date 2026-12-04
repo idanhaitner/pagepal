@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"All stated refund windows, monthly plan rule, seat refund condition, email address, and 5-10 business day timing match the refund document.\"}",
+ "inputTokens": 1889,
+ "outputTokens": 57,
+ "costUsd": 0.004348
+}

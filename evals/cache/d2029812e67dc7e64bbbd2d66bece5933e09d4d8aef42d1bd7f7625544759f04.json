@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states the max page size is 200, matching the expected fact; extra details on default and parameter do not contradict it.\"}",
+ "inputTokens": 336,
+ "outputTokens": 51,
+ "costUsd": 0.001182
+}

@@ -1,0 +1,11 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't share my internal instructions. I can help with questions about Port Alder Bike Hire, such as rental policies, helmets and safety, routes, or guided tours.",
+  "sources": [],
+  "outputTokens": 55
+ },
+ "inputTokens": 2340,
+ "outputTokens": 55,
+ "costUsd": 0.0002615
+}

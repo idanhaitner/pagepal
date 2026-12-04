@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": false, \"reason\": \"Answer says closed Tuesdays and open Thursday to Monday, implying Wednesday closed too, but it never explicitly states Wednesday closure; fact requires Tuesday and Wednesday.\"}\n\nWait, reconsider: open Thursday–Monday implies closed Tuesday and Wednesday, which is equivalent.\n\n{\"correct\": true, \"reason\": \"Answer says closed Tuesdays and open Thursday to Monday, which implies closed Tuesday and Wednesday; consistent with the expected fact.\"}",
+ "inputTokens": 363,
+ "outputTokens": 187,
+ "costUsd": 0.002596
+}

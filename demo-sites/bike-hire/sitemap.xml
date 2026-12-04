@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>http://localhost:8787/sites/bike-hire/index.html</loc></url>
+  <url><loc>http://localhost:8787/sites/bike-hire/bikes.html</loc></url>
+  <url><loc>http://localhost:8787/sites/bike-hire/prices.html</loc></url>
+  <url><loc>http://localhost:8787/sites/bike-hire/hours-location.html</loc></url>
+  <url><loc>http://localhost:8787/sites/bike-hire/booking.html</loc></url>
+  <url><loc>http://localhost:8787/sites/bike-hire/deposits-id.html</loc></url>
+  <url><loc>http://localhost:8787/sites/bike-hire/tours.html</loc></url>
+  <url><loc>http://localhost:8787/sites/bike-hire/routes.html</loc></url>
+  <url><loc>http://localhost:8787/sites/bike-hire/helmets-safety.html</loc></url>
+  <url><loc>http://localhost:8787/sites/bike-hire/kids.html</loc></url>
+  <url><loc>http://localhost:8787/sites/bike-hire/groups.html</loc></url>
+  <url><loc>http://localhost:8787/sites/bike-hire/weather-cancellation.html</loc></url>
+  <url><loc>http://localhost:8787/sites/bike-hire/damage-repairs.html</loc></url>
+  <url><loc>http://localhost:8787/sites/bike-hire/faq.html</loc></url>
+  <url><loc>http://localhost:8787/sites/bike-hire/contact.html</loc></url>
+  <url><loc>http://localhost:8787/sites/bike-hire/price-list.pdf</loc></url>
+  <url><loc>http://localhost:8787/sites/bike-hire/rental-terms.pdf</loc></url>
+</urlset>

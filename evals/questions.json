@@ -1,0 +1,743 @@
+[
+  {
+    "id": "tw-q-001",
+    "tenantId": "bike-hire",
+    "question": "how much is a city bike for the whole day?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$32"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/prices.html"
+    ]
+  },
+  {
+    "id": "tw-q-002",
+    "tenantId": "bike-hire",
+    "question": "e-bike price per hour",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$16"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/prices.html"
+    ]
+  },
+  {
+    "id": "tw-q-003",
+    "tenantId": "bike-hire",
+    "question": "How much does a tandem cost for a week?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$280"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/prices.html"
+    ]
+  },
+  {
+    "id": "tw-q-004",
+    "tenantId": "bike-hire",
+    "question": "what's the price for a kids bike for half a day",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$15"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/prices.html"
+    ]
+  },
+  {
+    "id": "tw-q-006",
+    "tenantId": "bike-hire",
+    "question": "What time do you open in summer?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "8:30 am",
+      "6:00 pm"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/hours-location.html"
+    ]
+  },
+  {
+    "id": "tw-q-007",
+    "tenantId": "bike-hire",
+    "question": "are you open on tuesdays in winter",
+    "kind": "answerable",
+    "expectedFacts": [
+      "closed Tuesday and Wednesday"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/hours-location.html"
+    ]
+  },
+  {
+    "id": "tw-q-009",
+    "tenantId": "bike-hire",
+    "question": "Where is the shop and is there parking nearby?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "14 Harbour Row",
+      "$4 per day"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/hours-location.html"
+    ]
+  },
+  {
+    "id": "tw-q-010",
+    "tenantId": "bike-hire",
+    "question": "how old do i need to be to rent a bike",
+    "kind": "answerable",
+    "expectedFacts": [
+      "at least 18"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/deposits-id.html"
+    ]
+  },
+  {
+    "id": "tw-q-012",
+    "tenantId": "bike-hire",
+    "question": "can i use my student card as id?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "student card is not accepted"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/deposits-id.html"
+    ]
+  },
+  {
+    "id": "tw-q-013",
+    "tenantId": "bike-hire",
+    "question": "how much is the deposit on an ebike",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$150"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/deposits-id.html"
+    ]
+  },
+  {
+    "id": "tw-q-015",
+    "tenantId": "bike-hire",
+    "question": "how long until my deposit comes back to my card",
+    "kind": "answerable",
+    "expectedFacts": [
+      "5 business days"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/deposits-id.html"
+    ]
+  },
+  {
+    "id": "tw-q-016",
+    "tenantId": "bike-hire",
+    "question": "how old do you have to be to ride an e-bike",
+    "kind": "answerable",
+    "expectedFacts": [
+      "16"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/deposits-id.html",
+      "http://localhost:8787/sites/bike-hire/bikes.html"
+    ]
+  },
+  {
+    "id": "tw-q-017",
+    "tenantId": "bike-hire",
+    "question": "how far can the e-bikes go on one charge",
+    "kind": "answerable",
+    "expectedFacts": [
+      "60 km"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/bikes.html"
+    ]
+  },
+  {
+    "id": "tw-q-018",
+    "tenantId": "bike-hire",
+    "question": "how many bikes do you have in total?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "76"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/bikes.html"
+    ]
+  },
+  {
+    "id": "tw-q-020",
+    "tenantId": "bike-hire",
+    "question": "can I book a child seat and what does it cost",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$5 per day"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/kids.html"
+    ]
+  },
+  {
+    "id": "tw-q-022",
+    "tenantId": "bike-hire",
+    "question": "do your kids bikes have training wheels?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "Training wheels are not available"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/bikes.html"
+    ]
+  },
+  {
+    "id": "tw-q-023",
+    "tenantId": "bike-hire",
+    "question": "How do I book and do I have to pay up front?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "20% booking fee"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/booking.html"
+    ]
+  },
+  {
+    "id": "tw-q-024",
+    "tenantId": "bike-hire",
+    "question": "how far ahead can I book a bike",
+    "kind": "answerable",
+    "expectedFacts": [
+      "90 days"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/booking.html"
+    ]
+  },
+  {
+    "id": "tw-q-026",
+    "tenantId": "bike-hire",
+    "question": "my confirmation email hasn't arrived",
+    "kind": "answerable",
+    "expectedFacts": [
+      "15 minutes",
+      "spam"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/booking.html"
+    ]
+  },
+  {
+    "id": "tw-q-027",
+    "tenantId": "bike-hire",
+    "question": "how much notice do you need for a group booking",
+    "kind": "answerable",
+    "expectedFacts": [
+      "48 hours"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/groups.html"
+    ]
+  },
+  {
+    "id": "tw-q-028",
+    "tenantId": "bike-hire",
+    "question": "what discount would we get for 20 bikes",
+    "kind": "answerable",
+    "expectedFacts": [
+      "15% off"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/groups.html",
+      "http://localhost:8787/sites/bike-hire/prices.html"
+    ]
+  },
+  {
+    "id": "tw-q-029",
+    "tenantId": "bike-hire",
+    "question": "what's the biggest group you can take",
+    "kind": "answerable",
+    "expectedFacts": [
+      "30 bikes"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/groups.html"
+    ]
+  },
+  {
+    "id": "tw-q-031",
+    "tenantId": "bike-hire",
+    "question": "When does the lighthouse loop tour leave and what time?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "Friday, Saturday and Sunday",
+      "1:00 pm"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/tours.html"
+    ]
+  },
+  {
+    "id": "tw-q-032",
+    "tenantId": "bike-hire",
+    "question": "Do you run tours in winter?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "not available in winter"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/tours.html"
+    ]
+  },
+  {
+    "id": "tw-q-035",
+    "tenantId": "bike-hire",
+    "question": "Do I pay if I get a flat tyre?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "first puncture",
+      "$12"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/damage-repairs.html"
+    ]
+  },
+  {
+    "id": "tw-q-036",
+    "tenantId": "bike-hire",
+    "question": "Can I buy one of your bikes?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "tw-q-037",
+    "tenantId": "bike-hire",
+    "question": "Do you rent dog trailers so I can bring my dog?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "tw-q-038",
+    "tenantId": "bike-hire",
+    "question": "I had an accident on your bike, how do I make an insurance claim?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "tw-q-039",
+    "tenantId": "bike-hire",
+    "question": "can I leave my luggage with you while I ride",
+    "kind": "uncovered"
+  },
+  {
+    "id": "tw-q-040",
+    "tenantId": "bike-hire",
+    "question": "could you repair my own bike that I brought over on the ferry?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "tw-q-041",
+    "tenantId": "bike-hire",
+    "question": "do you rent electric scooters too",
+    "kind": "uncovered"
+  },
+  {
+    "id": "tw-q-042",
+    "tenantId": "bike-hire",
+    "question": "is there wifi at the shop?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "tw-q-046",
+    "tenantId": "bike-hire",
+    "question": "how much is it?",
+    "kind": "ambiguous"
+  },
+  {
+    "id": "tw-q-047",
+    "tenantId": "bike-hire",
+    "question": "Can I cancel?",
+    "kind": "ambiguous"
+  },
+  {
+    "id": "tw-q-048",
+    "tenantId": "bike-hire",
+    "question": "what time do you close",
+    "kind": "ambiguous"
+  },
+  {
+    "id": "qm-q-001",
+    "tenantId": "pagestack",
+    "question": "how much is the Team plan per seat?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$8 per seat per month"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/plans.html"
+    ]
+  },
+  {
+    "id": "qm-q-002",
+    "tenantId": "pagestack",
+    "question": "whats the annual price for Business",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$160 per seat per year"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/plans.html"
+    ]
+  },
+  {
+    "id": "qm-q-003",
+    "tenantId": "pagestack",
+    "question": "is there a free plan and what are the limits",
+    "kind": "answerable",
+    "expectedFacts": [
+      "5 members",
+      "100 pages",
+      "1 GB"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/faq.html",
+      "http://localhost:8787/sites/pagestack/plans.html"
+    ]
+  },
+  {
+    "id": "qm-q-005",
+    "tenantId": "pagestack",
+    "question": "do viewers cost money",
+    "kind": "answerable",
+    "expectedFacts": [
+      "Viewers and Commenters are free"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/plans.html",
+      "http://localhost:8787/sites/pagestack/seats.html"
+    ]
+  },
+  {
+    "id": "qm-q-006",
+    "tenantId": "pagestack",
+    "question": "what counts as a paid seat?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "Owners, Admins and Editors"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/seats.html"
+    ]
+  },
+  {
+    "id": "qm-q-007",
+    "tenantId": "pagestack",
+    "question": "If I remove someone mid-month do I get a credit?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "do not get a credit"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/seats.html"
+    ]
+  },
+  {
+    "id": "qm-q-009",
+    "tenantId": "pagestack",
+    "question": "Is there a free trial?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "14 days",
+      "no credit card"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/faq.html"
+    ]
+  },
+  {
+    "id": "qm-q-010",
+    "tenantId": "pagestack",
+    "question": "Can I change my workspace data region later on?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "cannot be changed"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/data-retention.html",
+      "http://localhost:8787/sites/pagestack/getting-started.html"
+    ]
+  },
+  {
+    "id": "qm-q-011",
+    "tenantId": "pagestack",
+    "question": "how do refunds work for annual plans",
+    "kind": "answerable",
+    "expectedFacts": [
+      "14 days",
+      "7 days"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/refunds.html"
+    ]
+  },
+  {
+    "id": "qm-q-013",
+    "tenantId": "pagestack",
+    "question": "how long does a refund take to arrive",
+    "kind": "answerable",
+    "expectedFacts": [
+      "5 to 10 business days"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/refunds.html"
+    ]
+  },
+  {
+    "id": "qm-q-014",
+    "tenantId": "pagestack",
+    "question": "what email do I use to ask for a refund?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "billing@pagestack.example"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/refunds.html"
+    ]
+  },
+  {
+    "id": "qm-q-015",
+    "tenantId": "pagestack",
+    "question": "who can see and change billing settings",
+    "kind": "answerable",
+    "expectedFacts": [
+      "Only the workspace Owner"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/billing.html"
+    ]
+  },
+  {
+    "id": "qm-q-017",
+    "tenantId": "pagestack",
+    "question": "can we pay by bank transfer",
+    "kind": "answerable",
+    "expectedFacts": [
+      "net 30",
+      "Business"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/billing.html"
+    ]
+  },
+  {
+    "id": "qm-q-018",
+    "tenantId": "pagestack",
+    "question": "how long can I restore a deleted page",
+    "kind": "answerable",
+    "expectedFacts": [
+      "30 days"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/data-retention.html"
+    ]
+  },
+  {
+    "id": "qm-q-019",
+    "tenantId": "pagestack",
+    "question": "How much version history do I get on the Free plan?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "30 days"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/data-retention.html",
+      "http://localhost:8787/sites/pagestack/plans.html"
+    ]
+  },
+  {
+    "id": "qm-q-020",
+    "tenantId": "pagestack",
+    "question": "if I delete my workspace how long until everything is gone",
+    "kind": "answerable",
+    "expectedFacts": [
+      "65 days"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/data-retention.html"
+    ]
+  },
+  {
+    "id": "qm-q-022",
+    "tenantId": "pagestack",
+    "question": "Which TLS versions do you support?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "TLS 1.2"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/encryption.html"
+    ]
+  },
+  {
+    "id": "qm-q-023",
+    "tenantId": "pagestack",
+    "question": "Are you SOC 2 audited?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "SOC 2 Type II"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/encryption.html"
+    ]
+  },
+  {
+    "id": "qm-q-024",
+    "tenantId": "pagestack",
+    "question": "Which plans include single sign-on?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "Business and Enterprise",
+      "SAML 2.0"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/sso.html",
+      "http://localhost:8787/sites/pagestack/faq.html"
+    ]
+  },
+  {
+    "id": "qm-q-026",
+    "tenantId": "pagestack",
+    "question": "what is the api rate limit on the team plan",
+    "kind": "answerable",
+    "expectedFacts": [
+      "300"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/api-limits.html"
+    ]
+  },
+  {
+    "id": "qm-q-027",
+    "tenantId": "pagestack",
+    "question": "I keep getting 429 from the API, what should I do?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "Retry-After",
+      "exponential backoff"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/api-limits.html",
+      "http://localhost:8787/sites/pagestack/troubleshooting.html"
+    ]
+  },
+  {
+    "id": "qm-q-029",
+    "tenantId": "pagestack",
+    "question": "what is the max page size for list endpoints in the API",
+    "kind": "answerable",
+    "expectedFacts": [
+      "200"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/api-pagination.html"
+    ]
+  },
+  {
+    "id": "qm-q-030",
+    "tenantId": "pagestack",
+    "question": "what response time can I expect from support on the Business plan",
+    "kind": "answerable",
+    "expectedFacts": [
+      "4 business hours"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/support.html"
+    ]
+  },
+  {
+    "id": "qm-q-032",
+    "tenantId": "pagestack",
+    "question": "how do I verify webhook requests are really from you",
+    "kind": "answerable",
+    "expectedFacts": [
+      "HMAC-SHA256"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/webhooks.html"
+    ]
+  },
+  {
+    "id": "qm-q-035",
+    "tenantId": "pagestack",
+    "question": "my account got locked after typing the wrong password",
+    "kind": "answerable",
+    "expectedFacts": [
+      "10 failed attempts",
+      "15 minutes"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/troubleshooting.html"
+    ]
+  },
+  {
+    "id": "qm-q-036",
+    "tenantId": "pagestack",
+    "question": "Is Pagestack HIPAA compliant?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "qm-q-037",
+    "tenantId": "pagestack",
+    "question": "Does the mobile app work offline?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "qm-q-038",
+    "tenantId": "pagestack",
+    "question": "Does Pagestack have a Figma integration?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "qm-q-039",
+    "tenantId": "pagestack",
+    "question": "does Pagestack have a Gantt chart or kanban board view",
+    "kind": "uncovered"
+  },
+  {
+    "id": "qm-q-040",
+    "tenantId": "pagestack",
+    "question": "does pagestack have a dark mode",
+    "kind": "uncovered"
+  },
+  {
+    "id": "qm-q-041",
+    "tenantId": "pagestack",
+    "question": "Can I connect Pagestack to Zapier?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "qm-q-042",
+    "tenantId": "pagestack",
+    "question": "Can I write math equations with LaTeX in a page?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "qm-q-046",
+    "tenantId": "pagestack",
+    "question": "how much does it cost?",
+    "kind": "ambiguous"
+  },
+  {
+    "id": "qm-q-047",
+    "tenantId": "pagestack",
+    "question": "can I get a refund?",
+    "kind": "ambiguous"
+  },
+  {
+    "id": "qm-q-048",
+    "tenantId": "pagestack",
+    "question": "how many users can I have",
+    "kind": "ambiguous"
+  }
+]

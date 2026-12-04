@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Your data is encrypted at rest with AES-256. This covers page content, attachments and backups. Encryption keys are rotated every 12 months and stored separately from the data.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/pagestack/encryption.html",
+    "title": "Encryption and infrastructure | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 58
+ },
+ "inputTokens": 2184,
+ "outputTokens": 58,
+ "costUsd": 0.0002474
+}

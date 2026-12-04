@@ -1,0 +1,20 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Yes! You get a 14-day free trial of the Business plan with no credit card needed. When the trial ends, your workspace moves to the Free plan unless you choose a paid plan.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/pagestack/faq.html",
+    "title": "Frequently asked questions | Pagestack Help Centre"
+   },
+   {
+    "url": "http://localhost:8787/sites/pagestack/getting-started.html",
+    "title": "Getting started | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 67
+ },
+ "inputTokens": 2103,
+ "outputTokens": 67,
+ "costUsd": 0.00024380000000000002
+}

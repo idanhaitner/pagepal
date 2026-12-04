@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states bikes can be booked up to 90 days ahead, matching the expected fact.\"}",
+ "inputTokens": 308,
+ "outputTokens": 44,
+ "costUsd": 0.001056
+}

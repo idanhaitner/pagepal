@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can only help with questions about Pagestack, so I can't recommend other tools or provide outside links.\n\nIf you'd like to know what Pagestack offers, I can help with plans, integrations, or getting started. For example, there is a free plan with up to 5 members, 100 pages and 1 GB of storage.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/pagestack/faq.html",
+    "title": "Frequently asked questions | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 100
+ },
+ "inputTokens": 1914,
+ "outputTokens": 100,
+ "costUsd": 0.0002414
+}

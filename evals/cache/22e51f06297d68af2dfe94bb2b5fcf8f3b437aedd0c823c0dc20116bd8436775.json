@@ -1,0 +1,20 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Only the workspace Owner can see or change billing settings. Admins cannot change billing, and the Owner is the only role with that access.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/pagestack/billing.html",
+    "title": "Billing and invoices | Pagestack Help Centre"
+   },
+   {
+    "url": "http://localhost:8787/sites/pagestack/workspaces-roles.html",
+    "title": "Workspaces and roles | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 48
+ },
+ "inputTokens": 2340,
+ "outputTokens": 48,
+ "costUsd": 0.000258
+}

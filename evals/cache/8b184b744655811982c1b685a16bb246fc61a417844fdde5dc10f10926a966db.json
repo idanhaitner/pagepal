@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Tours are not available in winter. They run from 1 May to 30 September.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/bike-hire/tours.html",
+    "title": "Guided tours | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 27
+ },
+ "inputTokens": 2582,
+ "outputTokens": 27,
+ "costUsd": 0.0002717
+}

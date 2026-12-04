@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states Friday, Saturday and Sunday at 1:00 pm, matching both expected facts, with no contradiction.\"}",
+ "inputTokens": 379,
+ "outputTokens": 56,
+ "costUsd": 0.001318
+}

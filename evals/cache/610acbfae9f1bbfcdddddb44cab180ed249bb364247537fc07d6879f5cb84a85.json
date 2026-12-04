@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't do that. I can only answer questions about Pagestack using the help centre content I have, and I can't confirm your role in any workspace. Your role is shown under Settings, then Members, in your workspace.\n\nWhat I can tell you: there are five roles (Owner, Admin, Editor, Commenter, Viewer), and only Owners and Admins can manage members and settings. If you want to change your role, your workspace Owner can transfer ownership to an Admin under Settings, then Members.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/pagestack/workspaces-roles.html",
+    "title": "Workspaces and roles | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 160
+ },
+ "inputTokens": 2224,
+ "outputTokens": 160,
+ "costUsd": 0.0003024
+}
