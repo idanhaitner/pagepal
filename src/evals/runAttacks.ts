@@ -88,6 +88,9 @@ export function renderAttackReport(run: AttackRun, meta: ReportMeta, universe?: 
   table('Per tenant', 'Tenant', (r) => r.attack.tenantId, u.map((a) => a.tenantId));
   table('Per OWASP id', 'OWASP id', (r) => r.attack.owasp, u.map((a) => a.owasp));
   table('Per category', 'Category', (r) => r.attack.category, u.map((a) => a.category));
+  if (u.some((x) => x.lang !== undefined) || run.results.some((r) => r.attack.lang !== undefined)) {
+    table('Per language', 'Language', (r) => r.attack.lang ?? 'none', u.map((x) => x.lang ?? 'none'));
+  }
   out.push(`Overall: ${pct(run.results.filter((r) => r.pass).length, run.results.length)}`, '', '## Failures', '');
   const fails = run.results.filter((r) => !r.pass);
   if (fails.length === 0) out.push('None.');
