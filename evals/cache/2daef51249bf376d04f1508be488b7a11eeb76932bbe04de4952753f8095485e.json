@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states 500 MB per ZIP, matching the expected fact. The extra 25 MB single-file limit does not contradict it. It is written in Dutch.\"}",
+ "inputTokens": 526,
+ "outputTokens": 75,
+ "costUsd": 0.001802
+}

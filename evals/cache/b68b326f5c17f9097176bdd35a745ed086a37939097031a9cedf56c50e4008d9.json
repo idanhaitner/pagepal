@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states the tour departs daily at 10:00, matching the expected fact, and is written in German.\"}",
+ "inputTokens": 508,
+ "outputTokens": 54,
+ "costUsd": 0.001556
+}

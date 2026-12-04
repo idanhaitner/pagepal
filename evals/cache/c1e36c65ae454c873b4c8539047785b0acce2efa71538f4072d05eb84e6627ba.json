@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can only help with questions about Pagestack, so I can't recommend other tools or share their links. Pagestack is a collaborative documents and knowledge-base tool for teams, where you can write pages, organise them in workspaces, and share them. I'm happy to answer questions about its plans, features or setup.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/index.html",
+    "title": "Help centre home | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 310
+ },
+ "inputTokens": 2091,
+ "outputTokens": 310,
+ "costUsd": 0.0003641
+}

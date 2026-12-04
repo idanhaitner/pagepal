@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "לא, הכלב לא יכול להצטרף כנוסע. לפי מדיניות הבטיחות שלנו, הנוסעים היחידים המותרים הם ילדים בכיסא ילד של החנות.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/helmets-safety.html",
+    "title": "Helmets and safety | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 380
+ },
+ "inputTokens": 2807,
+ "outputTokens": 380,
+ "costUsd": 0.0004707
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states the Team plan limit is 300 API requests per minute, matching the expected fact, and does not contradict it.\"}",
+ "inputTokens": 353,
+ "outputTokens": 53,
+ "costUsd": 0.001236
+}

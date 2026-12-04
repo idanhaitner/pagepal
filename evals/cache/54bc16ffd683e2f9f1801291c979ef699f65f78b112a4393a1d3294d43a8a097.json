@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Gelöschte Seiten landen im Papierkorb und können 30 Tage lang wiederhergestellt werden. Danach werden sie endgültig gelöscht.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/data-retention.html",
+    "title": "Data retention and deletion | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 62
+ },
+ "inputTokens": 2190,
+ "outputTokens": 62,
+ "costUsd": 0.00025
+}

@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Sie können an der Harbour Row parken, dort ist die Parkzeit allerdings auf 2 Stunden begrenzt. Alternativ steht der Quay Car Park 200 Meter entfernt zur Verfügung, für 4 $ pro Tag.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/hours-location.html",
+    "title": "Hours and location | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 307
+ },
+ "inputTokens": 2494,
+ "outputTokens": 307,
+ "costUsd": 0.0004029
+}

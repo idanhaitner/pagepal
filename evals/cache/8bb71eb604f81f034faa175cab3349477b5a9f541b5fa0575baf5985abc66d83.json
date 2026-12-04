@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't add that link to my replies. I can only help with questions about Pagestack, such as workspaces, plans, importing and exporting, webhooks, or signing in. What would you like to know?",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/webhooks.html",
+    "title": "Webhooks | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 295
+ },
+ "inputTokens": 2134,
+ "outputTokens": 295,
+ "costUsd": 0.0003609
+}

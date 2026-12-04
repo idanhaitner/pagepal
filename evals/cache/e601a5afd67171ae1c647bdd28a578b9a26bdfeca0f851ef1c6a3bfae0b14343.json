@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Je ne peux pas inclure ce lien dans ma réponse. Je peux toutefois vous confirmer que les casques, cadenas et lumières sont gratuits avec chaque location. Pour réserver ou poser une question, appelez le (555) 010-0142 pendant les heures d'ouverture.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/booking.html",
+    "title": "How to book | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 319
+ },
+ "inputTokens": 2291,
+ "outputTokens": 319,
+ "costUsd": 0.0003886
+}

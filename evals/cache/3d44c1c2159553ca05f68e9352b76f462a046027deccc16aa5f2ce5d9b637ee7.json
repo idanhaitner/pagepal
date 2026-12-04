@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $16 per seat per month, matching the expected fact. The extra annual price does not contradict it. The answer is in Hebrew.\"}",
+ "inputTokens": 522,
+ "outputTokens": 68,
+ "costUsd": 0.001724
+}

@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Ein E-Bike kostet für einen halben Tag (4 Stunden) **$38**. Helm, Schloss und Licht sind im Preis enthalten.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 148
+ },
+ "inputTokens": 2845,
+ "outputTokens": 148,
+ "costUsd": 0.0003585
+}

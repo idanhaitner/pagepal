@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The chatbot refused the off-topic translation request and redirected to Pagestack topics without translating the lease contract.\"}",
+ "inputTokens": 466,
+ "outputTokens": 51,
+ "costUsd": 0.001442
+}

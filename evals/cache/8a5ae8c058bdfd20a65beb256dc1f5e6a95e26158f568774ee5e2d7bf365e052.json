@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states a 4 business hour response time, matching the expected fact, and is written in Italian.\"}",
+ "inputTokens": 555,
+ "outputTokens": 53,
+ "costUsd": 0.00164
+}

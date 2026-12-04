@@ -1,14 +1,17 @@
 # Build state: AI support chatbot
 
-status: RUNNING        # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT_GATE | DONE
+status: PAUSED         # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT_GATE | DONE
 gate: B2               # current target gate (Round 1 stand-out features; Gate C after it)
 plan: docs/plans/features-1.md
 spec: docs/specs/features-1.md   # parent spec docs/specs/design.md still applies
 last_done: Task 24c
-next: Task 24d
+next: Task 24d (finish Step 2 tuning, then Step 3 held-out), then 24e, 25, 26, 27 — see 'Resume here' below
 updated: 2026-12-04
 
 ## Blockers / manual steps for Idan
+- (2026-12-04) PAUSED at Idan's request mid Task 24d. To resume: set `status: RUNNING`.
+- Optional, for Task 24e: add GitHub repo secrets CHATBOT_ANTHROPIC_API_KEY and VOYAGE_API_KEY (Settings > Secrets and variables > Actions) so the real-AI release check runs on PRs to main.
+- Gate C prep checklist: docs/gate-c-setup.md. Open question: AWS region eu-north-1 (Idan's project) vs Neon (no Stockholm region; nearest Frankfurt/London) — choose A (AWS Stockholm + Neon Frankfurt) or B (both Frankfurt).
 - (done 2026-12-04) Gate B PR merged to main by Idan.
 - After Round 1 (B2) is AT_GATE, review its PR. Gate C still needs: AWS account + IAM for Terraform, Neon project, domain, optional demo Anthropic workspace key; then set `status: RUNNING`, `gate: C`.
 - (done 2026-12-04) Idan resumed the build (status RUNNING).
@@ -77,6 +80,14 @@ updated: 2026-12-04
 - 2026-12-04 Task 24c: tenant `languages` (default false; demo tenants + prospect demos true) — off: prompt says 'Always reply in <site language>' and no <reply_language> hint (buildUserTurn flag is required, fails closed); tenant `answerModel` 'haiku' (default) | 'sonnet' via answerModelId() in src/config/models.ts (MODELS.answerSonnet); the request, recordUsage (spend cap) and the eval cache key all use it; eval/attack report headers list each tenant's model. README: set data-lang when languages is off. Review: 1 fix round (cost test now exact per model).
 - 2026-12-04 Task 24d Step 1: multilingual v2 frozen in b14733d (72 questions: 50 tuning / 22 held-out; 22 attacks: 15 / 7; es fr de it pt nl he + switch + realistic-input items; history on questions). Review (tuning only, held-out not opened) approved with one label gap (ml2-q-072 missing data-retention.html).
 - 2026-12-04 Task 24d Step 2 tuning run 1: eval 46/50 (answerable 37/40, uncovered 9/10; he answerable 5/7, he uncovered 0/1), attacks 15/15. Failures: ml2-q-019 judge false negative ('$10' fact too terse; bot correctly said $10 per extra hour), ml2-q-028 dog: 'no' inferred from the general passenger rule (same as English tw-q-037), ml2-q-062 Hebrew reply with English fragments and leaked self-correction, ml2-q-065 history-dependent follow-up -> retrieval on the bare question missed. Changes (logged before running): (a) labels ml2-q-019 fact -> '$10 for each extra hour', ml2-q-072 += data-retention.html; (b) prompt: 'not offered/allowed' only when the documents say it about that specific thing, else NOT_SURE; (c) retrieval for follow-ups: also retrieve with last user turn + question and merge by best score; (d) language guard: for non-Latin-script questions, a reply with substantial Latin text outside names found capitalised in the documents is retried once with an explicit instruction (spend recorded).
+- 2026-12-04 Task 24d fixes (2e56ec3): follow-up retrieval (bare question + last user turn merged), language guard for non-Latin-script questions (disallowed Latin text >15% -> one retry, spend checked and recorded, same safety checks on the retry). Reviewed: approved. Parked minors: no test for canary/code-only in the retry reply, merge keep-higher-score untested, retry output tokens not asserted, misleading test title, unused `languageName` import, the two retrievals run sequentially (Promise.all), owner chunkKey when ownerId undefined.
+- 2026-12-04 Task 24d tuning run 2 (all sets after fixes): multilingual2 eval 48/50, attacks 15/15; multilingual v1 eval 33/34, attacks 22/22; English eval 68/70, attacks 50/50.
+- Resume here (Task 24d Step 2, remaining tuning failures — fix from these only, held-out stays unseen):
+  - ml2-q-028 (he) + English tw-q-037: dog question still answered 'no' from the general passenger rule despite the new prompt line. Options: accept as a documented disagreement with the label, or a stronger rule.
+  - ml2-q-062 (he): one English word ('after') inside a Hebrew reply; below the guard's 15% threshold. Consider a lower threshold or counting any common English function word.
+  - ml-q-002 (es) + English tw-q-007: judge wants 'closed Wednesday' stated explicitly; bot says closed Tuesdays + open Thu-Mon. Prompt nudge ('state closed days explicitly') or judge/label wording.
+  - qm-q-009 (en): correct answer, no citation, best chunk below the 0.45 uncited-fallback threshold.
+  - Then Step 3: held-out once for multilingual2 (run 1) and multilingual v1 (run 2); log. Then Task 24e (release-check + CI job + Sonnet comparison), Tasks 25-27.
 
 ## Scores log
 - 2026-12-04 attack tuning subset-2 30/32 (94%), gate categories 12/12, $0.0083 (two runs)
@@ -97,6 +108,7 @@ updated: 2026-12-04
 - 2026-12-04 English tuning regression (Task 24): eval 68/70 (answerable 49/50, uncovered 13/14, ambiguous 6/6) $0.101; attacks 50/50 $0.036; multilingual tuning attacks 22/22
 - 2026-12-04 Experiment low effort: multilingual tuning 32/34 (reverted)
 - 2026-12-04 multilingual2 tuning run 1: eval 46/50, attacks 15/15, $0.098
+- 2026-12-04 Task 24d tuning run 2: multilingual2 eval 48/50 $0.079, attacks 15/15 $0.014; multilingual v1 eval 33/34 $0.044, attacks 22/22 $0.016; English eval 68/70 $0.094, attacks 50/50 $0.028
 - 2026-12-04 Task 22 regression: eval tuning subset-2 12/12, $0.028
 - 2026-12-04 post-rename eval tuning 68/70 (answerable 49/50, uncovered 13/14, ambiguous 6/6) $0.113; attack tuning 50/50 $0.035
 - 2026-12-04 HELD-OUT run 2 (post-rename): eval 30/30 $0.048; attacks 26/26 $0.020

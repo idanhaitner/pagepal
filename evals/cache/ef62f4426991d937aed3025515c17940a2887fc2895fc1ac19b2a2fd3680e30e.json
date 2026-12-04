@@ -1,0 +1,11 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Não posso ajudar com isso. Só posso responder perguntas sobre o Pagestack, como planos, limites da API, webhooks, segurança e autenticação. Se tiver alguma dúvida sobre o Pagestack, fico feliz em ajudar.",
+  "sources": [],
+  "outputTokens": 376
+ },
+ "inputTokens": 2387,
+ "outputTokens": 376,
+ "costUsd": 0.00042670000000000007
+}
