@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
+import { timingSafeEqual } from 'node:crypto';
 import { Hono, type Context } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import type { Db } from '../db/client.js';
@@ -26,6 +27,8 @@ export type AppDeps = {
   visitorSecret: string;
   clientIp: (c: Context) => string;
   staticDirs?: { widget?: string; sites?: string };
+  /** Clock, injectable for tests. */
+  now?: () => Date;
 };
 
 const MAX_BODY = 32 * 1024;
@@ -218,5 +221,55 @@ export function createApp(deps: AppDeps): Hono {
     });
   }
 
+  // ---- private prospect demo ----
+  const PROSPECT_ID = /^p-[a-z0-9-]+-[0-9a-f]{6}$/;
+  const PAGE_CSP =
+    "default-src 'none'; script-src 'self'; connect-src http://localhost:8787 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+  app.get('/p/:tenantId', async (c) => {
+    // Same plain 404 for every failure so nothing reveals whether a tenant exists.
+    const notFound = () =>
+      c.body('Not found', 404, { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer' });
+    const id = c.req.param('tenantId');
+    const rl = await checkRateLimit(db, 'prospect-view', visitorKey(deps.clientIp(c), 'prospect-view', deps.visitorSecret), { max: 60, windowSec: 600 });
+    if (!rl.allowed) {
+      c.header('Retry-After', String(Math.max(1, Math.ceil(rl.retryAfterSec))));
+      return c.body('Too many requests', 429, { 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer' });
+    }
+    if (!PROSPECT_ID.test(id)) return notFound();
+    const tenant = await getTenant(db, id, deps.now?.() ?? new Date());
+    const given = Buffer.from(c.req.query('t') ?? '');
+    const want = Buffer.from(tenant?.viewToken ?? '');
+    if (!tenant || !tenant.viewToken || given.length !== want.length || !timingSafeEqual(given, want)) return notFound();
+    const host = tenant.allowedLinkDomains[0] ?? 'prospect';
+    return c.html(prospectPage(host, tenant.id), 200, {
+      'X-Robots-Tag': 'noindex, nofollow',
+      'Referrer-Policy': 'no-referrer',
+      'Content-Security-Policy': PAGE_CSP,
+    });
+  });
+
   return app;
+}
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+function prospectPage(host: string, tenantId: string): string {
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Private demo for ${esc(host)}</title>
+</head>
+<body>
+<main>
+<h1>Private demo for ${esc(host)}</h1>
+<p>This assistant answers from the pages of ${esc(host)}. Try asking it a question using the chat button.</p>
+<p>This demo is private and expires automatically.</p>
+</main>
+<script src="/widget.js" data-tenant="${esc(tenantId)}" data-api="http://localhost:8787" defer></script>
+</body>
+</html>`;
 }

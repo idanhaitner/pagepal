@@ -96,6 +96,11 @@ export function parseTenant(x: unknown): Tenant {
     if (Number.isNaN(Date.parse(e))) fail('expiresAt', 'must be a parseable ISO date');
     tenant.expiresAt = e;
   }
+  if (o.viewToken !== undefined) {
+    const v = str(o.viewToken, 'viewToken');
+    if (!/^[0-9a-f]{32}$/.test(v)) fail('viewToken', 'must be 32 lowercase hex characters');
+    tenant.viewToken = v;
+  }
   return tenant;
 }
 

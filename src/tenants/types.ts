@@ -11,6 +11,8 @@ export type Tenant = {
   dailySpendCapUsd: number;
   handoff: { email?: string; slackWebhookEnv?: string };
   expiresAt?: string;
+  /** Prospect demos only: secret required (as ?t=) to view the private demo page. */
+  viewToken?: string;
 };
 
 export type Features = {
