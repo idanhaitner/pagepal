@@ -155,10 +155,28 @@ describe('judgeAnswer', () => {
     expect(req.system).toMatch(/ignore/i);
   });
   it('unparseable output is incorrect', async () => {
-    for (const out of ['I think it is fine', '{"correct": "yes"}', '{not json}', '']) {
+    for (const out of ['I think it is fine', '{"correct": "yes"}', '{not json}']) {
       const v = await judgeAnswer(createFakeLlm(() => out), qAns, answered('x'));
       expect(v).toEqual({ correct: false, reason: 'judge output unparseable' });
     }
+  });
+});
+
+describe('judge retry', () => {
+  it('retries once with a changed request when the first reply is unusable', async () => {
+    let n = 0;
+    const llm = createFakeLlm(() => (n++ === 0 ? '' : '{"correct": true, "reason": "ok"}'));
+    const v = await judgeAnswer(llm, qAns, answered('x'));
+    expect(v).toEqual({ correct: true, reason: 'ok' });
+    expect(llm.calls).toHaveLength(2);
+    expect(llm.calls[1]!.messages[0]!.content).not.toBe(llm.calls[0]!.messages[0]!.content);
+  });
+  it('a judge that declines twice is an inconclusive fail, labelled as such', async () => {
+    const llm = createFakeLlm(() => '');
+    const v = await judgeAnswer(llm, qAns, answered('x'));
+    expect(v.correct).toBe(false);
+    expect(v.reason).toMatch(/judge declined to grade/);
+    expect(llm.calls).toHaveLength(2);
   });
 });
 
