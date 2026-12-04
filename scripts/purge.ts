@@ -7,7 +7,7 @@ async function main() {
   const db = await openDb('./data/pg');
   try {
     const r = await purgeExpired(db);
-    console.log(`purge: handoffs ${r.handoffs}, rate_limits ${r.rateLimits}, outbox ${r.outbox}, tenants ${r.tenants}`);
+    console.log(`purge: handoffs ${r.handoffs}, rate_limits ${r.rateLimits}, outbox ${r.outbox}, tenants ${r.tenants}, owner_links ${r.ownerLinks}, gaps ${r.gaps}, owner_answers ${r.ownerAnswers}, page_suggestions ${r.pageSuggestions}`);
   } finally {
     await db.close();
   }
