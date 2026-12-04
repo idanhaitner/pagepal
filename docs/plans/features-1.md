@@ -23,7 +23,7 @@ Exactly the run protocol in `docs/plans/gate-b.md` (branch `build/chatbot`, `npm
 
 ## Review focus (reviewers check these on every task)
 
-1. Owner page: no token, wrong token, expired token, other tenant's token, unknown tenant, malformed id all give the same 404 bytes; POST without same-origin is rejected; HTML/script in an answer or gap wording is shown escaped.
+1. Owner page: feature flag off, wrong token, expired token, other tenant's token, unknown tenant, malformed id all give the same 404 bytes; POST without same-origin is rejected; HTML/script in an answer or gap wording is shown escaped.
 2. Owner answers survive `ingestDocs` (re-sync) and are deleted only by the owner or tenant expiry.
 3. Every chip and interface string reaches the DOM through `textContent` / `createElement` only.
 4. No new AI call skips the spend cap; no new route skips the rate limit.
@@ -83,11 +83,11 @@ alter table messages add column if not exists gap_id int;   -- set once a not_su
 ```
 Check that PGlite accepts `alter table ... add column if not exists`; if not, put `gap_id` in a side table `message_gaps(message_id pk, gap_id)` and log the decision.
 
-**Tenant:** `language?: string` validated as `/^[a-z]{2}$/`, default `'en'` (parseTenant fills it). Both demo tenants `"language": "en"`.
+**Tenant:** `gapFixer?: boolean` (parseTenant: must be boolean if present, default `false`; both demo tenants `true` in `config/tenants.json`; `createProspectDemo` sets `true`). `language?: string` validated as `/^[a-z]{2}$/`, default `'en'` (parseTenant fills it). Both demo tenants `"language": "en"`.
 
 **Features:** `features(tier).digest` is `true` for both tiers. `scripts/digest.ts`: remove the SaaS-only early return.
 
-- [ ] Step 1: failing tests: schema creates the four tables and `messages.gap_id`; opening twice is idempotent; parseTenant defaults `language` to `en`, rejects `"english"`, `"EN"`, `"e"`; `features('local').digest === true`.
+- [ ] Step 1: failing tests: schema creates the four tables and `messages.gap_id`; opening twice is idempotent; parseTenant defaults `gapFixer` to `false` and rejects `"yes"`/`1`; parseTenant defaults `language` to `en`, rejects `"english"`, `"EN"`, `"e"`; `features('local').digest === true`.
 - [ ] Step 2: implement; `npm test` green; commit `feat(db): tables for gaps, owner answers, owner links, page suggestions; digest on both tiers`.
 - [ ] Step 3: update `test/notify.test.ts` / digest tests that assumed SaaS-only. Update STATE.md.
 
@@ -151,7 +151,7 @@ Write the answers here (private link, valid 14 days):
 
 Your bot will use your answers right away and show them as "From the owner".
 ```
-No gaps → subject "Your bot answered everything this week", no link created.
+`tenant.gapFixer === false` → same digest but no link line and no `owner_links` row (`link: null`). No gaps → subject "Your bot answered everything this week", no link created.
 
 `scripts/digest.ts`: `updateGaps` (since = 7 days by default) → `buildGapDigest` → outbox `{ kind: 'digest', to, subject, text, markdown, link }`. Flag `--print-link` prints the link to stdout (local demo convenience; never in logs otherwise). The outbox stores the link; it is purged after 30 days like other outbox rows (already the case). Voyage budget error → exit 2 with the friendly message, as ingest does.
 
@@ -177,7 +177,7 @@ No gaps → subject "Your bot answered everything this week", no link created.
 - Body limit 8 KB on `/o/*`; `application/x-www-form-urlencoded` only.
 
 **Rules:**
-- Tenant id must match `/^[a-z0-9-]{1,80}$/`; then `getTenant` (non-expired); then `checkOwnerLink`. Any failure → the same `notFound()` (copy the `/p/:id` pattern: identical body and headers).
+- Tenant id must match `/^[a-z0-9-]{1,80}$/`; then `getTenant` (non-expired); then `tenant.gapFixer === true`; then `checkOwnerLink`. Any failure → the same `notFound()` (copy the `/p/:id` pattern: identical body and headers).
 - POSTs also require `Origin` equal to the server's own origin, or `Sec-Fetch-Site: same-origin` when Origin is absent; else 403 with a fixed body. `gap_id` / `answer_id` must belong to the tenant (else the same 404).
 - `answer`: string, trimmed, 1 to 1000 chars after stripping control/bidi chars; else re-render the page with a fixed error line (400).
 - Save: embed `question + "\n" + answer` (document input type) → insert `owner_answers` (`question` = gap label) → gap status `answered`, `closed_at = now()`. Edit re-embeds. Delete removes the row and reopens the gap if it still exists (status `open`, `closed_at` null). Embedding failure (budget/upstream) → page with "Could not save right now, please try again later." (503), nothing written.
@@ -190,7 +190,7 @@ No gaps → subject "Your bot answered everything this week", no link created.
 - "Your answers" section: each owner answer with its question, an edit textarea and Delete.
 - A short note: "Only you have this link. Answers are shown to visitors as 'From the owner'."
 
-- [ ] Step 1: failing tests for every rule above (status, headers, identical 404 bytes across the 6 failure cases, CSRF rejection, escaping, save → gap answered, delete → gap reopened, cross-tenant ids rejected, rate limit 429 after 60).
+- [ ] Step 1: failing tests for every rule above (status, headers, identical 404 bytes across the 7 failure cases (incl. a valid token for a tenant with `gapFixer: false`), CSRF rejection, escaping, save → gap answered, delete → gap reopened, cross-tenant ids rejected, rate limit 429 after 60).
 - [ ] Step 2: implement; green; commit `feat(owner): private owner page to answer gaps`.
 
 ---
@@ -202,7 +202,7 @@ No gaps → subject "Your bot answered everything this week", no link created.
 - Test: `test/answer.test.ts`, `test/ingest.test.ts`, `test/widget.test.ts`, `test/api.test.ts`
 
 **Changes:**
-- `RetrievedChunk` gains `kind: 'page' | 'owner'`; owner rows: `url: ''`, `title: 'From the owner'`, `content: "Q: <question>\nA: <answer>"`. `retrieve` runs one query that unions `chunks` and `owner_answers` for the tenant, ordered by distance, limit k.
+- `RetrievedChunk` gains `kind: 'page' | 'owner'`; owner rows: `url: ''`, `title: 'From the owner'`, `content: "Q: <question>\nA: <answer>"`. `retrieve` runs one query that unions `chunks` and `owner_answers` for the tenant, ordered by distance, limit k. The `owner_answers` part is included only when `tenant.gapFixer` is true (pass the tenant or a flag into `retrieve`).
 - `buildUserTurn`: owner docs get `source="owner"` attribute (escaped like the others). No new prompt rule needed; documents stay untrusted data.
 - `Answer.sources` becomes `{ kind: 'page' | 'owner'; url: string | null; title: string }[]`; owner sources dedupe to one entry. The JSON response keeps `url` for page sources (backwards compatible) and adds `kind`.
 - `messages.sources` stores page URLs as today and `owner:<id>` for owner answers.
@@ -210,7 +210,7 @@ No gaps → subject "Your bot answered everything this week", no link created.
 - **Regression test:** `ingestDocs` with a changed doc set leaves `owner_answers` untouched.
 - Eval cache: the answer-cache key hashes `answer.ts`/`prompt.ts`, so caches rebuild; that is expected.
 
-- [ ] Step 1: failing tests: owner answer retrieved for a matching question and cited as owner source; page + owner both cited; re-sync keeps owner rows; widget renders owner source without a link and with `textContent`; API JSON shape.
+- [ ] Step 1: failing tests: with `gapFixer: false` an existing owner answer is neither retrieved nor cited, and is used again after switching to `true`; owner answer retrieved for a matching question and cited as owner source; page + owner both cited; re-sync keeps owner rows; widget renders owner source without a link and with `textContent`; API JSON shape.
 - [ ] Step 2: implement; green; run the Gate B **tuning** eval subset (`npm run eval -- --subset 2`, real AI, ~$0.02) to confirm no regression; log score. Commit `feat(rag): owner answers are retrieved and cited as "From the owner"`.
 
 ---
@@ -305,7 +305,7 @@ export async function generateSuggestions(
 - [ ] Step 1: Playwright (fake mode in CI, real mode once for screenshots):
   - chips differ between two pages of each demo site (fake mode: seed `page_suggestions` directly in the test db, since the fake LLM does not generate questions);
   - `locale: 'es-ES'` shows Spanish interface text; `locale: 'he-IL'` shows RTL layout (screenshot);
-  - owner flow: ask an uncovered question → not-sure; run `updateGaps` + create an owner link via a test helper; open `/o/...`, save an answer; ask again → answer with a "From the owner" source.
+  - owner flow (tenant with `gapFixer: true`): ask an uncovered question → not-sure; run `updateGaps` + create an owner link via a test helper; open `/o/...`, save an answer; ask again → answer with a "From the owner" source.
 - [ ] Step 2: `npm test`, `npm run typecheck`, `npm run build:widget` (size), CI green (gitleaks runs there).
 - [ ] Step 3: run `claude-skills:vibe-security` over the code changed since Gate B (`git diff main...build/chatbot` plus the files it touches: owner page, suggest route, gaps, i18n, ingest). Findings appended to `report/security-scan.md` (ids continue from VS-14). Fix every Critical/High (TDD), re-scan; Medium/Low fixed if cheap, else listed in REPORT.md Known gaps. If the skill is missing, set BLOCKED_MANUAL as in Gate B Task 17 Step 4.
 - [ ] Step 4: `REPORT.md` new section "Round 1 features": what each feature does for a buyer (one paragraph each, plain words), screenshots (owner page, digest text, Spanish and Hebrew widget, per-page chips on two pages), multilingual tuning and held-out scores, Gate B regression check scores, cost of this round's real-AI runs, cost per 1,000 chats with the fallback (if added), new known gaps.

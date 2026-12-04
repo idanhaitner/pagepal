@@ -17,7 +17,7 @@ Gate B is merged. Idan's view: the current features (cited answers, handoff, wid
 ## Goals
 
 - All three work on both demo tenants and on prospect demos, in `npm run demo`.
-- Feature 1 is on **both tiers** (change from the parent spec, where the digest was SaaS-only). Local shop owners gain most from it; it costs about one embedding batch a week.
+- Feature 1 is **optional per business**: tenant config flag `gapFixer` (default `false`, opt-in; Idan's request 2026-12-04). It is available on **both tiers** (change from the parent spec, where the digest was SaaS-only). Local shop owners gain most from it; it costs about one embedding batch a week.
 - Feature 2 meets the Gate B thresholds on a new multilingual held-out set; attacks written in other languages pass 100% in the gate categories.
 - Feature 3 never shows a chip the bot answers with "not sure".
 
@@ -56,6 +56,11 @@ Gate B is merged. Idan's view: the current features (cited answers, handoff, wid
 ## Design decisions (Claude's calls, correctable)
 
 ### Feature 1
+- **Feature flag (Idan's request):** tenant config `gapFixer: boolean`, default `false`. Both demo tenants set `true`; prospect demos set `true` (it is a selling point). When `false`:
+  - the weekly digest is still sent, as the grouped list without a link or owner page (no `owner_links` row is created);
+  - `/o/:tenantId` returns the same 404 as an invalid token (no hint that the feature exists);
+  - `owner_answers` are not retrieved or cited. Saved answers stay in the database and are used again if the flag is switched back on. They are deleted only by the owner or by tenant expiry.
+  - Switching the flag is a config change (`config/tenants.json`) followed by a re-seed; no code change.
 - Tables: `gaps` (grouped unanswered questions with a label, up to 5 sample wordings, count, label embedding, status open/answered/dismissed), `owner_answers` (question, answer, embedding), `owner_links` (sha256 of the token, tenant, expiry).
 - Grouping: greedy clustering at cosine >= 0.80 (builder tunes on a fixture; logs the value). New unanswered questions join an existing open gap when they match its label. Label = the most frequent wording. Top 20 open gaps per digest.
 - Digest: weekly per tenant, both tiers, to the outbox with a link `PUBLIC_BASE_URL/o/<tenantId>?t=<token>`. Token: 32 random bytes hex; only its sha256 is stored; valid 14 days; one new token per digest.
