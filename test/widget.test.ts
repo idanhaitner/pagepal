@@ -206,6 +206,10 @@ describe('mounted widget', () => {
     })!;
     expect(h.root.querySelector('h2')?.textContent).toBe('Port Alder Bike Hire <b>x</b>');
     expect(h.root.querySelector('h2 b')).toBeNull();
+    // Plain subtitle, no status dot (it implied a live health check that does not exist).
+    const st = h.root.querySelector('.st')!;
+    expect(st.textContent).toBe('Answers from this website');
+    expect(st.children.length).toBe(0);
     const chips = [...h.root.querySelectorAll('button.chip')] as HTMLButtonElement[];
     expect(chips.map((c) => c.textContent)).toEqual(['One?', 'Two?']);
     chips[1]!.click();

@@ -47,8 +47,7 @@ h2,.t,.p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .av{width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;font-weight:700;font-size:16px}
 .ht{flex:1;min-width:0}
 h2{font-size:16px;line-height:1.25;font-weight:650;letter-spacing:-.01em}
-.st{display:flex;align-items:center;gap:6px;font-size:12.5px;line-height:1.3}
-.st i{width:7px;height:7px;border-radius:50%;background:#3fd68a;box-shadow:0 0 0 2px color-mix(in srgb,var(--accfg) 35%,transparent)}
+.st{margin:0;font-size:12.5px;line-height:1.3;opacity:.92}
 .x{width:36px;height:36px;border-radius:10px;color:inherit}
 .x:hover{background:color-mix(in srgb,var(--accfg) 16%,transparent)}
 .hdr :focus-visible{outline-color:var(--accfg);outline-offset:0}
@@ -161,8 +160,7 @@ export function mountWidget(cfg: WidgetConfig): WidgetHandles | null {
   const ht = el('div', 'ht');
   const h2 = el('h2', undefined, theme.title);
   h2.id = 'ssb-title';
-  const st = el('p', 'st');
-  st.append(el('i'), 'Answers from this website');
+  const st = el('p', 'st', 'Answers from this website');
   ht.append(h2, st);
   const close = el('button', 'x');
   close.type = 'button';
