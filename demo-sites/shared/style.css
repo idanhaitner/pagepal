@@ -1,18 +1,101 @@
-:root { --fg: #1f2933; --muted: #52606d; --bg: #fdfdfb; --accent: #0b6e8a; --line: #d9e2ec; }
-* { box-sizing: border-box; }
-body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--fg); background: var(--bg); }
-.site-header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--line); }
-.brand { font-weight: 700; font-size: 1.15rem; color: var(--accent); text-decoration: none; }
-nav a { margin-right: 1rem; color: var(--fg); text-decoration: none; }
-nav a:hover { text-decoration: underline; }
-main { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
-h1 { font-size: 2rem; line-height: 1.2; }
-h2 { margin-top: 2rem; font-size: 1.3rem; }
-a { color: var(--accent); }
-table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
-th, td { text-align: left; padding: 0.5rem 0.6rem; border: 1px solid var(--line); }
-th { background: #f0f4f8; }
-code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.92em; background: #f0f4f8; border-radius: 4px; }
-code { padding: 0.1em 0.3em; }
-pre { padding: 0.8rem; overflow-x: auto; }
-footer { border-top: 1px solid var(--line); padding: 1rem 1.25rem; color: var(--muted); font-size: 0.9rem; text-align: center; }
+/* Shared base for the demo sites. Each site layers its own world on top
+   (tidewell.css, quillmesh.css) and defines the colour tokens used here. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg, #fff);
+  color: var(--fg, #1b1b1f);
+  caret-color: var(--accent, currentColor);
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  scrollbar-color: var(--scrollbar, #b9b9c3) transparent;
+}
+
+svg { display: block; max-width: 100%; height: auto; }
+
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
+::selection { background: var(--selection, #cde); color: var(--selection-fg, inherit); }
+
+a {
+  color: var(--link, currentColor);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--focus, #333);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Skip link: visible only when focused. */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: 0.75rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  background: var(--fg, #111);
+  color: var(--bg, #fff);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+/* Tables: wrapped so a wide table scrolls inside its own box, never the page. */
+.table-wrap { max-width: 100%; overflow-x: auto; }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+th, td { text-align: left; vertical-align: top; }
+th.num, td.num { text-align: right; white-space: nowrap; }
+
+/* Narrow screens: wide tables become one labelled block per row (labels come from data-label). */
+@media (max-width: 640px) {
+  .table--stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .table--stack, .table--stack tbody, .table--stack tr, .table--stack td { display: block; width: 100%; }
+  .table--stack td {
+    display: grid;
+    grid-template-columns: minmax(6.5rem, 42%) 1fr;
+    gap: 0.75rem;
+    text-align: left;
+  }
+  .table--stack td::before {
+    content: attr(data-label);
+    font-weight: 600;
+  }
+  .table--stack td:first-child { display: block; }
+  .table--stack td:first-child::before { content: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

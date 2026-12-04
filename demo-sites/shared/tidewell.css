@@ -1,0 +1,528 @@
+/* Tidewell Bike Rentals: a family bike shop on a harbour front.
+   Sand paper, sea-glass greens, the shop teal (#0b6e6e, the widget accent) and a coral buoy. */
+
+@font-face {
+  font-family: "Young Serif";
+  src: url("fonts/young-serif-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Figtree";
+  src: url("fonts/figtree-latin-wght-normal.woff2") format("woff2-variations"),
+       url("fonts/figtree-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Caveat";
+  src: url("fonts/caveat-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #f7f1e6;
+  --surface: #fffaf1;
+  --fg: #1d3a3a;
+  --muted: #4a5f5c;
+  --teal: #0b6e6e;
+  --teal-deep: #0a4b4c;
+  --seaglass: #d6ebe3;
+  --seaglass-2: #a9d3c8;
+  --coral: #e07a5f;
+  --sun: #f3c66b;
+  --line: #e0d2b8;
+  --line-soft: #ebe0cb;
+  --link: #0a5f5f;
+  --focus: #e07a5f;
+  --selection: #f3c66b;
+  --selection-fg: #1d3a3a;
+  --scrollbar: #c9b48a;
+  --accent: #0b6e6e;
+  --display: "Young Serif", "Iowan Old Style", Georgia, serif;
+  --body: "Figtree", "Avenir Next", "Segoe UI", sans-serif;
+  --hand: "Caveat", "Figtree", cursive;
+  --wrap: 74rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body {
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  font-weight: 420;
+}
+
+h1, h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  color: var(--fg);
+  letter-spacing: -0.01em;
+}
+
+/* ------------------------------------------------------------------ header */
+.tw-header {
+  position: relative;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.tw-header__inner {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0.9rem var(--gutter);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas: "brand nav" "tag nav";
+  align-items: center;
+  column-gap: 2rem;
+}
+.tw-brand {
+  grid-area: brand;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--teal);
+  text-decoration: none;
+  width: max-content;
+}
+.tw-logo { width: 2.5rem; height: 2.5rem; flex: none; }
+.tw-brand__text { display: flex; align-items: baseline; gap: 0.4rem; color: var(--fg); }
+.tw-brand__name { font-family: var(--display); font-size: 1.6rem; line-height: 1; color: var(--teal); }
+.tw-brand__sub { font-weight: 650; font-size: 0.95rem; letter-spacing: 0.01em; }
+.tw-tagline {
+  grid-area: tag;
+  margin: 0.15rem 0 0 3.15rem;
+  font-family: var(--hand);
+  font-weight: 600;
+  font-size: 1.15rem;
+  line-height: 1.1;
+  color: #8a4430;
+}
+
+.tw-nav {
+  grid-area: nav;
+  justify-self: end;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.15rem 0.2rem;
+}
+.tw-nav a {
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  color: var(--fg);
+  font-weight: 600;
+  font-size: 0.98rem;
+  text-decoration: none;
+  transition: background-color 160ms var(--ease-out);
+}
+.tw-nav a:hover { background: var(--seaglass); }
+.tw-nav a[aria-current="page"] {
+  text-decoration: underline wavy var(--coral);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.42em;
+}
+.tw-nav .tw-nav__book {
+  background: var(--teal);
+  color: #fff;
+  margin-left: 0.35rem;
+  box-shadow: 0 2px 6px -2px rgba(10, 75, 76, 0.5);
+}
+.tw-nav .tw-nav__book:hover { background: var(--teal-deep); }
+.tw-nav .tw-nav__book[aria-current="page"] { text-decoration-color: var(--sun); }
+
+@media (max-width: 900px) {
+  .tw-header__inner {
+    grid-template-columns: 1fr;
+    grid-template-areas: "brand" "tag" "nav";
+    row-gap: 0;
+  }
+  .tw-nav {
+    justify-self: stretch;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.35rem;
+    margin-top: 0.85rem;
+  }
+  .tw-nav a {
+    text-align: center;
+    padding: 0.5rem 0.25rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: 0.95rem;
+  }
+  .tw-nav .tw-nav__book { margin-left: 0; border-color: var(--teal); }
+}
+
+/* ------------------------------------------------------------------ buttons */
+.tw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+  transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out), background-color 200ms var(--ease-out);
+}
+.tw-btn--primary {
+  background: var(--teal);
+  color: #fff;
+  box-shadow: 0 6px 16px -8px rgba(10, 75, 76, 0.7), 0 2px 4px -2px rgba(10, 75, 76, 0.4);
+}
+.tw-btn--primary:hover { background: var(--teal-deep); transform: translateY(-1px); }
+.tw-btn--quiet {
+  color: var(--fg);
+  border: 2px solid var(--fg);
+}
+.tw-btn--quiet:hover { background: var(--surface); }
+
+/* ------------------------------------------------------------------ home: hero */
+.tw-hero { background: var(--bg); overflow: hidden; }
+.tw-hero__inner {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 4rem) var(--gutter) 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: end;
+}
+.tw-hero__copy { padding-bottom: clamp(2rem, 6vw, 5rem); }
+.tw-hero h1 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.9rem, 6.4vw, 5.1rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  color: var(--teal-deep);
+}
+.tw-hero__lede {
+  margin: 0 0 1.75rem;
+  max-width: 34rem;
+  font-size: clamp(1.1rem, 1.6vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--fg);
+}
+.tw-hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.tw-hero__art { align-self: end; margin-bottom: -2px; }
+.tw-hero__svg { width: 100%; height: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .tw-hero__svg .tw-bike { animation: tw-roll 1100ms var(--ease-out) both; }
+  .tw-hero__svg .tw-bike--small { animation-delay: 120ms; }
+  .tw-hero__svg .tw-sun { animation: tw-rise 1600ms var(--ease-out) both; }
+}
+@keyframes tw-roll { from { transform: translateX(-28px); } to { transform: none; } }
+@keyframes tw-rise { from { transform: translateY(14px); } to { transform: none; } }
+
+@media (max-width: 820px) {
+  .tw-hero__inner { grid-template-columns: 1fr; }
+  .tw-hero__copy { padding-bottom: 0.5rem; }
+  .tw-hero__art { max-width: 32rem; width: 100%; justify-self: center; }
+}
+
+/* ------------------------------------------------------------------ home: what we rent */
+.tw-rent { background: var(--teal-deep); color: #f7f1e6; }
+.tw-rent__inner {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter);
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr);
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+}
+.tw-rent__title {
+  margin: 0;
+  color: #fffaf1;
+  font-size: clamp(2rem, 3.6vw, 2.8rem);
+  line-height: 1.05;
+}
+.tw-rent__list { list-style: none; margin: 0; padding: 0; }
+.tw-rent__item {
+  display: grid;
+  grid-template-columns: 3.25rem 1fr;
+  gap: 1.1rem;
+  align-items: center;
+  padding: 1.1rem 0;
+  border-top: 2px dashed rgba(247, 241, 230, 0.28);
+  font-size: 1.15rem;
+}
+.tw-rent__item:last-child { border-bottom: 2px dashed rgba(247, 241, 230, 0.28); }
+.tw-rent__icon { width: 3.25rem; height: 3.25rem; color: var(--sun); }
+.tw-rent a { color: #fffaf1; text-decoration-color: var(--sun); text-decoration-thickness: 2px; }
+.tw-rent a:hover { color: var(--sun); }
+.tw-rent ::selection { background: var(--sun); color: var(--teal-deep); }
+
+@media (max-width: 720px) {
+  .tw-rent__inner { grid-template-columns: 1fr; }
+  .tw-rent__item { font-size: 1.05rem; }
+}
+
+/* ------------------------------------------------------------------ home: notice board and postcard */
+.tw-notice__inner {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: clamp(3rem, 7vw, 5.5rem) var(--gutter) clamp(3rem, 7vw, 5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+.tw-board {
+  position: relative;
+  padding: 2.25rem clamp(1.25rem, 3vw, 2.5rem) 2rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 18px 30px -22px rgba(29, 58, 58, 0.45), 0 2px 4px rgba(29, 58, 58, 0.06);
+  transform: rotate(-0.6deg);
+}
+.tw-pin { position: absolute; top: -0.85rem; left: 50%; width: 1.9rem; height: 1.9rem; transform: translateX(-50%); }
+.tw-board h2 { margin: 0 0 1rem; font-size: clamp(1.8rem, 3vw, 2.3rem); color: var(--teal-deep); }
+.tw-board__list { list-style: none; margin: 0; padding: 0; }
+.tw-board__list li {
+  position: relative;
+  padding: 0.95rem 0 0.95rem 2rem;
+  border-top: 1px dashed var(--line);
+}
+.tw-board__list li::before {
+  content: "";
+  position: absolute;
+  left: 0.1rem;
+  top: 1.45rem;
+  width: 1.1rem;
+  height: 0.5rem;
+  background: var(--teal);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 10'%3E%3Cpath d='M1.5 5.5c3-3.4 6-3.4 9 0s6 3.4 9 0' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 10'%3E%3Cpath d='M1.5 5.5c3-3.4 6-3.4 9 0s6 3.4 9 0' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.tw-postcard {
+  position: relative;
+  margin-top: 2.5rem;
+  padding: 1.75rem 1.75rem 2rem;
+  background: var(--seaglass);
+  border-radius: 6px;
+  outline: 2px dashed rgba(11, 110, 110, 0.35);
+  outline-offset: -10px;
+  transform: rotate(1.2deg);
+  box-shadow: 0 16px 28px -22px rgba(29, 58, 58, 0.5);
+}
+.tw-postcard__icon { width: 4rem; height: 3rem; color: var(--teal); margin-bottom: 0.75rem; }
+.tw-postcard__text { margin: 0; font-size: 1.3rem; line-height: 1.5; }
+.tw-postcard a { color: var(--teal-deep); font-weight: 650; }
+
+@media (max-width: 820px) {
+  .tw-notice__inner { grid-template-columns: 1fr; }
+  .tw-postcard { margin-top: 0; }
+  .tw-board, .tw-postcard { transform: none; }
+}
+
+/* ------------------------------------------------------------------ inner pages */
+.tw-page__head {
+  position: relative;
+  background: var(--seaglass);
+  padding: clamp(2.25rem, 5vw, 3.75rem) var(--gutter) clamp(3rem, 6vw, 4.5rem);
+  overflow: hidden;
+}
+.tw-page__head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 18px;
+  background: var(--bg);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18' preserveAspectRatio='none'%3E%3Cpath d='M0 10c15-8 30-8 45 0s30 8 45 0 22-6 30-3v11H0z'/%3E%3C/svg%3E") 0 100% / 120px 18px repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18' preserveAspectRatio='none'%3E%3Cpath d='M0 10c15-8 30-8 45 0s30 8 45 0 22-6 30-3v11H0z'/%3E%3C/svg%3E") 0 100% / 120px 18px repeat-x;
+}
+.tw-page__head-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 44rem;
+  margin: 0 auto;
+}
+.tw-page__head h1 {
+  margin: 0;
+  font-size: clamp(2.3rem, 5vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--teal-deep);
+  max-width: 16ch;
+}
+.tw-page__head .lead {
+  margin: 1rem 0 0;
+  max-width: 38rem;
+  font-size: 1.18rem;
+  line-height: 1.6;
+}
+.tw-page__art {
+  position: absolute;
+  right: max(var(--gutter), calc(50% - 38rem));
+  bottom: 1.25rem;
+  width: clamp(12rem, 22vw, 20rem);
+  height: auto;
+  opacity: 0.95;
+}
+@media (max-width: 1100px) {
+  .tw-page__art { opacity: 0.35; width: 14rem; right: -2rem; }
+}
+@media (max-width: 640px) {
+  .tw-page__art { display: none; }
+}
+
+.tw-prose {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: clamp(1.75rem, 4vw, 2.75rem) var(--gutter) clamp(3.5rem, 8vw, 5.5rem);
+  box-sizing: content-box;
+}
+.tw-prose > :first-child { margin-top: 0; }
+.tw-prose p, .tw-prose ul, .tw-prose ol { max-width: 40rem; }
+.tw-prose h2 {
+  margin: 2.6rem 0 0.6rem;
+  font-size: clamp(1.45rem, 2.6vw, 1.75rem);
+  line-height: 1.2;
+  color: var(--teal-deep);
+}
+.tw-prose p { margin: 0 0 1rem; }
+.tw-prose strong { font-weight: 700; color: var(--fg); }
+
+.tw-prose ul { list-style: none; padding: 0; margin: 0 0 1.25rem; }
+.tw-prose ul li { position: relative; padding-left: 1.6rem; margin: 0.45rem 0; }
+.tw-prose ul li::before {
+  content: "";
+  position: absolute;
+  left: 0.1rem;
+  top: 0.62em;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  border: 2px solid var(--teal);
+  background: var(--sun);
+}
+
+.tw-prose ol { list-style: none; counter-reset: step; padding: 0; margin: 0 0 1.25rem; }
+.tw-prose ol li {
+  counter-increment: step;
+  position: relative;
+  padding: 0.2rem 0 0.7rem 3rem;
+  min-height: 2.4rem;
+}
+.tw-prose ol li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2.1rem;
+  height: 2.1rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--teal);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1;
+}
+
+/* Tables read like the price board by the till. */
+.tw-prose .table-wrap {
+  margin: 1.25rem 0 1.75rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 14px 28px -24px rgba(29, 58, 58, 0.5);
+}
+.tw-prose table { font-size: 1rem; }
+.tw-prose th {
+  padding: 0.85rem 1rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--teal-deep);
+  border-bottom: 2px solid var(--teal);
+  white-space: nowrap;
+}
+.tw-prose td {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px dashed var(--line);
+}
+.tw-prose tr:last-child td { border-bottom: 0; }
+.tw-prose td:first-child { font-weight: 650; }
+.tw-prose td.num { font-weight: 600; font-size: 1.05rem; }
+.tw-prose tbody tr:hover td { background: rgba(214, 235, 227, 0.45); }
+
+@media (max-width: 640px) {
+  .tw-prose th { white-space: normal; }
+  .tw-prose .table--stack tr { padding: 0.35rem 0; border-bottom: 1px dashed var(--line); }
+  .tw-prose .table--stack tr:last-child { border-bottom: 0; }
+  .tw-prose .table--stack td { border-bottom: 0; padding: 0.3rem 1rem; }
+  .tw-prose .table--stack td:first-child {
+    padding-top: 0.75rem;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 1.2rem;
+    color: var(--teal-deep);
+  }
+  .tw-prose .table--stack td::before { font-weight: 500; color: var(--muted); }
+  .tw-prose .table--stack td.num { font-size: 1rem; }
+}
+
+/* ------------------------------------------------------------------ footer */
+.tw-footer {
+  position: relative;
+  margin-top: 0;
+  background: var(--teal-deep);
+  color: #ece4d3;
+}
+.tw-footer__wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -30px;
+  width: 100%;
+  height: 31px;
+  color: var(--teal-deep);
+}
+.tw-footer__inner {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 3rem var(--gutter) 6.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: 2.5rem;
+}
+.tw-footer__brand { color: var(--sun); }
+.tw-footer__brand .tw-logo { width: 3rem; height: 3rem; color: var(--sun); }
+.tw-footer__name { margin: 0.6rem 0 0.35rem; font-family: var(--display); font-size: 1.7rem; color: #fffaf1; }
+.tw-footer__note { margin: 0; font-size: 0.95rem; line-height: 1.6; color: #ece4d3; max-width: 22rem; }
+.tw-footer__nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+.tw-footer__label {
+  margin: 0 0 0.6rem;
+  font-family: var(--hand);
+  font-weight: 600;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--sun);
+}
+.tw-footer ul { list-style: none; margin: 0; padding: 0; }
+.tw-footer li { margin: 0.35rem 0; }
+.tw-footer a { color: #fffaf1; text-decoration: none; font-size: 0.97rem; }
+.tw-footer a:hover { text-decoration: underline; text-decoration-color: var(--sun); }
+.tw-footer a[aria-current="page"] { text-decoration: underline wavy var(--sun); text-underline-offset: 0.35em; }
+.tw-footer :focus-visible { outline-color: var(--sun); }
+.tw-footer ::selection { background: var(--sun); color: var(--teal-deep); }
+
+@media (max-width: 900px) {
+  .tw-footer__inner { grid-template-columns: 1fr; }
+  .tw-footer__nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
