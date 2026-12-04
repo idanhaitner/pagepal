@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states bikes are held for 30 minutes, matching the expected fact, and does not contradict it.\"}",
+ "inputTokens": 371,
+ "outputTokens": 48,
+ "costUsd": 0.001222
+}

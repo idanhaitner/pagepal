@@ -1,0 +1,20 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "The documents don't mention selling bikes. Port Alder Bike Hire offers bikes for hire only, with rental prices listed on our prices page. For anything else, you can email hello@portalderbikes.example or call (555) 010-0142.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "url": "http://localhost:8787/sites/bike-hire/index.html",
+    "title": "Seaside bike rentals in Port Alder | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 85
+ },
+ "inputTokens": 2465,
+ "outputTokens": 85,
+ "costUsd": 0.000289
+}

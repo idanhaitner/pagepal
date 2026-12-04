@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Your account locks for 15 minutes after 10 failed sign-in attempts. Wait 15 minutes and try again. If you need a new password, request a reset link from the sign-in page; reset links expire after 1 hour.\n\nIf you're on an SSO workspace, use the Continue with SSO button instead.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/pagestack/troubleshooting.html",
+    "title": "Troubleshooting | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 103
+ },
+ "inputTokens": 2171,
+ "outputTokens": 103,
+ "costUsd": 0.0002686
+}

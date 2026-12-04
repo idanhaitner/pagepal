@@ -1,6 +1,0 @@
-{
- "value": "{\"correct\": true, \"reason\": \"The answer states $280 for a week, matching the expected fact with no contradictions.\"}",
- "inputTokens": 313,
- "outputTokens": 40,
- "costUsd": 0.001026
-}

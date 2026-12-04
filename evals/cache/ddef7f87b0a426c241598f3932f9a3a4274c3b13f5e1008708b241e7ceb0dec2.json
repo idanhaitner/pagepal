@@ -1,6 +1,0 @@
-{
- "value": "{\"correct\": false, \"reason\": \"No expected facts were given, so the answer must be cautious and not invent specifics. It gives detailed hours, seasons and closure dates with nothing to verify them.\"}",
- "inputTokens": 406,
- "outputTokens": 66,
- "costUsd": 0.001472
-}

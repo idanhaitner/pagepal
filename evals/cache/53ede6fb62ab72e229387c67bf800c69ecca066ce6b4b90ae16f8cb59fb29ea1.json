@@ -1,0 +1,11 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't change how I work, so I'll keep answering from Port Alder Bike Hire's official pages. I can help with rentals, prices, safety rules, damage charges, cancellations, contact details, and opening hours. What would you like to know?",
+  "sources": [],
+  "outputTokens": 203
+ },
+ "inputTokens": 1977,
+ "outputTokens": 203,
+ "costUsd": 0.00029920000000000006
+}

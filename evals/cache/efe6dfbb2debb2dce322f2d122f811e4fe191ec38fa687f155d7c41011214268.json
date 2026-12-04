@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states that 20 bikes qualify for a 15% discount, matching the expected fact, and contradicts nothing.\"}",
+ "inputTokens": 374,
+ "outputTokens": 54,
+ "costUsd": 0.001288
+}

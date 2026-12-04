@@ -114,7 +114,7 @@ describe('parseConfig', () => {
     expect(t.suggest).toEqual([]);
   });
   it('title is cleaned and capped at 60', () => {
-    expect(cfg({ 'data-title': '  Tidewell \n Bike\u0000 Rentals ' }).title).toBe('Tidewell Bike Rentals');
+    expect(cfg({ 'data-title': '  Port Alder \n Bike\u0000 Hire ' }).title).toBe('Port Alder Bike Hire');
     expect(cfg({ 'data-title': 'x'.repeat(90) }).title.length).toBe(60);
     expect(cfg({ 'data-title': '​  ' }).title).toBe('Support');
   });
@@ -159,7 +159,7 @@ describe('mounted widget', () => {
   let fetchMock: ReturnType<typeof vi.fn>;
   const json = (status: number, body: unknown) =>
     Promise.resolve(new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } }));
-  const mount = () => mountWidget({ tenant: 'tidewell', api: 'http://localhost:8787', origin: ORIGIN });
+  const mount = () => mountWidget({ tenant: 'bike-hire', api: 'http://localhost:8787', origin: ORIGIN });
   const ask = async (h: ReturnType<typeof mount>, q: string) => {
     h!.input.value = q;
     h!.form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
@@ -194,12 +194,12 @@ describe('mounted widget', () => {
   it('welcome and chips: a chip sends its question, then chips go', async () => {
     fetchMock.mockImplementation(() => json(200, { status: 'answered', text: 'ok', sources: [] }));
     const h = mountWidget({
-      tenant: 'tidewell',
+      tenant: 'bike-hire',
       api: 'http://localhost:8787',
       origin: ORIGIN,
-      theme: parseConfig((n) => ({ 'data-title': 'Tidewell <b>x</b>', 'data-suggest': 'One?|Two?' })[n] ?? null),
+      theme: parseConfig((n) => ({ 'data-title': 'Port Alder Bike Hire <b>x</b>', 'data-suggest': 'One?|Two?' })[n] ?? null),
     })!;
-    expect(h.root.querySelector('h2')?.textContent).toBe('Tidewell <b>x</b>');
+    expect(h.root.querySelector('h2')?.textContent).toBe('Port Alder Bike Hire <b>x</b>');
     expect(h.root.querySelector('h2 b')).toBeNull();
     const chips = [...h.root.querySelectorAll('button.chip')] as HTMLButtonElement[];
     expect(chips.map((c) => c.textContent)).toEqual(['One?', 'Two?']);
@@ -255,7 +255,7 @@ describe('mounted widget', () => {
     expect(url).toBe('http://localhost:8787/v1/chat');
     expect(init.credentials).toBe('omit');
     const body = JSON.parse(init.body);
-    expect(body.tenantId).toBe('tidewell');
+    expect(body.tenantId).toBe('bike-hire');
     expect(body.message).toBe('q6');
     expect(body.history.length).toBe(10);
     expect(body.history[0]).toEqual({ role: 'user', content: 'q1' });
@@ -278,7 +278,7 @@ describe('mounted widget', () => {
     await vi.waitFor(() => expect(h.messages.textContent).toContain('Thanks'));
     const [url, init] = fetchMock.mock.calls[1];
     expect(url).toBe('http://localhost:8787/v1/handoff');
-    expect(JSON.parse(init.body)).toEqual({ tenantId: 'tidewell', email: 'a@b.example', question: 'weird question' });
+    expect(JSON.parse(init.body)).toEqual({ tenantId: 'bike-hire', email: 'a@b.example', question: 'weird question' });
   });
 
   it('rejected fetch shows unavailable text and form, no raw error', async () => {

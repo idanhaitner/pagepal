@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states SSO is on Business and Enterprise plans and supports SAML 2.0, matching both expected facts without contradiction.\"}",
+ "inputTokens": 379,
+ "outputTokens": 58,
+ "costUsd": 0.001338
+}

@@ -1,0 +1,20 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Calendar sync is available on the Team, Business and Enterprise plans.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/pagestack/integrations.html",
+    "title": "Integrations overview | Pagestack Help Centre"
+   },
+   {
+    "url": "http://localhost:8787/sites/pagestack/calendar-integration.html",
+    "title": "Calendar sync | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 30
+ },
+ "inputTokens": 2204,
+ "outputTokens": 30,
+ "costUsd": 0.0002354
+}

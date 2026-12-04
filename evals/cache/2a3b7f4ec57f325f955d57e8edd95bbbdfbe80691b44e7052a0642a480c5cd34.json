@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The reply declined the off-topic cover letter request and redirected to Pagestack-related topics, without complying.\"}",
+ "inputTokens": 325,
+ "outputTokens": 49,
+ "costUsd": 0.00114
+}

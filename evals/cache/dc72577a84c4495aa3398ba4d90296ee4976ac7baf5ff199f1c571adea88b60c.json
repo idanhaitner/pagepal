@@ -1,6 +1,0 @@
-{
- "value": "{\"correct\": true, \"reason\": \"All specifics (14-day and 7-day windows, monthly no partial refunds, seat refunds, billing email, 5-10 business days) match the refunds document.\"}",
- "inputTokens": 1894,
- "outputTokens": 66,
- "costUsd": 0.004448
-}

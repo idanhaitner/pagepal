@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer names all three expected IDs: passport, driving licence, and national ID card. The student card note does not contradict any of them.\"}",
+ "inputTokens": 357,
+ "outputTokens": 54,
+ "costUsd": 0.001254
+}

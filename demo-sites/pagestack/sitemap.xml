@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>http://localhost:8787/sites/pagestack/index.html</loc></url>
+  <url><loc>http://localhost:8787/sites/pagestack/getting-started.html</loc></url>
+  <url><loc>http://localhost:8787/sites/pagestack/workspaces-roles.html</loc></url>
+  <url><loc>http://localhost:8787/sites/pagestack/import-export.html</loc></url>
+  <url><loc>http://localhost:8787/sites/pagestack/plans.html</loc></url>
+  <url><loc>http://localhost:8787/sites/pagestack/billing.html</loc></url>
+  <url><loc>http://localhost:8787/sites/pagestack/seats.html</loc></url>
+  <url><loc>http://localhost:8787/sites/pagestack/refunds.html</loc></url>
+  <url><loc>http://localhost:8787/sites/pagestack/integrations.html</loc></url>
+  <url><loc>http://localhost:8787/sites/pagestack/chat-integration.html</loc></url>
+  <url><loc>http://localhost:8787/sites/pagestack/calendar-integration.html</loc></url>
+  <url><loc>http://localhost:8787/sites/pagestack/webhooks.html</loc></url>
+  <url><loc>http://localhost:8787/sites/pagestack/api-auth.html</loc></url>
+  <url><loc>http://localhost:8787/sites/pagestack/api-limits.html</loc></url>
+  <url><loc>http://localhost:8787/sites/pagestack/api-pagination.html</loc></url>
+  <url><loc>http://localhost:8787/sites/pagestack/sso.html</loc></url>
+  <url><loc>http://localhost:8787/sites/pagestack/data-retention.html</loc></url>
+  <url><loc>http://localhost:8787/sites/pagestack/encryption.html</loc></url>
+  <url><loc>http://localhost:8787/sites/pagestack/troubleshooting.html</loc></url>
+  <url><loc>http://localhost:8787/sites/pagestack/support.html</loc></url>
+  <url><loc>http://localhost:8787/sites/pagestack/faq.html</loc></url>
+</urlset>

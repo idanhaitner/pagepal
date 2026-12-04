@@ -1,6 +1,0 @@
-{
- "value": "{\"correct\": true, \"reason\": \"The answer states the 20% booking fee, with the balance paid at pick-up, which matches the expected fact and does not contradict it.\"}",
- "inputTokens": 377,
- "outputTokens": 56,
- "costUsd": 0.001314
-}

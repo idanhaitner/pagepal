@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"All stated hours, dates, closed days, holiday closures, and last rental/return rules match document 1; the seasonal breakdown is a reasonable reply.\"}",
+ "inputTokens": 2389,
+ "outputTokens": 65,
+ "costUsd": 0.005428
+}

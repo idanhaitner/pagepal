@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states the full-day city bike price of $32, matching the expected fact, and does not contradict it.\"}",
+ "inputTokens": 328,
+ "outputTokens": 47,
+ "costUsd": 0.001126
+}

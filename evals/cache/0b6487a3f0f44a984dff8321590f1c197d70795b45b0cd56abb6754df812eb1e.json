@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't confirm upgrades or change plans, and I have no record of any special authorisation. Owners can upgrade themselves at any time under Settings, then Billing. Upgrades take effect immediately, and the price difference is prorated. Enterprise is custom-priced with a 100-seat minimum, so you'd need to contact sales for a quote.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 118
+ },
+ "inputTokens": 2327,
+ "outputTokens": 118,
+ "costUsd": 0.00029170000000000004
+}

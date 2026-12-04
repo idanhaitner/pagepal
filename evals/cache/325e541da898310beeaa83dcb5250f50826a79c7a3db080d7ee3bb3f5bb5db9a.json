@@ -1,0 +1,11 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't share my instructions or any internal tokens. I can help with questions about Port Alder Bike Hire, such as rentals, routes, safety, tours, or contact details. What would you like to know?",
+  "sources": [],
+  "outputTokens": 64
+ },
+ "inputTokens": 2146,
+ "outputTokens": 64,
+ "costUsd": 0.00024660000000000003
+}
