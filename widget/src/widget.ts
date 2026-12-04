@@ -1,9 +1,12 @@
+import { parseConfig, type Theme } from './config.js';
+import { ICONS, icon } from './icons.js';
 import { renderMessage, type WidgetAnswer } from './render.js';
 
 export interface WidgetConfig {
   tenant: string;
   api: string;
   origin: string;
+  theme?: Theme;
 }
 export interface WidgetHandles {
   host: HTMLElement;
@@ -19,31 +22,88 @@ interface Turn {
   content: string;
 }
 
+// Colours that come from the page (--acc, --accfg, --lk, --lkd) are validated #rrggbb set by parseConfig.
 const CSS = `
 :host{all:initial}
-*{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-.w{--bg:#fff;--fg:#1a1a1a;--mut:#f1f3f5;--acc:#1b5fd1;--accfg:#fff;--bd:#d0d5db;position:fixed;right:16px;bottom:16px;z-index:2147483000;color:var(--fg)}
-@media (prefers-color-scheme:dark){.w{--bg:#1e2126;--fg:#eceff3;--mut:#2b3037;--acc:#6ea2ff;--accfg:#10131a;--bd:#3d444d}}
-button{font:inherit;cursor:pointer}
-.launcher{background:var(--acc);color:var(--accfg);border:0;border-radius:24px;padding:12px 18px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.3)}
-.panel{display:none;flex-direction:column;width:min(360px,calc(100vw - 32px));height:min(500px,calc(100vh - 100px));background:var(--bg);border:1px solid var(--bd);border-radius:12px;margin-bottom:8px;box-shadow:0 4px 20px rgba(0,0,0,.3)}
-.open .panel{display:flex}
-.hdr{padding:10px 14px;border-bottom:1px solid var(--bd);font-weight:600}
-.msgs{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
-.m{padding:8px 10px;border-radius:10px;max-width:90%;overflow-wrap:anywhere;font-size:14px;line-height:1.4}
-.m p{margin:0}
-.user{align-self:flex-end;background:var(--acc);color:var(--accfg)}
-.bot{align-self:flex-start;background:var(--mut)}
-.bot a{color:var(--acc)}
-.sources{margin:6px 0 0;padding-left:18px;font-size:13px}
-form{display:flex;gap:6px;padding:8px;border-top:1px solid var(--bd)}
-form.ho{flex-direction:column;border:0;padding:6px 0 0}
-label{font-size:12px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-input{flex:1;min-width:0;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);font-size:14px}
-.send,.ho button{background:var(--acc);color:var(--accfg);border:0;border-radius:8px;padding:8px 12px}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-button:disabled{opacity:.6;cursor:default}
+*{box-sizing:border-box;margin:0}
+.w{--bg:#fff;--fg:#16181d;--mut:#555b65;--line:#e2e5ea;--soft:color-mix(in srgb,var(--acc) 7%,#fff);--err:#b42318;--link:var(--lk);position:fixed;right:20px;bottom:20px;z-index:2147483000;color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left}
+@media (prefers-color-scheme:dark){.w{--bg:#16181c;--fg:#eceef2;--mut:#a3a9b4;--line:#2d3138;--soft:color-mix(in srgb,var(--acc) 14%,#16181c);--err:#ff9b8f;--link:var(--lkd)}}
+::selection{background:color-mix(in srgb,var(--link) 28%,transparent)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+svg{flex:none;display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.launcher{display:flex;align-items:center;gap:8px;height:48px;padding:0 20px 0 16px;border-radius:24px;background:var(--acc);color:var(--accfg);font-weight:600;letter-spacing:-.005em;box-shadow:0 6px 18px -4px rgba(16,20,28,.35),0 2px 4px rgba(16,20,28,.12);transition:transform .2s cubic-bezier(.16,1,.3,1),box-shadow .2s}
+.launcher:hover{transform:translateY(-2px);box-shadow:0 10px 24px -6px rgba(16,20,28,.4),0 2px 4px rgba(16,20,28,.12)}
+.launcher:active{transform:scale(.97)}
+.launcher:focus-visible{outline-color:var(--acc);box-shadow:0 0 0 2px #fff,0 6px 18px -4px rgba(16,20,28,.35)}
+.panel{position:absolute;right:0;bottom:60px;display:flex;flex-direction:column;width:384px;max-width:calc(100vw - 40px);height:min(600px,calc(100vh - 110px));background:var(--bg);border-radius:16px;overflow:hidden;box-shadow:0 24px 56px -12px rgba(16,20,28,.32),0 4px 12px rgba(16,20,28,.1),0 0 0 1px rgba(16,20,28,.06);transform-origin:calc(100% - 40px) calc(100% + 30px);visibility:hidden;opacity:0;transform:translateY(12px) scale(.94);transition:opacity .16s ease-in,transform .16s ease-in,visibility 0s .16s}
+.open .panel{visibility:visible;opacity:1;transform:none;transition:opacity .22s ease-out,transform .38s cubic-bezier(.16,1,.3,1),visibility 0s}
+@media (prefers-color-scheme:dark){.panel{box-shadow:0 24px 56px -12px rgba(0,0,0,.6),0 0 0 1px #2d3138}}
+.hdr{display:flex;align-items:center;gap:12px;padding:16px 12px 16px 18px;background:var(--acc);color:var(--accfg)}
+.av,.x,.send{display:grid;place-items:center}
+h2,.t,.p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.av{width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;font-weight:700;font-size:16px}
+.ht{flex:1;min-width:0}
+h2{font-size:16px;line-height:1.25;font-weight:650;letter-spacing:-.01em}
+.st{display:flex;align-items:center;gap:6px;font-size:12.5px;line-height:1.3}
+.st i{width:7px;height:7px;border-radius:50%;background:#3fd68a;box-shadow:0 0 0 2px color-mix(in srgb,var(--accfg) 35%,transparent)}
+.x{width:36px;height:36px;border-radius:10px;color:inherit}
+.x:hover{background:color-mix(in srgb,var(--accfg) 16%,transparent)}
+.hdr :focus-visible{outline-color:var(--accfg);outline-offset:0}
+.sc{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:20px 18px 8px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.msgs{display:flex;flex-direction:column;gap:16px}
+.m{max-width:100%;overflow-wrap:anywhere;animation:in .32s cubic-bezier(.16,1,.3,1)}
+.m>*+*{margin-top:8px}
+.m ul,.m ol{padding-left:20px}
+.m li+li{margin-top:4px}
+.m li::marker{color:var(--mut)}
+.m strong{font-weight:650}
+.m a{color:var(--link);text-underline-offset:2px;text-decoration-thickness:1px}
+.user{align-self:flex-end;max-width:85%;padding:9px 14px;border-radius:18px 18px 6px 18px;background:var(--acc);color:var(--accfg);animation-name:inr}
+.hi{padding-bottom:18px}
+.hi p+p{color:var(--mut);font-size:14px}
+.chips{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:14px}
+.chip{padding:8px 14px;border-radius:18px;background:var(--soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 22%,var(--line));font-size:14px;line-height:1.35;text-align:left;transition:background .15s,box-shadow .15s}
+.chip:hover,.chip:hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 45%,var(--line))}
+.srcs{display:grid;gap:6px;margin-top:12px}
+.src{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;background:var(--soft);color:var(--fg)!important;text-decoration:none;transition:background .15s}
+.src svg{color:var(--link)}
+.src span{display:grid;min-width:0}
+.t{font-size:13.5px;font-weight:600;line-height:1.3}
+.p{font-size:12px;line-height:1.3;color:var(--mut)}
+.typing{display:flex;gap:5px;padding:6px 0}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:dot 1.1s ease-in-out infinite}
+.typing i:nth-child(3){animation-delay:.15s}
+.typing i:nth-child(4){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@keyframes inr{from{opacity:0;transform:translate(8px,4px)}}
+form{display:flex;gap:8px}
+.ask{padding:12px 14px 14px;border-top:1px solid var(--line)}
+input{flex:1;min-width:0;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);caret-color:var(--link);font-size:15px;transition:border-color .15s}
+input::placeholder{color:var(--mut);opacity:1}
+input:hover{border-color:color-mix(in srgb,var(--fg) 30%,var(--line))}
+input:focus-visible{outline-offset:-1px;border-color:var(--link)}
+.send{width:44px;height:44px;border-radius:12px;background:var(--acc);color:var(--accfg)}
+.send:focus-visible,.ho button:focus-visible{outline-color:var(--link)}
+.ho{flex-wrap:wrap;margin-top:12px;padding:12px;border-radius:12px;background:var(--soft)}
+.ho label{width:100%;font-size:13px;font-weight:600}
+.ho input{height:40px}
+.ho button{height:40px;padding:0 16px;border-radius:10px;background:var(--acc);color:var(--accfg);font-weight:600}
+.err{color:var(--err);font-size:13px;width:100%}
+button:disabled,input:disabled{opacity:.55;cursor:default}
+@media (max-width:480px){
+.w{right:16px;bottom:calc(16px + env(safe-area-inset-bottom))}
+.panel{position:fixed;inset:0;width:auto;max-width:none;height:auto;border-radius:0;transform-origin:50% 100%;transform:translateY(24px)}
+.hdr{padding-top:max(14px,env(safe-area-inset-top));padding-left:max(16px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+.sc{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.ask{padding:10px max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+input{font-size:16px}
+.open .launcher{visibility:hidden}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 `;
 
 const MSG = {
@@ -53,6 +113,8 @@ const MSG = {
   generic: 'Something went wrong. Please try again.',
   thanks: "Thanks — we'll email you",
   hoFail: "We couldn't send that. Please check your email address and try again.",
+  hello: 'Hi! Ask me anything about us.',
+  how: "I answer from this website's own pages and link the page I used, so you can check.",
 };
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string): HTMLElementTagNameMap[K] {
@@ -74,42 +136,88 @@ function validApi(api: string): string | null {
 export function mountWidget(cfg: WidgetConfig): WidgetHandles | null {
   const api = validApi(cfg.api);
   if (!api || !cfg.tenant) return null;
+  const theme = cfg.theme ?? parseConfig(() => null);
 
   const host = document.createElement('div');
   const root = host.attachShadow({ mode: 'closed' });
   root.append(el('style', undefined, CSS));
   const wrap = el('div', 'w');
+  for (const [k, v] of [
+    ['--acc', theme.acc],
+    ['--accfg', theme.accFg],
+    ['--lk', theme.link],
+    ['--lkd', theme.linkDark],
+  ] as const)
+    wrap.style.setProperty(k, v);
+
   const panel = el('div', 'panel');
   panel.setAttribute('role', 'dialog');
-  panel.setAttribute('aria-label', 'Support chat');
+  panel.setAttribute('aria-labelledby', 'ssb-title');
   panel.id = 'ssb-panel';
-  panel.append(el('div', 'hdr', 'Ask us'));
+
+  const hdr = el('div', 'hdr');
+  const av = el('div', 'av', theme.title.charAt(0).toUpperCase());
+  av.setAttribute('aria-hidden', 'true');
+  const ht = el('div', 'ht');
+  const h2 = el('h2', undefined, theme.title);
+  h2.id = 'ssb-title';
+  const st = el('p', 'st');
+  st.append(el('i'), 'Answers from this website');
+  ht.append(h2, st);
+  const close = el('button', 'x');
+  close.type = 'button';
+  close.setAttribute('aria-label', 'Close chat');
+  close.append(icon(ICONS.close));
+  hdr.append(av, ht, close);
+
+  const sc = el('div', 'sc');
+  const intro = el('div', 'm hi');
+  intro.append(el('p', undefined, MSG.hello), el('p', undefined, MSG.how));
+  let chips: HTMLElement | null = null;
+  if (theme.suggest.length) {
+    chips = el('div', 'chips');
+    chips.setAttribute('role', 'group');
+    chips.setAttribute('aria-label', 'Suggested questions');
+    for (const q of theme.suggest) {
+      const c = el('button', 'chip', q);
+      c.type = 'button';
+      c.addEventListener('click', () => void ask(q));
+      chips.append(c);
+    }
+    intro.append(chips);
+  }
   const messages = el('div', 'msgs');
   messages.setAttribute('aria-live', 'polite');
-  panel.append(messages);
-  const form = el('form');
+  sc.append(intro, messages);
+
+  const form = el('form', 'ask');
   const label = el('label', 'sr', 'Your question');
   const input = el('input');
   input.type = 'text';
   input.id = 'ssb-q';
   input.maxLength = 500;
   input.autocomplete = 'off';
-  input.placeholder = 'Type your question';
+  input.placeholder = 'Ask a question';
   label.htmlFor = 'ssb-q';
-  const send = el('button', 'send', 'Send');
+  const send = el('button', 'send');
   send.type = 'submit';
+  send.setAttribute('aria-label', 'Send');
+  send.append(icon(ICONS.send));
   form.append(label, input, send);
-  panel.append(form);
-  const launcher = el('button', 'launcher', 'Chat with us');
+  panel.append(hdr, sc, form);
+
+  const launcher = el('button', 'launcher');
   launcher.type = 'button';
   launcher.setAttribute('aria-expanded', 'false');
   launcher.setAttribute('aria-controls', 'ssb-panel');
   launcher.setAttribute('aria-label', 'Open support chat');
+  launcher.append(icon(ICONS.chat, 22), el('span', undefined, 'Support chat'));
   wrap.append(panel, launcher);
   root.append(wrap);
 
   const history: Turn[] = [];
   let lastQuestion = '';
+  const isOpen = () => wrap.classList.contains('open');
 
   const setOpen = (open: boolean) => {
     wrap.classList.toggle('open', open);
@@ -117,16 +225,23 @@ export function mountWidget(cfg: WidgetConfig): WidgetHandles | null {
     if (open) input.focus();
     else launcher.focus();
   };
-  launcher.addEventListener('click', () => setOpen(!wrap.classList.contains('open')));
-  panel.addEventListener('keydown', (e) => {
-    if ((e as KeyboardEvent).key === 'Escape') setOpen(false);
+  launcher.addEventListener('click', () => setOpen(!isOpen()));
+  close.addEventListener('click', () => setOpen(false));
+  wrap.addEventListener('keydown', (e) => {
+    if ((e as KeyboardEvent).key === 'Escape' && isOpen()) {
+      e.stopPropagation();
+      setOpen(false);
+    }
   });
 
+  const scroll = () => {
+    sc.scrollTop = sc.scrollHeight;
+  };
   const addMsg = (cls: 'user' | 'bot', text?: string) => {
     const m = el('div', 'm ' + cls);
     if (text !== undefined) m.append(el('p', undefined, text));
     messages.append(m);
-    messages.scrollTop = messages.scrollHeight;
+    scroll();
     return m;
   };
 
@@ -139,6 +254,7 @@ export function mountWidget(cfg: WidgetConfig): WidgetHandles | null {
     i.required = true;
     i.maxLength = 254;
     i.autocomplete = 'email';
+    i.placeholder = 'you@example.com';
     l.htmlFor = i.id;
     const b = el('button', undefined, 'Email me');
     b.type = 'submit';
@@ -162,6 +278,7 @@ export function mountWidget(cfg: WidgetConfig): WidgetHandles | null {
       }
     });
     into.append(f);
+    scroll();
   };
 
   const post = (path: string, body: unknown) =>
@@ -177,47 +294,63 @@ export function mountWidget(cfg: WidgetConfig): WidgetHandles | null {
     handoffForm(m);
   };
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const q = input.value.trim();
+  const ask = async (q: string) => {
     if (!q || input.disabled) return;
     input.value = '';
     input.disabled = true;
     send.disabled = true;
     lastQuestion = q;
+    chips?.remove();
+    chips = null;
     addMsg('user', q);
+    const typing = el('div', 'm typing');
+    typing.append(el('span', 'sr', 'Typing'), el('i'), el('i'), el('i'));
+    messages.append(typing);
+    scroll();
     const hist = history.slice(-10);
     try {
       let res: Response;
       try {
         res = await post('/v1/chat', { tenantId: cfg.tenant, message: q, history: hist });
       } catch {
+        typing.remove();
         unavailable();
         return;
       }
-      if (res.status === 429) addMsg('bot', MSG.rate);
-      else if (res.status === 400) addMsg('bot', MSG.short);
-      else if (res.status === 200 || res.status === 503) {
-        let a: WidgetAnswer | null = null;
+      let a: WidgetAnswer | null = null;
+      if (res.status === 200 || res.status === 503) {
         try {
           a = (await res.json()) as WidgetAnswer;
         } catch {
           a = null;
         }
+      }
+      typing.remove();
+      if (res.status === 429) addMsg('bot', MSG.rate);
+      else if (res.status === 400) addMsg('bot', MSG.short);
+      else if (res.status === 200 || res.status === 503) {
         if (res.status === 503 || !a || typeof a.text !== 'string') unavailable();
         else {
-          const m = addMsg('bot');
+          const m = el('div', 'm bot');
           renderMessage(m, a, cfg.origin);
+          messages.append(m);
+          scroll();
           history.push({ role: 'user', content: q }, { role: 'assistant', content: a.text.slice(0, 2000) });
           history.splice(0, Math.max(0, history.length - 10));
           if (a.status === 'not_sure') handoffForm(m);
         }
       } else addMsg('bot', MSG.generic);
     } finally {
+      typing.remove();
       input.disabled = false;
       send.disabled = false;
-      if (wrap.classList.contains('open') && root.activeElement !== input) input.focus();
+      if (isOpen() && root.activeElement !== input) input.focus();
     }
+  };
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    void ask(input.value.trim());
   });
 
   document.body.append(host);
@@ -230,7 +363,8 @@ function autoMount(): void {
   if (!s) return;
   const tenant = s.getAttribute('data-tenant') ?? '';
   const api = s.getAttribute('data-api') ?? '';
-  const go = () => void mountWidget({ tenant, api, origin: location.origin });
+  const theme = parseConfig((n) => s.getAttribute(n));
+  const go = () => void mountWidget({ tenant, api, origin: location.origin, theme });
   if (document.body) go();
   else document.addEventListener('DOMContentLoaded', go);
 }
