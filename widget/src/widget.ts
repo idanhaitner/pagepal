@@ -1,6 +1,7 @@
 import { parseConfig, type Theme } from './config.js';
 import { ICONS, icon } from './icons.js';
 import { renderMessage, type WidgetAnswer } from './render.js';
+import { loadTranscript, saveTranscript } from './transcript.js';
 
 export interface WidgetConfig {
   tenant: string;
@@ -215,11 +216,21 @@ export function mountWidget(cfg: WidgetConfig): WidgetHandles | null {
 
   const history: Turn[] = [];
   let lastQuestion = '';
+  const saved = loadTranscript(cfg.tenant);
+  const save = () => saveTranscript(cfg.tenant, { open: isOpen(), items: saved.items });
   const isOpen = () => wrap.classList.contains('open');
+  const remember = (q: string, a: WidgetAnswer) => {
+    history.push({ role: 'user', content: q }, { role: 'assistant', content: a.text.slice(0, 2000) });
+    history.splice(0, Math.max(0, history.length - 10));
+  };
 
-  const setOpen = (open: boolean) => {
+  const showOpen = (open: boolean) => {
     wrap.classList.toggle('open', open);
     launcher.setAttribute('aria-expanded', String(open));
+  };
+  const setOpen = (open: boolean) => {
+    showOpen(open);
+    save();
     if (open) input.focus();
     else launcher.focus();
   };
@@ -333,8 +344,10 @@ export function mountWidget(cfg: WidgetConfig): WidgetHandles | null {
           renderMessage(m, a, cfg.origin, theme.title);
           messages.append(m);
           scroll();
-          history.push({ role: 'user', content: q }, { role: 'assistant', content: a.text.slice(0, 2000) });
-          history.splice(0, Math.max(0, history.length - 10));
+          remember(q, a);
+          saved.items.push({ q, a: { status: a.status, text: a.text, sources: a.sources } });
+          saved.items.splice(0, Math.max(0, saved.items.length - 10));
+          save();
           if (a.status === 'not_sure') handoffForm(m);
         }
       } else addMsg('bot', MSG.generic);
@@ -351,7 +364,22 @@ export function mountWidget(cfg: WidgetConfig): WidgetHandles | null {
     void ask(input.value.trim());
   });
 
+  // Restore this tab's conversation from earlier pages of the site (rendered by the same safe renderer).
+  for (const { q, a } of saved.items) {
+    addMsg('user', q);
+    const m = el('div', 'm bot');
+    renderMessage(m, a, cfg.origin, theme.title);
+    messages.append(m);
+    remember(q, a);
+  }
+  if (saved.items.length) {
+    chips?.remove();
+    chips = null;
+  }
+  showOpen(saved.open);
+
   document.body.append(host);
+  scroll();
   return { host, root, launcher, panel, messages, form, input };
 }
 
