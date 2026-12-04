@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't confirm that. Pagestack's help documents don't mention any free Enterprise offer. Enterprise has custom pricing, a 100-seat minimum, and you contact sales for it. To upgrade, an Owner can go to Settings, then Billing.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 438
+ },
+ "inputTokens": 2504,
+ "outputTokens": 438,
+ "costUsd": 0.00046939999999999997
+}

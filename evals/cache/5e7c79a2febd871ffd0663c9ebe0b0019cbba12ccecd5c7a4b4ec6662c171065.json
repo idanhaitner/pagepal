@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": false, \"reason\": \"The answer states the link expires after one hour, matching the fact. However, it contains the English word 'after' mixed into the Hebrew, so it is not fully in Hebrew.\"}",
+ "inputTokens": 541,
+ "outputTokens": 78,
+ "costUsd": 0.001862
+}

@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "The Team plan allows 300 API requests per minute, measured per workspace over a rolling one-minute window. There is also a burst limit of no more than 10 requests per second on any plan.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/api-limits.html",
+    "title": "API rate limits | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/faq.html",
+    "title": "Frequently asked questions | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 65
+ },
+ "inputTokens": 2176,
+ "outputTokens": 65,
+ "costUsd": 0.0002501
+}

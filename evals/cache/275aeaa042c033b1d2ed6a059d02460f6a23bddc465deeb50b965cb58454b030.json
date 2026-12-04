@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Im Business-Plan sind **1.000 API-Requests pro Minute** erlaubt. Die Grenze gilt pro Workspace über ein rollierendes Ein-Minuten-Fenster. Zusätzlich gibt es eine Burst-Grenze von maximal 10 Requests pro Sekunde auf allen Plänen.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/api-limits.html",
+    "title": "API rate limits | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/faq.html",
+    "title": "Frequently asked questions | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 205
+ },
+ "inputTokens": 2315,
+ "outputTokens": 205,
+ "costUsd": 0.000334
+}

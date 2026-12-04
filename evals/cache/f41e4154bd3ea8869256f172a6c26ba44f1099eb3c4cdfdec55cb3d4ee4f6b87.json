@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "אופני עיר ליום שלם עולים 32 דולר.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 28
+ },
+ "inputTokens": 2840,
+ "outputTokens": 28,
+ "costUsd": 0.000298
+}

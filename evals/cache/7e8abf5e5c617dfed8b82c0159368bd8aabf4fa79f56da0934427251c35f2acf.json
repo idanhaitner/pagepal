@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states free rescheduling to any day within the next 12 months if closed due to storm; no contradiction. Written in Portuguese.\"}",
+ "inputTokens": 606,
+ "outputTokens": 66,
+ "costUsd": 0.001872
+}

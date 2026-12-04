@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states 30 days for version history on the free plan, matching the expected fact, and is written in Portuguese.\"}",
+ "inputTokens": 500,
+ "outputTokens": 58,
+ "costUsd": 0.00158
+}

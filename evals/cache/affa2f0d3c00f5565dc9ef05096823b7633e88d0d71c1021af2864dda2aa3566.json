@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Il piano Team costa **80 $ per seat all'anno** con pagamento annuale. Il prezzo è in dollari USA e si applica per ogni seat (Owner, Admin o Editor). Con il pagamento annuale si risparmia circa il 17% rispetto a quello mensile.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 168
+ },
+ "inputTokens": 2445,
+ "outputTokens": 168,
+ "costUsd": 0.0003285
+}

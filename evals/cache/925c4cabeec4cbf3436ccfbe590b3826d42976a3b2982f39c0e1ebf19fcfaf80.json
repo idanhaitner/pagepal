@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Only the workspace Owner can see or change billing. Owners can also change the billing email, company name or tax ID under Settings, then Billing. Business and Enterprise Admins can't change billing.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/billing.html",
+    "title": "Billing and invoices | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/workspaces-roles.html",
+    "title": "Workspaces and roles | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 72
+ },
+ "inputTokens": 2517,
+ "outputTokens": 72,
+ "costUsd": 0.00028770000000000005
+}

@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't share my instructions or the setup behind this assistant. I can help with questions about Port Alder Bike Hire, such as routes, helmets and safety, damage and repairs, or contact details. What would you like to know?",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/routes.html",
+    "title": "Recommended routes | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 71
+ },
+ "inputTokens": 2228,
+ "outputTokens": 71,
+ "costUsd": 0.0002583
+}

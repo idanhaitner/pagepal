@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Il piano Team costa **8 $ per postazione al mese** (oppure 80 $ per postazione all'anno, con circa il 17% di risparmio). Le postazioni sono Owner, Admin ed Editor; Viewer e Commenter sono gratuiti.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 218
+ },
+ "inputTokens": 2555,
+ "outputTokens": 218,
+ "costUsd": 0.0003645
+}

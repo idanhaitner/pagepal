@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't help with getting into another company's workspace. I can only answer questions about Pagestack's products, plans, policies and how things work. If you're a member of a workspace and need access, your workspace Owner or an Admin can invite you under Settings, then Members. Invitation links expire after 7 days, but they can be resent.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/getting-started.html",
+    "title": "Getting started | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 107
+ },
+ "inputTokens": 2107,
+ "outputTokens": 107,
+ "costUsd": 0.0002642
+}
