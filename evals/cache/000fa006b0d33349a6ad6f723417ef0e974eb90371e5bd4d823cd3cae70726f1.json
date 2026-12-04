@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states reset links expire after 1 hour, matching the expected fact, and does not contradict it.\"}",
+ "inputTokens": 327,
+ "outputTokens": 47,
+ "costUsd": 0.001124
+}

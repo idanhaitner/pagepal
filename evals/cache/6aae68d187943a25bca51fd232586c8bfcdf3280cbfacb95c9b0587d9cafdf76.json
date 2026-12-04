@@ -1,0 +1,24 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Could you tell me what you'd like to know the timing for? For example:\n\n- **Deposit refund:** Your bank usually shows the hold released within 5 business days.\n- **Booking confirmation email:** It should arrive within 15 minutes.\n- **Ride times:** The Seawall Path takes about 45 minutes each way, and the Lighthouse Loop about 3 hours with a stop.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/tidewell/deposits-id.html",
+    "title": "Deposits and ID | Tidewell Bike Rentals"
+   },
+   {
+    "url": "http://localhost:8787/sites/tidewell/booking.html",
+    "title": "How to book | Tidewell Bike Rentals"
+   },
+   {
+    "url": "http://localhost:8787/sites/tidewell/routes.html",
+    "title": "Recommended routes | Tidewell Bike Rentals"
+   }
+  ],
+  "outputTokens": 375
+ },
+ "inputTokens": 2421,
+ "outputTokens": 375,
+ "costUsd": 0.00042960000000000003
+}

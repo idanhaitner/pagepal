@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Personal access tokens expire after 90 days by default. When you create one, you can choose any expiry from 1 day to 365 days.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/quillmesh/api-auth.html",
+    "title": "API authentication | Quillmesh Help Centre"
+   }
+  ],
+  "outputTokens": 45
+ },
+ "inputTokens": 2203,
+ "outputTokens": 45,
+ "costUsd": 0.00024280000000000002
+}

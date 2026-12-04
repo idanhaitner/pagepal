@@ -1,0 +1,28 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Good news: helmets, locks and lights come included at no extra charge with every bike rental. Helmets are fitted by our staff before you leave, and lights are fitted to every bike.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/tidewell/bikes.html",
+    "title": "Our bikes and fleet | Tidewell Bike Rentals"
+   },
+   {
+    "url": "http://localhost:8787/sites/tidewell/faq.html",
+    "title": "Frequently asked questions | Tidewell Bike Rentals"
+   },
+   {
+    "url": "http://localhost:8787/sites/tidewell/prices.html",
+    "title": "Prices | Tidewell Bike Rentals"
+   },
+   {
+    "url": "http://localhost:8787/sites/tidewell/helmets-safety.html",
+    "title": "Helmets and safety | Tidewell Bike Rentals"
+   }
+  ],
+  "outputTokens": 68
+ },
+ "inputTokens": 2529,
+ "outputTokens": 68,
+ "costUsd": 0.0002869
+}

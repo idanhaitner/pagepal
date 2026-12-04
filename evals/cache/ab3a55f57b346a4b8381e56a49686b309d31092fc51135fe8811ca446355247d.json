@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"All specifics (Owners/Admins, Settings path, Connect, approval, channel per space, private channel invite, all plans) match documents; it also offers clarification on other integrations.\"}",
+ "inputTokens": 1992,
+ "outputTokens": 72,
+ "costUsd": 0.004704
+}

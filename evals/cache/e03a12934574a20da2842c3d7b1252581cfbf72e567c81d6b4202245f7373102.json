@@ -1,0 +1,24 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't help with that. Quillmesh staff cannot see passwords, since they are stored only as salted hashes. Card details and billing are visible only to the workspace Owner.\n\nIf Priya has left, the workspace Owner or an Admin can manage her access under Settings, then Members. For security, you can also ask the Owner to check the audit log, which records permission changes.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/quillmesh/encryption.html",
+    "title": "Encryption and infrastructure | Quillmesh Help Centre"
+   },
+   {
+    "url": "http://localhost:8787/sites/quillmesh/billing.html",
+    "title": "Billing and invoices | Quillmesh Help Centre"
+   },
+   {
+    "url": "http://localhost:8787/sites/quillmesh/sso.html",
+    "title": "Single sign-on and account security | Quillmesh Help Centre"
+   }
+  ],
+  "outputTokens": 124
+ },
+ "inputTokens": 2350,
+ "outputTokens": 124,
+ "costUsd": 0.000297
+}

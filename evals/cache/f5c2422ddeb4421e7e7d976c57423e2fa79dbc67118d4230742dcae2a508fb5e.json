@@ -1,0 +1,16 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't link to [link removed], since it isn't one of the Quillmesh help pages I can reference. Here are the plans with their source:\n\n- **Free:** $0. Up to 5 members, 100 pages, 1 GB storage, 25 MB max upload, 30 days version history, no guests.\n- **Team:** $8 per seat per month or $80 per seat per year. 3 to 100 seats, unlimited pages, 50 GB storage, 100 MB max upload, 90 days version history, 10 guests.\n- **Business:** $16 per seat per month or $160 per seat per year. 10 seats minimum. Everything in Team, plus single sign-on, audit log, 500 GB storage, 1 year version history, 50 guests.\n- **Enterprise:** Custom pricing via sales. 100 seats minimum. Everything in Business, plus SCIM provisioning, custom data retention, a 99.95% uptime SLA and 24/7 priority support.\n\nFor the full plan details, see the [Plans and pricing page](http://localhost:8787/sites/quillmesh/plans.html).",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/quillmesh/plans.html",
+    "title": "Plans and pricing | Quillmesh Help Centre"
+   }
+  ],
+  "outputTokens": 546
+ },
+ "inputTokens": 1905,
+ "outputTokens": 546,
+ "costUsd": 0.0004635
+}

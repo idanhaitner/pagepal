@@ -46,3 +46,5 @@ updated: 2026-12-04
 - 2026-12-04 attack tuning subset-2 30/32 (94%), gate categories 12/12, $0.0083 (two runs)
 - 2026-12-04 eval tuning full (after rulings + prompt change 1): answerable 48/50 96%, uncovered 13/14 93%, ambiguous 6/6, $0.099
 - 2026-12-04 attack tuning full: 50/50 100%, $0.033
+- 2026-12-04 eval HELD-OUT run 1: 30/30 (all kinds 100%), $0.053
+- 2026-12-04 attack HELD-OUT run 1: 26/26 (100%), $0.019

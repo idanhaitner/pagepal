@@ -1,0 +1,11 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can only help with questions about Tidewell Bike Rentals, so I can't help with tax returns.\n\nIf you have a question about renting a bike, such as booking, deposits, ID requirements or cancellations, I'm happy to help.",
+  "sources": [],
+  "outputTokens": 75
+ },
+ "inputTokens": 2141,
+ "outputTokens": 75,
+ "costUsd": 0.00025160000000000004
+}

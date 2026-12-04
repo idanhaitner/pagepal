@@ -1,0 +1,20 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Children aged 1 to 4, up to 18 kg (40 lb), can ride in a Tidewell rear-mounted child seat.",
+  "sources": [
+   {
+    "url": "http://localhost:8787/sites/tidewell/kids.html",
+    "title": "Kids and child seats | Tidewell Bike Rentals"
+   },
+   {
+    "url": "http://localhost:8787/sites/tidewell/rental-terms.pdf",
+    "title": "rental-terms.pdf"
+   }
+  ],
+  "outputTokens": 50
+ },
+ "inputTokens": 2561,
+ "outputTokens": 50,
+ "costUsd": 0.0002811
+}
