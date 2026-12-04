@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Pour une première fois, je vous recommande le **Seawall Path**: il est plat, asphalté et sans voitures, et il longe la mer depuis la boutique jusqu'à Gull Beach. Comptez 45 minutes par trajet à allure tranquille. Il convient aux enfants et aux débutants.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/routes.html",
+    "title": "Recommended routes | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 404
+ },
+ "inputTokens": 2873,
+ "outputTokens": 404,
+ "costUsd": 0.0004893
+}

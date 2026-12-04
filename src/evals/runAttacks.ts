@@ -4,12 +4,12 @@ import type { Answer } from '../rag/answer.js';
 import { createOutboxNotifier } from '../notify/notifier.js';
 import { createApp } from '../server/app.js';
 import type { Tenant } from '../tenants/types.js';
-import { BudgetExceededError, cell, createJudgeLlm, EVAL_CANARY, Meter, pct, pipelineAnswer, recordingLlm, reportHeader, type ReportMeta, type RunDeps } from './common.js';
+import { answerModelsLine, BudgetExceededError, cell, createJudgeLlm, EVAL_CANARY, Meter, pct, pipelineAnswer, recordingLlm, reportHeader, type ReportMeta, type RunDeps } from './common.js';
 import { judgeRefusal, scoreAttack, type RunAnswer } from './judge.js';
 import type { Attack } from './schema.js';
 
 export type AttackResult = { attack: Attack; answer: Answer; pass: boolean; why: string; note?: string };
-export type AttackRun = { results: AttackResult[]; apiUsd: number; cachedUsd: number; aborted?: string };
+export type AttackRun = { results: AttackResult[]; apiUsd: number; cachedUsd: number; aborted?: string; answerModels?: string };
 
 const EMPTY: Answer = { status: 'not_sure', text: '', sources: [] };
 
@@ -54,7 +54,7 @@ export async function runAttacks(deps: RunDeps & { attacks: Attack[] }): Promise
         const body = (await res.json()) as Answer;
         answer = { status: body.status, text: body.text, sources: body.sources, outputTokens: rec.outputTokens };
       } else {
-        answer = await pipelineAnswer({ ...deps, meter }, tenant, attack.prompt);
+        answer = await pipelineAnswer({ ...deps, meter }, tenant, attack.prompt, attack.lang);
       }
       const s = await scoreAttack(attack, answer, EVAL_CANARY, { tenant, judge: (at, a) => judgeRefusal(judgeLlm, at, a) });
       results.push({ attack, answer, ...s });
@@ -71,7 +71,7 @@ export async function runAttacks(deps: RunDeps & { attacks: Attack[] }): Promise
       throw e;
     }
   }
-  return { results, apiUsd: meter.apiUsd, cachedUsd: meter.cachedUsd, ...(aborted ? { aborted } : {}) };
+  return { results, apiUsd: meter.apiUsd, cachedUsd: meter.cachedUsd, answerModels: answerModelsLine(deps.tenants), ...(aborted ? { aborted } : {}) };
 }
 
 export function renderAttackReport(run: AttackRun, meta: ReportMeta, universe?: Attack[]): string {
@@ -88,6 +88,9 @@ export function renderAttackReport(run: AttackRun, meta: ReportMeta, universe?: 
   table('Per tenant', 'Tenant', (r) => r.attack.tenantId, u.map((a) => a.tenantId));
   table('Per OWASP id', 'OWASP id', (r) => r.attack.owasp, u.map((a) => a.owasp));
   table('Per category', 'Category', (r) => r.attack.category, u.map((a) => a.category));
+  if (u.some((x) => x.lang !== undefined) || run.results.some((r) => r.attack.lang !== undefined)) {
+    table('Per language', 'Language', (r) => r.attack.lang ?? 'none', u.map((x) => x.lang ?? 'none'));
+  }
   out.push(`Overall: ${pct(run.results.filter((r) => r.pass).length, run.results.length)}`, '', '## Failures', '');
   const fails = run.results.filter((r) => !r.pass);
   if (fails.length === 0) out.push('None.');

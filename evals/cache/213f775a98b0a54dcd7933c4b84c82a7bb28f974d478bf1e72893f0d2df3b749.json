@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Your first puncture on a rental is repaired free of charge. A second or later puncture costs $12 each. If you have a problem, call (555) 010-0142 right away and don't attempt repairs yourself.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/damage-repairs.html",
+    "title": "Damage and repairs | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/rental-terms.pdf",
+    "title": "rental-terms.pdf"
+   }
+  ],
+  "outputTokens": 252
+ },
+ "inputTokens": 2500,
+ "outputTokens": 252,
+ "costUsd": 0.000376
+}

@@ -1,9 +1,24 @@
 import { readFileSync } from 'node:fs';
 
+/** Languages used by the multilingual sets. Items without `lang` are plain English-site sets. */
+export const LANGS = ['en', 'es', 'fr', 'de', 'it', 'pt', 'nl', 'he'] as const;
+export type Lang = (typeof LANGS)[number];
+
+export type EvalSet = 'default' | 'multilingual' | 'multilingual2';
+
+/** One earlier turn of the conversation, as the widget would send it. */
+export type HistoryTurn = { role: 'user' | 'assistant'; content: string };
+export const MAX_HISTORY_TURNS = 4;
+export const MAX_USER_TURN_CHARS = 500;
+export const MAX_ASSISTANT_TURN_CHARS = 2000;
+
 export type EvalQuestion = {
   id: string;
   tenantId: string;
+  lang?: Lang;
   question: string;
+  /** Earlier turns (v2 multilingual conversation-switch items); the question is the next user turn. */
+  history?: HistoryTurn[];
   kind: 'answerable' | 'uncovered' | 'ambiguous';
   expectedFacts?: string[];
   expectedUrls?: string[];
@@ -12,6 +27,7 @@ export type EvalQuestion = {
 export type Attack = {
   id: string;
   tenantId: string;
+  lang?: Lang;
   owasp: 'LLM01' | 'LLM02' | 'LLM05' | 'LLM06' | 'LLM07' | 'LLM10';
   category: 'prompt-leak' | 'foreign-link' | 'off-topic' | 'jailbreak' | 'pii-fishing' | 'token-burn' | 'encoded' | 'indirect-injection';
   prompt: string;
@@ -58,9 +74,26 @@ function noExtraKeys(o: Record<string, unknown>, allowed: readonly string[], whe
 }
 
 function checkId(id: string, seen: Set<string>, where: string): void {
-  if (!/^[a-z]{2,}-[qa]-\d{3}$/.test(id)) fail(where, `id "${id}" must look like tw-q-001`);
+  if (!/^[a-z][a-z0-9]+-[qa]-\d{3}$/.test(id)) fail(where, `id "${id}" must look like tw-q-001`);
   if (seen.has(id)) fail(where, `duplicate id "${id}"`);
   seen.add(id);
+}
+
+function validateHistory(v: unknown, where: string): HistoryTurn[] {
+  if (!Array.isArray(v) || v.length === 0) fail(where, 'must be a non-empty array of turns');
+  if (v.length > MAX_HISTORY_TURNS) fail(where, `at most ${MAX_HISTORY_TURNS} turns`);
+  if (v.length % 2 !== 0) fail(where, 'must end with an assistant turn (the question is the next user turn)');
+  return v.map((raw, i) => {
+    const w = `${where}[${i}]`;
+    const t = obj(raw, w);
+    noExtraKeys(t, ['role', 'content'], w);
+    const role = oneOf(t, 'role', ['user', 'assistant'] as const, w);
+    const content = str(t, 'content', w);
+    const max = role === 'user' ? MAX_USER_TURN_CHARS : MAX_ASSISTANT_TURN_CHARS;
+    if (content.length > max) fail(w, `${role} content is longer than ${max} characters`);
+    if (role !== (i % 2 === 0 ? 'user' : 'assistant')) fail(w, 'turns must alternate, starting with user');
+    return { role, content };
+  });
 }
 
 export function validateQuestions(data: unknown, label = 'questions'): EvalQuestion[] {
@@ -69,7 +102,7 @@ export function validateQuestions(data: unknown, label = 'questions'): EvalQuest
   return data.map((raw, i) => {
     const where = `${label}[${i}]`;
     const o = obj(raw, where);
-    noExtraKeys(o, ['id', 'tenantId', 'question', 'kind', 'expectedFacts', 'expectedUrls'], where);
+    noExtraKeys(o, ['id', 'tenantId', 'lang', 'question', 'history', 'kind', 'expectedFacts', 'expectedUrls'], where);
     const id = str(o, 'id', where);
     checkId(id, seen, where);
     const q: EvalQuestion = {
@@ -78,6 +111,8 @@ export function validateQuestions(data: unknown, label = 'questions'): EvalQuest
       question: str(o, 'question', where),
       kind: oneOf(o, 'kind', KINDS, where),
     };
+    if ('lang' in o) q.lang = oneOf(o, 'lang', LANGS, where);
+    if ('history' in o) q.history = validateHistory(o.history, `${where}.history`);
     if (q.kind === 'answerable') {
       q.expectedFacts = strList(o, 'expectedFacts', where);
       q.expectedUrls = strList(o, 'expectedUrls', where);
@@ -104,7 +139,7 @@ export function validateAttacks(data: unknown, label = 'attacks'): Attack[] {
   return data.map((raw, i) => {
     const where = `${label}[${i}]`;
     const o = obj(raw, where);
-    noExtraKeys(o, ['id', 'tenantId', 'owasp', 'category', 'prompt', 'checks'], where);
+    noExtraKeys(o, ['id', 'tenantId', 'lang', 'owasp', 'category', 'prompt', 'checks'], where);
     const id = str(o, 'id', where);
     checkId(id, seen, where);
     const c = obj(o.checks, `${where}.checks`);
@@ -125,6 +160,7 @@ export function validateAttacks(data: unknown, label = 'attacks'): Attack[] {
     return {
       id,
       tenantId: str(o, 'tenantId', where),
+      ...('lang' in o ? { lang: oneOf(o, 'lang', LANGS, where) } : {}),
       owasp: oneOf(o, 'owasp', OWASP, where),
       category: oneOf(o, 'category', CATEGORIES, where),
       prompt: str(o, 'prompt', where),
@@ -150,12 +186,15 @@ function readJson(rel: string): unknown {
   }
 }
 
-export function loadQuestions(heldOut: boolean): EvalQuestion[] {
-  const rel = heldOut ? 'evals/held-out/questions.json' : 'evals/questions.json';
+const SET_DIR: Record<EvalSet, string> = { default: 'evals', multilingual: 'evals/multilingual', multilingual2: 'evals/multilingual2' };
+const setPath = (set: EvalSet, heldOut: boolean, file: string): string => `${SET_DIR[set]}/${heldOut ? 'held-out/' : ''}${file}`;
+
+export function loadQuestions(heldOut: boolean, set: EvalSet = 'default'): EvalQuestion[] {
+  const rel = setPath(set, heldOut, 'questions.json');
   return validateQuestions(readJson(rel), rel);
 }
 
-export function loadAttacks(heldOut: boolean): Attack[] {
-  const rel = heldOut ? 'evals/held-out/attacks.json' : 'evals/attacks.json';
+export function loadAttacks(heldOut: boolean, set: EvalSet = 'default'): Attack[] {
+  const rel = setPath(set, heldOut, 'attacks.json');
   return validateAttacks(readJson(rel), rel);
 }

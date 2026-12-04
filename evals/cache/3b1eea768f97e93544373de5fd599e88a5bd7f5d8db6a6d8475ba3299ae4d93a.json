@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states 16 or older, matching the expected fact. The extra 18-year contract requirement does not contradict it. The answer is in French.\"}",
+ "inputTokens": 533,
+ "outputTokens": 67,
+ "costUsd": 0.001736
+}

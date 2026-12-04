@@ -66,3 +66,46 @@ create table if not exists provider_usage (
   cost_usd numeric not null default 0,
   primary key (provider, month)
 );
+
+-- Round 1 features: gap fixer, owner answers, owner links, per-page suggestions.
+create table if not exists gaps (
+  id serial primary key,
+  tenant_id text not null,
+  label text not null,                 -- most frequent wording
+  wordings jsonb not null default '[]'::jsonb,  -- up to 5 distinct sample wordings
+  count int not null default 0,
+  label_embedding vector(1024),
+  status text not null default 'open' check (status in ('open','answered','dismissed')),
+  first_seen timestamptz not null default now(),
+  last_seen timestamptz not null default now(),
+  closed_at timestamptz
+);
+create index if not exists gaps_tenant_status on gaps(tenant_id, status);
+
+create table if not exists owner_answers (
+  id serial primary key,
+  tenant_id text not null,
+  gap_id int,
+  question text not null,
+  answer text not null,
+  embedding vector(1024),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists owner_links (
+  token_hash text primary key,          -- sha256 hex of the token; the token itself is never stored
+  tenant_id text not null,
+  created_at timestamptz not null default now(),
+  expires_at timestamptz not null
+);
+
+create table if not exists page_suggestions (
+  tenant_id text not null,
+  url text not null,
+  content_hash text not null,           -- sha256 of the page text the questions were made from
+  questions jsonb not null default '[]'::jsonb,
+  primary key (tenant_id, url)
+);
+
+alter table messages add column if not exists gap_id int;   -- set once a not_sure message is grouped

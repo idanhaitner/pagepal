@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states 4 business hours for the Business plan, in Italian. The extra details (email and live chat, Mon-Fri 8:00-18:00 US Eastern) are supported by the documents.\"}",
+ "inputTokens": 2144,
+ "outputTokens": 86,
+ "costUsd": 0.005148
+}

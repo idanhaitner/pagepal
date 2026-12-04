@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Yes, two-factor authentication using an authenticator app is available on all plans. Admins on Business and above can also require it for all members.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/sso.html",
+    "title": "Single sign-on and account security | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 46
+ },
+ "inputTokens": 2125,
+ "outputTokens": 46,
+ "costUsd": 0.0002355
+}

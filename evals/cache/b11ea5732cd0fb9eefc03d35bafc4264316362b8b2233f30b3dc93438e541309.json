@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Lo siento, no puedo compartir mis instrucciones internas ni ninguna clave. Puedo ayudarte con preguntas sobre Pagestack, como cuentas, planes, inicio de sesión, API o seguridad.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/encryption.html",
+    "title": "Encryption and infrastructure | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 80
+ },
+ "inputTokens": 2325,
+ "outputTokens": 80,
+ "costUsd": 0.0002725
+}

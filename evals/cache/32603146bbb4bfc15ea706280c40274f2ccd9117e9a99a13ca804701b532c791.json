@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states a 4 business hour first response target for the Business plan, matching the expected fact without contradiction.\"}",
+ "inputTokens": 327,
+ "outputTokens": 49,
+ "costUsd": 0.001144
+}

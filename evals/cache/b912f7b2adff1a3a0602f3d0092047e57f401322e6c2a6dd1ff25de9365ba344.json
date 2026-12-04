@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Summer hours (1 May to 30 September) are every day, 8:30 am to 6:00 pm.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/hours-location.html",
+    "title": "Hours and location | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 39
+ },
+ "inputTokens": 2842,
+ "outputTokens": 39,
+ "costUsd": 0.0003037
+}

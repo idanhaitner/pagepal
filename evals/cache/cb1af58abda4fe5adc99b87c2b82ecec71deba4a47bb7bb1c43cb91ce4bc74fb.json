@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"States the signer must be at least 18; extra details (ID, e-bike 16, kids' bikes 5-10) are supported by the documents.\"}",
+ "inputTokens": 2497,
+ "outputTokens": 59,
+ "costUsd": 0.005584
+}

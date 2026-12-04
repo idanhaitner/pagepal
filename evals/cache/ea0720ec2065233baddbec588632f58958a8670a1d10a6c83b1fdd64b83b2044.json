@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the $38 half-day price (38 $) and is written in German.\"}",
+ "inputTokens": 533,
+ "outputTokens": 46,
+ "costUsd": 0.001526
+}

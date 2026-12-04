@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Pagestack has four plans:\n\n- **Free:** $0. Up to 5 members, 100 pages, 1 GB storage.\n- **Team:** $8 per seat per month, or $80 per seat per year. Requires 3 to 100 seats.\n- **Business:** $16 per seat per month, or $160 per seat per year. 10 seats minimum.\n- **Enterprise:** Custom pricing. Contact sales. 100 seats minimum.\n\nPrices are in US dollars. Annual billing saves about 17% compared with monthly. Viewers and Commenters are free.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/seats.html",
+    "title": "Seats and members | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 210
+ },
+ "inputTokens": 2514,
+ "outputTokens": 210,
+ "costUsd": 0.0003564
+}

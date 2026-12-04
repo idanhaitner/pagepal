@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"All prices, extras, and inclusions match the Prices document exactly, and the answer ends by asking which bike the visitor wants.\"}",
+ "inputTokens": 2476,
+ "outputTokens": 56,
+ "costUsd": 0.005512
+}

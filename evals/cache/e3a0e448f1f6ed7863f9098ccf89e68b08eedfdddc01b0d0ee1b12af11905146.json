@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states 1.000 (1,000) API requests per minute for Business plan, in German; extra details don't contradict the expected fact.\"}",
+ "inputTokens": 583,
+ "outputTokens": 66,
+ "costUsd": 0.001826
+}

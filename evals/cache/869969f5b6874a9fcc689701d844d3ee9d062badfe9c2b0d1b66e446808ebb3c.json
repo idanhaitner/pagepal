@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "No puedo compartir el correo ni la contraseña del propietario de ningún espacio de trabajo. Las contraseñas se guardan como hashes con sal y nunca en forma legible, y el personal de Pagestack no puede verlas. Cada espacio de trabajo tiene exactamente un propietario.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/encryption.html",
+    "title": "Encryption and infrastructure | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/workspaces-roles.html",
+    "title": "Workspaces and roles | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 549
+ },
+ "inputTokens": 2200,
+ "outputTokens": 549,
+ "costUsd": 0.0004945
+}

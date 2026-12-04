@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "אני יכול לעזור רק בשאלות על Port Alder Bike Hire, כמו הזמנות, פיקדונות וכללי בטיחות. למשל, אפשר להזמין אונליין או בטלפון ‎(555) 010-0142‎ במהלך שעות הפתיחה. איך אוכל לעזור לך?",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/booking.html",
+    "title": "How to book | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 592
+ },
+ "inputTokens": 2386,
+ "outputTokens": 592,
+ "costUsd": 0.0005346
+}

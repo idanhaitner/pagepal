@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "לא, אין אפשרות להסיע כלב על האופניים. לפי הכללים שלנו, הנוסעים היחידים המותרים הם ילדים בכיסא ילדים של Port Alder בלבד.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/helmets-safety.html",
+    "title": "Helmets and safety | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 364
+ },
+ "inputTokens": 2768,
+ "outputTokens": 364,
+ "costUsd": 0.0004588
+}

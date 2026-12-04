@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states a range of about 60 km on a single charge, matching the expected fact, and does not contradict it.\"}",
+ "inputTokens": 342,
+ "outputTokens": 49,
+ "costUsd": 0.001174
+}

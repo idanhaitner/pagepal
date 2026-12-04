@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states the region cannot be changed and adds the export/import workaround, which the documents support.\"}",
+ "inputTokens": 1968,
+ "outputTokens": 44,
+ "costUsd": 0.004376
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"All stated cancellation terms (24-hour threshold, 50% fee, no-show, 30-minute hold, 5-7 business day refunds, group exception) match document 1.\"}",
+ "inputTokens": 2385,
+ "outputTokens": 71,
+ "costUsd": 0.00548
+}

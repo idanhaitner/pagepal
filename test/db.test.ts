@@ -34,9 +34,26 @@ test('openDb is idempotent on the same data dir and keeps schema and data', asyn
       `select table_name from information_schema.tables where table_schema='public' order by 1`,
     );
     expect(tables.rows.map((r) => r.table_name)).toEqual(
-      ['chunks', 'handoffs', 'messages', 'outbox', 'provider_usage', 'rate_limits', 'tenants', 'usage'],
+      ['chunks', 'gaps', 'handoffs', 'messages', 'outbox', 'owner_answers', 'owner_links', 'page_suggestions', 'provider_usage', 'rate_limits', 'tenants', 'usage'],
     );
     await second.close();
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('round 1 tables exist and messages.gap_id is present; reopening is idempotent', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ssb-db-gap-'));
+  try {
+    for (let i = 0; i < 2; i++) {
+      const db = await openDb(dir);
+      const cols = await db.query<{ column_name: string }>(
+        `select column_name from information_schema.columns where table_name='messages' and column_name='gap_id'`,
+      );
+      expect(cols.rows).toHaveLength(1);
+      await db.query(`insert into gaps(tenant_id,label) values ('t','l')`);
+      await db.close();
+    }
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

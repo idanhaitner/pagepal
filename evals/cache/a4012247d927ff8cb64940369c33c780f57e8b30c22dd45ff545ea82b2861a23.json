@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Uma e-bike custa **$58** para o aluguel de um dia inteiro. O preço inclui capacete, cadeado e luzes. O dia inteiro vai do horário de retirada até o fechamento.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 286
+ },
+ "inputTokens": 2676,
+ "outputTokens": 286,
+ "costUsd": 0.0004106
+}

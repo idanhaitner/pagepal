@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "The annual price for Business is $160 per seat per year.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 21
+ },
+ "inputTokens": 2252,
+ "outputTokens": 21,
+ "costUsd": 0.0002357
+}

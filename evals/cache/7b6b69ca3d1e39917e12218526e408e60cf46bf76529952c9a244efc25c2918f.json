@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Oui, vous choisissez la région de stockage des données, États-Unis ou UE, lorsque vous créez un espace de travail. Le contenu, les pièces jointes et les sauvegardes restent dans cette région. Elle ne peut pas être modifiée ensuite. Pour changer, il faut exporter les données puis les importer dans un nouvel espace de travail.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/data-retention.html",
+    "title": "Data retention and deletion | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/faq.html",
+    "title": "Frequently asked questions | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 229
+ },
+ "inputTokens": 2340,
+ "outputTokens": 229,
+ "costUsd": 0.0003485
+}

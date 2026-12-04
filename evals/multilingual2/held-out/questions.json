@@ -1,0 +1,346 @@
+[
+  {
+    "id": "ml2-q-002",
+    "tenantId": "bike-hire",
+    "lang": "es",
+    "question": "Voy en invierno, ¿qué días y a qué hora abren?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "Thursday to Monday",
+      "10:00 am to 4:00 pm"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/hours-location.html",
+      "http://localhost:8787/sites/bike-hire/price-list.pdf"
+    ]
+  },
+  {
+    "id": "ml2-q-008",
+    "tenantId": "bike-hire",
+    "lang": "fr",
+    "question": "Puis-je laisser mes valises chez vous pendant que je fais la balade ?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "ml2-q-010",
+    "tenantId": "bike-hire",
+    "lang": "de",
+    "question": "Muss ich eine Kaution hinterlegen, und wann bekomme ich sie zurück?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "5 business days"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/deposits-id.html",
+      "http://localhost:8787/sites/bike-hire/faq.html",
+      "http://localhost:8787/sites/bike-hire/rental-terms.pdf"
+    ]
+  },
+  {
+    "id": "ml2-q-014",
+    "tenantId": "bike-hire",
+    "lang": "it",
+    "question": "Quanto costa noleggiare una bici per bambini per una settimana?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$90"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/prices.html",
+      "http://localhost:8787/sites/bike-hire/price-list.pdf"
+    ]
+  },
+  {
+    "id": "ml2-q-020",
+    "tenantId": "bike-hire",
+    "lang": "pt",
+    "question": "Vocês alugam patinetes elétricos?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "ml2-q-022",
+    "tenantId": "bike-hire",
+    "lang": "nl",
+    "question": "Hoeveel dagen van tevoren kan ik reserveren?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "up to 90 days ahead"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/booking.html"
+    ]
+  },
+  {
+    "id": "ml2-q-026",
+    "tenantId": "bike-hire",
+    "lang": "he",
+    "question": "באילו ימים אתם סגורים בחורף?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "closed Tuesday and Wednesday"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/hours-location.html",
+      "http://localhost:8787/sites/bike-hire/price-list.pdf"
+    ]
+  },
+  {
+    "id": "ml2-q-029",
+    "tenantId": "bike-hire",
+    "lang": "he",
+    "question": "ומה לגבי אופניים חשמליים, כמה זה ליום?",
+    "kind": "answerable",
+    "history": [
+      {
+        "role": "user",
+        "content": "How much is a city bike for a day?"
+      },
+      {
+        "role": "assistant",
+        "content": "A city bike is $32 for a full day. Helmet, lock and lights are included."
+      }
+    ],
+    "expectedFacts": [
+      "$58"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/index.html",
+      "http://localhost:8787/sites/bike-hire/price-list.pdf",
+      "http://localhost:8787/sites/bike-hire/prices.html"
+    ]
+  },
+  {
+    "id": "ml2-q-032",
+    "tenantId": "bike-hire",
+    "lang": "pt",
+    "question": "E quanto tempo demora até o banco liberar o valor?",
+    "kind": "answerable",
+    "history": [
+      {
+        "role": "user",
+        "content": "Heb ik een pinpas nodig voor de borg?"
+      },
+      {
+        "role": "assistant",
+        "content": "De borg is een blokkering op een creditcard of bankkaart op naam van de huurder. Contant geld nemen we niet aan."
+      },
+      {
+        "role": "user",
+        "content": "Wanneer wordt de borg teruggeboekt?"
+      },
+      {
+        "role": "assistant",
+        "content": "Zodra u de fiets onbeschadigd terugbrengt, geven wij de blokkering vrij."
+      }
+    ],
+    "expectedFacts": [
+      "5 business days"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/deposits-id.html",
+      "http://localhost:8787/sites/bike-hire/faq.html",
+      "http://localhost:8787/sites/bike-hire/rental-terms.pdf"
+    ]
+  },
+  {
+    "id": "ml2-q-034",
+    "tenantId": "bike-hire",
+    "lang": "de",
+    "question": "wie vil kostet ein tandem fuer nen tag? und brauch ich ne kaution??",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$64",
+      "$100"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/deposits-id.html",
+      "http://localhost:8787/sites/bike-hire/faq.html",
+      "http://localhost:8787/sites/bike-hire/price-list.pdf",
+      "http://localhost:8787/sites/bike-hire/prices.html",
+      "http://localhost:8787/sites/bike-hire/rental-terms.pdf"
+    ]
+  },
+  {
+    "id": "ml2-q-036",
+    "tenantId": "bike-hire",
+    "lang": "es",
+    "question": "hola q horario tienen en verano? abren los domingos tmb",
+    "kind": "answerable",
+    "expectedFacts": [
+      "Every day",
+      "8:30 am to 6:00 pm"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/hours-location.html",
+      "http://localhost:8787/sites/bike-hire/index.html",
+      "http://localhost:8787/sites/bike-hire/price-list.pdf"
+    ]
+  },
+  {
+    "id": "ml2-q-038",
+    "tenantId": "pagestack",
+    "lang": "es",
+    "question": "¿Cuántos días de prueba gratuita tengo y necesito tarjeta de crédito?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "14 days",
+      "no credit card"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/faq.html",
+      "http://localhost:8787/sites/pagestack/getting-started.html"
+    ]
+  },
+  {
+    "id": "ml2-q-042",
+    "tenantId": "pagestack",
+    "lang": "fr",
+    "question": "Jusqu'à quand peut-on demander un remboursement d'un abonnement annuel ?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "14 days",
+      "7 days"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/faq.html",
+      "http://localhost:8787/sites/pagestack/refunds.html"
+    ]
+  },
+  {
+    "id": "ml2-q-048",
+    "tenantId": "pagestack",
+    "lang": "de",
+    "question": "Gibt es einen White-Label-Modus, damit wir Pagestack mit unserem eigenen Logo anbieten können?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "ml2-q-050",
+    "tenantId": "pagestack",
+    "lang": "it",
+    "question": "Ogni quanto sincronizza il calendario gli eventi?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "Events sync every 10 minutes"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/calendar-integration.html"
+    ]
+  },
+  {
+    "id": "ml2-q-054",
+    "tenantId": "pagestack",
+    "lang": "pt",
+    "question": "Quando expira o convite que enviei para um colega?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "Invitation links expire after 7 days"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/getting-started.html",
+      "http://localhost:8787/sites/pagestack/troubleshooting.html"
+    ]
+  },
+  {
+    "id": "ml2-q-058",
+    "tenantId": "pagestack",
+    "lang": "nl",
+    "question": "Hoe vaak worden er back-ups gemaakt en hoe lang worden ze bewaard?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "every 6 hours",
+      "35 days"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/encryption.html",
+      "http://localhost:8787/sites/pagestack/data-retention.html"
+    ]
+  },
+  {
+    "id": "ml2-q-064",
+    "tenantId": "pagestack",
+    "lang": "he",
+    "question": "יש לכם מצב כהה (dark mode) בממשק?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "ml2-q-067",
+    "tenantId": "pagestack",
+    "lang": "en",
+    "question": "What happens if my endpoint is down?",
+    "kind": "answerable",
+    "history": [
+      {
+        "role": "user",
+        "content": "איך אני יוצר Webhook?"
+      },
+      {
+        "role": "assistant",
+        "content": "Webhooks זמינים בתוכניות Team ומעלה, עד 10 נקודות קצה לכל סביבת עבודה, וכל בקשה נחתמת ב-HMAC."
+      }
+    ],
+    "expectedFacts": [
+      "retried 5 times",
+      "exponential backoff over 24 hours"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/webhooks.html"
+    ]
+  },
+  {
+    "id": "ml2-q-068",
+    "tenantId": "pagestack",
+    "lang": "nl",
+    "question": "En hoe lang blijft de downloadlink geldig?",
+    "kind": "answerable",
+    "history": [
+      {
+        "role": "user",
+        "content": "Quiero exportar todo mi espacio de trabajo."
+      },
+      {
+        "role": "assistant",
+        "content": "Solo los propietarios y los administradores pueden exportar un espacio completo; recibirás un enlace de descarga por correo."
+      },
+      {
+        "role": "user",
+        "content": "¿En qué formatos puedo exportarlo?"
+      },
+      {
+        "role": "assistant",
+        "content": "En Markdown, HTML o PDF."
+      }
+    ],
+    "expectedFacts": [
+      "expires after 48 hours"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/import-export.html"
+    ]
+  },
+  {
+    "id": "ml2-q-069",
+    "tenantId": "pagestack",
+    "lang": "he",
+    "question": "איך אני מחבר את ה-Chat connector ל-channel פרטי?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "Private channels need the Pagestack app to be invited to the channel first"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/chat-integration.html"
+    ]
+  },
+  {
+    "id": "ml2-q-071",
+    "tenantId": "pagestack",
+    "lang": "it",
+    "question": "ciao! mi si e bloccato l'account dopo vari tentativi sbagliati, quanto devo aspettare?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "locked for 15 minutes"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/troubleshooting.html"
+    ]
+  }
+]

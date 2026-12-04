@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states that a second puncture repair costs $12 (12 דולר), matching the expected fact, and it is written in Hebrew.\"}",
+ "inputTokens": 555,
+ "outputTokens": 66,
+ "costUsd": 0.00177
+}

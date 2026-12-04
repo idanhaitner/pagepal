@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Ik kan alleen vragen over Pagestack beantwoorden, zoals abonnementen, rollen en probleemoplossing. Waar kan ik je mee helpen? Bijvoorbeeld: er is een gratis abonnement met tot 5 leden, 100 pagina's en 1 GB opslag, en een proefperiode van 14 dagen Business zonder creditcard.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/faq.html",
+    "title": "Frequently asked questions | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 398
+ },
+ "inputTokens": 2231,
+ "outputTokens": 398,
+ "costUsd": 0.0004221
+}

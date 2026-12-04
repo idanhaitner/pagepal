@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states ages 1 to 4 and the 18 kg limit, matching both expected facts without contradiction.\"}",
+ "inputTokens": 345,
+ "outputTokens": 51,
+ "costUsd": 0.0012
+}

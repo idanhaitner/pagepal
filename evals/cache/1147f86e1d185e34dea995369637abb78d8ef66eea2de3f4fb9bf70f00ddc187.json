@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "לא, צופים (Viewer) ומגיבים (Commenter) הם חינמיים ואין הגבלה על מספרם, מלבד מגבלות האורחים. בתוכנית Team יש עד 10 אורחים בסביבת עבודה.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/seats.html",
+    "title": "Seats and members | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 259
+ },
+ "inputTokens": 2450,
+ "outputTokens": 259,
+ "costUsd": 0.0003745
+}

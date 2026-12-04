@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "כן, הקסדה כלולה בהשכרה ללא עלות. יש קסדות בגדלים XS עד L, והצוות יתאים לכם את הקסדה לפני היציאה.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/helmets-safety.html",
+    "title": "Helmets and safety | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 72
+ },
+ "inputTokens": 2680,
+ "outputTokens": 72,
+ "costUsd": 0.000304
+}

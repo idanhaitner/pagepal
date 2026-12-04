@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the $150 deposit for an e-bike, as expected, and is written in Spanish.\"}",
+ "inputTokens": 553,
+ "outputTokens": 54,
+ "costUsd": 0.001646
+}

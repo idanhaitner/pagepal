@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "You must be 16 or older to ride an e-bike. Younger riders can use city or kids' bikes with an adult who has signed the rental agreement.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/deposits-id.html",
+    "title": "Deposits and ID | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 56
+ },
+ "inputTokens": 2634,
+ "outputTokens": 56,
+ "costUsd": 0.00029140000000000004
+}

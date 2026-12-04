@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Ja, bei einer Gruppe mit 20 Rädern erhalten Sie 15 % Rabatt. Gruppen ab 16 Rädern bekommen diesen Satz, und die Obergrenze liegt bei 30 Rädern.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/groups.html",
+    "title": "Group bookings | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 165
+ },
+ "inputTokens": 2491,
+ "outputTokens": 165,
+ "costUsd": 0.00033160000000000004
+}

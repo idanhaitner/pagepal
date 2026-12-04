@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "The child seat costs $5 per day. It fits city bikes only, not e-bikes or tandems.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/kids.html",
+    "title": "Kids and child seats | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 116
+ },
+ "inputTokens": 2845,
+ "outputTokens": 116,
+ "costUsd": 0.0003425
+}

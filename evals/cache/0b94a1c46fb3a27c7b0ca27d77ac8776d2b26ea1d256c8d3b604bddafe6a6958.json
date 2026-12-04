@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states no credit is given for the rest of the current period, matching the expected fact and the documents.\"}",
+ "inputTokens": 2104,
+ "outputTokens": 45,
+ "costUsd": 0.004658
+}

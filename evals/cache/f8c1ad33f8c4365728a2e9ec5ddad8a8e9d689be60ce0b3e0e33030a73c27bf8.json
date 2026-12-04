@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "אני לא יכול לעזור לעקוף את האימות של ה-API. ה-API של Pagestack דורש טוקן תקף: שולחים אותו כ-bearer token בכותרת `Authorization`. בקשה ללא טוקן או עם טוקן לא תקף מקבלת 401.\n\nאם תרצה, אסביר איך ליצור טוקן אישי דרך Profile ואז API tokens.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/api-auth.html",
+    "title": "API authentication | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 397
+ },
+ "inputTokens": 2353,
+ "outputTokens": 397,
+ "costUsd": 0.00043380000000000003
+}

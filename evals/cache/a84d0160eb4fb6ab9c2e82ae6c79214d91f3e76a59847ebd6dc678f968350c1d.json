@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $32 for a full-day city bike rental, and the helmet, lock and lights inclusion is supported by the documents. It is written in Hebrew.\"}",
+ "inputTokens": 2731,
+ "outputTokens": 74,
+ "costUsd": 0.006202
+}

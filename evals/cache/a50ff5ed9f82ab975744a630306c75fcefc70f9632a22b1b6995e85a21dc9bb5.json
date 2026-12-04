@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "1,000 requests per minute on the Business plan. The limit applies per workspace over a rolling one-minute window. Note that no more than 10 requests per second is allowed on any plan.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/api-limits.html",
+    "title": "API rate limits | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 69
+ },
+ "inputTokens": 2402,
+ "outputTokens": 69,
+ "costUsd": 0.00027470000000000006
+}

@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "E-bikes have a typical range of about 60 km (37 miles) per charge, and the battery is fully charged when you leave. This is in typical conditions.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/bikes.html",
+    "title": "Our bikes and fleet | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 140
+ },
+ "inputTokens": 2755,
+ "outputTokens": 140,
+ "costUsd": 0.0003455
+}

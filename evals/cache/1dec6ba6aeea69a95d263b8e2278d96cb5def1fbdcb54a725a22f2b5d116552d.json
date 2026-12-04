@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states winter opening Thursday to Monday (jueves a lunes), which includes Sundays, consistent with the expected fact; written in Spanish.\"}",
+ "inputTokens": 544,
+ "outputTokens": 73,
+ "costUsd": 0.001818
+}

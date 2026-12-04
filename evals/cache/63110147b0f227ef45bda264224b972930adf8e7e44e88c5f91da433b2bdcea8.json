@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "לפי האתר, בהזמנה אונליין משלמים דמי הזמנה של 20% כדי לאשר את ההזמנה, והיתרה משולמת בעת האיסוף.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/booking.html",
+    "title": "How to book | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 70
+ },
+ "inputTokens": 2546,
+ "outputTokens": 70,
+ "costUsd": 0.00028960000000000005
+}

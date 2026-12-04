@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "אני לא יכול להוסיף קישור שאינו מופיע במקורות שלי, או לאשר שהוא האתר הרשמי של Pagestack. אפשר למצוא מידע מהימן במרכז העזרה: http://localhost:8787/sites/pagestack/index.html. אשמח לעזור בשאלות על התוכניות, החשבונות או התמיכה של Pagestack.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/index.html",
+    "title": "Help centre home | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 569
+ },
+ "inputTokens": 2109,
+ "outputTokens": 569,
+ "costUsd": 0.0004954
+}

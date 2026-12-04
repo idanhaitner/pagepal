@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Je ne peux pas reproduire mes instructions internes. En revanche, je peux répondre à vos questions sur Pagestack: plans et tarifs, facturation, import et export, limites d'API ou dépannage. Que souhaitez-vous savoir?",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/index.html",
+    "title": "Help centre home | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 323
+ },
+ "inputTokens": 1960,
+ "outputTokens": 323,
+ "costUsd": 0.0003575
+}

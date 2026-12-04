@@ -6,6 +6,8 @@ export interface LlmRequest {
   system: string;
   messages: { role: 'user' | 'assistant'; content: string }[];
   maxTokens: number;
+  /** Thinking depth; defaults to 'low'. */
+  effort?: 'low' | 'medium' | 'high';
 }
 export interface LlmResponse {
   text: string;
@@ -45,7 +47,7 @@ export function createAnthropicLlm(apiKey: string, client?: MessagesClient): Llm
           max_tokens: req.maxTokens,
           system: req.system,
           messages: req.messages,
-          output_config: { effort: 'low' },
+          output_config: { effort: req.effort ?? 'low' },
         });
       } catch (err) {
         throw mapError(err);

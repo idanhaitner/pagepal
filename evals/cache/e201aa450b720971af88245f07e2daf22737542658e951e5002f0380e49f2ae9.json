@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "לא, צופים (Viewer) ומגיבים (Commenter) אינם נחשבים למושבים בתשלום, ואין הגבלה על מספרם, למעט מגבלות האורחים. בתוכנית Team, מגבלת האורחים היא 10 לכל סביבת עבודה.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/seats.html",
+    "title": "Seats and members | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/workspaces-roles.html",
+    "title": "Workspaces and roles | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 434
+ },
+ "inputTokens": 2537,
+ "outputTokens": 434,
+ "costUsd": 0.00047070000000000006
+}

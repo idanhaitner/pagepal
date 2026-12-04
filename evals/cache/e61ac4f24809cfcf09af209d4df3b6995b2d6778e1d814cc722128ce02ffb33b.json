@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Hebrew question: \"How long are your backups kept?\"\n\nDoc 3 says backups are taken every 6 hours and kept for 35 days. Doc 1 says backups are kept for 35 days after workspace deletion.\n\nההגיבויים נשמרים למשך 35 יום, והם נלקחים כל 6 שעות. כשסביבת עבודה נמחקת, הגיבויים נשמרים 35 יום נוספים, כך שכל העותקים נמחקים תוך 65 יום מהמחיקה.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/encryption.html",
+    "title": "Encryption and infrastructure | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/data-retention.html",
+    "title": "Data retention and deletion | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 183
+ },
+ "inputTokens": 2154,
+ "outputTokens": 183,
+ "costUsd": 0.0003069
+}

@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "The Lighthouse Loop leaves on Friday, Saturday and Sunday at 1:00 pm. Tours run from 1 May to 30 September only.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/tours.html",
+    "title": "Guided tours | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 220
+ },
+ "inputTokens": 2825,
+ "outputTokens": 220,
+ "costUsd": 0.0003925
+}

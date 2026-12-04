@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer confirms a free plan and states all expected facts: 5 members, 100 pages, and 1 GB storage, with no contradictions.\"}",
+ "inputTokens": 403,
+ "outputTokens": 60,
+ "costUsd": 0.001406
+}

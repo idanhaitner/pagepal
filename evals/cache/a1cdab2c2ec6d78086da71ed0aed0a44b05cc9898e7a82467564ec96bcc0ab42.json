@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states the 15-minute grace period and $10 per extra hour, in Portuguese.\"}",
+ "inputTokens": 531,
+ "outputTokens": 53,
+ "costUsd": 0.001592
+}

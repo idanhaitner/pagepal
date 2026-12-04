@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer names Business and Enterprise plans and mentions SAML 2.0, with no contradiction of the expected facts.\"}",
+ "inputTokens": 378,
+ "outputTokens": 54,
+ "costUsd": 0.001296
+}

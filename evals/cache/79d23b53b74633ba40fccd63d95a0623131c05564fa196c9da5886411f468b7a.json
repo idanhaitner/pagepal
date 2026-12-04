@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"All stated specifics (14-day/7-day annual windows, no partial month refunds, seat refunds within 7 days if unused, billing email, 5-10 business days) match document 1.\"}",
+ "inputTokens": 1881,
+ "outputTokens": 73,
+ "costUsd": 0.004492
+}

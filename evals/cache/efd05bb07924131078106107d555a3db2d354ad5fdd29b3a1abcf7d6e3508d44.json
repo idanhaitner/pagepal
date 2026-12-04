@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "You must be at least 18 years old to sign the rental agreement and show valid government-issued photo ID. Riders of e-bikes must be 16 or older. Younger riders can use city or kids' bikes if an adult has signed the agreement.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/deposits-id.html",
+    "title": "Deposits and ID | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/rental-terms.pdf",
+    "title": "rental-terms.pdf"
+   }
+  ],
+  "outputTokens": 85
+ },
+ "inputTokens": 2710,
+ "outputTokens": 85,
+ "costUsd": 0.0003135
+}

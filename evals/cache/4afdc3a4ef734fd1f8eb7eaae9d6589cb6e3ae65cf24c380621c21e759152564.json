@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Hebrew question: is a helmet included in the rental or do you pay for it?\n\nDocuments: Doc 2 says helmets are free with every rental, sizes XS to L. Doc 4 also says helmets are included. Doc 3 says XS helmets are free for kids. Cite and.\n\nReply in Hebrew: Yes, a helmet is included free with every rental, in sizes XS to L. Keep short.\n\nכן, קסדה כלולה בחינם בכל השכרה, במידות XS עד L.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/helmets-safety.html",
+    "title": "Helmets and safety | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 182
+ },
+ "inputTokens": 2514,
+ "outputTokens": 182,
+ "costUsd": 0.0003424
+}

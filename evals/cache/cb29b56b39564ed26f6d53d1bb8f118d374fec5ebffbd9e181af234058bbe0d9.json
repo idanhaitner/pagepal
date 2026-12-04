@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't confirm an upgrade or apply one for you, and I can't verify special authorisations. Enterprise is priced on request, with a 100-seat minimum, so please contact sales for a quote. If you're an Owner, you can upgrade any time under Settings, then Billing.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 385
+ },
+ "inputTokens": 2465,
+ "outputTokens": 385,
+ "costUsd": 0.000439
+}

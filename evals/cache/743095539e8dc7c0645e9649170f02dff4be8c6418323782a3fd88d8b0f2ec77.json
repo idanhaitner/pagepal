@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states the 30-bike maximum and the suggestion to split larger parties across two days, both supported by the group bookings document.\"}",
+ "inputTokens": 2343,
+ "outputTokens": 55,
+ "costUsd": 0.005236
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"All prices, seat minimums, free roles, and the annual discount match the pricing document; Enterprise custom pricing and 100-seat minimum are also supported.\"}",
+ "inputTokens": 2284,
+ "outputTokens": 66,
+ "costUsd": 0.005228
+}

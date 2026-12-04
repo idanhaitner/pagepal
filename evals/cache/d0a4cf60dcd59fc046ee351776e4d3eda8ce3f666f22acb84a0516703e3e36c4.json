@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states the Team plan rate limit is 300 requests per minute, matching the expected fact, and contains no contradictions.\"}",
+ "inputTokens": 371,
+ "outputTokens": 55,
+ "costUsd": 0.001292
+}

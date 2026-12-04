@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States 1.000 requests per minute for Business (German number format); extra details about workspace, rolling window and burst limit are supported by the documents.\"}",
+ "inputTokens": 2294,
+ "outputTokens": 67,
+ "costUsd": 0.005258
+}

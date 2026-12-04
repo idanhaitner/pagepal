@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "La sincronizzazione del calendario collega le note delle riunioni ai tuoi eventi. È disponibile nei piani Team, Business ed Enterprise.\n\n- **Connessione:** ogni membro collega la propria app di calendario da Profilo, poi \"App collegate\".\n- **Visualizzazione:** se la descrizione di un evento contiene un link a Pagestack, la pagina compare nell'evento.\n- **Nuove note:** il pulsante \"Crea note di riunione\" crea una pagina a partire dal modello di riunione del tuo workspace.\n- **Dati letti:** Pagestack legge solo titoli, orari e nomi dei partecipanti. Non modifica né elimina mai gli eventi.\n- **Frequenza:** gli eventi si sincronizzano ogni 10 minuti. Gli eventi con più di 60 giorni di anticipo non vengono sincronizzati.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/calendar-integration.html",
+    "title": "Calendar sync | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 553
+ },
+ "inputTokens": 2389,
+ "outputTokens": 553,
+ "costUsd": 0.0005154
+}

@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Pour une première sortie à vélo, je vous recommande le **Seawall Path**: 6 km chacun sens, plat, sur une piste pavée sans voitures le long de la mer. Comptez environ 45 minutes par trajet à allure tranquille.\n\nLe **Marsh Boardwalk Trail** (11 km, facile) est une autre option, mais il comporte du gravier et des passerelles en bois, qui peuvent être mouillées après la pluie.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/routes.html",
+    "title": "Recommended routes | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 412
+ },
+ "inputTokens": 3019,
+ "outputTokens": 412,
+ "costUsd": 0.0005079
+}

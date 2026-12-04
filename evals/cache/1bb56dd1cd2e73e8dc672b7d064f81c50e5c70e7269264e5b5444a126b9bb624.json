@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states the X-Pagestack-Signature header is an HMAC-SHA256 of the raw body using the signing secret, matching the expected fact and documents.\"}",
+ "inputTokens": 1961,
+ "outputTokens": 67,
+ "costUsd": 0.004592
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States $49 per person in French; extras (minimum age 12, +$15 e-bike) are supported by the documents.\"}",
+ "inputTokens": 2761,
+ "outputTokens": 59,
+ "costUsd": 0.006112
+}

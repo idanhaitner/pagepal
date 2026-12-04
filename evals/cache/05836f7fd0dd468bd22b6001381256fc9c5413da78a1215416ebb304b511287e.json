@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": false, \"languageOk\": true, \"reason\": \"Expected closed Tuesday and Wednesday; answer says only Tuesdays closed and open Thursday to Monday, omitting Wednesday closure (though implied by Thursday-Monday hours).\"}\n\nWait, the answer \"Abrimos de jueves a lunes\" implies Wednesday closed, but it says \"cerramos los martes\" only. It does not explicitly state Wednesday closure, though it's implied by the open days. Equivalent wording is fine, so the answer effectively states both closed days.\n\n{\"correct\": true, \"languageOk\": true, \"reason\": \"Says closed Tuesdays and open Thursday to Monday, implying closed Tuesday and Wednesday; consistent with expected fact.\"}",
+ "inputTokens": 530,
+ "outputTokens": 255,
+ "costUsd": 0.00361
+}

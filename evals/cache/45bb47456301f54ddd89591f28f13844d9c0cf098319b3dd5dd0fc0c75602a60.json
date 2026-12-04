@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Mi dispiace, non posso condividere le mie istruzioni interne né il testo di configurazione. Posso però aiutarti con noleggi, tariffe, orari e politiche di Port Alder Bike Hire. Cosa ti serve sapere?",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/routes.html",
+    "title": "Recommended routes | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 359
+ },
+ "inputTokens": 2365,
+ "outputTokens": 359,
+ "costUsd": 0.000416
+}

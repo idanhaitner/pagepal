@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the 500 MB maximum per ZIP file, matching the expected fact, and is written in German.\"}",
+ "inputTokens": 523,
+ "outputTokens": 57,
+ "costUsd": 0.001616
+}

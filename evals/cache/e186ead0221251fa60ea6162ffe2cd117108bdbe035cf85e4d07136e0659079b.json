@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Calendar sync is available on the **Team**, **Business** and **Enterprise** plans. It isn't included on the Free plan.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/integrations.html",
+    "title": "Integrations overview | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/calendar-integration.html",
+    "title": "Calendar sync | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 136
+ },
+ "inputTokens": 2468,
+ "outputTokens": 136,
+ "costUsd": 0.0003148
+}

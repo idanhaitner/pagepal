@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $49 per person, matching the expected fact. The minimum age of 12 and the $15 e-bike supplement are supported by the documents, and the answer is in French.\"}",
+ "inputTokens": 2664,
+ "outputTokens": 78,
+ "costUsd": 0.006108
+}

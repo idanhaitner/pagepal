@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states deleted pages can be restored for 30 days, matching the expected fact, and is written in German.\"}",
+ "inputTokens": 538,
+ "outputTokens": 56,
+ "costUsd": 0.001636
+}

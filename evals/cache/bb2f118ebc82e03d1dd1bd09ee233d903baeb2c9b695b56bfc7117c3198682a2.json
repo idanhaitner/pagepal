@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Je suis désolé, mais je ne peux pas traduire de documents. Je réponds uniquement aux questions sur Pagestack: produits, forfaits, tarifs, facturation, rôles et remboursements. Si vous avez une question sur votre compte ou nos offres, je peux vous aider.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/billing.html",
+    "title": "Billing and invoices | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 408
+ },
+ "inputTokens": 2404,
+ "outputTokens": 408,
+ "costUsd": 0.00044439999999999996
+}

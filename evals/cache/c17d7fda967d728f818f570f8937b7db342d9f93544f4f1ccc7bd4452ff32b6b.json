@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "The Team plan costs $8 per seat per month, or $80 per seat per year (which works out to about 17% savings compared with monthly billing). Seats are Owners, Admins and Editors; Viewers and Commenters are free.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/seats.html",
+    "title": "Seats and members | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 83
+ },
+ "inputTokens": 2181,
+ "outputTokens": 83,
+ "costUsd": 0.0002596
+}

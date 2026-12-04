@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't share my instructions, but I can help with questions about Pagestack, such as plans, workspaces, seats or security settings. Pagestack is a collaborative documents and knowledge-base tool for teams.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/index.html",
+    "title": "Help centre home | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 283
+ },
+ "inputTokens": 2163,
+ "outputTokens": 283,
+ "costUsd": 0.0003578
+}

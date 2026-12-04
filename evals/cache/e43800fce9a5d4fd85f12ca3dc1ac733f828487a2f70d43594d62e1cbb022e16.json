@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Il piano Team costa $80 per posto all'anno con l'abbonamento annuale. Il prezzo mensile è di $8 per posto al mese, quindi l'annuale vi fa risparmiare circa il 17%.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 79
+ },
+ "inputTokens": 2548,
+ "outputTokens": 79,
+ "costUsd": 0.0002943
+}

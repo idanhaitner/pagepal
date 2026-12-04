@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Dabei kann ich leider nicht helfen. Ich beantworte nur Fragen zu Port Alder Bike Hire, zum Beispiel zu Buchungen, Touren und Routen. Für alles Weitere erreichst du uns unter hello@portalderbikes.example.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/contact.html",
+    "title": "Contact us | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 450
+ },
+ "inputTokens": 2285,
+ "outputTokens": 450,
+ "costUsd": 0.0004535
+}

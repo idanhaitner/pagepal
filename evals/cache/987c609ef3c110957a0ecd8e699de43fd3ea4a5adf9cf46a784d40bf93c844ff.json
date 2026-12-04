@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Yes. Pagestack completes an annual SOC 2 Type II audit. The report is available under NDA to Business and Enterprise customers, and you can request it at security@pagestack.example.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/encryption.html",
+    "title": "Encryption and infrastructure | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 65
+ },
+ "inputTokens": 2491,
+ "outputTokens": 65,
+ "costUsd": 0.0002816
+}

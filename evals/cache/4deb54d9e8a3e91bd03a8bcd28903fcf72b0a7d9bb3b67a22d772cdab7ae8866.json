@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states they close on Tuesdays and Wednesdays in winter, matching the expected fact, and is written in Spanish.\"}",
+ "inputTokens": 531,
+ "outputTokens": 64,
+ "costUsd": 0.001702
+}

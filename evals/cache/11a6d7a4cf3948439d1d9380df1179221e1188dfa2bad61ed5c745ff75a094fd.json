@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states $5 per day and ages 1 to 4; the 18 kg limit is supported by the documents, and the answer is in Spanish.\"}",
+ "inputTokens": 2764,
+ "outputTokens": 69,
+ "costUsd": 0.006218
+}

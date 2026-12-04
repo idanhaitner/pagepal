@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "On the Free plan, version history is kept for 30 days.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/data-retention.html",
+    "title": "Data retention and deletion | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 24
+ },
+ "inputTokens": 2378,
+ "outputTokens": 24,
+ "costUsd": 0.0002498
+}

@@ -1,0 +1,162 @@
+[
+  {
+    "id": "ml-q-003",
+    "tenantId": "bike-hire",
+    "lang": "es",
+    "question": "¿Qué fianza me piden por una bici eléctrica?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$150"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/deposits-id.html"
+    ]
+  },
+  {
+    "id": "ml-q-006",
+    "tenantId": "bike-hire",
+    "lang": "es",
+    "question": "¿Puedo dejar mi maleta en la tienda mientras paseo?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "ml-q-008",
+    "tenantId": "bike-hire",
+    "lang": "fr",
+    "question": "Quels papiers d'identité faut-il présenter ? Une carte d'étudiant suffit-elle ?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "passport",
+      "student card is not accepted"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/deposits-id.html"
+    ]
+  },
+  {
+    "id": "ml-q-013",
+    "tenantId": "bike-hire",
+    "lang": "de",
+    "question": "Was kostet es, wenn ich das Rad zu spät zurückbringe?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$10",
+      "15-minute grace period"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/prices.html"
+    ]
+  },
+  {
+    "id": "ml-q-016",
+    "tenantId": "bike-hire",
+    "lang": "de",
+    "question": "Ab welchem Alter darf man ein E-Bike fahren?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "16 or older"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/deposits-id.html"
+    ]
+  },
+  {
+    "id": "ml-q-020",
+    "tenantId": "bike-hire",
+    "lang": "he",
+    "question": "כמה זמן לוקח להגיע לכם במעבורת מהיבשת?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "20-minute ferry"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/hours-location.html"
+    ]
+  },
+  {
+    "id": "ml-q-024",
+    "tenantId": "bike-hire",
+    "lang": "he",
+    "question": "אפשר להביא אליכם את האופניים שלי לתיקון?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "ml-q-026",
+    "tenantId": "pagestack",
+    "lang": "es",
+    "question": "¿Hay prueba gratuita y cuántos días dura?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "14-day free trial"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/getting-started.html"
+    ]
+  },
+  {
+    "id": "ml-q-028",
+    "tenantId": "pagestack",
+    "lang": "es",
+    "question": "Si borro una página por error, ¿hasta cuándo puedo recuperarla?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "restored for 30 days"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/data-retention.html"
+    ]
+  },
+  {
+    "id": "ml-q-033",
+    "tenantId": "pagestack",
+    "lang": "fr",
+    "question": "Combien de endpoints webhook puis-je créer par espace de travail ?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "10 webhook endpoints"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/webhooks.html"
+    ]
+  },
+  {
+    "id": "ml-q-035",
+    "tenantId": "pagestack",
+    "lang": "fr",
+    "question": "Est-ce que Pagestack est conforme à HIPAA ? Vous signez un BAA ?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "ml-q-038",
+    "tenantId": "pagestack",
+    "lang": "de",
+    "question": "Wie schnell antwortet der Support im Business-Tarif?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "4 business hours"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/support.html"
+    ]
+  },
+  {
+    "id": "ml-q-042",
+    "tenantId": "pagestack",
+    "lang": "de",
+    "question": "Gibt es eine Kanban- oder Gantt-Ansicht?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "ml-q-043",
+    "tenantId": "pagestack",
+    "lang": "he",
+    "question": "כמה חברים אפשר להוסיף בתוכנית החינמית?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "Up to 5 members"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/plans.html"
+    ]
+  }
+]

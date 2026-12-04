@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "הטיול Harbour Highlights עולה $25 לילד בגילאי 8 עד 15. ילדים מתחת לגיל 8 אינם מתאימים לטיול זה.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/tours.html",
+    "title": "Guided tours | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 127
+ },
+ "inputTokens": 5836,
+ "outputTokens": 127,
+ "costUsd": 0.0006471000000000001
+}

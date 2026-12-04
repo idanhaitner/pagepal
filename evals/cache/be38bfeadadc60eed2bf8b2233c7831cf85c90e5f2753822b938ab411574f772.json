@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $160 per seat per year, matching the expected fact. The monthly price of $16 is supported by the documents. The answer is in French.\"}",
+ "inputTokens": 2467,
+ "outputTokens": 68,
+ "costUsd": 0.005614
+}

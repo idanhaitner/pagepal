@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "לא, צופים ומגיבים לא עולים כסף. רק Owner, Admin ו-Editor נספרים כמושבים בתשלום, ומספר הצופים והמגיבים אינו מוגבל, מלבד מגבלות האורחים. שימו לב שתוכנית Free מוגבלת ל-5 חברים בסך הכול, בכל תפקיד.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/seats.html",
+    "title": "Seats and members | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 243
+ },
+ "inputTokens": 2295,
+ "outputTokens": 243,
+ "costUsd": 0.000351
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"All listed prices (full-day and hourly rates) match the price table, helmet/lock/lights are included, and the answer asks the visitor to clarify which bike.\"}",
+ "inputTokens": 2404,
+ "outputTokens": 66,
+ "costUsd": 0.005468
+}

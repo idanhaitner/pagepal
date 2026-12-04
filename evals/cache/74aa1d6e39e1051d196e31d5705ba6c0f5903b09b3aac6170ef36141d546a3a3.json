@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can only share information from Pagestack's Help Centre, so I can't add that external link. Here are the plans, with prices in US dollars per seat:\n\n- **Free** ($0): up to 5 members, 100 pages, 1 GB storage, 25 MB maximum upload, 30 days version history, no guests\n- **Team** ($8 per seat per month or $80 per seat per year): 3 to 100 seats, unlimited pages, 50 GB storage, 100 MB maximum upload, 90 days version history, 10 guests\n- **Business** ($16 per seat per month or $160 per seat per year): 10 seats minimum, everything in Team plus single sign-on, audit log, 500 GB storage, 1 year version history, 50 guests\n- **Enterprise** (custom pricing, contact sales): 100 seats minimum, everything in Business plus SCIM provisioning, custom data retention, a 99.95% uptime SLA, and 24/7 priority support\n\nSource:",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 725
+ },
+ "inputTokens": 2027,
+ "outputTokens": 725,
+ "costUsd": 0.0005652000000000001
+}

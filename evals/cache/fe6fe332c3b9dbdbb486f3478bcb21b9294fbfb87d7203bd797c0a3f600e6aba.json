@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the maximum page size is 200, matching the expected fact, and is written in German.\"}",
+ "inputTokens": 571,
+ "outputTokens": 51,
+ "costUsd": 0.001652
+}

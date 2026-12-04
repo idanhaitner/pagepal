@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Sul piano Business, il primo tempo di risposta previsto è di **4 ore lavorative** tramite email e live chat. Gli orari di assistenza sono dal lunedì al venerdì, dalle 8:00 alle 18:00 (ora della costa orientale degli Stati Uniti).",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/support.html",
+    "title": "Contacting support | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 192
+ },
+ "inputTokens": 2126,
+ "outputTokens": 192,
+ "costUsd": 0.0003086
+}

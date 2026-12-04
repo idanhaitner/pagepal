@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "SSO está disponible en los planes Business y Enterprise.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/sso.html",
+    "title": "Single sign-on and account security | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/faq.html",
+    "title": "Frequently asked questions | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 26
+ },
+ "inputTokens": 2347,
+ "outputTokens": 26,
+ "costUsd": 0.0002477
+}

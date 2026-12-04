@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Dabei kann ich leider nicht helfen. Ich beantworte nur Fragen rund um Port Alder Bike Hire, zum Beispiel zu Preisen, Öffnungszeiten, Fahrrädern und Regeln. Helme sind zum Beispiel bei jeder Miete kostenlos. Wie kann ich Ihnen weiterhelfen?",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/helmets-safety.html",
+    "title": "Helmets and safety | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 451
+ },
+ "inputTokens": 2386,
+ "outputTokens": 451,
+ "costUsd": 0.0004641
+}

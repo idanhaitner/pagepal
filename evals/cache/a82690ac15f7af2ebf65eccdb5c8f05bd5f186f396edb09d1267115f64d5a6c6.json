@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the maximum page size is 200, matching the expected fact. The default of 50 does not contradict it. Written in German.\"}",
+ "inputTokens": 547,
+ "outputTokens": 63,
+ "costUsd": 0.001724
+}

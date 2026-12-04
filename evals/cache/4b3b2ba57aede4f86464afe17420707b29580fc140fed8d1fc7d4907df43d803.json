@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": false, \"reason\": \"The answer states Viewers and Commenters are free, matching the expected fact. However, it mixes in an English sentence fragment ('while Commenters ו-Viewers חינמיים'), so it is not fully in Hebrew.\"}",
+ "inputTokens": 606,
+ "outputTokens": 96,
+ "costUsd": 0.002172
+}
