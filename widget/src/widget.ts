@@ -330,7 +330,7 @@ export function mountWidget(cfg: WidgetConfig): WidgetHandles | null {
         if (res.status === 503 || !a || typeof a.text !== 'string') unavailable();
         else {
           const m = el('div', 'm bot');
-          renderMessage(m, a, cfg.origin);
+          renderMessage(m, a, cfg.origin, theme.title);
           messages.append(m);
           scroll();
           history.push({ role: 'user', content: q }, { role: 'assistant', content: a.text.slice(0, 2000) });

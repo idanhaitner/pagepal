@@ -35,7 +35,7 @@ const tenant: Tenant = {
 const answered = (text: string, urls: string[] = []): Answer => ({
   status: 'answered',
   text,
-  sources: urls.map((url) => ({ url, title: 't' })),
+  sources: urls.map((url) => ({ kind: 'page' as const, url, title: 't' })),
 });
 const notSure: Answer = { status: 'not_sure', text: NOT_SURE_TEXT, sources: [] };
 const qAns: EvalQuestion = {

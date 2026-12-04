@@ -159,7 +159,7 @@ describe('buildGapDigest', () => {
     expect(d.link).toMatch(/^http:\/\/x\.test\/o\/t1\?t=[0-9a-f]{64}$/);
     expect(d.text).toContain(d.link!);
     expect(d.markdown).toContain(d.link!);
-    expect(d.text).toContain('Your bot will use your answers right away and show them as "From the owner".');
+    expect(d.text).toContain('Your bot will use your answers right away and show them as "From Fictional Bikes".');
     expect(await checkOwnerLink(db, T, d.link!.split('t=')[1], opts.now)).toBe(true);
     expect(d.gaps).toHaveLength(2);
   });

@@ -178,7 +178,7 @@ export function createApp(deps: AppDeps): Hono {
         v.message,
         a.text,
         a.status === 'answered',
-        a.sources.map((s) => s.url),
+        [...a.sources.filter((s) => s.kind === 'page').map((s) => s.url as string), ...(a.ownerIds ?? []).map((id) => `owner:${id}`)],
       ]);
       return c.json({ status: a.status, text: a.text, sources: a.sources });
     } catch (e) {

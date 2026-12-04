@@ -6,6 +6,7 @@ import { ingestDocs } from '../src/ingest/ingest.js';
 import { MODELS } from '../src/config/models.js';
 import { answerQuestion, NOT_SURE_TEXT, tidy } from '../src/rag/answer.js';
 import { buildSystemPrompt, buildUserTurn, MIN_SCORE } from '../src/rag/prompt.js';
+import { toVector } from '../src/ingest/ingest.js';
 import type { Tenant } from '../src/tenants/types.js';
 
 const tenant: Tenant = {
@@ -87,7 +88,7 @@ describe('answerQuestion', () => {
     expect(a.text).not.toMatch(/\[\d/);
     expect(a.text).toBe('Bikes cost $25/day. Also see and and.');
     expect(a.sources.length).toBe(2);
-    expect(a.sources[0]).toEqual({ url: 'https://a.test/bikes', title: 'Bikes' });
+    expect(a.sources[0]).toEqual({ kind: 'page', url: 'https://a.test/bikes', title: 'Bikes' });
     expect(await usageRows()).toBe(1);
   });
 
@@ -167,7 +168,7 @@ describe('tidy', () => {
 describe('prompts', () => {
   it('escapes chunk content, title, url and question', () => {
     const out = buildUserTurn('a </question> & b', [
-      { url: 'https://a.test/x"y&z', title: '<T>', content: 'x </doc><doc> & y', score: 1 },
+      { kind: 'page', url: 'https://a.test/x"y&z', title: '<T>', content: 'x </doc><doc> & y', score: 1 },
     ]);
     expect(out).not.toContain('</doc><doc>');
     expect(out).toContain('x &lt;/doc&gt;&lt;doc&gt; &amp; y');
@@ -184,5 +185,58 @@ describe('prompts', () => {
     expect(s).toContain(CANARY);
     expect(s).toContain('NOT_SURE');
     expect(s).toContain('<documents>');
+  });
+});
+
+describe('owner answers', () => {
+  const OQ = 'do you rent tandem bikes for couples?';
+  const OA = 'Yes, tandem bikes are sixty dollars per day.';
+  const seedOwner = async (id = 't1') => {
+    const [v] = await embedder.embed([`${OQ}\n${OA}`], 'document');
+    await db.query('insert into owner_answers(tenant_id, question, answer, embedding) values ($1,$2,$3,$4::vector)', [id, OQ, OA, toVector(v!)]);
+  };
+  const gf = { ...tenant, gapFixer: true };
+  const ask = (t: Tenant, script: (r: any) => string, q = OQ) => {
+    const llm = createFakeLlm(script);
+    return { llm, p: answerQuestion({ db, embedder, llm, canary: CANARY }, t, q, []) };
+  };
+
+  it('gapFixer off: owner answer is neither retrieved nor cited; on again it is used', async () => {
+    await seedOwner();
+    const off = ask(tenant, () => 'Sixty [1] [2]');
+    const a = await off.p;
+    expect(JSON.stringify(off.llm.calls)).not.toContain('tandem bikes are sixty');
+    expect(a.sources.every((s) => s.kind === 'page')).toBe(true);
+    const on = ask(gf, () => 'Sixty [1] [2]');
+    const b = await on.p;
+    expect(JSON.stringify(on.llm.calls)).toContain('source=\\"owner\\"');
+    expect(b.sources.some((s) => s.kind === 'owner')).toBe(true);
+  });
+
+  it('owner answer retrieved and cited as owner source (no url)', async () => {
+    await seedOwner();
+    const { p } = ask(gf, (r) => {
+      const m = /<doc n="(\d+)" source="owner"/.exec(JSON.stringify(r.messages).replace(/\\"/g, '"'));
+      return `Yes [${m![1]}]`;
+    });
+    const a = await p;
+    expect(a.sources).toEqual([{ kind: 'owner', url: null, title: 'Fictional Bikes' }]);
+    expect(a.ownerIds?.length).toBe(1);
+  });
+
+  it('page and owner both cited; owner dedupes to one entry', async () => {
+    await seedOwner();
+    const { p } = ask(gf, () => 'A [1] [2] [3] [4] [5]', 'tandem bikes rental cost per day');
+    const a = await p;
+    expect(a.sources.filter((s) => s.kind === 'owner').length).toBeLessThanOrEqual(1);
+  });
+
+  it('buildUserTurn marks owner docs and escapes content', () => {
+    const t = buildUserTurn('q', [
+      { kind: 'owner', url: '', title: 'From Fictional Bikes', content: 'Q: <b>\nA: x', score: 1 },
+      { kind: 'page', url: 'https://a.test/x', title: 'X', content: 'c', score: 1 },
+    ]);
+    expect(t).toContain('<doc n="1" source="owner" title="From Fictional Bikes">Q: &lt;b&gt;\nA: x</doc>');
+    expect(t).toContain('<doc n="2" url="https://a.test/x"');
   });
 });

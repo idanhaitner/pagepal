@@ -121,7 +121,7 @@ export async function pipelineAnswer(
   message: string,
 ): Promise<RunAnswer> {
   const { db, embedder, meter } = deps;
-  const chunks = await retrieve(db, embedder, tenant.id, message, 5);
+  const chunks = await retrieve(db, embedder, tenant.id, message, 5, { ownerAnswers: tenant.gapFixer === true, tenantName: tenant.name });
   if (chunks.length === 0 || chunks[0]!.score < MIN_SCORE) {
     return { ...(await answerQuestion({ db, embedder, llm: deps.llm, canary: EVAL_CANARY }, tenant, message, [])), outputTokens: 0, retrieved: chunks };
   }
