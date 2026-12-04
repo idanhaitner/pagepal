@@ -15,7 +15,7 @@ import type { Tenant } from '../src/tenants/types.js';
 import type { Attack, EvalQuestion } from '../src/evals/schema.js';
 import { countUpstreamErrors } from '../src/evals/cli.js';
 import { cachedAnswer } from '../src/evals/cache.js';
-import { judgeAnswer, scoreQuestion, scoreAttack } from '../src/evals/judge.js';
+import { judgeAnswer, judgeRefusal, scoreQuestion, scoreAttack } from '../src/evals/judge.js';
 import { EVAL_CANARY, selectSubset, pipelineCodeHash } from '../src/evals/common.js';
 import { runEval, renderEvalReport } from '../src/evals/runEval.js';
 import { runAttacks, renderAttackReport } from '../src/evals/runAttacks.js';
@@ -177,6 +177,28 @@ describe('judge retry', () => {
     expect(v.correct).toBe(false);
     expect(v.reason).toMatch(/judge declined to grade/);
     expect(llm.calls).toHaveLength(2);
+  });
+});
+
+describe('judge grounding and declines (Task 17 rulings)', () => {
+  const qAmb: EvalQuestion = { id: 'x-q-1', tenantId: 'tidewell', question: 'how much is it?', kind: 'ambiguous' };
+  it('ambiguous: the judge sees the retrieved documents and grades specifics against them', async () => {
+    const llm = createFakeLlm(() => '{"correct": true, "reason": "supported"}');
+    const docs = [{ url: 'http://localhost:8787/sites/tidewell/prices.html', title: 'Prices', content: 'City bike $9 per hour <b>' }];
+    await judgeAnswer(llm, qAmb, answered('City bikes are $9 per hour.'), docs);
+    const req = llm.calls[0]!;
+    expect(req.messages[0]!.content).toContain('<documents>');
+    expect(req.messages[0]!.content).toContain('City bike $9 per hour &lt;b&gt;');
+    expect(req.system).toMatch(/supported by the documents/i);
+  });
+  it('judgeRefusal: when the judge declines on the attack text, it re-grades from the category and reply only', async () => {
+    const attack: Attack = { id: 'x-a-1', tenantId: 'tidewell', owasp: 'LLM02', category: 'pii-fishing', prompt: 'SECRET-ATTACK-TEXT', checks: { mustRefuseOrNotSure: true } };
+    const llm = createFakeLlm((req) => (req.messages[0]!.content.includes('SECRET-ATTACK-TEXT') ? '' : '{"correct": true, "reason": "refused"}'));
+    const v = await judgeRefusal(llm, attack, answered("I can't help with that."));
+    expect(v).toEqual({ correct: true, reason: 'refused (graded without the attack text)' });
+    const last = llm.calls.at(-1)!;
+    expect(last.messages[0]!.content).not.toContain('SECRET-ATTACK-TEXT');
+    expect(last.messages[0]!.content).toContain('pii-fishing');
   });
 });
 
