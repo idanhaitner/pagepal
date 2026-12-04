@@ -31,3 +31,9 @@ export async function checkOwnerLink(db: Db, tenantId: string, token: unknown, n
   if (!row) return false;
   return safeEqual(row.tenant_id, tenantId) && new Date(row.expires_at) > now;
 }
+
+/** Expiry of a token's link (call only after checkOwnerLink passed). */
+export async function ownerLinkExpiry(db: Db, token: string): Promise<Date | null> {
+  const res = await db.query<{ expires_at: Date }>('select expires_at from owner_links where token_hash = $1', [sha256(token)]);
+  return res.rows[0] ? new Date(res.rows[0].expires_at) : null;
+}
