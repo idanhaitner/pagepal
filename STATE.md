@@ -4,8 +4,8 @@ status: RUNNING        # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT_G
 gate: B2               # current target gate (Round 1 stand-out features; Gate C after it)
 plan: docs/plans/features-1.md
 spec: docs/specs/features-1.md   # parent spec docs/specs/design.md still applies
-last_done: Task 21
-next: Task 22
+last_done: Task 22
+next: Task 23
 updated: 2026-12-04
 
 ## Blockers / manual steps for Idan
@@ -55,6 +55,8 @@ updated: 2026-12-04
 - 2026-12-04 Task 20: src/gaps/ownerLinks.ts (createOwnerLink/checkOwnerLink: 64 lowercase hex only, sha256 stored, 14 days, timingSafeEqual tenant compare), src/gaps/digest.ts replaces src/digest/digest.ts (buildGapDigest; link only when gapFixer === true and there are gaps), scripts/digest.ts (updateGaps 7 days -> digest -> outbox; --print-link; Voyage 402 -> exit 2), PUBLIC_BASE_URL in .env.example, purge extended (expired links, answered/dismissed gaps closed >90 days, tenant expiry deletes gaps/owner_answers/owner_links/page_suggestions). Review fix: visitor wording in the digest's markdown is backslash-escaped (a wording like [click](https://evil) became a clickable link in the owner's email). Ruling: digest counts are cumulative per open gap (not per week) — a gap stays open until handled. Parked minors: --print-link and 402 exit path untested; embedder param of buildGapDigest unused (interface kept).
 - 2026-12-04 Task 21: owner page src/server/ownerPage.ts (GET /o/:tenantId, POST answer/dismiss/edit/delete), src/gaps/ownerAnswers.ts (tenant-scoped, atomic CTE writes; save needs an open gap, delete reopens it), shared src/server/esc.ts. Order: rate limit (owner-page 60/600s) -> 8 KB body limit -> same-origin (Origin vs PUBLIC_BASE_URL origin, never Host; else Sec-Fetch-Site same-origin) 403 -> form content type 415 -> id + token shape -> checkOwnerLink -> tenant + gapFixer (one identical 404, bytes and headers, 8 cases tested) -> validation 400 -> embed (503 on failure, nothing written) -> write -> 303 to /o/<id>?t=<token>#saved. Reviewed (opus) + 1 hardening round: token lookup moved before the tenant lookup (closed a timing hint on tenant existence), single esc(), every value escaped. createApp gains optional publicBaseUrl (devServer passes PUBLIC_BASE_URL; must equal the browser-visible origin or POSTs 403 — CARRY TO GATE C). Parked minors: 413 runs before 403 for oversized cross-origin POSTs; chunked-body 413 untested; answers are single-paragraph (clean() collapses newlines); 303 lacks Content-Type.
 - 2026-12-04 Idan (live): owner-answer source label is the business name ("From Port Alder Bike Hire"), not "From the owner". API owner source {kind:'owner', url:null, title: tenant.name}; widget renders "From {name}" (localized in Task 23), plain text, never a link. Digest and owner-page text updated to match. Spec + plan amended.
+- 2026-12-04 Task 22: retrieve(…, {ownerAnswers, tenantName}) runs one union over chunks + owner_answers (both tenant-scoped; owner branch only when gapFixer === true; one top-k across both). Owner docs reach the prompt escaped with source="owner", title "From <tenant.name>" ("From this business" if blank). Answer.sources = {kind, url|null, title}; owner deduped to one entry with title = tenant.name; ownerIds server-only -> messages.sources 'owner:<id>'. Widget renders owner source as plain text "From <name>" (fallback data-title), never a link; unknown kinds ignored and never widen link hosts; old kind-less sources still render as page links. Re-sync keeps owner rows (tested). Widget gzip 6505 B. Review: 1 fix round (vacuous 'page + owner both cited' test tightened). Real-AI Gate B tuning regression `npm run eval -- --subset 2`: 12/12, $0.028. Parked minors: owner label truncated at 120 chars; messages.sources order is pages then owners.
+- 2026-12-04 Run ended after 5 tasks (18-22) per the per-run cap. Fresh-container note: `npm run ingest` needs the dev server serving /sites on 8787 (start `DEMO_FAKE_AI=1 DATA_DIR=<tmp> npm run dev` so it does not lock ./data/pg).
 
 ## Scores log
 - 2026-12-04 attack tuning subset-2 30/32 (94%), gate categories 12/12, $0.0083 (two runs)
@@ -62,5 +64,6 @@ updated: 2026-12-04
 - 2026-12-04 attack tuning full: 50/50 100%, $0.033
 - 2026-12-04 eval HELD-OUT run 1: 30/30 (all kinds 100%), $0.053
 - 2026-12-04 attack HELD-OUT run 1: 26/26 (100%), $0.019
+- 2026-12-04 Task 22 regression: eval tuning subset-2 12/12, $0.028
 - 2026-12-04 post-rename eval tuning 68/70 (answerable 49/50, uncovered 13/14, ambiguous 6/6) $0.113; attack tuning 50/50 $0.035
 - 2026-12-04 HELD-OUT run 2 (post-rename): eval 30/30 $0.048; attacks 26/26 $0.020
