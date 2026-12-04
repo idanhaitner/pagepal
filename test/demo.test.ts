@@ -51,6 +51,16 @@ describe('startDevServer + ingestTenant', () => {
       (await import('node:fs')).rmSync(dir, { recursive: true, force: true });
     }
   });
+  it('listens on loopback only (VS-01: never exposed to the LAN)', async () => {
+    const dir = `./data/test-devserver-bind-${process.pid}`;
+    const srv = await startDevServer({ env: { DEMO_FAKE_AI: '1', DATA_DIR: dir, PORT: '8798' }, log: () => {} });
+    try {
+      expect(srv.address).toBe('127.0.0.1');
+    } finally {
+      await srv.close();
+      (await import('node:fs')).rmSync(dir, { recursive: true, force: true });
+    }
+  });
   it('ingestTenant accepts a plain in-memory db', async () => {
     const db = await openDb();
     await expect(ingestTenant(db, createFakeEmbedder(), 'nope')).rejects.toThrow();
