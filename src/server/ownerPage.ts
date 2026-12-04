@@ -120,7 +120,7 @@ ${error ? `<p class="err" role="alert">${esc(error)}</p>` : ''}
 ${gapCards || '<p>No open questions right now. Nice work.</p>'}
 <h2>Your answers</h2>
 ${answerCards || '<p>You have not answered anything yet.</p>'}
-<p class="note">Only you have this link. Answers are shown to visitors as &#39;From the owner&#39;.</p>`,
+<p class="note">Only you have this link. Answers are shown to visitors as &#39;From ${esc(tenant.name)}&#39;.</p>`,
   );
 }
 

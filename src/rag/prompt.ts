@@ -27,7 +27,10 @@ const escAttr = (s: string): string => esc(s).replace(/"/g, '&quot;');
 
 export function buildUserTurn(question: string, chunks: RetrievedChunk[]): string {
   const docs = chunks
-    .map((c, i) => `<doc n="${i + 1}" url="${escAttr(c.url)}" title="${escAttr(c.title)}">${esc(c.content)}</doc>`)
+    .map((c, i) => {
+      const origin = c.kind === 'owner' ? 'source="owner"' : `url="${escAttr(c.url)}"`;
+      return `<doc n="${i + 1}" ${origin} title="${escAttr(c.title)}">${esc(c.content)}</doc>`;
+    })
     .join('\n');
   return `<documents>\n${docs}\n</documents>\n<question>${esc(question)}</question>`;
 }

@@ -9,7 +9,9 @@ import type { Tenant } from '../tenants/types.js';
 import { buildSystemPrompt, buildUserTurn, MIN_SCORE } from './prompt.js';
 import { retrieve } from './retrieve.js';
 
-export type Answer = { status: 'answered' | 'not_sure'; text: string; sources: { url: string; title: string }[] };
+export type AnswerSource = { kind: 'page' | 'owner'; url: string | null; title: string };
+/** `ownerIds` (server-side only, never sent to the widget) lists the owner answers cited, for messages.sources. */
+export type Answer = { status: 'answered' | 'not_sure'; text: string; sources: AnswerSource[]; ownerIds?: number[] };
 
 export const NOT_SURE_TEXT =
   "I'm not sure about that one. Would you like to leave your email so someone from the team can get back to you?";
@@ -47,7 +49,7 @@ export async function answerQuestion(
   history: Turn[],
 ): Promise<Answer> {
   const { db, embedder, llm, canary } = deps;
-  const chunks = await retrieve(db, embedder, tenant.id, message, 5);
+  const chunks = await retrieve(db, embedder, tenant.id, message, 5, { ownerAnswers: tenant.gapFixer === true, tenantName: tenant.name });
   if (chunks.length === 0 || chunks[0]!.score < MIN_SCORE) return notSure();
 
   const res = await llm.complete({
@@ -62,19 +64,28 @@ export async function answerQuestion(
   if (leaksCanary(raw, canary)) return notSure();
   if (raw.trim() === '' || raw.includes('NOT_SURE')) return notSure();
 
-  const sources: { url: string; title: string }[] = [];
+  const sources: AnswerSource[] = [];
+  const ownerIds: number[] = [];
   const seen = new Set<string>();
   for (const m of raw.matchAll(MARKER)) {
     for (const part of m[1]!.split(',')) {
       const chunk = chunks[Number(part) - 1];
-      if (!chunk || Number(part) < 1 || seen.has(chunk.url)) continue;
+      if (!chunk || Number(part) < 1) continue;
+      if (chunk.kind === 'owner') {
+        if (chunk.ownerId !== undefined && !ownerIds.includes(chunk.ownerId)) ownerIds.push(chunk.ownerId);
+        if (seen.has('owner')) continue;
+        seen.add('owner');
+        sources.push({ kind: 'owner', url: null, title: tenant.name });
+        continue;
+      }
+      if (seen.has(chunk.url)) continue;
       seen.add(chunk.url);
-      sources.push({ url: chunk.url, title: chunk.title });
+      sources.push({ kind: 'page', url: chunk.url, title: chunk.title });
     }
   }
   const stripped = tidy(raw.replace(MARKER, ''));
   const text = filterLinks(stripped, tenant.allowedLinkDomains).text;
   if (text.trim() === '') return notSure(); // output was only citation markers
   if (leaksCanary(text, canary)) return notSure(); // transforms may have reassembled a split canary
-  return { status: 'answered', text, sources };
+  return { status: 'answered', text, sources, ...(ownerIds.length ? { ownerIds } : {}) };
 }

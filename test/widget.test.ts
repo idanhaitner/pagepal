@@ -8,7 +8,7 @@ import { mountWidget } from '../widget/src/widget.js';
 import { contrast, DARK_BG, DEFAULT_ACCENT, parseConfig } from '../widget/src/config.js';
 
 const ORIGIN = 'https://shop.example';
-const ans = (text: string, sources: { url: string; title: string }[] = []): WidgetAnswer => ({
+const ans = (text: string, sources: any[] = []): WidgetAnswer => ({
   status: 'answered',
   text,
   sources,
@@ -24,6 +24,21 @@ describe('renderMessage', () => {
     const el = render(ans('<img src=x onerror=alert(1)>'));
     expect(el.querySelector('img')).toBeNull();
     expect(el.textContent).toContain('<img src=x onerror=alert(1)>');
+  });
+  it('owner source renders a plain label, no a', () => {
+    const el = render(ans('hi', [{ kind: 'owner', url: null, title: '<b>x</b>' }]));
+    expect(el.querySelector('a')).toBeNull();
+    expect(el.querySelector('b')).toBeNull();
+    expect(el.querySelector('.srcs')?.textContent).toBe('From <b>x</b>');
+    const e2 = document.createElement('div');
+    renderMessage(e2, ans('hi', [{ kind: 'owner', url: null, title: '' }]), ORIGIN, 'Shop Chat');
+    expect(e2.querySelector('.srcs')?.textContent).toBe('From Shop Chat');
+    expect(render(ans('hi', [{ kind: 'owner', url: null, title: '' }])).querySelector('.srcs')?.textContent).toBe('From this business');
+  });
+  it('unknown kind ignored; missing kind still a page link', () => {
+    const el = render(ans('hi', [{ kind: 'weird', url: 'https://shop.example/a', title: 'A' }, { url: 'https://shop.example/faq', title: 'FAQ' }]));
+    expect(el.querySelectorAll('a').length).toBe(1);
+    expect(el.querySelector('a')?.getAttribute('href')).toBe('https://shop.example/faq');
   });
   it('javascript: source creates no a', () => {
     expect(render(ans('hi', [{ url: 'javascript:alert(1)', title: 'x' }])).querySelector('a')).toBeNull();

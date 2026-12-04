@@ -46,7 +46,7 @@ export async function buildGapDigest(
     const { token } = await createOwnerLink(db, tenant.id, opts.now ?? new Date());
     link = `${opts.baseUrl.replace(/\/+$/, '')}/o/${encodeURIComponent(tenant.id)}?t=${token}`;
     tail.push(`Write the answers here (private link, valid ${OWNER_LINK_DAYS} days):`, link, '',
-      'Your bot will use your answers right away and show them as "From the owner".');
+      `Your bot will use your answers right away and show them as "From ${tenant.name}".`);
   }
   return {
     subject,
