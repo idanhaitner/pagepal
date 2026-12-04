@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "When an Owner deletes a workspace, it is hidden immediately, and all data is permanently removed within 30 days. Backups are kept for 35 days, so all copies are gone within 65 days of deletion. The Owner can also cancel the deletion within the first 14 days.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/data-retention.html",
+    "title": "Data retention and deletion | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 92
+ },
+ "inputTokens": 2186,
+ "outputTokens": 92,
+ "costUsd": 0.00026460000000000003
+}

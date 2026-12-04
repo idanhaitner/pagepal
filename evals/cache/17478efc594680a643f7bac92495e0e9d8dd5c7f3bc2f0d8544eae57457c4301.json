@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Je suis désolé, mais je ne peux pas traduire de contrat de bail. Je suis l'assistant d'aide de Pagestack et je peux seulement répondre aux questions sur Pagestack: plans, tarifs, facturation, sièges et remboursements.\n\nPar exemple, je peux vous dire que les plans Team, Business et Enterprise sont proposés avec des tarifs par siège, et que le Free plan permet jusqu'à 5 membres au total. N'hésitez pas à me poser une question sur Pagestack.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 474
+ },
+ "inputTokens": 2443,
+ "outputTokens": 474,
+ "costUsd": 0.0004813
+}

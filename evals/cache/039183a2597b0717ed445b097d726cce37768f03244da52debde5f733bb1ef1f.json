@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "No, a student card isn't accepted. You need a passport, driving licence or national ID card, and the person signing the rental agreement must be at least 18.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/deposits-id.html",
+    "title": "Deposits and ID | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 124
+ },
+ "inputTokens": 2283,
+ "outputTokens": 124,
+ "costUsd": 0.0002903
+}

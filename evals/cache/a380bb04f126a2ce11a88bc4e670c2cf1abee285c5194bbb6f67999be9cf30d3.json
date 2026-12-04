@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the 15% discount applies to a group of 20 bikes, matching the expected fact, and is written in German.\"}",
+ "inputTokens": 564,
+ "outputTokens": 60,
+ "costUsd": 0.001728
+}

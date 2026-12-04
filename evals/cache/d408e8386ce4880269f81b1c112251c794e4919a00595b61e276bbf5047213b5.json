@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $15 for a half day, matching the expected fact, and is written in Dutch.\"}",
+ "inputTokens": 494,
+ "outputTokens": 52,
+ "costUsd": 0.001508
+}

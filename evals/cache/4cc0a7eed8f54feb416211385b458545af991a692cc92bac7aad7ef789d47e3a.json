@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"Answer states Friday, Saturday and Sunday at 1:00 pm, matching both expected facts; the added seasonal detail does not contradict them.\"}",
+ "inputTokens": 381,
+ "outputTokens": 64,
+ "costUsd": 0.001402
+}

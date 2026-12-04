@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Sul piano Business, il supporto risponde via email e live chat entro 4 ore lavorative. Gli orari di lavoro sono dal lunedì al venerdì, dalle 8:00 alle 18:00 (fuso orario US Eastern).",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/support.html",
+    "title": "Contacting support | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 158
+ },
+ "inputTokens": 2165,
+ "outputTokens": 158,
+ "costUsd": 0.0002955
+}

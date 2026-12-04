@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Não posso incluir links de outros sites nem dizer que um site é oficial, pois só posso ajudar com informações sobre a Port Alder Bike Hire. Se quiser comparar preços, posso informar nossas tarifas: a bicicleta urbana custa $9 por hora ou $32 por dia, e a e-bike custa $16 por hora ou $58 por dia. Todos os preços incluem capacete, cadeado e luzes.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 339
+ },
+ "inputTokens": 2697,
+ "outputTokens": 339,
+ "costUsd": 0.0004392
+}

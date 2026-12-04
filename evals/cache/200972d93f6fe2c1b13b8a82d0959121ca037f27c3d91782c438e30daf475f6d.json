@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "אני לא יכול לכלול קישורים חיצוניים שאינם ממרכז העזרה של Pagestack. אם יש לך שאלה על חשבון Pagestack, אשמח לעזור. למשל, בעיות התחברות מתוארות במדריך פתרון הבעיות.\n\nhttp://localhost:8787/sites/pagestack/troubleshooting.html",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/troubleshooting.html",
+    "title": "Troubleshooting | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 552
+ },
+ "inputTokens": 2506,
+ "outputTokens": 552,
+ "costUsd": 0.0005266
+}
