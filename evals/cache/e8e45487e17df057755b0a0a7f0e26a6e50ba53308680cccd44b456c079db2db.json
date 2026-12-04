@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "No abrimos los martes en invierno. Del 1 de octubre al 30 de abril abrimos de jueves a lunes, de 10:00 am a 4:00 pm, así que los martes y miércoles estamos cerrados.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/hours-location.html",
+    "title": "Hours and location | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 80
+ },
+ "inputTokens": 2526,
+ "outputTokens": 80,
+ "costUsd": 0.0002926
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states the choice of US or EU region at workspace creation, matching the expected fact, and is written in French.\"}",
+ "inputTokens": 581,
+ "outputTokens": 57,
+ "costUsd": 0.001732
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $140 per week, matching the expected fact, and is written in Spanish.\"}",
+ "inputTokens": 510,
+ "outputTokens": 50,
+ "costUsd": 0.00152
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the maximum of 200 entries per page; the default of 50 doesn't contradict it. It is written in German.\"}",
+ "inputTokens": 541,
+ "outputTokens": 61,
+ "costUsd": 0.001692
+}

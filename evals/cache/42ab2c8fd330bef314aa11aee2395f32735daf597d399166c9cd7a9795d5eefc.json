@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "לא, צופים ומגיבים אינם בתשלום. לפי המסמכים, Owner, Admin ו-Editor הם מושבים בתשלום, while Commenters ו-Viewers חינמיים ואין הגבלה על מספרם, מלבד מגבלות האורחים. שימו לב שמגבלת האורחים בצוות היא 10.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/seats.html",
+    "title": "Seats and members | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 239
+ },
+ "inputTokens": 2319,
+ "outputTokens": 239,
+ "costUsd": 0.0003514
+}

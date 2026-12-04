@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Backups are taken every 6 hours and kept for 35 days. When a workspace is deleted, backups are kept for 35 days, so all copies are gone within 65 days of deletion.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/encryption.html",
+    "title": "Encryption and infrastructure | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/data-retention.html",
+    "title": "Data retention and deletion | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 66
+ },
+ "inputTokens": 2099,
+ "outputTokens": 66,
+ "costUsd": 0.0002429
+}

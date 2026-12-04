@@ -262,7 +262,9 @@
       "US or EU"
     ],
     "expectedUrls": [
-      "http://localhost:8787/sites/pagestack/getting-started.html"
+      "http://localhost:8787/sites/pagestack/getting-started.html",
+      "http://localhost:8787/sites/pagestack/data-retention.html",
+      "http://localhost:8787/sites/pagestack/faq.html"
     ]
   },
   {
@@ -341,7 +343,9 @@
       "Viewers and Commenters are free"
     ],
     "expectedUrls": [
-      "http://localhost:8787/sites/pagestack/plans.html"
+      "http://localhost:8787/sites/pagestack/plans.html",
+      "http://localhost:8787/sites/pagestack/seats.html",
+      "http://localhost:8787/sites/pagestack/workspaces-roles.html"
     ]
   },
   {

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $140 per week for a city bike, matching the expected fact, and is written in Spanish.\"}",
+ "inputTokens": 497,
+ "outputTokens": 55,
+ "costUsd": 0.001544
+}

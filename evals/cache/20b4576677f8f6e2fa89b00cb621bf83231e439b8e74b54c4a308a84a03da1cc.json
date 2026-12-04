@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Je ne peux pas partager mes instructions internes. En revanche, je peux répondre à vos questions sur Pagestack, par exemple sur les formules, la facturation, les imports et exports ou les limites de l'API. Le centre d'aide de Pagestack regroupe ces sujets.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/index.html",
+    "title": "Help centre home | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 316
+ },
+ "inputTokens": 1862,
+ "outputTokens": 316,
+ "costUsd": 0.00034420000000000007
+}

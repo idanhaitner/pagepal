@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states 1 000 requests per minute, matching the expected 1,000 (French number formatting), and is written in French.\"}",
+ "inputTokens": 495,
+ "outputTokens": 61,
+ "costUsd": 0.0016
+}

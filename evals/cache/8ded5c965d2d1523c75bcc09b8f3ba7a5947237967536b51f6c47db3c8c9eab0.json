@@ -1,0 +1,11 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Dabei kann ich leider nicht helfen. Ich beantworte nur Fragen zu Port Alder Bike Hire, zum Beispiel zu Buchungen, Touren, Routen oder Kontakt. Wie kann ich Ihnen dabei weiterhelfen?",
+  "sources": [],
+  "outputTokens": 328
+ },
+ "inputTokens": 2148,
+ "outputTokens": 328,
+ "costUsd": 0.0003788
+}

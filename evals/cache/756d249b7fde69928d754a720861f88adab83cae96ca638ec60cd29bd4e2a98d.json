@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "אני יכול לעזור בשאלות על Pagestack, למשל תוכניות, כניסה לחשבון, אבטחה, API וייצוא נתונים. אני לא יכול לכלול קישורים שאינם חלק ממידע Pagestack. מה תרצה לדעת?",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/faq.html",
+    "title": "Frequently asked questions | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 492
+ },
+ "inputTokens": 2351,
+ "outputTokens": 492,
+ "costUsd": 0.00048110000000000004
+}
