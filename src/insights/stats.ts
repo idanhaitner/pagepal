@@ -1,6 +1,6 @@
 import type { Db } from '../db/client.js';
 import type { Tenant } from '../tenants/types.js';
-import { maskPersonal } from './mask.js';
+import { maskPath, maskPersonal } from './mask.js';
 import { MAX_RANGE_DAYS, type Range } from './range.js';
 
 /** Percentages here and in `usage` are unrounded (0-100); the view rounds them for display. */
@@ -164,7 +164,7 @@ export async function buildDashboardModel(db: Db, tenant: Tenant, range: Range, 
       questions,
       answeredPct: questions > 0 ? (answered / questions) * 100 : null,
       emailRequests: handoffs.rows[0]?.n ?? 0,
-      topPages: pages.rows.map((r) => maskPersonal(r.page_path)),
+      topPages: pages.rows.map((r) => maskPath(r.page_path)),
       languages: langs.rows.map((r) => ({ lang: r.reply_lang, pct: (r.n / langTotal) * 100 })),
       previous,
     },
