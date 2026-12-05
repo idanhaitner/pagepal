@@ -6,7 +6,7 @@ import { filterLinks } from '../security/links.js';
 import type { Turn } from '../security/input.js';
 import { checkSpend, recordUsage } from '../security/spend.js';
 import type { Tenant } from '../tenants/types.js';
-import { buildSystemPrompt, buildUserTurn, MIN_SCORE, languageName, replyLanguage, scriptLanguage } from './prompt.js';
+import { buildSystemPrompt, buildUserTurn, MIN_SCORE, languageName, replyLanguage, scriptLanguage, unsupportedLatin } from './prompt.js';
 import { localizedNames, supportedLanguagesSentence } from './languages.js';
 import { retrieve, type RetrievedChunk } from './retrieve.js';
 
@@ -124,7 +124,8 @@ export const tidy = (s: string): string =>
 export function withLanguagesNote(text: string, tenant: Tenant, message: string): string {
   if (tenant.languages !== true) return text;
   const script = scriptLanguage(message);
-  if (script === null || replyLanguage(message, tenant.language ?? 'en') === script) return text;
+  const unsupported = script === null ? unsupportedLatin(message) : replyLanguage(message, tenant.language ?? 'en') !== script;
+  if (!unsupported) return text;
   const site = tenant.language ?? 'en';
   const names = localizedNames(site);
   if (names.every((n) => text.toLowerCase().includes(n.toLowerCase()))) return text;

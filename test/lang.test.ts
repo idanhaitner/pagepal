@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { answerQuestion, isCodeOnly, uncitedFallback, withLanguagesNote, UNCITED_SOURCE_MIN_SCORE } from '../src/rag/answer.js';
 import { localizedNames, supportedLanguagesSentence, SUPPORTED_LANGS } from '../src/rag/languages.js';
-import { buildUserTurn, latinLanguage, scriptLanguage } from '../src/rag/prompt.js';
+import { buildUserTurn, latinLanguage, scriptLanguage, unsupportedLatin } from '../src/rag/prompt.js';
 import { openDb } from '../src/db/client.js';
 import { createFakeEmbedder } from '../src/ai/embedder.js';
 import { createFakeLlm } from '../src/ai/llm.js';
@@ -132,7 +132,7 @@ describe('buildUserTurn reply_language hint', () => {
       expect(t.endsWith(`</question>\n<reply_language>${name}</reply_language>`)).toBe(true);
     });
   it('no hint for short or unclear Latin-script questions', () => {
-    for (const q of ['Hours?', '¿Abren hoy?', 'Boutique ouverte ?', 'Öffnungszeiten?', 'Ile to kosztuje?', '123', '😀'])
+    for (const q of ['Hours?', '¿Abren hoy?', 'Boutique ouverte ?', 'Öffnungszeiten?', '123', '😀'])
       expect(buildUserTurn(q, [], true)).not.toContain('reply_language');
   });
   it('the hint never contains visitor text, even when the visitor writes a tag', () => {
@@ -213,7 +213,7 @@ describe('withLanguagesNote (Task 24g)', () => {
   it('does nothing for supported or Latin-script questions, or without languages', () => {
     expect(withLanguagesNote('x', base, 'مرحبا كيف حالك اليوم')).toBe('x');
     expect(withLanguagesNote('x', base, 'How much is a bike?')).toBe('x');
-    expect(withLanguagesNote('x', base, 'Ile kosztuje rower?')).toBe('x');
+    expect(withLanguagesNote('x', base, 'Ile kosztuje rower?')).toBe('x'); // one cue letter only
     expect(withLanguagesNote('x', { ...base, languages: false }, 'שלום מה המחיר')).toBe('x');
   });
   it('skips when the reply already names every language', () => {
@@ -248,4 +248,20 @@ describe('latinLanguage hints (Task 24g)', () => {
     ['How much is a bike per day?', null],
   ];
   for (const [q, want] of cases) it(`${q} -> ${want}`, () => expect(latinLanguage(q)).toBe(want));
+});
+
+describe('unsupportedLatin (Task 24g)', () => {
+  it('detects Polish, Czech, Turkish, Romanian', () => {
+    for (const q of ['Czy można wyeksportować cały obszar roboczy do PDF?', 'Kolik stojí půjčení kola na den, děkuji?', 'Bisiklet kiralama ücreti ne kadar, şimdi bağlı mı?', 'Cât costă o bicicletă pentru o zi întreagă, vă rog?'])
+      expect(unsupportedLatin(q), q).toBe(true);
+  });
+  it('never fires for supported languages or English', () => {
+    for (const q of ['¿Cuánto cuesta alquilar una bicicleta?', 'Où êtes-vous situés à Genève ?', 'Wie viel kostet die Miete über Weihnachten?', 'Qual é o preço da locação por dia?', 'Qual è la velocità massima?', 'Hoeveel kost het?', 'How much is a bike?', 'Pagestack café naïve façade'])
+      expect(unsupportedLatin(q), q).toBe(false);
+  });
+  it('Polish gets the site-language hint and the fixed sentence', () => {
+    const q = 'Czy można wyeksportować cały obszar roboczy do PDF?';
+    expect(buildUserTurn(q, [], true).endsWith('<reply_language>English</reply_language>')).toBe(true);
+    expect(buildUserTurn(q, [], false)).not.toContain('reply_language');
+  });
 });
