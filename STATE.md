@@ -1,37 +1,31 @@
 # Build state: AI support chatbot
 
-status: PAUSED          # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT_GATE | DONE
+status: RUNNING         # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT_GATE | DONE
 gate: C                # deploy (B3 merged in PR #8)
 plan: docs/plans/gate-c.md   # approved by Idan 2026-12-06; Tasks 35-45
 spec: docs/specs/design.md   # Gate C section; features-1.md and owner-dashboard.md still apply
 last_done: Gate B3 merged (PR #8, ad9aaa9)
-next: Task 35 (Postgres adapter), once Idan clears the list below and sets RUNNING
+next: Task 35 (Postgres adapter)
 updated: 2026-12-06
 
 ## Blockers / manual steps for Idan
-- **Before the routine starts Gate C** (status stays PAUSED until all are done):
-  1. ~~Approve `docs/plans/gate-c.md`~~ Done 2026-12-06.
-  2. Anthropic API credit: Max covers Claude Code usage only, not the app's `CHATBOT_ANTHROPIC_API_KEY` calls. Balance was $2.62 on 2026-12-05 with auto-reload off: top up ~$10, or approve switching the eval grader from Sonnet to Haiku (~20x cheaper). A full English + languages eval costs ~$0.60-0.70 with the Sonnet grader.
-  3. Cloud environment network: add `registry.terraform.io` and `releases.hashicorp.com` to the routine environment's allowed domains (claude.ai > Code > environments), so runs can `terraform init` / `validate` (no AWS access needed or given).
-  4. Answer: did you create the Cloudflare DNS token (gate-c-setup.md step 4.3)? yes/no.
-  5. Decide the parked "match the client's site design" item: before Gate C, or in the premium-look round.
-  6. Then set `status: RUNNING` here (or tell Claude to) and start a run with "Run now" (claude.ai/code/routines/trig_01ERW4egrTuVJwukA6DBL52y). The routine is manual-only: no schedule; each run does up to 8 tasks.
+- None open. Gate C prerequisites cleared by Idan on 2026-12-06 (plan approved, Anthropic credit topped up, Terraform domains allowed in the cloud environment, Cloudflare token created, site-design item moved to the premium-look round). Idan starts each run with "Run now" (claude.ai/code/routines/trig_01ERW4egrTuVJwukA6DBL52y); manual-only, up to 8 tasks per run. Task 43 stops for his deploy.
 - 2026-12-06 Idan moved to the Max plan. Routine revised (ROUTINE.md): manual trigger only (stays disabled, no schedule; Idan starts runs himself), up to 8 tasks per run, Opus implementers for security-sensitive tasks, whole-gate security review before AT_GATE, stops while 3 routine PRs wait for review. Weekly 95% rule unchanged.
 - Optional, for Task 24e: add GitHub repo secrets CHATBOT_ANTHROPIC_API_KEY and VOYAGE_API_KEY (Settings > Secrets and variables > Actions) so the real-AI release check runs on PRs to main. Without them it prints a notice and passes.
-- Gate C: prerequisites done by Idan on 2026-12-04 (domain idanhaitner.dev on Cloudflare DNS, AWS CLI profile `ssb` in eu-north-1, Neon project in Frankfurt with vector, Anthropic `ssb-demo` workspace at $5/month, second Voyage key; checklist docs/gate-c-setup.md). The remaining Gate C manual steps come from the Gate C plan later: secrets into SSM (script), `terraform apply` from his Mac, DNS records (or a Cloudflare token), SES production access.
-- Decide (open question from 2026-12-05): add "match the client's site design" tasks now or keep them for the later premium-look round with mockups. See "Parked ideas".
+- Gate C: prerequisites done by Idan on 2026-12-04 (domain idanhaitner.dev on Cloudflare DNS, AWS CLI profile `ssb` in eu-north-1, Neon project in Frankfurt with vector, Anthropic `ssb-demo` workspace at $5/month, second Voyage key; checklist docs/gate-c-setup.md). Cloudflare DNS token exists (Idan, 2026-12-06): it stays on his Mac as `CLOUDFLARE_API_TOKEN`, so Terraform creates the DNS records itself (`cloudflare_zone_id` set in his local `terraform.tfvars`). The remaining Gate C manual steps come at Task 43: `put-secrets.sh`, `deploy.sh` (`terraform apply`), SES production access, live check.
 
 ## Where things live
 - 2026-12-05 live session (Idan: "work on a brand new branch"): Round 1 work continues on branch `build/b2-round1` (from `main` d1934ec), not `build/chatbot`. Status stays PAUSED so the routine does not start a parallel run.
-- `main` is the single source of truth (Idan, 2026-12-05: everything merged to `main`, all other branches deleted). The routine works on `build/chatbot`, which it creates from `main` when missing (ROUTINE.md step 1) and merges `main` into at the start of each run; its work reaches `main` through the gate PR.
-- Only one session works on the repo at a time. As of 2026-12-05 the live sessions are closed; the scheduled routine is the only writer once status is RUNNING. The earlier live-session instruction "after Task 24f, stop" no longer applies.
+- `main` is the single source of truth. Each routine run works on its own `routine/<date>-<task>` branch from `main` (or from the newest open routine PR) and ends with a PR to `main` that Idan merges (ROUTINE.md).
+- Only one session works on the repo at a time. Live sessions are closed; the manually triggered routine is the only writer while status is RUNNING.
 
 ## Next steps (in order)
-1. Claude drafts `docs/plans/gate-c.md` (Terraform for Lambda + API Gateway + SSM, deploy script, `scripts/put-secrets.sh`, real SES/Slack adapters, live-site checks); Idan approves.
-2. Idan clears the "Before the routine starts Gate C" list above; the routine builds Gate C and stops at the `terraform apply` step for Idan.
+1. Routine runs build Tasks 35-43 (Idan starts each run and merges each PR).
+2. Task 43 stops for Idan's deploy (put-secrets, deploy.sh, SES production access, live check).
+3. Tasks 44-45: proof assets, pre-public checks, Gate C at gate.
 
 ## Parked ideas (not in the plan; need Idan's go-ahead)
-- **Match the client's site design (raised 2026-12-05).** Today the widget takes only `data-title`, one `data-accent` colour and `data-suggest`, inside a Shadow DOM, so it does not pick up the site's look; prospect demos get only the host name and the default blue. Proposal: at crawl time read the theme-color meta / main button colour, logo or favicon, font family and button corner radius; prospect demos apply them automatically; for real clients the script prints a suggested script tag to review. New widget options: font, logo, corner style, left/right position. Idan to choose: now (after Task 27) or in the premium-look round.
+- **Match the client's site design (raised 2026-12-05).** Today the widget takes only `data-title`, one `data-accent` colour and `data-suggest`, inside a Shadow DOM, so it does not pick up the site's look; prospect demos get only the host name and the default blue. Proposal: at crawl time read the theme-color meta / main button colour, logo or favicon, font family and button corner radius; prospect demos apply them automatically; for real clients the script prints a suggested script tag to review. New widget options: font, logo, corner style, left/right position. Decided by Idan 2026-12-06: in the premium-look round, not before Gate C.
 - **Premium visual redesign round** (Idan, 2026-12-04): later, with mockups he reacts to.
 - **Trust badge** ("security-tested" footer linking to the attack report): dropped by Idan 2026-12-04; possible sales asset on the prospect page only.
 
@@ -147,6 +141,7 @@ updated: 2026-12-06
 - 2026-12-05 Idan (live) 3rd design change (d63116d): every dashboard percentage to 0.1%; Answered's change is relative like the others (91 vs 87 -> ↑ 4.6%); previous count under 10 -> plain difference, 0 -> no line.
 - 2026-12-05 Task 34: e2e/dashboard.spec.ts + owner flow in features.spec.ts moved to session sign-in; hooks /gaps (now also topics) and /prospect (loopback + X-E2E-Hook guard, unit-tested) (b7a9aef). Real-AI: an accidental real-mode e2e run (twice) cost ~$0.02-0.04 (last run measured $0.0072 LLM + $0.0002 Voyage); real-mode screenshots dashboard-e2e-*.png show an older decoy wording. vibe-security scan of 534a4b0...b7a9aef: no Critical/High/Medium; VS-18 (sessions outlive the reusable link) accepted by spec; VS-19 (visitor pagePath with control/bidi/whitespace) and VS-20 (encoded personal data / tokens in paths) fixed in 6469c56 (maskPath). REPORT 'Owner dashboard' section, handbook Rev 5 + PDF (34 pages) (a36e96c, 1353f58). Verified: 859 unit, typecheck, 23 e2e fake mode. Whole-branch final review not run separately: every task had a spec+quality review (security tasks on the most capable model) and the security scan covered the full B3 diff. Status AT_GATE (gate B3); PR to main opened.
 - 2026-12-06 Idan approved the Gate C plan `docs/plans/gate-c.md` (Tasks 35-45) and its design decisions: one Lambda for everything, no VPC/NAT, one pg.Client per container, schema via the migrate job, SSM secrets under /ssb/, jobs run inside AWS, local Terraform state, prospect demos live via a job, demo owner email via handoff.emailEnv. Routine is manual-trigger only (no schedule).
+- 2026-12-06 Idan cleared the Gate C prerequisites: Anthropic credit topped up, registry.terraform.io and releases.hashicorp.com allowed in the cloud environment, Cloudflare DNS token created (Terraform manages the DNS records), "match the client's site design" moved to the premium-look round. Status set to RUNNING; runs are started manually by Idan.
 
 ## Scores log
 - 2026-12-05 B3: no eval runs; real-AI only the e2e run above (~$0.02-0.04)
