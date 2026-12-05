@@ -19,6 +19,7 @@
     "dailySpendCapUsd": 1.0,
     "gapFixer": true,
     "language": "en",
+    "premium": true,
     "languages": true,
     "handoff": {
       "email": "owner@portalderbikes.example"
@@ -44,6 +45,7 @@
     "dailySpendCapUsd": 1.0,
     "gapFixer": true,
     "language": "en",
+    "premium": true,
     "languages": true,
     "handoff": {
       "email": "support@pagestack.example",

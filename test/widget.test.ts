@@ -20,6 +20,13 @@ const render = (a: WidgetAnswer) => {
 };
 
 describe('renderMessage', () => {
+  it('Arabic reply opening with a Latin name is RTL', () => {
+    expect(textDir('Pagestack أداة تعاونية للمستندات وقواعد المعرفة.')).toBe('rtl');
+    expect(textDir('كم سعر Mountain Bike Pro؟')).toBe('rtl');
+    const c = document.createElement('div');
+    renderMessage(c, { status: 'answered', text: 'Pagestack أداة تعاونية للمستندات.', sources: [] }, 'https://a.test');
+    expect(c.dir).toBe('rtl');
+  });
   it('Hebrew reply opening with a Latin name is RTL; English is LTR', () => {
     expect(textDir('Pagestack הוא כלי שיתופי למסמכים ולבסיסי ידע לצוותים.')).toBe('rtl');
     expect(textDir('Pagestack is a documents tool.')).toBe('ltr');

@@ -1,7 +1,7 @@
 // Every user-visible widget string, in 8 languages. All values reach the DOM through textContent / attributes only.
 // `from` is a template ("{name}" = the business name) so each language can order the words naturally.
 
-export const LANGS = ['en', 'es', 'fr', 'de', 'it', 'pt', 'nl', 'he'] as const;
+export const LANGS = ['en', 'es', 'fr', 'de', 'it', 'pt', 'nl', 'ar'] as const;
 export type Lang = (typeof LANGS)[number];
 
 const KEYS = [
@@ -103,16 +103,17 @@ const ROWS: Record<Lang, string[]> = {
     'Dat weet ik niet zeker. Laat je e-mailadres achter, we reageren zo snel mogelijk.', 'dit bedrijf', 'Van {name}',
     'Ik beantwoord alleen vragen over deze website.',
   ],
-  he: [
-    'שלום! אפשר לשאול אותי כל דבר עלינו.',
-    'התשובות מבוססות על דפי האתר, עם קישור לדף המקור.',
-    'תשובות מתוך האתר', 'צ׳אט תמיכה', 'פתיחת צ׳אט תמיכה', 'סגירת הצ׳אט', 'שאלות מוצעות', 'השאלה שלכם',
-    'כתבו שאלה', 'שליחה', 'התשובה בדרך', 'האימייל שלכם', 'שלחו לי מייל', 'תודה, נחזור אליכם במייל',
-    'לא הצלחנו לשלוח. בדקו את כתובת האימייל ונסו שוב.',
-    'העוזר שלנו אינו זמין כרגע. השאירו אימייל ונחזור אליכם.',
-    'נשלחו יותר מדי הודעות. נסו שוב בעוד כמה דקות.', 'קצרו את ההודעה ונסו שוב.', 'משהו השתבש. נסו שוב.',
-    'אין לי תשובה בטוחה לזה. השאירו אימייל ונחזור אליכם.', 'העסק', 'מאת {name}',
-    'אפשר לשאול אותי רק על האתר הזה.',
+  ar: [
+    'مرحبا! اسألوني عن أي شيء يخصنا.',
+    'أجيب من صفحات هذا الموقع وأرفق رابط المصدر للتحقق.',
+    'إجابات من هذا الموقع', 'دردشة الدعم', 'فتح دردشة الدعم', 'إغلاق الدردشة', 'أسئلة مقترحة', 'سؤالكم',
+    'اكتبوا سؤالا', 'إرسال', 'جار الكتابة', 'بريدكم الإلكتروني', 'راسلوني', 'شكرا، سنراسلكم عبر البريد',
+    'تعذر الإرسال. تحققوا من بريدكم وحاولوا مجددا.',
+    'المساعد غير متاح حاليا. اتركوا بريدكم وسنعاود التواصل معكم.',
+    'رسائل كثيرة جدا. حاولوا بعد دقائق.', 'اختصروا الرسالة وحاولوا مجددا.',
+    'حدث خطأ. حاولوا مجددا.',
+    'لا أملك إجابة مؤكدة. اتركوا بريدكم وسنتواصل معكم.', 'هذه الشركة', 'من {name}',
+    'يمكنني الإجابة فقط عن أسئلة تخص هذا الموقع.',
   ],
 };
 
@@ -122,11 +123,8 @@ export const STRINGS = Object.fromEntries(
 
 const isLang = (s: string): s is Lang => (LANGS as readonly string[]).includes(s);
 
-/** Primary subtag of a BCP 47 tag ("pt-BR" -> "pt"), with the legacy Hebrew code "iw" mapped to "he". */
-const primary = (tag: unknown): string => {
-  const p = String(tag ?? '').trim().toLowerCase().split(/[-_]/)[0]!;
-  return p === 'iw' ? 'he' : p;
-};
+/** Primary subtag of a BCP 47 tag ("pt-BR" -> "pt"). Hebrew (he, iw) is not supported and falls through. */
+const primary = (tag: unknown): string => String(tag ?? '').trim().toLowerCase().split(/[-_]/)[0]!;
 
 /** `data-lang` if supported (a region tag like "pt-BR" counts); else the first supported language in `navigator.languages`; else English. */
 export function pickLang(attr: string | null, navLangs: readonly string[] = []): Lang {
@@ -139,7 +137,7 @@ export function pickLang(attr: string | null, navLangs: readonly string[] = []):
   return 'en';
 }
 
-export const isRtl = (l: Lang): boolean => l === 'he';
+export const isRtl = (l: Lang): boolean => l === 'ar';
 
 /** Fill "{name}" without treating the name as a replacement pattern. */
 export const fromBusiness = (t: Strings, name: string): string => t.from.replace('{name}', () => name);

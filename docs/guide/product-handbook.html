@@ -96,8 +96,8 @@
     <div style="margin-top:16pt" class="grid2">
       <div class="card">
         <h2 class="ct">This revision</h2>
-        <p class="meta" style="margin:0">Revision 2 · 2026-12-05<br>
-        Build state: Gate B passed and merged. Gate B2 (stand-out features) in progress at Task 24d. Gate C (live on AWS) not started.<br>
+        <p class="meta" style="margin:0">Revision 3 · 2026-12-05<br>
+        Build state: Gate B passed and merged. Gate B2 (stand-out features) in progress: Task 24f done, 24g next. Gate C (live on AWS) not started.<br>
         Source of truth: <code>STATE.md</code>, <code>REPORT.md</code>, <code>evals/*-report*.md</code>, <code>src/</code>.</p>
       </div>
       <div class="card">
@@ -140,6 +140,8 @@
   <tr><td>2026-12-04</td><td>Rev 1 (B2, Task 24d)</td><td>First version. Covers Gate B (local product, security baseline, evals) and the Gate B2 work so far: gap fixer, 8-language widget, multilingual answers, <code>languages</code> and <code>answerModel</code> switches, chat kept across pages, off-topic handling. Costs measured from 976 cached real answers. Gate C (hosting) costs are estimates from published prices.</td></tr>
   <tr><td>2026-12-05</td><td>Rev 2 (prospect crawl)</td><td>Prospect demos no longer need a sitemap at the site root: robots.txt <code>Sitemap:</code> lines and a sitemap under the start path are tried first, then links are followed from the start page (sections 2, 6.5, 8, 15.4, 16).</td></tr>
 </table>
+  <tr><td>2026-12-05</td><td>Rev 3 (B2, Task 24f)</td><td>Multilingual answers are now a <b>premium</b> feature (new <code>premium</code> switch; <code>languages</code> and the Sonnet option are refused without it). Supported languages chosen for the Upwork market: English, Spanish, French, German, Portuguese, Italian, Dutch, Arabic. Arabic (right-to-left) replaces Hebrew. Questions in other languages get a reply in the site's language listing the supported ones. Packages updated: answers in the visitor's language moved from Standard to Premium (sections 1, 2, 3).</td></tr>
+</table>
 <p class="meta">Next expected updates: end of Gate B2 (page-aware chips, release check, final scores), Gate C (live hosting, real email, measured AWS bill), and the first real customer.</p>
 
 <h3>How to read the status labels</h3>
@@ -168,7 +170,7 @@
     <ul class="small">
       <li>Answers in seconds, from the business's own content only, with source links.</li>
       <li>Says "I'm not sure" instead of inventing, and offers to pass the question to a person (email).</li>
-      <li>Replies in the visitor's language (8 interface languages, Hebrew right-to-left).</li>
+      <li>Premium: replies in the visitor's language: English, Spanish, French, German, Portuguese, Italian, Dutch, Arabic (right-to-left).</li>
       <li>Keeps the conversation while the visitor moves between pages.</li>
     </ul>
   </div>
@@ -180,7 +182,7 @@
   <tr><td>Security proof, not promises</td><td>An OWASP LLM Top 10 attack suite and an accuracy eval run against the bot, with held-out test sets the bot was never tuned on. Results are reports you can show.</td><td><span class="pill done">Built</span></td></tr>
   <tr><td>Hard cost limits</td><td>Per-visitor rate limit, per-business daily AI spend cap, provider budget caps. A bot that goes viral or gets attacked cannot run up a bill.</td><td><span class="pill done">Built</span></td></tr>
   <tr><td>The bot fixes its own gaps</td><td>Unanswered questions are grouped by meaning; a weekly digest links the owner to a private form; the owner types the answer once and the bot uses it at once, labelled "From &lt;business name&gt;". The bot never invents the missing answer.</td><td><span class="pill done">Built</span> (email delivery <span class="pill plan">Gate C</span>)</td></tr>
-  <tr><td>Answers in the visitor's language</td><td>English pages, Spanish/French/German/Italian/Portuguese/Dutch/Hebrew questions answered in that language, measured on frozen multilingual test sets.</td><td><span class="pill done">Built</span>, tuning <span class="pill wip">B2</span></td></tr>
+  <tr><td>Answers in the visitor's language</td><td>Premium plan. English pages, Spanish/French/German/Portuguese/Italian/Dutch/Arabic questions answered in that language; other languages get a polite reply in the site's language. Chosen for the Upwork market (US Hispanic, Canada/France, DACH, Brazil, Benelux, Gulf). Measured on a frozen language test set.</td><td><span class="pill done">Built</span>, new 7-language test set <span class="pill wip">B2 Task 24g</span></td></tr>
   <tr><td>Suggestions that match the page</td><td>Suggested-question chips per page, generated at ingest and kept only if the bot can answer them.</td><td><span class="pill wip">B2 Tasks 25-26</span></td></tr>
   <tr><td>Personal prospect demo</td><td><code>npm run prospect -- https://their-site</code> builds a private, expiring demo trained on a prospect's own site, for outreach.</td><td><span class="pill done">Built</span> (local; hosted link <span class="pill plan">Gate C</span>)</td></tr>
 </table>
@@ -199,7 +201,7 @@
   <tr><td>Email handoff</td><td>Visitor leaves email after "not sure"; stored 30 days; email to the business.</td><td><span class="pill done">Built</span> to an outbox table; real email (SES) <span class="pill plan">Gate C</span></td></tr>
   <tr><td>Slack handoff (SaaS)</td><td>Same handoff posted to a Slack incoming webhook.</td><td>Outbox <span class="pill done">Built</span>; live <span class="pill plan">Gate C</span></td></tr>
   <tr><td>Gap fixer + weekly digest</td><td>Grouping, digest, private owner page, owner answers cited in replies. Opt-in per business.</td><td><span class="pill done">Built</span>; sending + weekly schedule <span class="pill plan">Gate C</span></td></tr>
-  <tr><td>Multilingual</td><td>8 interface languages; reply-language detection; language guard; premium switch.</td><td><span class="pill done">Built</span>; final held-out run <span class="pill wip">B2</span></td></tr>
+  <tr><td>Multilingual</td><td>8 supported languages (en es fr de pt it nl ar), Arabic right-to-left; reply-language detection for every script; language guard with one retry for Arabic; premium-only.</td><td><span class="pill done">Built</span>; frozen language set + held-out run <span class="pill wip">B2 Task 24g</span></td></tr>
   <tr><td>Per-business answer model</td><td>Haiku 5.5 (default) or Sonnet 5.5 (premium option). Sonnet only offered if a measured comparison shows a real gain.</td><td>Switch <span class="pill done">Built</span>; comparison <span class="pill wip">B2 Task 24e</span></td></tr>
   <tr><td>Page-aware suggestion chips</td><td><code>POST /v1/suggest</code> + per-page chips.</td><td><span class="pill wip">B2 Tasks 25-26</span></td></tr>
   <tr><td>Release check</td><td><code>npm run release-check</code> (real-AI regression gate) + GitHub Actions job on PRs to main.</td><td><span class="pill wip">B2 Task 24e</span></td></tr>
@@ -219,7 +221,8 @@
 <table>
   <tr><th>Feature</th><th class="n">Local</th><th class="n">SaaS</th></tr>
   <tr><td>Pages + PDFs ingest, cited answers, "not sure" path, off-topic handling</td><td class="n">✓</td><td class="n">✓</td></tr>
-  <tr><td>One-tag widget with branding, 8 interface languages, chat kept across pages</td><td class="n">✓</td><td class="n">✓</td></tr>
+  <tr><td>One-tag widget with branding, chat kept across pages (interface in the site's language)</td><td class="n">✓</td><td class="n">✓</td></tr>
+  <tr><td>Premium plan (<code>premium</code> switch, either tier): answers + interface in 8 languages, optional Sonnet answer model</td><td class="n">add-on</td><td class="n">add-on</td></tr>
   <tr><td>Security baseline: keys server-side, origin allowlist, rate limit, daily spend cap, input limits, link filter, minimal logs, no raw IPs</td><td class="n">✓</td><td class="n">✓</td></tr>
   <tr><td>Email handoff</td><td class="n">✓</td><td class="n">✓</td></tr>
   <tr><td>Weekly unanswered-questions digest</td><td class="n">✓</td><td class="n">✓</td></tr>
@@ -232,7 +235,8 @@
 <table>
   <tr><th style="width:18%">Switch</th><th style="width:16%">Default</th><th>Effect</th><th style="width:20%">Selling note</th></tr>
   <tr><td><code>gapFixer</code></td><td>false (opt-in)</td><td>On: digest carries a private link to the owner page; owner answers are used and cited. Off: digest is a plain list; owner page returns 404; saved answers kept but not used.</td><td>Both tiers. Best value for local owners.</td></tr>
-  <tr><td><code>languages</code></td><td>false</td><td>On: reply in the visitor's language. Off: always reply in the site's <code>language</code>; set <code>data-lang</code> on the script tag.</td><td>Premium (higher package).</td></tr>
+  <tr><td><code>premium</code></td><td>false</td><td>Unlocks <code>languages</code> and <code>answerModel: "sonnet"</code>; without it the config is rejected.</td><td>The premium plan.</td></tr>
+  <tr><td><code>languages</code></td><td>false</td><td>Needs <code>premium</code>. On: reply in the visitor's language if supported (en es fr de pt it nl ar), else in the site's language. Off: always reply in the site's <code>language</code>; set <code>data-lang</code> on the script tag.</td><td>Premium only.</td></tr>
   <tr><td><code>language</code></td><td>"en"</td><td>The site's language (2-letter code).</td><td>—</td></tr>
   <tr><td><code>answerModel</code></td><td>"haiku"</td><td>"sonnet" uses Claude Sonnet 5.5: about 20x the AI cost per message.</td><td>Premium option, only after the B2 comparison shows a gain.</td></tr>
   <tr><td><code>dailySpendCapUsd</code></td><td>$1.00 (demos $0.50)</td><td>When reached, the bot shows "temporarily unavailable" + the email form until the next UTC day.</td><td>Raise for busy SaaS customers.</td></tr>
@@ -244,8 +248,8 @@
 <table>
   <tr><th style="width:16%">Package</th><th>Scope</th><th style="width:22%">Product config</th></tr>
   <tr><td><b>Starter $300</b></td><td>Up to ~30 pages, install on their site, branding (title, colour, 3 suggestions), email handoff, English answers, 7-day delivery.</td><td>Local tier, <code>gapFixer</code> off, <code>languages</code> off.</td></tr>
-  <tr><td><b>Standard $500</b></td><td>Up to 200 pages + PDFs, gap fixer and weekly digest, answers in the visitor's language.</td><td>Local tier, <code>gapFixer</code> on, <code>languages</code> on.</td></tr>
-  <tr><td><b>Premium $900</b></td><td>Help-centre/docs ingest, Slack handoff, eval report + OWASP attack report on their content, re-sync, everything in Standard.</td><td>SaaS tier, both switches on.</td></tr>
+  <tr><td><b>Standard $500</b></td><td>Up to 200 pages + PDFs, gap fixer and weekly digest, answers in the site's language.</td><td>Local tier, <code>gapFixer</code> on, <code>languages</code> off.</td></tr>
+  <tr><td><b>Premium $900</b></td><td>Answers and interface in 8 languages (English, Spanish, French, German, Portuguese, Italian, Dutch, Arabic), help-centre/docs ingest, Slack handoff, eval report + OWASP attack report on their content, re-sync, everything in Standard. A local business can buy Premium for the languages alone.</td><td>SaaS (or local) tier, <code>premium</code>, <code>gapFixer</code> and <code>languages</code> on.</td></tr>
   <tr><td><b>Monthly care</b></td><td>Hosting, AI usage up to the cap, re-sync, digest, small fixes. See section 14 for suggested prices.</td><td>—</td></tr>
 </table>
 </section>
@@ -533,7 +537,7 @@
 
 <h3>10.3 Other checks</h3>
 <ul>
-  <li>Unit + integration tests: 567, plus 15 Playwright e2e (incl. Spanish, French, German, Hebrew RTL) at Task 24b; all green, run on every push.</li>
+  <li>Unit + integration tests: 661, plus 16 Playwright e2e (incl. Spanish, French, German, Arabic RTL, and Hebrew falling back to English) at Task 24f; all green, run on every push.</li>
   <li>Security scan (Gate B, <code>vibe-security</code>): 0 Critical, 0 High, 4 Medium, 10 Low; npm audit 0; no secrets in history. A new scan runs at the B2 gate.</li>
 </ul>
 
@@ -735,7 +739,7 @@
 <div class="qa"><div class="q">Can it book appointments, take orders or look up accounts?</div><div class="a">Not in this product: it gives information and hands over to a human. That is deliberate: no actions means attackers can't make it do anything.</div></div>
 
 <h3>Languages</h3>
-<div class="qa"><div class="q">Which languages?</div><div class="a">The chat window speaks English, Spanish, French, German, Italian, Portuguese, Dutch and Hebrew (right-to-left). With the multilingual option, visitors get answers in their language from your English pages. Other languages often work but are not tested yet.</div></div>
+<div class="qa"><div class="q">Which languages?</div><div class="a">On the Premium plan the bot and the chat window speak English, Spanish, French, German, Portuguese, Italian, Dutch and Arabic (right-to-left), answering from your English pages. A visitor writing in another language gets a polite reply in your site's language that lists these. On the other plans the bot answers in your site's language.</div></div>
 <div class="qa"><div class="q">My site isn't in English.</div><div class="a">Set the site language; the bot answers in it. Quality is measured on English sites today; I'll test on your content before delivery.</div></div>
 
 <h3>Install and compatibility</h3>

@@ -15,6 +15,8 @@ export type Tenant = {
   viewToken?: string;
   /** Owner gap-fixer page on/off. parseTenant fills false. */
   gapFixer?: boolean;
+  /** Premium plan: required for `languages: true` and `answerModel: 'sonnet'`. parseTenant fills false. */
+  premium?: boolean;
   /** Two-letter lowercase language code. parseTenant fills 'en'. */
   language?: string;
   /** Premium: answer in the visitor's language. Off: always reply in `language`. parseTenant fills false. */

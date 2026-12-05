@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 
 /** Languages used by the multilingual sets. Items without `lang` are plain English-site sets. */
-export const LANGS = ['en', 'es', 'fr', 'de', 'it', 'pt', 'nl', 'he'] as const;
+export const LANGS = ['en', 'es', 'fr', 'de', 'it', 'pt', 'nl', 'he', 'ar'] as const;
 export type Lang = (typeof LANGS)[number];
 
 export type EvalSet = 'default' | 'multilingual' | 'multilingual2';
