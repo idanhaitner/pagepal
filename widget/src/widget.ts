@@ -338,7 +338,7 @@ export function mountWidget(cfg: WidgetConfig): WidgetHandles | null {
     try {
       let res: Response;
       try {
-        res = await post('/v1/chat', { tenantId: cfg.tenant, message: q, history: hist, conversationId: cid, pagePath: location.pathname });
+        res = await post('/v1/chat', { tenantId: cfg.tenant, message: q, history: hist, conversationId: cid, ...(location.pathname.startsWith('/') ? { pagePath: location.pathname.slice(0, 300) } : {}) });
       } catch {
         typing.remove();
         unavailable();
