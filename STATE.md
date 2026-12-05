@@ -4,8 +4,8 @@ status: RUNNING         # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT_
 gate: C                # deploy (B3 merged in PR #8)
 plan: docs/plans/gate-c.md   # approved by Idan 2026-12-06; Tasks 35-45
 spec: docs/specs/design.md   # Gate C section; features-1.md and owner-dashboard.md still apply
-last_done: Gate B3 merged (PR #8, ad9aaa9)
-next: Task 35 (Postgres adapter)
+last_done: Task 35 (Postgres adapter, cc66c90)
+next: Task 36 (SES/Slack notifiers)
 updated: 2026-12-05
 run: routine/2026-12-05-task-35 in progress (started 2026-12-05 23:23 UTC)
 
@@ -143,6 +143,8 @@ run: routine/2026-12-05-task-35 in progress (started 2026-12-05 23:23 UTC)
 - 2026-12-05 Task 34: e2e/dashboard.spec.ts + owner flow in features.spec.ts moved to session sign-in; hooks /gaps (now also topics) and /prospect (loopback + X-E2E-Hook guard, unit-tested) (b7a9aef). Real-AI: an accidental real-mode e2e run (twice) cost ~$0.02-0.04 (last run measured $0.0072 LLM + $0.0002 Voyage); real-mode screenshots dashboard-e2e-*.png show an older decoy wording. vibe-security scan of 534a4b0...b7a9aef: no Critical/High/Medium; VS-18 (sessions outlive the reusable link) accepted by spec; VS-19 (visitor pagePath with control/bidi/whitespace) and VS-20 (encoded personal data / tokens in paths) fixed in 6469c56 (maskPath). REPORT 'Owner dashboard' section, handbook Rev 5 + PDF (34 pages) (a36e96c, 1353f58). Verified: 859 unit, typecheck, 23 e2e fake mode. Whole-branch final review not run separately: every task had a spec+quality review (security tasks on the most capable model) and the security scan covered the full B3 diff. Status AT_GATE (gate B3); PR to main opened.
 - 2026-12-06 Idan approved the Gate C plan `docs/plans/gate-c.md` (Tasks 35-45) and its design decisions: one Lambda for everything, no VPC/NAT, one pg.Client per container, schema via the migrate job, SSM secrets under /ssb/, jobs run inside AWS, local Terraform state, prospect demos live via a job, demo owner email via handoff.emailEnv. Routine is manual-trigger only (no schedule).
 - 2026-12-06 Idan cleared the Gate C prerequisites: Anthropic credit topped up, registry.terraform.io and releases.hashicorp.com allowed in the cloud environment, Cloudflare DNS token created (Terraform manages the DNS records), "match the client's site design" moved to the premium-look round. Status set to RUNNING; runs are started manually by Idan.
+
+- 2026-12-05 Task 35 (0238c41, cc66c90): `openPgDb` (src/db/pg.ts, one pg.Client, lazy single in-flight connect) + `applySchema` + `npm run migrate`. Retry rule (review fix): retry once only when the statement certainly did not run: connection marked broken by the client 'error' event (Neon idle drop) before the write, client not queryable, or 57P01; ECONNRESET / 'Connection terminated' after send retried only for read-only select/with; never inside begin..commit. Errors rebuilt with name, code and a scrubbed message (no URL/password; pg extras like detail/constraint dropped). closed Db throws. test/db.test.ts runs on PGlite and, with TEST_DATABASE_URL, on Postgres (per-test schemas, test/pgTestDb.ts); CI job `postgres` (pgvector/pgvector:pg17). Parity note: pg returns int8/count(*) as strings where PGlite returns numbers (numeric is a string on both) — fixed in Task 38 with an int8 type parser. Parked minors: fake-client reconnect tests skip without TEST_DATABASE_URL (plan's whole-file skip); close() during an in-flight connect can leave that client open (no caller).
 
 ## Scores log
 - 2026-12-05 B3: no eval runs; real-AI only the e2e run above (~$0.02-0.04)
