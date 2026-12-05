@@ -107,7 +107,7 @@ Held-out runs: two in total. Run 1 came after tuning. Run 2 came after the demo 
   - the full re-run after the rename (tuning and held-out): $0.216;
   - Task 14 wiring runs: about $0.05.
 - **Voyage embeddings so far: under $0.001.**
-- **Estimate per 1,000 chats: about $0.25.** A typical chat uses about 2,100 input and 70 output tokens on Haiku 5.5 ($0.10 / $0.50 per MTok). Query embeddings cost a negligible amount on top.
+- **Estimate per 1,000 chats: about $0.25** (English chat, a typical-token estimate; the measured $0.33 in the Haiku vs Sonnet table below is the real mix of the multilingual `languages` set, which has longer prompts). A typical chat uses about 2,100 input and 70 output tokens on Haiku 5.5 ($0.10 / $0.50 per MTok). Query embeddings cost a negligible amount on top.
 - **Running cost of the demo:** far under the ~$10/month target. The real cost at Gate C will be dominated by hosting (Lambda and Neon free tiers).
 
 ### Answer model: Haiku vs Sonnet on the `languages` tuning set (Task 24e, 2026-12-05)
