@@ -100,6 +100,13 @@ create table if not exists owner_links (
   expires_at timestamptz not null
 );
 
+create table if not exists owner_sessions (
+  session_hash text primary key,         -- sha256 hex of the session id; the id itself is never stored
+  tenant_id text not null,
+  created_at timestamptz not null default now(),
+  expires_at timestamptz not null
+);
+
 create table if not exists page_suggestions (
   tenant_id text not null,
   url text not null,
