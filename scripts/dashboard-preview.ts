@@ -23,10 +23,10 @@ const busy: DashboardModel = {
   range: 30,
   countingSince: ago(64),
   usage: {
-    conversations: 412, questions: 1038, answeredPct: 91, emailRequests: 14,
+    conversations: 412, questions: 1038, answeredPct: 91.3, emailRequests: 14,
     topPages: ['/prices', '/hours', '/bikes'],
-    languages: [{ lang: 'en', pct: 78 }, { lang: 'es', pct: 15 }, { lang: 'de', pct: 7 }],
-    previous: { conversations: 368, questions: 1059, answeredPct: 87, emailRequests: 14 },
+    languages: [{ lang: 'en', pct: 78.2 }, { lang: 'es', pct: 15.1 }, { lang: 'de', pct: 6.7 }],
+    previous: { conversations: 368, questions: 1059, answeredPct: 87.0, emailRequests: 14 },
   },
   topics: [
     topic('What are your opening hours?', 31, ['What are your opening hours?', 'open on sunday?', 'what time do you close']),
@@ -70,11 +70,11 @@ const gapFixer: DashboardModel = {
   range: 7,
   countingSince: ago(3),
   usage: {
-    conversations: 38, questions: 61, answeredPct: 74, emailRequests: 3,
+    conversations: 38, questions: 61, answeredPct: 73.77, emailRequests: 3,
     topPages: ['/docs/getting-started/importing-from-another-wiki-with-attachments', '/pricing', '/docs/api'],
-    languages: [{ lang: 'en', pct: 88 }, { lang: 'fr', pct: 8 }, { lang: 'nl', pct: 4 }],
+    languages: [{ lang: 'en', pct: 88.52 }, { lang: 'fr', pct: 8.2 }, { lang: 'nl', pct: 3.28 }],
     // Counting began 3 days ago, so conversations have no fair comparison; email under 10 shows an absolute difference.
-    previous: { conversations: null, questions: 47, answeredPct: 78, emailRequests: 5 },
+    previous: { conversations: null, questions: 47, answeredPct: 78.72, emailRequests: 5 },
   },
   topics: [
     topic('How do I invite my team?', 9),

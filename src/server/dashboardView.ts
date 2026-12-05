@@ -37,6 +37,9 @@ function inkOn(hex: string): string {
 }
 
 const finite = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n);
+/** Round to one decimal (percentages are shown to 0.1). */
+const round1 = (n: number): number => Math.round(n * 10) / 10;
+const pct1 = (n: number): string => n.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const fmt = (n: unknown): string | null => (finite(n) ? Math.round(n).toLocaleString('en-US') : null);
 const validDate = (d: unknown): d is Date => d instanceof Date && Number.isFinite(d.getTime());
 const day = (d: Date) => `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`;
@@ -280,30 +283,37 @@ export function renderDashboard(model: DashboardModel, opts: DashboardViewOption
     `<div class="kpi"><dt>${esc(label)}</dt><dd><span class="val num${value === null ? ' none' : ''}">${value === null ? '—' : esc(value)}</span>${delta}<span class="note">${esc(note)}</span>${extra}</dd></div>`;
   const prev = u.previous && typeof u.previous === 'object' ? u.previous : null;
   const vs = `vs previous ${range} days`;
+  const same = `<span class="delta same">Same as previous ${range} days</span>`;
   /**
-   * One plain-text line under a number, against the previous window. Counts: % change when the previous value is 10 or more,
-   * otherwise the absolute difference (a % of a tiny base misleads). Answered: percentage points. Nothing when there is no fair comparison.
+   * One plain-text line under a number: the relative change against the previous window, to 0.1%, computed from the
+   * values as shown (counts are whole, Answered is rounded to 0.1 first). Small-base guard for counts: when the previous
+   * count is under 10 the absolute difference is shown instead ("↑ 2"), because 1 → 3 as "↑ 200.0%" says nothing useful.
+   * Answered with a previous rate of 0 has no line. "Same" = the change shows as 0.0% (or a difference of 0).
    */
-  const delta = (cur: unknown, before: unknown, kind: 'count' | 'pts'): string => {
+  const delta = (cur: unknown, before: unknown, kind: 'count' | 'rate'): string => {
     if (!finite(cur) || !finite(before) || before < 0) return '';
-    const diff = cur - before;
-    if (Math.round(diff) === 0) return `<span class="delta same">Same as previous ${range} days</span>`;
-    const up = diff > 0;
+    const a = kind === 'rate' ? round1(cur) : Math.round(cur);
+    const b = kind === 'rate' ? round1(before) : Math.round(before);
     let amount: string;
-    if (kind === 'pts') amount = `${Math.abs(Math.round(diff))} pts`;
-    else if (before >= 10) {
-      const p = Math.abs((diff / before) * 100);
-      amount = `${p < 1 ? p.toFixed(1) : Math.round(p).toLocaleString('en-US')}%`;
-    } else amount = fmt(Math.abs(diff))!;
+    if (kind === 'count' && b < 10) {
+      if (a === b) return same;
+      amount = fmt(Math.abs(a - b))!;
+    } else {
+      if (b === 0) return '';
+      const rel = round1(((a - b) / b) * 100);
+      if (rel === 0) return same;
+      amount = `${pct1(Math.abs(rel))}%`;
+    }
+    const up = a > b;
     return `<span class="delta ${up ? 'up' : 'down'}">${icon(up ? 'up' : 'down', '')}<span class="sr">${up ? 'Up' : 'Down'} </span>${esc(amount)} <span class="vs">${esc(vs)}</span></span>`;
   };
   const conv = fmt(u.conversations);
   const email = finite(u.emailRequests) ? Math.max(0, Math.round(u.emailRequests)) : 0;
-  const pct = finite(u.answeredPct) && questions > 0 ? Math.max(0, Math.min(100, Math.round(u.answeredPct))) : null;
+  const pct = finite(u.answeredPct) && questions > 0 ? Math.max(0, Math.min(100, round1(u.answeredPct))) : null;
   const kpis = `<dl class="kpis">
 ${kpi('Conversations', conv, conv === null ? 'Counting from the next chat' : countingNote ?? 'Chats with a question', '', conv === null ? '' : delta(u.conversations, prev?.conversations, 'count'))}
 ${kpi('Questions', fmt(questions), questions === 0 ? 'No questions yet' : perDay >= 1 ? `About ${fmt(perDay)} a day` : `${plural(questions, 'question')} in ${range} days`, '', delta(questions, prev?.questions, 'count'))}
-${kpi('Answered', pct === null ? null : `${pct}%`, pct === null ? 'No questions yet' : 'Had an answer ready', pct === null ? '' : `<span class="meter" aria-hidden="true"><i style="width:${pct}%"></i></span>`, pct === null ? '' : delta(pct, prev?.answeredPct, 'pts'))}
+${kpi('Answered', pct === null ? null : `${pct1(pct)}%`, pct === null ? 'No questions yet' : 'Had an answer ready', pct === null ? '' : `<span class="meter" aria-hidden="true"><i style="width:${pct}%"></i></span>`, pct === null ? '' : delta(pct, prev?.answeredPct, 'rate'))}
 ${kpi('Asked for email', fmt(email), email === 0 ? 'No one handed over yet' : email === 1 ? 'Visitor handed to you' : 'Visitors handed to you', '', delta(email, prev?.emailRequests, 'count'))}
 </dl>`;
   const pagesList = (Array.isArray(u.topPages) ? u.topPages : []).filter((p) => typeof p === 'string' && p !== '');
@@ -314,8 +324,8 @@ ${kpi('Asked for email', fmt(email), email === 0 ? 'No one handed over yet' : em
     : `<p class="empty">${esc(noData)}</p>`;
   const langsHtml = langs.length
     ? `<ul class="langs">${langs.map((l) => {
-      const p = Math.max(0, Math.min(100, Math.round(l.pct)));
-      return `<li><span>${esc(langName(l.lang))}</span><span class="bar" aria-hidden="true"><i style="width:${p}%"></i></span><span class="pct num">${p}%</span></li>`;
+      const p = Math.max(0, Math.min(100, round1(l.pct)));
+      return `<li><span>${esc(langName(l.lang))}</span><span class="bar" aria-hidden="true"><i style="width:${p}%"></i></span><span class="pct num">${pct1(p)}%</span></li>`;
     }).join('')}</ul>`
     : `<p class="empty">${esc(noData)}</p>`;
   const usage = `<section class="card" aria-labelledby="s-usage">

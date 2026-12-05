@@ -3,6 +3,7 @@ import type { Tenant } from '../tenants/types.js';
 import { maskPersonal } from './mask.js';
 import { MAX_RANGE_DAYS, type Range } from './range.js';
 
+/** Percentages here and in `usage` are unrounded (0-100); the view rounds them for display. */
 export type UsagePrevious = {
   /** Null when conversation counting started after the previous window began (no misleading "up from 0"). */
   conversations: number | null;
@@ -110,7 +111,7 @@ export async function buildDashboardModel(db: Db, tenant: Tenant, range: Range, 
         // Conversations are compared only when counting covered the whole previous window.
         conversations: countingSince && countingSince <= prevSince ? p.conversations : null,
         questions: p.questions,
-        answeredPct: Math.round((p.answered / p.questions) * 100),
+        answeredPct: (p.answered / p.questions) * 100,
         emailRequests: ph.rows[0]?.n ?? 0,
       };
     }
@@ -161,10 +162,10 @@ export async function buildDashboardModel(db: Db, tenant: Tenant, range: Range, 
     usage: {
       conversations: countingSince ? conversations : null,
       questions,
-      answeredPct: questions > 0 ? Math.round((answered / questions) * 100) : null,
+      answeredPct: questions > 0 ? (answered / questions) * 100 : null,
       emailRequests: handoffs.rows[0]?.n ?? 0,
       topPages: pages.rows.map((r) => maskPersonal(r.page_path)),
-      languages: langs.rows.map((r) => ({ lang: r.reply_lang, pct: Math.round((r.n / langTotal) * 100) })),
+      languages: langs.rows.map((r) => ({ lang: r.reply_lang, pct: (r.n / langTotal) * 100 })),
       previous,
     },
     topics: tops.rows.map((r) => ({ label: maskPersonal(r.label), count: r.n, wordings: strings(r.wordings).map(maskPersonal) })),
@@ -183,10 +184,10 @@ export function sampleDashboardModel(tenant: Tenant, suggestions: string[], now:
     range: 30,
     countingSince: null,
     usage: {
-      conversations: 412, questions: 1038, answeredPct: 91, emailRequests: 14,
+      conversations: 412, questions: 1038, answeredPct: 91.3, emailRequests: 14,
       topPages: ['/prices', '/hours', '/bikes'],
-      languages: [{ lang: 'en', pct: 78 }, { lang: 'es', pct: 15 }, { lang: 'de', pct: 7 }],
-      previous: { conversations: 371, questions: 902, answeredPct: 87, emailRequests: 16 },
+      languages: [{ lang: 'en', pct: 78.2 }, { lang: 'es', pct: 15.1 }, { lang: 'de', pct: 6.7 }],
+      previous: { conversations: 371, questions: 902, answeredPct: 87.2, emailRequests: 16 },
     },
     topics,
     missing: !tenant.gapFixer ? null : {
