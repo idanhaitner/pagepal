@@ -100,6 +100,13 @@ create table if not exists owner_links (
   expires_at timestamptz not null
 );
 
+create table if not exists owner_sessions (
+  session_hash text primary key,         -- sha256 hex of the session id; the id itself is never stored
+  tenant_id text not null,
+  created_at timestamptz not null default now(),
+  expires_at timestamptz not null
+);
+
 create table if not exists page_suggestions (
   tenant_id text not null,
   url text not null,
@@ -108,4 +115,21 @@ create table if not exists page_suggestions (
   primary key (tenant_id, url)
 );
 
+alter table messages add column if not exists conversation_id text;  -- widget-generated id, groups one visitor's questions
+alter table messages add column if not exists page_path text;         -- path only (no query/hash) the question was asked on
+alter table messages add column if not exists reply_lang text;        -- language code of the question (see visitorLang)
+alter table messages add column if not exists topic_id int;
+create index if not exists messages_tenant_created_idx on messages (tenant_id, created_at);
 alter table messages add column if not exists gap_id int;   -- set once a not_sure message is grouped
+
+create table if not exists topics (
+  id serial primary key,
+  tenant_id text not null,
+  label text not null,
+  wordings jsonb not null default '[]',
+  label_embedding vector(1024),
+  created_at timestamptz not null default now(),
+  last_seen timestamptz
+);
+create index if not exists topics_tenant_idx on topics (tenant_id);
+create index if not exists messages_topic_idx on messages (topic_id);

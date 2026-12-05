@@ -214,3 +214,25 @@ test('filterLinks: www after underscore, extra/backslash slashes, prose definiti
   for (const t of ['and/or', 'a//b', '_//evil.com', 'a/b/c', '[Note]: Hours are 9-5', '[Step 1]: Open the settings page\nthen go on', "[Warning]: don't do this"])
     expect(filterLinks(t, d), t).toEqual({ text: t, removed: [] });
 });
+
+test('validateChat: conversationId and pagePath pass through, are optional, and are validated strictly', () => {
+  const id = 'abcDEF123_-xyz09';
+  expect(validateChat({ message: 'x', conversationId: id, pagePath: '/hours' })).toMatchObject({ ok: true, conversationId: id, pagePath: '/hours' });
+  expect(validateChat({ message: 'x' })).toEqual({ ok: true, message: 'x', history: [] });
+  expect(validateChat({ message: 'x', conversationId: 'a'.repeat(32) }).ok).toBe(true);
+  for (const bad of ['a'.repeat(15), 'a'.repeat(33), 'a b' + 'c'.repeat(14), 5, null, ['x'], {}])
+    expect(validateChat({ message: 'x', conversationId: bad }).ok, JSON.stringify(bad)).toBe(false);
+  const r = validateChat({ message: 'x', pagePath: '/x?y#z' });
+  expect(r.ok && r.pagePath).toBe('/x');
+  expect((validateChat({ message: 'x', pagePath: '/a#b' }) as any).pagePath).toBe('/a');
+  expect(validateChat({ message: 'x', pagePath: '/' + 'a'.repeat(299) }).ok).toBe(true);
+  for (const bad of ['/' + 'a'.repeat(300), 'x/y', 'https://evil.test/x', '', 5, null])
+    expect(validateChat({ message: 'x', pagePath: bad }).ok, JSON.stringify(bad)).toBe(false);
+});
+
+test('validateChat: pagePath with control, bidi or whitespace characters is rejected; query is still dropped', () => {
+  for (const bad of ['/a\u202eb', '/a\u0000b', '/a b', '/a\nb', '/a\u200bb'])
+    expect(validateChat({ message: 'x', pagePath: bad }).ok, JSON.stringify(bad)).toBe(false);
+  expect((validateChat({ message: 'x', pagePath: '/contact?x' }) as any).pagePath).toBe('/contact');
+  expect((validateChat({ message: 'x', pagePath: '/contact?x=a b' }) as any).pagePath).toBe('/contact');
+});

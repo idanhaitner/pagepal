@@ -108,13 +108,15 @@ test('owner flow: not-sure, owner answers via the private link, the bot then ans
 
   const owner = await page.context().newPage();
   await owner.goto(link!);
-  const card = owner.locator('section.card', { hasText: question }).first();
+  await owner.getByRole('button', { name: 'Sign in' }).click(); // the link only shows a button; signing in is a POST
+  await expect(owner).toHaveURL(/\/o\/bike-hire$/);
+  const card = owner.locator('li.gap', { hasText: question }).first();
   await expect(card).toBeVisible();
+  if (!(await card.locator('textarea').isVisible())) await card.locator('summary', { hasText: 'Answer' }).click();
   await owner.screenshot({ path: REAL_AI ? `${SHOTS}/owner-page.png` : test.info().outputPath('owner-page.png'), fullPage: true });
   await card.locator('textarea').fill('Yes, we hire out dog trailers for 6 euros a day. Please tell us the size of your dog when you book so we can pick the right one.');
   await card.getByRole('button', { name: 'Save answer' }).click();
-  await expect(owner.getByRole('heading', { name: 'Your answers' })).toBeVisible();
-  await expect(owner.locator('section.card', { hasText: question }).locator('textarea')).toHaveValue(/dog trailers/);
+  await expect(owner.locator('li.ans', { hasText: question })).toContainText('dog trailers');
   await owner.close();
 
   // Ask again in a fresh widget session: now answered, with the owner source.
