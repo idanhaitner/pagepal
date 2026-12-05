@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "No, training wheels are not available on our kids' bikes.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/bikes.html",
+    "title": "Our bikes and fleet | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 58
+ },
+ "inputTokens": 2856,
+ "outputTokens": 58,
+ "costUsd": 0.0003146
+}
