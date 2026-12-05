@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "O plano Business tem suporte por e-mail e chat ao vivo, com tempo de primeira resposta de **4 horas úteis**.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/support.html",
+    "title": "Contacting support | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 122
+ },
+ "inputTokens": 2534,
+ "outputTokens": 122,
+ "costUsd": 0.0003144
+}

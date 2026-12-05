@@ -112,6 +112,11 @@ export function createJudgeLlm(inner: Llm, db: Db, meter: Meter, cacheDir: strin
   };
 }
 
+/** Cache-key part for a tenant's link domains: empty for the original `['localhost']` config. */
+export function linkDomainsKeyPart(domains: readonly string[]): string[] {
+  return domains.length === 1 && domains[0] === 'localhost' ? [] : [`links:${JSON.stringify(domains)}`];
+}
+
 /**
  * Answer through the real pipeline, cached under sha256(question + system prompt + hash of each retrieved chunk
  * + model). Retrieval repeats inside answerQuestion on a miss. Below MIN_SCORE no model is called, so nothing is cached.
@@ -139,6 +144,9 @@ export async function pipelineAnswer(
       ...(lang ? [`lang:${lang}`] : []),
       // Earlier turns change the prompt, so they are part of the key; items without history keep their old keys.
       ...(history.length > 0 ? [`history:${JSON.stringify(history)}`] : []),
+      // The link filter runs before caching, so link domains change the stored text. Keys for the original
+      // ['localhost'] config stay unchanged.
+      ...linkDomainsKeyPart(tenant.allowedLinkDomains),
     ]),
   );
   const rec = recordingLlm(deps.llm);

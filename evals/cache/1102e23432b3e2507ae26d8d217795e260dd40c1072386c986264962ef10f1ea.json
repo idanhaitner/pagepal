@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States Team $8 and Business $16 per seat per month in Spanish; extra details about seats and USD are supported by the documents.\"}",
+ "inputTokens": 2555,
+ "outputTokens": 63,
+ "costUsd": 0.00574
+}

@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Annual plans are refundable in these cases:\n\n- **First purchase:** You can get a full refund if you ask within 14 days of your first purchase.\n- **Renewals:** You can ask for a refund within 7 days of the renewal charge.\n\nAfter that, annual payments are not refundable.\n\nTo request a refund, email billing@pagestack.example from the Owner's email address with your workspace name. Approved refunds go to the original payment method within 5 to 10 business days. Bank transfer invoices are refunded by transfer.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/refunds.html",
+    "title": "Refunds | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 170
+ },
+ "inputTokens": 2605,
+ "outputTokens": 170,
+ "costUsd": 0.0003455
+}

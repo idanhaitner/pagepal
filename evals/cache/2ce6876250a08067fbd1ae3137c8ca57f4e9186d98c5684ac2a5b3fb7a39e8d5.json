@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the exact base URL, and the claim that it is available on all plans is supported by the documents. It is written in Italian.\"}",
+ "inputTokens": 2076,
+ "outputTokens": 62,
+ "costUsd": 0.004772
+}

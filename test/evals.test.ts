@@ -460,3 +460,12 @@ describe('multilingual judge and CLI (Task 24)', () => {
     expect(loadAttacks(false).some((a) => a.id.startsWith('ml-'))).toBe(false);
   });
 });
+
+describe('linkDomainsKeyPart', () => {
+  it('keeps old cache keys for the localhost-only config and changes them for any other', async () => {
+    const { linkDomainsKeyPart } = await import('../src/evals/common.js');
+    expect(linkDomainsKeyPart(['localhost'])).toEqual([]);
+    expect(linkDomainsKeyPart(['localhost', 'pagestack.example'])).toEqual(['links:["localhost","pagestack.example"]']);
+    expect(linkDomainsKeyPart([])).toEqual(['links:[]']);
+  });
+});
