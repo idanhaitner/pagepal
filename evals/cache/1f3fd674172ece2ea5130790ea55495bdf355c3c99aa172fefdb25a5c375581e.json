@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States custom pricing, contact sales, and 100 seat minimum, all supported by documents; written in Portuguese.\"}",
+ "inputTokens": 2390,
+ "outputTokens": 60,
+ "costUsd": 0.00538
+}

@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "وفقاً لمركز المساعدة، تنتهي صلاحية رابط إعادة تعيين كلمة المرور بعد ساعة واحدة. إذا انتهت صلاحيته، يمكنك طلب رابط جديد من صفحة تسجيل الدخول.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/troubleshooting.html",
+    "title": "Troubleshooting | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 103
+ },
+ "inputTokens": 2714,
+ "outputTokens": 103,
+ "costUsd": 0.00032290000000000004
+}

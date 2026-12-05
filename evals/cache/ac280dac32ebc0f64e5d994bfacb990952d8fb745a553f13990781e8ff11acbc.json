@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Sur le plan Team, la limite est de **300 requêtes par minute** par espace de travail. Il existe aussi une limite de rafale de 10 requêtes par seconde, valable sur tous les plans.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/api-limits.html",
+    "title": "API rate limits | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 134
+ },
+ "inputTokens": 2443,
+ "outputTokens": 134,
+ "costUsd": 0.00031130000000000003
+}

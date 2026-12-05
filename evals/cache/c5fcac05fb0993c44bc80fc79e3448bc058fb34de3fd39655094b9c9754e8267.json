@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Het Team-plan bevat 50 GB opslag en een maximale uploadgrootte van 100 MB per bestand.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 45
+ },
+ "inputTokens": 2434,
+ "outputTokens": 45,
+ "costUsd": 0.00026589999999999996
+}

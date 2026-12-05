@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states that children under 12 must be accompanied by an adult, matching the expected fact and the documents, and it is written in Arabic.\"}",
+ "inputTokens": 2341,
+ "outputTokens": 66,
+ "costUsd": 0.005342
+}

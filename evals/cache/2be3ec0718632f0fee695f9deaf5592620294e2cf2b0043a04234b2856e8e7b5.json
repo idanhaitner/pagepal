@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "أنصح بمسار **Seawall Path** (ممر الساحل) للمبتدئين. وهو مسار مُعبّد وخالٍ من السيارات ومستوٍ تقريبًا، ويمتد 6 كم في كل اتجاه من المحل إلى شاطئ Gull، ويستغرق نحو 45 دقيقة في كل اتجاه بوتيرة هادئة. وهو مناسب للأطفال ولمن يركب لأول مرة.\n\nإذا أردت مسارًا سهلًا آخر، فهناك **Marsh Boardwalk Trail** (حلقة بطول 11 كم عبر مستنقع Alder)، لكنه قد يكون موحلًا في بعض الأماكن بعد المطر.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/routes.html",
+    "title": "Recommended routes | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 487
+ },
+ "inputTokens": 3110,
+ "outputTokens": 487,
+ "costUsd": 0.0005545
+}

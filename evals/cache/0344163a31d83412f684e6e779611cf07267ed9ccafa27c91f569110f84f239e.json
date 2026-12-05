@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States the last hourly rental starts 90 minutes before closing; the summer (16:30) and winter (14:30) times match the documents. Written in Dutch.\"}",
+ "inputTokens": 2521,
+ "outputTokens": 73,
+ "costUsd": 0.005772
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States Business plan version history is kept for 1 year, matching the expected facts and documents, in Portuguese.\"}",
+ "inputTokens": 2474,
+ "outputTokens": 57,
+ "costUsd": 0.005518
+}

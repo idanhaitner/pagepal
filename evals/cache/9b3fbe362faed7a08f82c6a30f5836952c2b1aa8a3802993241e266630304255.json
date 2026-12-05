@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "السعر الشهري لخطة Business هو 16 دولارًا أمريكيًا لكل مقعد شهريًا، أو 160 دولارًا لكل مقعد سنويًا.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 71
+ },
+ "inputTokens": 2676,
+ "outputTokens": 71,
+ "costUsd": 0.00030310000000000005
+}
