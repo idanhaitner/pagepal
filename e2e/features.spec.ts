@@ -97,7 +97,7 @@ test('owner flow: not-sure, owner answers via the private link, the bot then ans
   await expect(first.locator('form.ho input[type="email"]')).toBeVisible({ timeout: 30_000 });
 
   // updateGaps + owner link through the test-only hook (never a public route).
-  const res = await request.post(`${HOOKS}/gaps?tenant=bike-hire`);
+  const res = await request.post(`${HOOKS}/gaps?tenant=bike-hire`, { headers: { 'X-E2E-Hook': '1' } });
   expect(res.ok()).toBe(true);
   const { link, text } = (await res.json()) as { link: string | null; text: string };
   expect(link).toMatch(/\/o\/bike-hire\?t=[0-9a-f]{64}$/);
