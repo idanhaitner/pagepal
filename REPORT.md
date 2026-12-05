@@ -218,6 +218,62 @@ The one held-out attack miss was a token-burn test. The old rule counted the mod
 - **Small items parked:** chips for the path `/..` show the home page's chips; a real `npm run ingest` now needs the Anthropic key because it makes the chips; the release-check script itself has no automated test, because it needs live keys.
 - **Not supported:** Hebrew was dropped. Visitors in unsupported languages get a site-language reply that names the supported ones.
 
+## Owner dashboard
+
+The B3 round (Gate B3) turns the owner's private page into a small dashboard. It shows the owner what the bot does and what it is missing, without a new login system. This section says what each part does for a buyer, then the screenshots, security, tests and cost.
+
+### What it does for a buyer
+
+**1. Signing in.** The weekly digest carries the owner's private link. Opening it shows one button, "Sign in". Pressing it starts a session that lasts 30 days, so the owner does not need the link again on that browser. Link scanners that only open the link cannot sign in. A "Sign out everywhere" button ends every session and the link at once; the owner then needs a fresh link from the next digest. There are no passwords to forget or leak.
+
+**2. Chatbot usage.** Four numbers for the last 7, 30 or 90 days: conversations, questions, the share the bot could answer, and visitors who asked to be contacted by email. Each number has a plain line that compares it with the previous period, for example "up 12% vs previous 30 days" in green, red for down, grey for the same. The 90-day view has no comparison, because it would need data older than 90 days. Below the numbers are the busiest pages and the languages visitors write in.
+
+**3. What customers ask about.** Questions asked in different words are grouped by meaning. The list shows each topic with how often it was asked, most asked first. It answers "what do my customers care about?" at a glance. It uses no AI call on the dashboard itself: the groups are made at the weekly digest.
+
+**4. Missing information.** The questions the bot could not answer, most asked first, with how often and a few example wordings. The owner can **Answer** (the bot uses it at once and shows it as "From [business name]") or **Dismiss**. Answered items move to an **Answered** list, which always shows every current owner answer, whatever date range is selected, so the owner can edit or delete anything the bot still says.
+
+**5. Prospect sample dashboard.** A prospect demo links to a read-only sample dashboard with fictional numbers, so a buyer can see what they would get. Every control is disabled, no cookie is set, and it is protected by the same private token as the demo.
+
+### Screenshots
+
+| Busy dashboard, desktop, light | Busy dashboard, phone, dark |
+|---|---|
+| ![](report/screenshots/dashboard-busy-desktop-light.png) | ![](report/screenshots/dashboard-busy-phone-dark.png) |
+
+| New business, nothing counted yet | Prospect sample dashboard |
+|---|---|
+| ![](report/screenshots/dashboard-empty-desktop-light.png) | ![](report/screenshots/dashboard-sample-desktop-light.png) |
+
+### Security notes
+
+Full detail is in `report/security-scan.md`, section "Owner dashboard (B3) scan". 0 Critical, 0 High, 0 Medium, 3 Low.
+
+- **Session and cookie.** The session id is 32 random bytes made by the server; only its sha256 is stored. The cookie `ssb_owner` is `HttpOnly`, `SameSite=Strict`, limited to the path `/o/<business>`, 30 days, and `Secure` except on plain `http://localhost`. Every action checks the session, and the business is re-checked on each request. Forms carry no token.
+- **Same 404 for every failure.** A bad link, an expired or foreign session, an unknown business and a switched-off dashboard all return the same bytes. Rate limiting runs before any lookup.
+- **Masking.** Emails and phone-like numbers in visitor wordings are masked on screen (for example `j***@***.com`); stored text is unchanged. Page paths are cleaned and token-like segments replaced before they are stored.
+- **No scripts.** The dashboard is plain server-made HTML with inline styles. There is no JavaScript, and the page security policy forbids scripts, framing and other form targets. Every visitor string is escaped.
+- **No new AI cost path.** The dashboard and the sample make no AI call. Topics use the budgeted embedder, only at the weekly digest.
+- **Findings.** VS-18 (Low, accepted): a sign-in link can be reused for 14 days and each use makes a 30-day session, so a session can outlive its link by design; "Sign out everywhere" is the remedy. VS-19 (Low, fixed): visitor-supplied page paths are now cleaned (control and bidi characters rejected). VS-20 (Low, fixed): paths that carry ids, emails or tokens are masked before they are stored.
+
+### Tests
+
+- **859 unit and integration tests** pass.
+- **23 end-to-end tests** pass in fake-AI mode (offline), including the owner flows: link, sign-in, session, answer, sign out everywhere, and the prospect sample.
+
+### Cost of this round's real-AI runs
+
+- **About $0.02 to $0.04 in total (approximate).** One accidental double real-AI end-to-end run. There were no other real-AI runs in this round.
+- **Running cost:** the dashboard makes no AI call. The only new metered call is the topic embedding at the weekly digest, which goes through the budgeted Voyage embedder and is capped at 10 batches of 500 wordings per business per run (about $0.01 at most).
+
+### Known gaps
+
+- **VS-18:** a session can outlive the link that created it (up to 44 days in all), by design. The owner cannot see how many browsers are signed in.
+- **Conversation count:** a scripted client can inflate "Conversations" by sending a new conversation id with each request. It is limited by the chat rate limit and the spend cap.
+- **90-day view:** it has no previous-period comparison.
+- **Topic labels can shift** between digest runs, because a label is the most frequent wording and the counts change.
+- **English is not detected as a question language.** An English question on a non-English site is labelled with the site language in the Languages list.
+- **Answer and Edit panels:** once opened, the panel cannot be collapsed without reloading the page.
+
 ## Security
 
 - **Scan:** the full `vibe-security` scan of the whole repo is in `report/security-scan.md`.

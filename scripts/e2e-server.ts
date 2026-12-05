@@ -4,13 +4,15 @@
 import { createServer } from 'node:http';
 import { FAKE_NOT_SURE_MARKER } from '../src/ai/demoLlm.js';
 import { toVector } from '../src/ingest/ingest.js';
-import { createHash } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import { buildWidget } from './build-widget.js';
 import { loadDotEnv, missingAiEnv, missingEnvMessage } from '../src/server/demoEnv.js';
 import { MissingEnvError, startDevServer, type DevServer } from '../src/server/devServer.js';
 import { countChunks, ingestTenant } from '../src/ingest/tenant.js';
 import { getTenant } from '../src/tenants/store.js';
 import { updateGaps } from '../src/gaps/cluster.js';
+import { updateTopics } from '../src/insights/topics.js';
+import { seedTenants } from '../src/tenants/store.js';
 import { buildGapDigest } from '../src/gaps/digest.js';
 import { HOOK_PORT, hookTenant } from './e2eHooks.js';
 
@@ -44,9 +46,9 @@ async function seedSuggestions(srv: DevServer) {
 // (correctly) treats it as off-topic: no email form. To still exercise the real on-topic not-sure + email flow, seed one
 // decoy chunk per "uncovered" question the specs ask. It passes the score gate (same words), and the fake LLM answers
 // NOT_SURE for it, so the answer path is the real one: retrieve, gate, LLM not-sure, localized reply plus handoff.
-// Keep in sync with UNCOVERED / NATIVE_UNCOVERED (e2e/languages.spec.ts), `uncovered` (widget.spec.ts) and the owner-flow question (features.spec.ts).
+// Keep in sync with UNCOVERED / NATIVE_UNCOVERED (e2e/languages.spec.ts), `uncovered` (widget.spec.ts) and the owner-flow question (features.spec.ts) and the dashboard spec (dashboard.spec.ts).
 const NOT_SURE_QUESTIONS: Record<string, string[]> = {
-  'bike-hire': ['Is there a locker for my backpack?', 'Do you hire out dog trailers for bikes?'],
+  'bike-hire': ['Is there a locker for my backpack?', 'Do you hire out dog trailers for bikes?', 'Is there a phone charging point in the shop?'],
   pagestack: [
     'Can I embed a Miro board in a page?',
     '¿Puedo insertar un tablero de Miro en una página?',
@@ -75,16 +77,28 @@ function startHooks(srv: DevServer) {
   const hooks = createServer((req, res) => {
     void (async () => {
       // Loopback Host and the X-E2E-Hook header only (VS-15): no browser page can reach this hook.
+      const prospect = hookTenant(req, TENANTS, '/prospect');
+      if (prospect !== null) {
+        // A private prospect demo (random-looking id and view token) cloned from the tenant, so the sample dashboard can be opened.
+        const base = await getTenant(srv.db, prospect);
+        if (!base) return void res.writeHead(404).end();
+        const pid = `p-e2e-${randomBytes(3).toString('hex')}`;
+        const viewToken = randomBytes(16).toString('hex');
+        await seedTenants(srv.db, [{ ...base, id: pid, viewToken, expiresAt: new Date(Date.now() + 3_600_000).toISOString() }]);
+        res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify({ path: `/p/${pid}/dashboard?t=${viewToken}` }));
+        return;
+      }
       const id = hookTenant(req, TENANTS);
       if (id === null) {
         res.writeHead(404).end();
         return;
       }
-      // updateGaps over the last hour, then the digest (which creates the private owner link).
+      // updateGaps and updateTopics over the last hour, then the digest (which creates the private owner link).
       const tenant = await getTenant(srv.db, id);
       if (!tenant) return void res.writeHead(404).end();
       const since = new Date(Date.now() - 3_600_000);
       await updateGaps(srv.db, srv.embedder, id, since);
+      await updateTopics(srv.db, srv.embedder, id, since);
       const d = await buildGapDigest(srv.db, srv.embedder, tenant, { since, baseUrl: `http://localhost:${srv.port}` });
       res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify({ link: d.link, text: d.text }));
     })().catch(() => res.writeHead(500).end());

@@ -365,6 +365,54 @@ describe('mounted widget', () => {
     expect(Object.keys(sessionStorage)).toEqual(['ssb:chat:bike-hire']);
   });
 
+  describe('conversation id and page path (Task 28)', () => {
+    const bodies = () => fetchMock.mock.calls.filter((c) => String(c[0]).endsWith('/v1/chat')).map((c) => JSON.parse(c[1].body));
+    it('sends one conversationId across messages and page loads, a new one after the transcript is cleared, and the pathname', async () => {
+      fetchMock.mockImplementation(() => json(200, { status: 'answered', text: 'ok', sources: [] }));
+      const h = mount()!;
+      await ask(h, 'one');
+      await ask(h, 'two');
+      document.body.replaceChildren();
+      const h2 = mount()!;
+      await ask(h2, 'three');
+      const [a, b, c] = bodies();
+      expect(a.conversationId).toMatch(/^[A-Za-z0-9_-]{16,32}$/);
+      expect(b.conversationId).toBe(a.conversationId);
+      expect(c.conversationId).toBe(a.conversationId);
+      expect(a.pagePath).toBe(location.pathname);
+      sessionStorage.clear();
+      document.body.replaceChildren();
+      const h3 = mount()!;
+      await ask(h3, 'four');
+      const d = bodies()[3];
+      expect(d.conversationId).toMatch(/^[A-Za-z0-9_-]{16,32}$/);
+      expect(d.conversationId).not.toBe(a.conversationId);
+    });
+    it('truncates a long path to 300 chars and omits a path not starting with /', async () => {
+      fetchMock.mockImplementation(() => json(200, { status: 'answered', text: 'ok', sources: [] }));
+      const orig = location.pathname;
+      const at = (p: string) => vi.spyOn(location, 'pathname', 'get').mockReturnValue(p);
+      const spy = at('/' + 'a'.repeat(400));
+      const h = mount()!;
+      await ask(h, 'one');
+      spy.mockRestore();
+      const spy2 = at('blank');
+      await ask(h, 'two');
+      spy2.mockRestore();
+      const [a, b] = bodies();
+      expect(a.pagePath).toBe('/' + 'a'.repeat(299));
+      expect('pagePath' in b).toBe(false);
+      expect(location.pathname).toBe(orig);
+    });
+    it('ignores a tampered stored conversation id', async () => {
+      fetchMock.mockImplementation(() => json(200, { status: 'answered', text: 'ok', sources: [] }));
+      sessionStorage.setItem('ssb:chat:bike-hire', JSON.stringify({ open: false, items: [], cid: 'bad id!' }));
+      const h = mount()!;
+      await ask(h, 'one');
+      expect(bodies()[0].conversationId).toMatch(/^[A-Za-z0-9_-]{16,32}$/);
+    });
+  });
+
   describe('conversation survives moving between pages (same tab)', () => {
     const newPage = () => {
       document.body.replaceChildren();

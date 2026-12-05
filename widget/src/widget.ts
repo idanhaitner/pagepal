@@ -217,7 +217,8 @@ export function mountWidget(cfg: WidgetConfig): WidgetHandles | null {
   const history: Turn[] = [];
   let lastQuestion = '';
   const saved = loadTranscript(cfg.tenant);
-  const save = () => saveTranscript(cfg.tenant, { open: isOpen(), items: saved.items });
+  const cid = saved.cid ?? btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(18)))).replace(/\+/g, '-').replace(/\//g, '_');
+  const save = () => saveTranscript(cfg.tenant, { open: isOpen(), items: saved.items, cid });
   const isOpen = () => wrap.classList.contains('open');
   const remember = (q: string, a: WidgetAnswer) => {
     history.push({ role: 'user', content: q }, { role: 'assistant', content: a.text.slice(0, 2000) });
@@ -337,7 +338,7 @@ export function mountWidget(cfg: WidgetConfig): WidgetHandles | null {
     try {
       let res: Response;
       try {
-        res = await post('/v1/chat', { tenantId: cfg.tenant, message: q, history: hist });
+        res = await post('/v1/chat', { tenantId: cfg.tenant, message: q, history: hist, conversationId: cid, ...(location.pathname.startsWith('/') ? { pagePath: location.pathname.slice(0, 300) } : {}) });
       } catch {
         typing.remove();
         unavailable();

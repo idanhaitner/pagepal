@@ -152,3 +152,19 @@ export function buildUserTurn(question: string, chunks: RetrievedChunk[], langua
   const hint = lang ? `\n<reply_language>${lang}</reply_language>` : '';
   return `<documents>\n${docs}\n</documents>\n<question>${esc(question)}</question>${hint}`;
 }
+
+const CODE_BY_NAME = Object.fromEntries(Object.entries(SUPPORTED_NAMES).map(([code, name]) => [name, code]));
+
+/**
+ * The supported language code the visitor wrote in, else the site language (tenant.language). Detection runs for every
+ * tenant, not just `languages` ones: it only labels the stored row, so a visitor writing Spanish to an English-only bot
+ * still shows as Spanish in the owner's insights. Unsupported scripts and unsupported Latin languages fall back to the
+ * site language, matching what the bot replies in.
+ */
+export function visitorLang(question: string, tenant: Tenant): string {
+  const script = scriptLanguage(question);
+  if (script !== null) return CODE_BY_NAME[script] ?? tenant.language ?? 'en';
+  if (unsupportedLatin(question)) return tenant.language ?? 'en';
+  const latin = latinLanguage(question);
+  return (latin && CODE_BY_NAME[latin]) || tenant.language || 'en';
+}

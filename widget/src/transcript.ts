@@ -11,6 +11,8 @@ export interface Exchange {
 export interface Transcript {
   open: boolean;
   items: Exchange[];
+  /** Conversation id: random, url-safe, kept for the tab's life so questions across pages group together. */
+  cid?: string;
 }
 
 export const MAX_EXCHANGES = 10;
@@ -18,6 +20,7 @@ const MAX_Q = 500;
 const MAX_A = 2000;
 const MAX_SOURCES = 8;
 
+const CID = /^[A-Za-z0-9_-]{16,32}$/;
 const key = (tenant: string) => 'ssb:chat:' + tenant;
 const str = (v: unknown, max: number): string | null => (typeof v === 'string' && v.length <= max ? v : null);
 
@@ -66,7 +69,7 @@ export function loadTranscript(tenant: string): Transcript {
       items.push({ q, a });
     }
   }
-  return { open: d.open === true, items };
+  return { open: d.open === true, items, ...(typeof d.cid === 'string' && CID.test(d.cid) ? { cid: d.cid } : {}) };
 }
 
 export function saveTranscript(tenant: string, t: Transcript): void {
@@ -83,7 +86,7 @@ export function saveTranscript(tenant: string, t: Transcript): void {
     },
   }));
   try {
-    sessionStorage.setItem(key(tenant), JSON.stringify({ open: t.open, items }));
+    sessionStorage.setItem(key(tenant), JSON.stringify({ open: t.open, items, cid: t.cid }));
   } catch {
     // Storage full, disabled or blocked: the chat still works for this page.
   }
