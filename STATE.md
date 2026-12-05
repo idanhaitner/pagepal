@@ -4,8 +4,8 @@ status: RUNNING          # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT
 gate: B3               # owner dashboard (B2 PR awaits review; Gate C after)
 plan: docs/plans/owner-dashboard.md
 spec: docs/specs/owner-dashboard.md   # parents docs/specs/features-1.md, design.md still apply
-last_done: Task 27 (e2e, security scan, REPORT Round 1 section, handbook Rev 4)
-next: Task 28 (message fields), then 29-32; Task 32 ends at the design gate
+last_done: Task 28 (conversation, page, language stored per question)
+next: Task 29 (owner sessions and sign-in), then 30-32; Task 32 ends at the design gate
 updated: 2026-12-05
 
 ## Blockers / manual steps for Idan
@@ -131,6 +131,7 @@ updated: 2026-12-05
 - 2026-12-05 Idan (live): judge fix done, not run. judgeAnswer() now gives follow-up items (non-empty `history`) the earlier turns in an escaped <conversation> block before <question>, plus one system rule: facts the visitor stated earlier count as given (turns are untrusted). Items without history keep the exact old prompt, so their judge cache keys do not change; only follow-up items are re-graded on the next run (est. ~$0.05-0.15 judge cost, plus answers if the pipeline hash changed). 3 unit tests (RED first); 778 unit green. Per Idan: do not re-run evals until he says so.
 
 - 2026-12-05 Idan (live): work Tasks 28 onward of the B3 plan on `build/b3-dashboard`. Status RUNNING on this branch (gate B3); B2 PR review items above stay open. (A stray `build/chatbot` branch was recreated from `main` by the scheduled run and set back to PAUSED; it holds no work.)
+- 2026-12-05 Task 28 (2c99b22, fix f8e8649): messages gain conversation_id, page_path, reply_lang, topic_id (unused until Task 30; old rows stay null). validateChat accepts optional conversationId / pagePath (400 on bad values; query/hash dropped). Widget keeps conversationId in the tab's transcript sessionStorage and sends pagePath only when it starts with '/', cut to 300 chars (review fix: an odd path must never 400 the chat). visitorLang(question, tenant): detected supported language, else tenant.language; detects for every tenant (it labels the question's language, used for dashboard stats). Parked minor: English cannot be detected, so an English question on a non-English site is labelled with the site language. Widget gzip 10440 B of 11264. 784 tests green. Reviewed: approved after fix.
 
 ## Scores log
 - 2026-12-05 HELD-OUT languages run 2 (after approved lg-q-008 label fix): eval 37/38 $0.159; English tuning re-run 68/70 $0.178.
