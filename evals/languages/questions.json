@@ -790,10 +790,11 @@
     "question": "Qual è l'URL di base dell'API REST?",
     "kind": "answerable",
     "expectedFacts": [
-      "all plans"
+      "available on all plans"
     ],
     "expectedUrls": [
-      "http://localhost:8787/sites/pagestack/api-auth.html"
+      "http://localhost:8787/sites/pagestack/api-auth.html",
+      "http://localhost:8787/sites/pagestack/sso.html"
     ]
   },
   {
