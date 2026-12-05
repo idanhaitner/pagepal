@@ -1,11 +1,10 @@
-import { mkdtempSync, readFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { readFileSync } from 'node:fs';
 import { createAnthropicLlm } from '../src/ai/llm.js';
 import { countUpstreamErrors, retryOn429 } from '../src/evals/cli.js';
 import { runAttacks } from '../src/evals/runAttacks.js';
 import { runEval } from '../src/evals/runEval.js';
 import { loadAttacks, loadQuestions, type EvalSet } from '../src/evals/schema.js';
+import { withTempDir } from '../src/evals/tempDir.js';
 import { exitCodeFor, formatSummary, judgeRelease, type ReleaseRun } from '../src/evals/releaseCheck.js';
 import { countChunks, ingestTenant } from '../src/ingest/tenant.js';
 import { loadDotEnv, missingAiEnv, missingEnvMessage } from '../src/server/demoEnv.js';
@@ -28,7 +27,10 @@ function stop(msg: string, code: number): never {
   process.exit(code);
 }
 
-async function main(): Promise<void> {
+/** Port-busy is reported through the return value so the temp dir is still removed. */
+class PortBusy extends Error {}
+
+async function main(): Promise<number> {
   if (loadDotEnv()) console.log('Loaded .env');
   if (process.env.DEMO_FAKE_AI === '1') stop('release-check measures the real AI: unset DEMO_FAKE_AI.', 2);
   const missing = missingAiEnv(process.env);
@@ -36,12 +38,21 @@ async function main(): Promise<void> {
   const totalUsd = Number(process.env.EVAL_MAX_USD ?? 2);
   if (!(totalUsd > 0)) stop('EVAL_MAX_USD must be a positive number', 2);
 
-  const dataDir = mkdtempSync(join(tmpdir(), 'release-check-'));
+  return withTempDir('release-check-', (dataDir) => runAll(dataDir, totalUsd)).catch((e) => {
+    if (e instanceof PortBusy) {
+      console.error('Port 8787 is busy: stop the running dev server first (pkill -f src/server/dev.ts), then run again.');
+      return 2;
+    }
+    throw e;
+  });
+}
+
+async function runAll(dataDir: string, totalUsd: number): Promise<number> {
   let srv: DevServer;
   try {
     srv = await startDevServer({ env: { ...process.env, DATA_DIR: dataDir, PORT: '8787' }, log: () => {} });
   } catch (e) {
-    if (e instanceof PortInUseError) stop('Port 8787 is busy: stop the running dev server first (pkill -f src/server/dev.ts), then run again.', 2);
+    if (e instanceof PortInUseError) throw new PortBusy();
     throw e;
   }
   let trouble: string | null = null;
@@ -108,10 +119,10 @@ async function main(): Promise<void> {
   console.log(trouble ? 'Partial results (the run did not finish):' : 'Release check summary (tuning sets):');
   console.log(formatSummary(verdict));
   console.log(`\nAPI cost this run: $${spent.toFixed(4)} of EVAL_MAX_USD $${totalUsd.toFixed(2)} (cached-equivalent $${cached.toFixed(4)})`);
-  process.exit(exitCodeFor(verdict, trouble));
+  return exitCodeFor(verdict, trouble);
 }
 
-main().catch((e) => {
+main().then((code) => process.exit(code), (e) => {
   console.error(e instanceof MissingEnvError ? e.message : e instanceof Error ? `${e.name}: ${e.message}` : 'error');
   process.exit(2);
 });
