@@ -4,7 +4,8 @@ import { toVector } from '../ingest/ingest.js';
 import { clean } from '../gaps/text.js';
 import { greedyGroup, parseVec, type GroupCand } from '../gaps/cluster.js';
 
-const MAX_ROWS = 500;
+export const TOPIC_BATCH = 500;
+const MAX_ROWS = TOPIC_BATCH;
 
 /**
  * Group answered visitor questions (owner-answered included; not_sure ones are gaps, not topics) into topics.

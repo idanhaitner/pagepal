@@ -4,7 +4,7 @@ import { createFakeEmbedder, type Embedder } from '../src/ai/embedder.js';
 import { createBudgetedVoyageEmbedder } from '../src/ai/budgetedEmbedder.js';
 import { UpstreamError } from '../src/ai/errors.js';
 import { voyageBudgetUsd } from '../src/security/providerBudget.js';
-import { updateTopics } from '../src/insights/topics.js';
+import { updateTopics, TOPIC_BATCH } from '../src/insights/topics.js';
 import { updateGaps } from '../src/gaps/cluster.js';
 import { buildGapDigest } from '../src/gaps/digest.js';
 import { createOutboxNotifier } from '../src/notify/notifier.js';
@@ -14,6 +14,8 @@ function die(msg: string): never {
   console.error(msg);
   process.exit(1);
 }
+
+const MAX_TOPIC_CALLS = 10;
 
 async function main() {
   const args = process.argv.slice(2);
@@ -44,7 +46,6 @@ async function main() {
     const since = new Date(Date.now() - days * 86_400_000);
     try {
       await updateGaps(db, embedder, tenant.id, since);
-      await updateTopics(db, embedder, tenant.id, new Date(Date.now() - 90 * 86_400_000));
     } catch (e) {
       if (e instanceof UpstreamError && e.status === 402) {
         console.error('Embedding budget for this month is used up, so the digest was not built. Raise VOYAGE_MONTHLY_BUDGET_USD or try again next month.');
@@ -52,6 +53,21 @@ async function main() {
         return;
       }
       throw e;
+    }
+    // Topics never block the digest: a failure (budget included) is logged by kind only, no visitor text.
+    try {
+      const topicsSince = new Date(Date.now() - 90 * 86_400_000);
+      let calls = 0;
+      let full = false;
+      do {
+        const r = await updateTopics(db, embedder, tenant.id, topicsSince);
+        calls++;
+        full = r.assigned >= TOPIC_BATCH;
+      } while (full && calls < MAX_TOPIC_CALLS);
+      if (full) console.log(`topics ${tenant.id}: backfill is partial (capped at ${MAX_TOPIC_CALLS} batches); the rest continues next digest`);
+    } catch (e) {
+      const kind = e instanceof UpstreamError ? `upstream ${e.status}` : e instanceof Error ? e.name : 'unknown';
+      console.error(`topics ${tenant.id}: skipped (${kind}); digest continues`);
     }
     const baseUrl = process.env.PUBLIC_BASE_URL || 'http://localhost:8787';
     const d = await buildGapDigest(db, embedder, tenant, { since, baseUrl });
