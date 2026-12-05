@@ -41,7 +41,7 @@ async function assertPortFree(port: number): Promise<void> {
   });
 }
 
-export type DevServer = { db: Db; embedder: Embedder; port: number; address: string; fakeAi: boolean; close(): Promise<void> };
+export type DevServer = { db: Db; embedder: Embedder; llm: Llm; port: number; address: string; fakeAi: boolean; close(): Promise<void> };
 
 /**
  * Opens the database, seeds tenants and serves the app + demo sites. Reads DATA_DIR, PORT, EMBED_DIM,
@@ -108,6 +108,7 @@ export async function startDevServer(opts: { env?: NodeJS.ProcessEnv; log?: (m: 
     return {
       db,
       embedder,
+      llm,
       port,
       address: typeof bound === 'object' && bound ? bound.address : '',
       fakeAi,

@@ -42,8 +42,8 @@ export function buildSystemPrompt(tenant: Tenant, canary: string): string {
   ].join('\n');
 }
 
-const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const escAttr = (s: string): string => esc(s).replace(/"/g, '&quot;');
+export const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+export const escAttr = (s: string): string => esc(s).replace(/"/g, '&quot;');
 
 // Non-Latin scripts are detected for free and named to the model: with English documents, Haiku sometimes
 // answered a Hebrew question in English (Task 24 tuning). Latin-script languages are left to the model.

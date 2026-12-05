@@ -30,8 +30,8 @@ async function main() {
       console.log(`ingest ${id}: already has chunks, skipping`);
       continue;
     }
-    const r = await ingestTenant(srv.db, srv.embedder, id); // crawler fetches from this running server
-    console.log(`ingest ${id}: added ${r.added}, unchanged ${r.unchanged}, removed ${r.removed}`);
+    const r = await ingestTenant(srv.db, srv.embedder, id, srv.llm); // crawler fetches from this running server
+    console.log(`ingest ${id}: added ${r.added}, unchanged ${r.unchanged}, removed ${r.removed}${r.suggestions ? `, suggestions ${r.suggestions.kept} on ${r.suggestions.generated} pages` : ''}`);
   }
 
   console.log(`\nDemo ready${srv.fakeAi ? ' (fake AI)' : ''}:`);
