@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Per 10 bici avete diritto a uno sconto del 10% per gruppi da 8 a 15 bici.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/groups.html",
+    "title": "Group bookings | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 191
+ },
+ "inputTokens": 2720,
+ "outputTokens": 191,
+ "costUsd": 0.0003675
+}

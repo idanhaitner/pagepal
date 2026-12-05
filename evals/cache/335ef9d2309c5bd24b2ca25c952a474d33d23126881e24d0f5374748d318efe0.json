@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States 300 requests per minute for Team; the extra burst limit of 10 requests per second and per-workspace scope are supported by the documents. Written in French.\"}",
+ "inputTokens": 2212,
+ "outputTokens": 72,
+ "costUsd": 0.005144
+}

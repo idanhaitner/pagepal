@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Non, nous sommes fermés le mardi en hiver (du 1er octobre au 30 avril). En hiver, nous sommes ouverts du jeudi au lundi, de 10 h 00 à 16 h 00.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/hours-location.html",
+    "title": "Hours and location | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 179
+ },
+ "inputTokens": 2561,
+ "outputTokens": 179,
+ "costUsd": 0.0003456
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States 1 GB storage for the Free plan; the 25 MB max upload is supported by the documents.\"}",
+ "inputTokens": 2168,
+ "outputTokens": 55,
+ "costUsd": 0.004886
+}

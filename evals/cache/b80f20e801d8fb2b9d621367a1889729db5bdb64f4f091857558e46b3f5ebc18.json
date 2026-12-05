@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States $58 full-day e-bike price and helmet free with every rental; half-day $38 extra is supported by the documents. Written in Arabic.\"}",
+ "inputTokens": 2676,
+ "outputTokens": 69,
+ "costUsd": 0.006042
+}

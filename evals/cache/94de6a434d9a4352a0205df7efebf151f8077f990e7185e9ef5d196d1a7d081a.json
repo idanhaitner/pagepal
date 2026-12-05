@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Het laatste uurtarief begint 90 minuten voor sluitingstijd. In de zomer (1 mei tot 30 september, elke dag) sluit we om 18:00 uur, dus de laatste uurhuur begint om 16:30 uur. In de winter (1 oktober tot 30 april, donderdag tot maandag) sluiten we om 16:00 uur, dus dan begint de laatste uurhuur om 14:30 uur.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/hours-location.html",
+    "title": "Hours and location | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 326
+ },
+ "inputTokens": 2708,
+ "outputTokens": 326,
+ "costUsd": 0.00043380000000000003
+}

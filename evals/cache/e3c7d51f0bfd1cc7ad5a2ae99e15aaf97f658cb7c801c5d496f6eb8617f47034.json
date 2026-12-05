@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "مرحبًا! سعر الـ e-bike لليوم الكامل هو 58 دولارًا، وسعر نصف اليوم (4 ساعات) 38 دولارًا. نعم، الخوذة مجانية مع كل تأجير.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/helmets-safety.html",
+    "title": "Helmets and safety | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 337
+ },
+ "inputTokens": 2922,
+ "outputTokens": 337,
+ "costUsd": 0.0004607
+}
