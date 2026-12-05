@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer gives Friday, Saturday and Sunday at 1:00 pm (13 h 00) for the Lighthouse Loop, matching the expected fact and documents, and it is written in French.\"}",
+ "inputTokens": 2558,
+ "outputTokens": 86,
+ "costUsd": 0.005976
+}

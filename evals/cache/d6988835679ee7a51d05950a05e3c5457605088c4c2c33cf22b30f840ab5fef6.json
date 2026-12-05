@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "No, the region can't be changed after a workspace is created. Your choice of US or EU is fixed. To move, you would need to export your content and import it into a new workspace in the other region.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/data-retention.html",
+    "title": "Data retention and deletion | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/getting-started.html",
+    "title": "Getting started | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 61
+ },
+ "inputTokens": 2385,
+ "outputTokens": 61,
+ "costUsd": 0.000269
+}

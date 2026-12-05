@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States 300 requests per minute for Team, supported by documents; extra details about 429 and Retry-After are supported. Written in French.\"}",
+ "inputTokens": 2209,
+ "outputTokens": 64,
+ "costUsd": 0.005058
+}

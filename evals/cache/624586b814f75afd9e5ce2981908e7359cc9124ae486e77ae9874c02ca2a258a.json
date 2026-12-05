@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states closure on 25 December and 1 January, matching the expected facts and documents, and is written in Italian.\"}",
+ "inputTokens": 2523,
+ "outputTokens": 59,
+ "costUsd": 0.005636
+}

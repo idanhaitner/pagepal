@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Les sauvegardes sont effectuées toutes les 6 heures et conservées pendant 35 jours.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/encryption.html",
+    "title": "Encryption and infrastructure | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 40
+ },
+ "inputTokens": 2548,
+ "outputTokens": 40,
+ "costUsd": 0.0002748
+}

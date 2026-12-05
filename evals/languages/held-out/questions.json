@@ -28,7 +28,7 @@
     "question": "Vous êtes ouverts le mardi en hiver ?",
     "kind": "answerable",
     "expectedFacts": [
-      "closed Tuesday and Wednesday"
+      "closed Tuesday"
     ],
     "expectedUrls": [
       "http://localhost:8787/sites/bike-hire/hours-location.html",

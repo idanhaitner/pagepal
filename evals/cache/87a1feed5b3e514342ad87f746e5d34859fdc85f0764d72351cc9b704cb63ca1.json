@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Ein E-Bike kostet für einen ganzen Tag $58. Der Tag läuft von Ihrer Abholzeit bis zur Schließzeit.\n\nJa, für die Kaution brauchen Sie eine Kredit- oder Debitkarte auf Ihren Namen. Die Kaution ist eine Reservierung auf der Karte, und Bargeld wird als Kaution nicht angenommen. Für ein E-Bike beträgt sie $150 und wird bei unbeschädigter Rückgabe freigegeben.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/deposits-id.html",
+    "title": "Deposits and ID | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 520
+ },
+ "inputTokens": 2864,
+ "outputTokens": 520,
+ "costUsd": 0.0005464
+}
