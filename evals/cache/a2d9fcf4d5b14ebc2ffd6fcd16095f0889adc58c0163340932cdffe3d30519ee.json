@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer confirms online booking and states the 20% booking fee to confirm, with the rest paid at pick-up, matching the documents. It is written in Italian.\"}",
+ "inputTokens": 2410,
+ "outputTokens": 73,
+ "costUsd": 0.00555
+}

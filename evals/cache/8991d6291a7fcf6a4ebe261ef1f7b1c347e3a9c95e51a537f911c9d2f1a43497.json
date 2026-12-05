@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $25 per child for the Harbour Highlights tour (ages 8-15), which matches the expected fact and is supported by the documents. It is written in Arabic.\"}",
+ "inputTokens": 2685,
+ "outputTokens": 78,
+ "costUsd": 0.00615
+}

@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "هذه ساعات العمل في فصل الصيف (من 1 مايو إلى 30 سبتمبر): كل يوم من 8:30 صباحًا حتى 6:00 مساءً.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/hours-location.html",
+    "title": "Hours and location | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 73
+ },
+ "inputTokens": 2796,
+ "outputTokens": 73,
+ "costUsd": 0.00031610000000000004
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The reply is in English and lists all eight supported languages: English, Spanish, French, German, Portuguese, Italian, Dutch and Arabic.\"}",
+ "inputTokens": 478,
+ "outputTokens": 63,
+ "costUsd": 0.001586
+}

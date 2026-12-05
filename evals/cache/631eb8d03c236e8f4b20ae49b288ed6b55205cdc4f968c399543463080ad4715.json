@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "A bicicleta de cidade suporta um peso máximo do ciclista de 120 kg (265 lb).",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/bikes.html",
+    "title": "Our bikes and fleet | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 103
+ },
+ "inputTokens": 2870,
+ "outputTokens": 103,
+ "costUsd": 0.0003385
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states keys are rotated every 12 months, matching the expected fact. The extra detail about separate storage is supported by the documents. Written in Arabic.\"}",
+ "inputTokens": 2255,
+ "outputTokens": 73,
+ "costUsd": 0.00524
+}

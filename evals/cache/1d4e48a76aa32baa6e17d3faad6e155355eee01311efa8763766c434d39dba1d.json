@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states $20 for a full day kids' bike, supported by documents; extra details are supported. Written in Spanish.\"}",
+ "inputTokens": 2665,
+ "outputTokens": 61,
+ "costUsd": 0.00594
+}

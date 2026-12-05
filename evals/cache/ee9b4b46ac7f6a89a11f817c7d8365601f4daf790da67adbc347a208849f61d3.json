@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States $49 per person for Lighthouse Loop; extra details (3 hours, min age 12, +$15 e-bike, May–Sept) are supported by the price list. Written in Portuguese.\"}",
+ "inputTokens": 2635,
+ "outputTokens": 86,
+ "costUsd": 0.00613
+}

@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "لست بحاجة إلى الحجز المسبق، ويمكنك الحضور مباشرة إلى المحل. ننصح بالحجز في الصيف، خاصة للدراجات الكهربائية. فالأولوية للعملاء الذين حجزوا مسبقاً، وفي عطلات نهاية الأسبوع الصيفية تنفد الدراجات الكهربائية غالباً قبل الساعة 11:00 صباحاً.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/booking.html",
+    "title": "How to book | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 496
+ },
+ "inputTokens": 2699,
+ "outputTokens": 496,
+ "costUsd": 0.0005179000000000001
+}

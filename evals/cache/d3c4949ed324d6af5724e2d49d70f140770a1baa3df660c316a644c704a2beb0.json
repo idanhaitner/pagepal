@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States departure daily at 10:00, matching the expected fact, and is written in Portuguese.\"}",
+ "inputTokens": 2761,
+ "outputTokens": 52,
+ "costUsd": 0.006042
+}
