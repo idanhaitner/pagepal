@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"States about 60 km per charge under typical conditions; the Lighthouse Loop 24 km return is supported by the documents.\", \"languageOk\": true}",
+ "inputTokens": 2455,
+ "outputTokens": 62,
+ "costUsd": 0.00553
+}
