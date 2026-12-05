@@ -1,0 +1,8 @@
+Subject: 1 question your bot couldn't answer this week
+
+1. Do you hire out dog trailers for bikes?  (asked 1 time, 1 wording)
+
+Write the answers here (private link, valid 14 days):
+http://localhost:8787/o/bike-hire?t=<private-token>
+
+Your bot will use your answers right away and show them as "From Port Alder Bike Hire".

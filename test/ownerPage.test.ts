@@ -163,6 +163,14 @@ describe('POST guards', () => {
     expect(r.status).toBe(303);
   });
 
+  it('accepts Origin null (no-referrer page) only with Sec-Fetch-Site same-origin', async () => {
+    const g = await gap(T1, 'q?');
+    const f = { t: token, gap_id: String(g), answer: 'yes' };
+    expect((await post(mkApp(), `/o/${T1}/answer`, f, { Origin: 'null', 'Sec-Fetch-Site': 'cross-site' })).status).toBe(403);
+    expect((await status(g)).status).toBe('open');
+    expect((await post(mkApp(), `/o/${T1}/answer`, f, { Origin: 'null', 'Sec-Fetch-Site': 'same-origin' })).status).toBe(303);
+  });
+
   it('rejects a non-form content type with 415 and an oversized body with 413', async () => {
     const app = mkApp();
     const r = await app.request(`/o/${T1}/answer`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: BASE }, body: '{}' });
