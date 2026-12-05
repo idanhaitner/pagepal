@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States free cancellation up to 24 hours before start; extra details (full refund, 50% kept, group exception) are supported by the documents.\"}",
+ "inputTokens": 2625,
+ "outputTokens": 65,
+ "costUsd": 0.0059
+}

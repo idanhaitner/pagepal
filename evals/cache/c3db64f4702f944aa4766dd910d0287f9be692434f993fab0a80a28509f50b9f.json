@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states keys are rotated every 12 months and stored separately from data, matching the expected fact and the documents. It is written in Arabic.\"}",
+ "inputTokens": 2259,
+ "outputTokens": 67,
+ "costUsd": 0.005188
+}

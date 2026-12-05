@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States free one-time rescheduling up to 2 hours before start for forecast-based weather; extra details are supported by the documents. Written in Portuguese.\"}",
+ "inputTokens": 2746,
+ "outputTokens": 71,
+ "costUsd": 0.006202
+}

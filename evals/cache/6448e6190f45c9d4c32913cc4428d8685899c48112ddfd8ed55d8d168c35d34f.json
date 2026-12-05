@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States $18 per hour and that cash deposits are not accepted; extra details ($100 tandem deposit, card hold, cash for rental fee) are supported by the documents. Written in Dutch.\"}",
+ "inputTokens": 2530,
+ "outputTokens": 85,
+ "costUsd": 0.00591
+}
