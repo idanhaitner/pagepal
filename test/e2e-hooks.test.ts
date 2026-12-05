@@ -23,3 +23,12 @@ describe('e2e hook guard (VS-15)', () => {
     expect(hookTenant({ ...ok, url: '/gaps?tenant=acme' }, TENANTS)).toBeNull();
   });
 });
+
+describe('e2e hook guard: prospect path', () => {
+  it('is a separate path with the same guard', () => {
+    const req = { ...ok, url: '/prospect?tenant=bike-hire' };
+    expect(hookTenant(req, TENANTS, '/prospect')).toBe('bike-hire');
+    expect(hookTenant(req, TENANTS)).toBeNull();
+    expect(hookTenant({ ...req, headers: { host: `127.0.0.1:${HOOK_PORT}` } }, TENANTS, '/prospect')).toBeNull();
+  });
+});
