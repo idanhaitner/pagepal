@@ -401,6 +401,21 @@ describe('sign-in from the owner link', () => {
     expect(r.headers.get('set-cookie')).not.toContain('Secure');
   });
 
+  it('sets Secure unless the host is exactly localhost over http', async () => {
+    for (const [base, secure] of [['http://localhost:8787', false], ['http://localhost.example.com', true], ['https://localhost', true]] as const) {
+      const app = createApp({
+        db, embedder, llm: createFakeLlm(() => 'x'), notifier: createOutboxNotifier(db), canary: 'CANARY-x',
+        visitorSecret: 's', clientIp: () => '203.0.113.51', now: () => NOW, publicBaseUrl: base,
+      } as Parameters<typeof createApp>[0]);
+      const r = await app.request(`/o/${T1}/signin`, {
+        method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Origin: new URL(base).origin },
+        body: new URLSearchParams({ t: token }).toString(),
+      });
+      expect(r.status).toBe(303);
+      expect(r.headers.get('set-cookie')!.includes('Secure')).toBe(secure);
+    }
+  });
+
   it('the link stays reusable until it expires', async () => {
     const app = mkApp();
     expect((await post(app, `/o/${T1}/signin`, { t: token })).status).toBe(303);

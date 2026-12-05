@@ -8,7 +8,7 @@ import {
   deleteOwnerAnswer, dismissGap, getOpenGapLabel, getOwnerAnswer, listOwnerAnswers, saveOwnerAnswer, updateOwnerAnswer,
 } from '../gaps/ownerAnswers.js';
 import { checkOwnerLink } from '../gaps/ownerLinks.js';
-import { OWNER_SESSION_DAYS, createOwnerSession, ownerSessionExpiry, revokeAll } from '../gaps/ownerSessions.js';
+import { OWNER_SESSION_DAYS, signInWithLink, ownerSessionExpiry, revokeAll } from '../gaps/ownerSessions.js';
 import { clean } from '../gaps/text.js';
 import { checkRateLimit } from '../security/rateLimit.js';
 import { visitorKey } from '../security/visitor.js';
@@ -154,7 +154,8 @@ export function registerOwnerPage(app: Hono, deps: OwnerPageDeps): void {
   });
   app.use('/o/*', bodyLimit({ maxSize: MAX_BODY, onError: (c) => page(c, 413, 'Too large', 'Request too large.') }));
 
-  const secureCookie = !deps.publicBaseUrl.startsWith('http://localhost');
+  const base = new URL(deps.publicBaseUrl);
+  const secureCookie = !(base.protocol === 'http:' && base.hostname === 'localhost');
   const idOf = (c: Context): string | null => {
     const id = c.req.param('tenantId') ?? '';
     return TENANT_ID.test(id) ? id : null;
@@ -229,12 +230,12 @@ export function registerOwnerPage(app: Hono, deps: OwnerPageDeps): void {
     }
   }
 
-  async function post(c: Context, action: (tenant: Tenant, f: Form) => Promise<Response>): Promise<Response> {
+  async function post(c: Context, action: (tenant: Tenant, f: Form, expires: Date) => Promise<Response>): Promise<Response> {
     const f = await form(c);
     if (f instanceof Response) return f;
     const s = await gateSession(c);
     if (!s) return notFound(c);
-    return action(s.tenant, f);
+    return action(s.tenant, f, s.expires);
   }
 
   app.post('/o/:tenantId/signin', async (c) => {
@@ -242,7 +243,11 @@ export function registerOwnerPage(app: Hono, deps: OwnerPageDeps): void {
     if (f instanceof Response) return f;
     const tenant = await gateLink(c, field(f, 't'));
     if (!tenant) return notFound(c);
-    const { sessionId } = await createOwnerSession(db, tenant.id, deps.now?.() ?? new Date());
+    const token = field(f, 't');
+    // Insert only while the link still exists: a "sign out everywhere" between the check and here wins.
+    const made = typeof token === 'string' ? await signInWithLink(db, tenant.id, token, deps.now?.() ?? new Date()) : null;
+    if (!made) return notFound(c);
+    const { sessionId } = made;
     setCookie(c, COOKIE, sessionId, {
       httpOnly: true, sameSite: 'Strict', path: `/o/${tenant.id}`, maxAge: OWNER_SESSION_DAYS * 86_400, secure: secureCookie,
     });
@@ -269,12 +274,10 @@ export function registerOwnerPage(app: Hono, deps: OwnerPageDeps): void {
     const s = clean(a);
     return s.length >= 1 && s.length <= MAX_ANSWER ? s : null;
   };
-  const expiryOf = async (c: Context, tenant: Tenant): Promise<Date | null> =>
-    ownerSessionExpiry(db, tenant.id, getCookie(c, COOKIE), deps.now?.() ?? new Date());
-  const invalid = async (c: Context, tenant: Tenant) =>
-    send(c, await renderOwnerPage(db, tenant, await expiryOf(c, tenant), `Please write an answer of 1 to ${MAX_ANSWER} characters.`), 400);
-  const unavailable = async (c: Context, tenant: Tenant) =>
-    send(c, await renderOwnerPage(db, tenant, await expiryOf(c, tenant), 'Could not save right now, please try again later.'), 503);
+  const invalid = async (c: Context, tenant: Tenant, expires: Date) =>
+    send(c, await renderOwnerPage(db, tenant, expires, `Please write an answer of 1 to ${MAX_ANSWER} characters.`), 400);
+  const unavailable = async (c: Context, tenant: Tenant, expires: Date) =>
+    send(c, await renderOwnerPage(db, tenant, expires, 'Could not save right now, please try again later.'), 503);
 
   /** Embed before any database write so a failure leaves nothing behind. */
   async function embedAnswer(question: string, answer: string): Promise<number[] | null> {
@@ -288,21 +291,21 @@ export function registerOwnerPage(app: Hono, deps: OwnerPageDeps): void {
   }
 
   app.post('/o/:tenantId/answer', (c) =>
-    post(c, async (tenant, f) => {
+    post(c, async (tenant, f, expires) => {
       const gapId = numId(f, 'gap_id');
       const label = gapId === null ? null : await getOpenGapLabel(db, tenant.id, gapId);
       if (gapId === null || label === null) return notFound(c);
       const answer = cleanAnswer(f);
-      if (answer === null) return invalid(c, tenant);
+      if (answer === null) return invalid(c, tenant, expires);
       const vec = await embedAnswer(label, answer);
-      if (!vec) return unavailable(c, tenant);
+      if (!vec) return unavailable(c, tenant, expires);
       if ((await saveOwnerAnswer(db, tenant.id, gapId, answer, vec)) === null) return notFound(c);
       return back(c, tenant);
     }),
   );
 
   app.post('/o/:tenantId/dismiss', (c) =>
-    post(c, async (tenant, f) => {
+    post(c, async (tenant, f, expires) => {
       const gapId = numId(f, 'gap_id');
       if (gapId === null || !(await dismissGap(db, tenant.id, gapId))) return notFound(c);
       return back(c, tenant);
@@ -310,21 +313,21 @@ export function registerOwnerPage(app: Hono, deps: OwnerPageDeps): void {
   );
 
   app.post('/o/:tenantId/edit', (c) =>
-    post(c, async (tenant, f) => {
+    post(c, async (tenant, f, expires) => {
       const id = numId(f, 'answer_id');
       const row = id === null ? null : await getOwnerAnswer(db, tenant.id, id);
       if (id === null || row === null) return notFound(c);
       const answer = cleanAnswer(f);
-      if (answer === null) return invalid(c, tenant);
+      if (answer === null) return invalid(c, tenant, expires);
       const vec = await embedAnswer(row.question, answer);
-      if (!vec) return unavailable(c, tenant);
+      if (!vec) return unavailable(c, tenant, expires);
       if (!(await updateOwnerAnswer(db, tenant.id, id, answer, vec))) return notFound(c);
       return back(c, tenant);
     }),
   );
 
   app.post('/o/:tenantId/delete', (c) =>
-    post(c, async (tenant, f) => {
+    post(c, async (tenant, f, expires) => {
       const id = numId(f, 'answer_id');
       if (id === null || !(await deleteOwnerAnswer(db, tenant.id, id))) return notFound(c);
       return back(c, tenant);
