@@ -2,15 +2,15 @@
 
 status: PAUSED          # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT_GATE | DONE
 gate: C                # deploy (B3 merged in PR #8)
-plan: docs/plans/gate-c.md   # not written yet; Claude drafts it in a live session for Idan's approval
+plan: docs/plans/gate-c.md   # approved by Idan 2026-12-06; Tasks 35-45
 spec: docs/specs/design.md   # Gate C section; features-1.md and owner-dashboard.md still apply
 last_done: Gate B3 merged (PR #8, ad9aaa9)
-next: Claude writes docs/plans/gate-c.md; Idan approves it and the steps below, then sets RUNNING
+next: Task 35 (Postgres adapter), once Idan clears the list below and sets RUNNING
 updated: 2026-12-06
 
 ## Blockers / manual steps for Idan
 - **Before the routine starts Gate C** (status stays PAUSED until all are done):
-  1. Approve `docs/plans/gate-c.md` (Claude drafts it in a live session).
+  1. ~~Approve `docs/plans/gate-c.md`~~ Done 2026-12-06.
   2. Anthropic API credit: Max covers Claude Code usage only, not the app's `CHATBOT_ANTHROPIC_API_KEY` calls. Balance was $2.62 on 2026-12-05 with auto-reload off: top up ~$10, or approve switching the eval grader from Sonnet to Haiku (~20x cheaper). A full English + languages eval costs ~$0.60-0.70 with the Sonnet grader.
   3. Cloud environment network: add `registry.terraform.io` and `releases.hashicorp.com` to the routine environment's allowed domains (claude.ai > Code > environments), so runs can `terraform init` / `validate` (no AWS access needed or given).
   4. Answer: did you create the Cloudflare DNS token (gate-c-setup.md step 4.3)? yes/no.
@@ -146,6 +146,7 @@ updated: 2026-12-06
 - 2026-12-05 Idan (live) 2nd design change (2534d03): comparing questions with the previous period is irrelevant and the chips go: topics are Question | Asked only (previous/isNew removed from the model). The previous-period comparison is on usage only: Conversations, Questions, Answered (points), Asked for email, as a plain text line ('↑ 12% vs previous 30 days'; % when previous >= 10, else the difference; green up / red down / muted same, AA). None at 90 days (would read past 90 days) or when the previous window has no data / predates counting. Note: 'up' is green even for Asked for email. 854 tests green. Merged Idan's 1c5db4d (dev loads .env).
 - 2026-12-05 Idan (live) 3rd design change (d63116d): every dashboard percentage to 0.1%; Answered's change is relative like the others (91 vs 87 -> ↑ 4.6%); previous count under 10 -> plain difference, 0 -> no line.
 - 2026-12-05 Task 34: e2e/dashboard.spec.ts + owner flow in features.spec.ts moved to session sign-in; hooks /gaps (now also topics) and /prospect (loopback + X-E2E-Hook guard, unit-tested) (b7a9aef). Real-AI: an accidental real-mode e2e run (twice) cost ~$0.02-0.04 (last run measured $0.0072 LLM + $0.0002 Voyage); real-mode screenshots dashboard-e2e-*.png show an older decoy wording. vibe-security scan of 534a4b0...b7a9aef: no Critical/High/Medium; VS-18 (sessions outlive the reusable link) accepted by spec; VS-19 (visitor pagePath with control/bidi/whitespace) and VS-20 (encoded personal data / tokens in paths) fixed in 6469c56 (maskPath). REPORT 'Owner dashboard' section, handbook Rev 5 + PDF (34 pages) (a36e96c, 1353f58). Verified: 859 unit, typecheck, 23 e2e fake mode. Whole-branch final review not run separately: every task had a spec+quality review (security tasks on the most capable model) and the security scan covered the full B3 diff. Status AT_GATE (gate B3); PR to main opened.
+- 2026-12-06 Idan approved the Gate C plan `docs/plans/gate-c.md` (Tasks 35-45) and its design decisions: one Lambda for everything, no VPC/NAT, one pg.Client per container, schema via the migrate job, SSM secrets under /ssb/, jobs run inside AWS, local Terraform state, prospect demos live via a job, demo owner email via handoff.emailEnv. Routine is manual-trigger only (no schedule).
 
 ## Scores log
 - 2026-12-05 B3: no eval runs; real-AI only the e2e run above (~$0.02-0.04)
