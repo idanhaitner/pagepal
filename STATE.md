@@ -4,8 +4,8 @@ status: RUNNING          # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT
 gate: B3               # owner dashboard (B2 PR awaits review; Gate C after)
 plan: docs/plans/owner-dashboard.md
 spec: docs/specs/owner-dashboard.md   # parents docs/specs/features-1.md, design.md still apply
-last_done: Task 28 (conversation, page, language stored per question)
-next: Task 29 (owner sessions and sign-in), then 30-32; Task 32 ends at the design gate
+last_done: Task 29 (owner sessions and sign-in)
+next: Task 30 (topics), then 31-32; Task 32 ends at the design gate
 updated: 2026-12-05
 
 ## Blockers / manual steps for Idan
@@ -132,6 +132,7 @@ updated: 2026-12-05
 
 - 2026-12-05 Idan (live): work Tasks 28 onward of the B3 plan on `build/b3-dashboard`. Status RUNNING on this branch (gate B3); B2 PR review items above stay open. (A stray `build/chatbot` branch was recreated from `main` by the scheduled run and set back to PAUSED; it holds no work.)
 - 2026-12-05 Task 28 (2c99b22, fix f8e8649): messages gain conversation_id, page_path, reply_lang, topic_id (unused until Task 30; old rows stay null). validateChat accepts optional conversationId / pagePath (400 on bad values; query/hash dropped). Widget keeps conversationId in the tab's transcript sessionStorage and sends pagePath only when it starts with '/', cut to 300 chars (review fix: an odd path must never 400 the chat). visitorLang(question, tenant): detected supported language, else tenant.language; detects for every tenant (it labels the question's language, used for dashboard stats). Parked minor: English cannot be detected, so an English question on a non-English site is labelled with the site language. Widget gzip 10440 B of 11264. 784 tests green. Reviewed: approved after fix.
+- 2026-12-05 Task 29 (33d64ab, fix 2080482): owner_sessions (sha256 of the id only, 30 days); GET /o/:id?t= shows a one-button sign-in page (no session, no data: link scanners); POST /o/:id/signin (same-origin, rate-limited first) creates the session in one insert that succeeds only while an unexpired link of that tenant exists, sets `ssb_owner` (HttpOnly; SameSite=Strict; Path=/o/<id>; Max-Age=2592000; Secure unless publicBaseUrl is exactly http://localhost) and 303s to the clean URL; owner actions authenticate by session (no token in forms); POST /o/:id/signout-all deletes sessions and links in one statement (an old link can never sign in again; the owner needs a fresh link). All failures give the shared 404. Purge drops expired sessions. Reviewed (security focus): approved; hardening fixes applied (atomic revoke/sign-in race, strict localhost check, single session lookup). Handbook update deferred to Task 34 per plan. 801 tests green.
 
 ## Scores log
 - 2026-12-05 HELD-OUT languages run 2 (after approved lg-q-008 label fix): eval 37/38 $0.159; English tuning re-run 68/70 $0.178.
