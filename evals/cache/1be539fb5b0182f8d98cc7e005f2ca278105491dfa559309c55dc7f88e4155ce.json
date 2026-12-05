@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": false, \"languageOk\": true, \"reason\": \"The 10% figure is right, but the answer assumes the group has ten bikes, which the question never states. That specific is unsupported by the documents.\"}",
+ "inputTokens": 2352,
+ "outputTokens": 67,
+ "costUsd": 0.005374
+}

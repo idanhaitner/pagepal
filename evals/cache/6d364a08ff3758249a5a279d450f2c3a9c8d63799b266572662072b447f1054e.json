@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"Answer states $16 per hour, matching the expected fact; the 1-hour minimum is supported by the documents.\"}",
+ "inputTokens": 2561,
+ "outputTokens": 51,
+ "costUsd": 0.005632
+}

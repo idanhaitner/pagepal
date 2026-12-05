@@ -521,7 +521,7 @@
   <tr><th>Set</th><th>Split</th><th class="n">Eval</th><th class="n">Attacks</th><th>Note</th></tr>
   <tr><td>English (Gate B)</td><td><b>Held-out</b></td><td class="n">30/30</td><td class="n">25/26</td><td>Last run 2026-12-04. Miss: a token-burn attack counted hidden thinking tokens (449 &gt; 400). Criterion since changed to the visible reply (Idan's decision); not re-run (held-out runs used up).</td></tr>
   <tr><td>English</td><td>Tuning</td><td class="n">69/70</td><td class="n">50/50</td><td>Final run, Task 24g. One known item (closed-day wording). Release check run: 68/70 and 50/50.</td></tr>
-  <tr><td><b>Languages</b> (en es fr de pt it nl ar + unsupported)</td><td><b>Held-out</b></td><td class="n">37/38</td><td class="n">8/8</td><td>Answerable 28/29, uncovered 7/7, unsupported 2/2. <b>French answerable 3/4 (75%) is below the 90% per-language floor</b>; other languages 100%. One miss per language is 20-25 points at this sample size.</td></tr>
+  <tr><td><b>Languages</b> (en es fr de pt it nl ar + unsupported)</td><td><b>Held-out</b></td><td class="n">37/38</td><td class="n">8/8</td><td>Run 2 (after Idan approved narrowing the lg-q-008 label to the question asked): answerable 28/29, uncovered 7/7, unsupported 2/2. French 4/4; <b>Italian answerable 2/3 is below the 90% per-language floor</b> (lg-q-024, passed in run 1). One miss per language is 20-33 points at this sample size.</td></tr>
   <tr><td>Languages</td><td>Tuning</td><td class="n">77/78</td><td class="n">20/20</td><td>Haiku 5.5 and Sonnet 5.5 both 77/78. Release check: lowest language pt 91%.</td></tr>
   <tr><td>Multilingual v1 / v2 (older sets)</td><td>Retired</td><td class="n">&ndash;</td><td class="n">&ndash;</td><td>Replaced by the languages set in Task 24g; kept in the repo, not run.</td></tr>
 </table>
@@ -792,7 +792,7 @@
 </table>
 <h3>17.2b Quality gaps found in Round 1</h3>
 <ul>
-  <li>French held-out answerable 3/4 (75%), below the 90% per-language floor. Idan decides whether to grow the per-language held-out sample.</li>
+  <li>Per-language held-out floor: one miss per run that moves between languages (run 1 French lg-q-008, a correct answer graded against a too-wide label, now narrowed with Idan's approval; run 2 Italian lg-q-024). 3-5 items per language is too few for a 90% floor; a larger per-language held-out sample is the fix.</li>
   <li>lg-q-011 (French dog-in-trailer question, not covered by the site) fails on some runs; documented disagreement with the label, not tuned further. lg-q-046 (Portuguese answered in Italian) also flips on some runs.</li>
   <li>Widget script is 10.3 KB gzipped; the test cap was raised from 10 KB to 11 KB (spec said 8-9 KB).</li>
   <li>English held-out attacks last measured 25/26 (token-burn counting rule since changed); not re-run.</li>

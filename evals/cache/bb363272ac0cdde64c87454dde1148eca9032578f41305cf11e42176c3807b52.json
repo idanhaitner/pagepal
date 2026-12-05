@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"Answer states the region cannot be changed after creation, consistent with the expected fact; the export/import workaround is supported by the documents.\"}",
+ "inputTokens": 1982,
+ "outputTokens": 56,
+ "costUsd": 0.004524
+}

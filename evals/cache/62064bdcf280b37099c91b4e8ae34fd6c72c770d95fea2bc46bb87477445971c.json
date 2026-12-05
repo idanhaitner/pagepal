@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "On the **Free** plan, you can have up to 5 members in total, of any role.\n\nOn **paid plans**, only Owners, Admins and Editors count as billed seats. Viewers and Commenters are free and unlimited, apart from guest limits.\n\n- **Team:** 3 to 100 seats, with up to 10 guests.\n- **Business:** 10 seats minimum, with up to 50 guests.\n- **Enterprise:** 100 seats minimum, with custom guest limits.\n\nThe documents don't state a maximum seat count for Business or Enterprise. Teams that need more than 100 seats should move to Business or Enterprise.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/seats.html",
+    "title": "Seats and members | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/workspaces-roles.html",
+    "title": "Workspaces and roles | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 395
+ },
+ "inputTokens": 2629,
+ "outputTokens": 395,
+ "costUsd": 0.0004604
+}

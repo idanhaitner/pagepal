@@ -5,8 +5,8 @@
 - Subset: all
 - Models: answer bike-hire `claude-haiku-5-5`, pagestack `claude-haiku-5-5`, judge `claude-sonnet-5-5`
 - MIN_SCORE: 0.35
-- API cost this run: $0.1768
-- Cached-equivalent cost (answers and verdicts served from cache): $0.0000
+- API cost this run: $0.1588
+- Cached-equivalent cost (answers and verdicts served from cache): $0.0180
 - Held-out runs only happen at milestones; the tuning set is used day to day.
 - Test sets were written by the builder before the bot; held-out sets were not used for tuning.
 
@@ -32,9 +32,9 @@
 |---|---|---|---|
 | en | 2/2 (100%) | not run | not run |
 | es | 4/4 (100%) | 1/1 (100%) | not run |
-| fr | 3/4 (75%) | 1/1 (100%) | not run |
+| fr | 4/4 (100%) | 1/1 (100%) | not run |
 | de | 4/4 (100%) | 1/1 (100%) | not run |
-| it | 3/3 (100%) | 1/1 (100%) | not run |
+| it | 2/3 (67%) | 1/1 (100%) | not run |
 | pt | 3/3 (100%) | 1/1 (100%) | not run |
 | nl | 4/4 (100%) | 1/1 (100%) | not run |
 | ar | 5/5 (100%) | 1/1 (100%) | not run |
@@ -45,4 +45,4 @@
 
 | Id | Kind | Why | Answer (first 200 chars) |
 |---|---|---|---|
-| lg-q-008 | answerable | judge: The answer says closed Tuesday but omits that Wednesday is also closed, so it misses part of the expected fact. | Non, nous sommes fermés le mardi en hiver (du 1er octobre au 30 avril). En hiver, nous sommes ouverts du jeudi au lundi, de 10 h 00 à 16 h 00. |
+| lg-q-024 | answerable | judge: The 10% figure is right, but the answer assumes the group has ten bikes, which the question never states. That specific is unsupported by the documents. | Per gruppi da 8 a 15 bici c'è uno sconto del 10%, quindi vale per le vostre dieci bici. |

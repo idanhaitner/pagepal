@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $140 for a week for a city bike, and the helmet, lock and lights are included, as the documents say. It is written in German.\"}",
+ "inputTokens": 2719,
+ "outputTokens": 65,
+ "costUsd": 0.006088
+}

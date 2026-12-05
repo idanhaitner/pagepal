@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the 429 Too Many Requests response. The extra details (Retry-After, exponential backoff, Team limit of 300/min) are supported by the documents. It is written in Spanish.\"}",
+ "inputTokens": 2169,
+ "outputTokens": 85,
+ "costUsd": 0.005188
+}

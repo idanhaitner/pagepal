@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states $260 for a week's e-bike rental, supported by the documents, and is written in Portuguese.\"}",
+ "inputTokens": 2757,
+ "outputTokens": 58,
+ "costUsd": 0.006094
+}

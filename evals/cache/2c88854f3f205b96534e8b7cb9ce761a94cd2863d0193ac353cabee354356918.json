@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the $150 e-bike deposit, and the extra details about the card hold and release within 5 business days are supported by the documents.\"}",
+ "inputTokens": 2407,
+ "outputTokens": 65,
+ "costUsd": 0.005464
+}

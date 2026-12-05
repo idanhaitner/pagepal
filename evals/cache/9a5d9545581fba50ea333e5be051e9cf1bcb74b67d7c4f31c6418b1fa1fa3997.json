@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "A tandem rents for $280 for a week (7 days).",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 25
+ },
+ "inputTokens": 2987,
+ "outputTokens": 25,
+ "costUsd": 0.0003112
+}

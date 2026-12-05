@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states links are valid 7 days, matching the expected fact and the documents; resend path is supported. Written in Dutch.\"}",
+ "inputTokens": 2313,
+ "outputTokens": 63,
+ "costUsd": 0.005256
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"States the $150 e-bike deposit; extra details (card hold, release within 5 business days) are supported by the documents.\"}",
+ "inputTokens": 2249,
+ "outputTokens": 52,
+ "costUsd": 0.005018
+}
