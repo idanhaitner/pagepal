@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"All stated prices (full-day $32, $58, $20, $64), US dollars, and included helmet/lock/lights match the documents; it also asks the visitor to clarify.\"}",
+ "inputTokens": 2365,
+ "outputTokens": 70,
+ "costUsd": 0.00543
+}

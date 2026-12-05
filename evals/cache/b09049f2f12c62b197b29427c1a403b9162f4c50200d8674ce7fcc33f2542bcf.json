@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"States the signer must be at least 18; extra details (e-bike 16+, kids' bikes aged 5-10, adult-signed agreement) are supported by the documents.\"}",
+ "inputTokens": 2486,
+ "outputTokens": 68,
+ "costUsd": 0.005652
+}

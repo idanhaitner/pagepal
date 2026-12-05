@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"All stated specifics (24-hour threshold, 50% fee kept, no-show full fee, one free weather reschedule up to 2 hours before, group terms differ) match the documents.\"}",
+ "inputTokens": 2385,
+ "outputTokens": 73,
+ "costUsd": 0.0055
+}

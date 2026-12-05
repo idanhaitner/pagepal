@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"Answer states Friday, Saturday and Sunday at 1:00 pm; the extra season detail (1 May to 30 September) is supported by the documents.\"}",
+ "inputTokens": 2639,
+ "outputTokens": 65,
+ "costUsd": 0.005928
+}

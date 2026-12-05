@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Here's how member limits work by plan:\n\n- **Free:** up to 5 members in total, of any role.\n- **Team:** 3 to 100 billed seats. Owners, Admins and Editors use seats. Commenters and Viewers are free and unlimited, apart from the guest limit of 10. Teams that need more than 100 seats should move to Business or Enterprise.\n- **Business:** 10 seats minimum, plus up to 50 guests.\n- **Enterprise:** 100 seats minimum, with a custom guest limit.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/seats.html",
+    "title": "Seats and members | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/workspaces-roles.html",
+    "title": "Workspaces and roles | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 408
+ },
+ "inputTokens": 2629,
+ "outputTokens": 408,
+ "costUsd": 0.0004669
+}

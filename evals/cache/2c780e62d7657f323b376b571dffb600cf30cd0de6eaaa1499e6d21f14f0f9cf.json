@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't confirm an upgrade or any special authorisation. Enterprise uses custom pricing, so you'll need to contact sales, and it has a 100-seat minimum. Owners can change plans under Settings, then Billing.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 503
+ },
+ "inputTokens": 2678,
+ "outputTokens": 503,
+ "costUsd": 0.0005193
+}
