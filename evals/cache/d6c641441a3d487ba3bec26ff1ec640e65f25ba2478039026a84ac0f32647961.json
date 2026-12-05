@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "يتم تدوير مفاتيح التشفير كل 12 شهرًا، وتُخزَّن بشكل منفصل عن البيانات.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/encryption.html",
+    "title": "Encryption and infrastructure | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 57
+ },
+ "inputTokens": 2503,
+ "outputTokens": 57,
+ "costUsd": 0.0002788
+}

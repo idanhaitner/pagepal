@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Op factuur betaal je binnen 30 dagen (net 30). Dit geldt voor Business-jaarabonnementen met bankoverschrijving.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/billing.html",
+    "title": "Billing and invoices | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 56
+ },
+ "inputTokens": 2663,
+ "outputTokens": 56,
+ "costUsd": 0.0002943
+}

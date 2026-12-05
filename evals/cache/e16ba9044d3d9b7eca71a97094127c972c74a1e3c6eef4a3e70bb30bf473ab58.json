@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Se um pagamento falhar, tentamos novamente nos dias 3, 5 e 7 após a data de vencimento, e o responsável pela cobrança recebe um e-mail a cada tentativa. Se a fatura continuar por paga após 14 dias, o espaço de trabalho passa para somente leitura. Pagar a fatura pendente restaura a edição imediatamente. Os dados nunca são excluídos por causa de um pagamento falhado.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/billing.html",
+    "title": "Billing and invoices | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 158
+ },
+ "inputTokens": 2423,
+ "outputTokens": 158,
+ "costUsd": 0.0003213
+}

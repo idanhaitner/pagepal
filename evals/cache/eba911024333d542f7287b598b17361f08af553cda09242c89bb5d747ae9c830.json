@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States $16 per seat per month; extra details (annual $160, 17% savings, 10-seat minimum) are supported by the documents. Written in French.\"}",
+ "inputTokens": 2505,
+ "outputTokens": 70,
+ "costUsd": 0.00571
+}

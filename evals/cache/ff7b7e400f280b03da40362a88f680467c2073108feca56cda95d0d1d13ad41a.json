@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states the link expires after 48 hours and that only Owners and Admins can export a whole workspace, in German.\"}",
+ "inputTokens": 2174,
+ "outputTokens": 59,
+ "costUsd": 0.004938
+}

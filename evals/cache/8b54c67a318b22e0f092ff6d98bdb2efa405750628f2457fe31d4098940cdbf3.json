@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer says a child seat fits only on city bikes (stadsfiets), not e-bikes or tandems, which matches the documents and is written in Dutch.\"}",
+ "inputTokens": 2544,
+ "outputTokens": 73,
+ "costUsd": 0.005818
+}

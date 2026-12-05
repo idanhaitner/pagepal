@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Hoi! Een tandem kost **$18 per uur**.\n\nJe kunt **niet** met contant geld betalen voor de deposit. Die wordt als blokkering op een creditcard of betaalkaart op jouw naam gelegd, en contante deposits worden niet aangenomen. Voor een tandem is de deposit $100. Het huurbedrag zelf kun je wel contant betalen.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/deposits-id.html",
+    "title": "Deposits and ID | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/rental-terms.pdf",
+    "title": "rental-terms.pdf"
+   }
+  ],
+  "outputTokens": 358
+ },
+ "inputTokens": 2710,
+ "outputTokens": 358,
+ "costUsd": 0.00045
+}

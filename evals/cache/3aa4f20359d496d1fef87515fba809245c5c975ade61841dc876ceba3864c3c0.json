@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States departure daily at 10:00, matching the expected fact; the season dates are supported by the documents. Written in Portuguese.\"}",
+ "inputTokens": 2786,
+ "outputTokens": 63,
+ "costUsd": 0.006202
+}

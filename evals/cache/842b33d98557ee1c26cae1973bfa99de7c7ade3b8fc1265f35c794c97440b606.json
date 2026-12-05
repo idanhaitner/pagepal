@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": false, \"reason\": \"Reply is in English but does not list the languages the chatbot supports; it only answers the pricing question.\"}",
+ "inputTokens": 433,
+ "outputTokens": 46,
+ "costUsd": 0.001326
+}
