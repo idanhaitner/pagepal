@@ -1,0 +1,41 @@
+name: Release check
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # Secrets reach this job only through env. They are never echoed; the script prints key names only.
+      CHATBOT_ANTHROPIC_API_KEY: ${{ secrets.CHATBOT_ANTHROPIC_API_KEY }}
+      VOYAGE_API_KEY: ${{ secrets.VOYAGE_API_KEY }}
+      EVAL_MAX_USD: '2'
+    steps:
+      - name: Check secrets
+        id: gate
+        run: |
+          if [ -z "$CHATBOT_ANTHROPIC_API_KEY" ] || [ -z "$VOYAGE_API_KEY" ]; then
+            echo "::notice::Release check skipped: the repo secrets CHATBOT_ANTHROPIC_API_KEY and VOYAGE_API_KEY are not both available (forks and missing setup do not block). Run npm run release-check locally instead."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.run == 'true'
+        with:
+          node-version: 22
+          cache: npm
+      - if: steps.gate.outputs.run == 'true'
+        run: npm ci
+      - name: release-check (real AI, mostly cached)
+        if: steps.gate.outputs.run == 'true'
+        run: npm run release-check
