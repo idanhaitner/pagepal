@@ -414,3 +414,22 @@ describe('static serving', () => {
     expect((await a.request('/sites/bike-hire/index.html')).status).toBe(404);
   });
 });
+
+describe('message fields (Task 28)', () => {
+  const stored = async () =>
+    (await db.query<{ conversation_id: string | null; page_path: string | null; reply_lang: string | null }>(
+      'select conversation_id, page_path, reply_lang from messages where tenant_id = $1 order by id desc limit 1', ['t1'])).rows[0];
+  it('stores conversation, page path and detected language', async () => {
+    await seedTenants(db, [{ ...tenant, premium: true, languages: true }]);
+    const id = 'conv_ABCDEFGH-12345';
+    const es = await post('/v1/chat', { tenantId: 't1', message: 'cuánto cuesta alquilar una bici por día?', conversationId: id, pagePath: '/precios?x=1#y' });
+    expect(es.status).toBe(200);
+    expect(await stored()).toEqual({ conversation_id: id, page_path: '/precios', reply_lang: 'es' });
+    await post('/v1/chat', { tenantId: 't1', message: Q });
+    expect(await stored()).toEqual({ conversation_id: null, page_path: null, reply_lang: 'en' });
+  });
+  it('rejects a bad conversationId or pagePath with 400', async () => {
+    expect((await post('/v1/chat', { tenantId: 't1', message: Q, conversationId: 'short' })).status).toBe(400);
+    expect((await post('/v1/chat', { tenantId: 't1', message: Q, pagePath: 'nope' })).status).toBe(400);
+  });
+});

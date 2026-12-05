@@ -10,6 +10,7 @@ import { UpstreamError } from '../ai/errors.js';
 import { handleHandoff } from '../notify/handoff.js';
 import type { Notifier } from '../notify/notifier.js';
 import { answerQuestion } from '../rag/answer.js';
+import { visitorLang } from '../rag/prompt.js';
 import { isAllowedOrigin } from '../security/origin.js';
 import { validateChat } from '../security/input.js';
 import { checkRateLimit } from '../security/rateLimit.js';
@@ -18,7 +19,11 @@ import { visitorKey } from '../security/visitor.js';
 import { getTenant, parseTenant } from '../tenants/store.js';
 import type { Tenant } from '../tenants/types.js';
 import { esc } from './esc.js';
-import { registerOwnerPage } from './ownerPage.js';
+import { registerOwnerPage, OWNER_CSP } from './ownerPage.js';
+import { renderDashboard } from './dashboardView.js';
+import { sampleDashboardModel } from '../insights/stats.js';
+import { maskPersonal } from '../insights/mask.js';
+import { clean } from '../gaps/text.js';
 
 export type AppDeps = {
   db: Db;
@@ -173,12 +178,15 @@ export function createApp(deps: AppDeps): Hono {
         v.message,
         v.history,
       );
-      await db.query('insert into messages (tenant_id, question, answer, answered, sources) values ($1, $2, $3, $4, $5)', [
+      await db.query('insert into messages (tenant_id, question, answer, answered, sources, conversation_id, page_path, reply_lang) values ($1, $2, $3, $4, $5, $6, $7, $8)', [
         tenant.id,
         v.message,
         a.text,
         a.status === 'answered',
         [...a.sources.filter((s) => s.kind === 'page').map((s) => s.url as string), ...(a.ownerIds ?? []).map((id) => `owner:${id}`)],
+        v.conversationId ?? null,
+        v.pagePath ?? null,
+        visitorLang(v.message, tenant),
       ]);
       return c.json({ status: a.status, text: a.text, sources: a.sources, ...(a.offTopic ? { handoff: false } : {}) });
     } catch (e) {
@@ -260,12 +268,13 @@ export function createApp(deps: AppDeps): Hono {
   const PROSPECT_ID = /^p-[a-z0-9-]+-[0-9a-f]{6}$/;
   const PAGE_CSP =
     "default-src 'none'; script-src 'self'; connect-src http://localhost:8787 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
-  app.get('/p/:tenantId', async (c) => {
+  /** Shared gate for the prospect page and its sample dashboard: rate limit (own bucket), id shape, expiry, view token. */
+  async function prospectGate(c: Context, bucket: string): Promise<Tenant | Response> {
     // Same plain 404 for every failure so nothing reveals whether a tenant exists.
     const notFound = () =>
       c.body('Not found', 404, { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer' });
-    const id = c.req.param('tenantId');
-    const rl = await checkRateLimit(db, 'prospect-view', visitorKey(deps.clientIp(c), 'prospect-view', deps.visitorSecret), { max: 60, windowSec: 600 });
+    const id = c.req.param('tenantId') ?? '';
+    const rl = await checkRateLimit(db, bucket, visitorKey(deps.clientIp(c), bucket, deps.visitorSecret), { max: 60, windowSec: 600 });
     if (!rl.allowed) {
       c.header('Retry-After', String(Math.max(1, Math.ceil(rl.retryAfterSec))));
       return c.body('Too many requests', 429, { 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer' });
@@ -275,11 +284,39 @@ export function createApp(deps: AppDeps): Hono {
     const given = Buffer.from(c.req.query('t') ?? '');
     const want = Buffer.from(tenant?.viewToken ?? '');
     if (!tenant || !tenant.viewToken || given.length !== want.length || !timingSafeEqual(given, want)) return notFound();
+    return tenant;
+  }
+  app.get('/p/:tenantId', async (c) => {
+    const tenant = await prospectGate(c, 'prospect-view');
+    if (tenant instanceof Response) return tenant;
     const host = tenant.allowedLinkDomains[0] ?? 'prospect';
-    return c.html(prospectPage(host, tenant.id), 200, {
+    return c.html(prospectPage(host, tenant.id, tenant.viewToken ?? ''), 200, {
       'X-Robots-Tag': 'noindex, nofollow',
       'Referrer-Policy': 'no-referrer',
       'Content-Security-Policy': PAGE_CSP,
+    });
+  });
+  // The owner dashboard with made-up numbers: read-only, never creates a session or sets a cookie.
+  app.get('/p/:tenantId/dashboard', async (c) => {
+    const tenant = await prospectGate(c, 'prospect-dashboard');
+    if (tenant instanceof Response) return tenant;
+    const { rows } = await db.query<{ questions: unknown }>('select questions from page_suggestions where tenant_id = $1 order by url', [tenant.id]);
+    const seen = new Set<string>();
+    const suggestions: string[] = [];
+    for (const r of rows) {
+      for (const q of Array.isArray(r.questions) ? r.questions : []) {
+        const s = typeof q === 'string' ? maskPersonal(clean(q)) : '';
+        if (s && !seen.has(s)) { seen.add(s); suggestions.push(s); }
+      }
+    }
+    const now = deps.now?.() ?? new Date();
+    const html = renderDashboard(sampleDashboardModel(tenant, suggestions, now), { tenantId: tenant.id, now, readOnly: true });
+    return c.html(html, 200, {
+      'X-Robots-Tag': 'noindex, nofollow',
+      'Referrer-Policy': 'no-referrer',
+      'Cache-Control': 'no-store',
+      'X-Frame-Options': 'DENY',
+      'Content-Security-Policy': OWNER_CSP,
     });
   });
 
@@ -299,7 +336,7 @@ export function createApp(deps: AppDeps): Hono {
 /** Generic starter questions that fit most business sites; the widget drops any it cannot use. */
 const PROSPECT_SUGGESTIONS = 'What do you offer?|What are your prices?|How can I contact you?';
 
-function prospectPage(host: string, tenantId: string): string {
+function prospectPage(host: string, tenantId: string, viewToken: string): string {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -330,6 +367,7 @@ li{margin:6px 0}
 <li>Ask what your customers usually ask, or tap a suggested question.</li>
 <li>Each answer links the page it came from. When the site does not cover a question, the assistant says so and offers an email handoff.</li>
 </ol>
+<p>Curious what you would see as the owner? <a href="/p/${esc(encodeURIComponent(tenantId))}/dashboard?t=${esc(encodeURIComponent(viewToken))}">See a sample owner dashboard</a> (made-up numbers).</p>
 <p class="note">This demo is private and expires automatically.</p>
 </main>
 <script src="/widget.js" data-tenant="${esc(tenantId)}" data-api="http://localhost:8787" data-title="${esc(host.slice(0, 60))}" data-suggest="${esc(PROSPECT_SUGGESTIONS)}" defer></script>
