@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "El alquiler de una bici eléctrica (e-bike) por un día completo cuesta $58. El precio incluye casco, candado y luces.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 53
+ },
+ "inputTokens": 2910,
+ "outputTokens": 53,
+ "costUsd": 0.0003175
+}

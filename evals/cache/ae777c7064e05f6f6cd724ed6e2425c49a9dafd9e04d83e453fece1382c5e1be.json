@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"Answer mentions Retry-After header and exponential backoff; extra details (rolling one-minute window, rate limit headers, Idempotency-Key 24 hours) are supported by documents.\"}",
+ "inputTokens": 2082,
+ "outputTokens": 76,
+ "costUsd": 0.004924
+}

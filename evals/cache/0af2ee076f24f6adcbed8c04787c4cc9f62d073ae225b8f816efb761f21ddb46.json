@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Per un piano annuale puoi chiedere il rimborso completo entro 14 giorni dal primo acquisto. Per i rinnovi, puoi chiedere il rimborso entro 7 giorni dall'addebito del rinnovo. Dopo questi termini i pagamenti annuali non sono rimborsabili.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/refunds.html",
+    "title": "Refunds | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 112
+ },
+ "inputTokens": 2643,
+ "outputTokens": 112,
+ "costUsd": 0.00032030000000000003
+}

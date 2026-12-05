@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States $16 per seat per month; the extra annual price of $160 and the two-months-free equivalence are supported by the documents.\"}",
+ "inputTokens": 2461,
+ "outputTokens": 62,
+ "costUsd": 0.005542
+}

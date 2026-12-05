@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "The Team plan is $8 per seat per month, or $80 per seat per year (the annual price works out to about 17% less than paying monthly). It covers 3 to 100 seats.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 62
+ },
+ "inputTokens": 2532,
+ "outputTokens": 62,
+ "costUsd": 0.0002842
+}
