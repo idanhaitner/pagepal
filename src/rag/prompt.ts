@@ -18,7 +18,7 @@ export function languageName(code: string): string {
 function languageRule(tenant: Tenant): string {
   if (tenant.languages === true) {
     const site = languageName(tenant.language ?? 'en');
-    return `- Reply in the visitor's language if it is one of: ${supportedNamesList()}. If the question is in any other language, reply in ${site} and say briefly that you can answer in those languages. Use the reply language for every word except names (product, plan or role names) copied from the documents. If the user message has a <reply_language> tag, write the whole reply in that language. Keep answers short and friendly.`;
+    return `- Reply in the visitor's language if it is one of: ${supportedNamesList()}. If the question is in any other language, reply in ${site} and say briefly that you can answer in those languages. Use the reply language for every word except names (product, plan or role names) copied from the documents. If the user message has a <reply_language> tag, write the whole reply in that language, even when earlier messages in the conversation were in another language. Keep answers short and friendly.`;
   }
   return `- Always reply in ${languageName(tenant.language ?? 'en')}, whatever language the question is in. Keep answers short and friendly.`;
 }
