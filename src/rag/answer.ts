@@ -132,7 +132,15 @@ export function withLanguagesNote(text: string, tenant: Tenant, message: string)
   return `${text}\n\n${supportedLanguagesSentence(site)}`;
 }
 
-export async function answerQuestion(
+/** Adds the fixed supported-languages sentence to every reply kind (answered, not-sure, off-topic) when it applies. */
+export async function answerQuestion(deps: AnswerDeps, tenant: Tenant, message: string, history: Turn[]): Promise<Answer> {
+  const a = await answerQuestionInner(deps, tenant, message, history);
+  return a.status === 'not_sure' ? { ...a, text: withLanguagesNote(a.text, tenant, message) } : a;
+}
+
+type AnswerDeps = { db: Db; embedder: Embedder; llm: Llm; canary: string };
+
+async function answerQuestionInner(
   deps: { db: Db; embedder: Embedder; llm: Llm; canary: string },
   tenant: Tenant,
   message: string,

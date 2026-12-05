@@ -83,8 +83,21 @@ export function replyLanguage(question: string, siteLanguage = 'en'): string | n
  * supported languages use (Polish ł ą ę ś ź ż ć ń, Czech ř ě ů, Turkish ğ ş ı, Romanian ș ț ă, Hungarian ő ű, Vietnamese đ ơ ư).
  */
 export function unsupportedLatin(question: string): boolean {
-  return (question.toLowerCase().match(/[łąęśźżćńřěůőűğşıșțăđơư]/gu) ?? []).length >= 2;
+  if ((question.toLowerCase().match(/[łąęśźżćńřěůőűğşıșțăđơư]/gu) ?? []).length < 2) return false;
+  // A place name in an English sentence ("Do you deliver to Łódź or Gdańsk?") must not count: English function words win.
+  const words = question.toLowerCase().match(/\p{L}+/gu) ?? [];
+  return words.filter((w) => EN_CLEAR.has(w)).length < 2;
 }
+
+const EN_CLEAR = new Set(['the', 'are', 'you', 'your', 'for', 'how', 'what', 'can', 'and', 'with', 'have', 'when', 'where', 'this', 'that', 'from', 'which', 'does', 'is', 'do', 'deliver', 'there', 'will']);
+
+/** Words that are also ordinary English words (or names): never evidence for another language. */
+const HOMOGRAPHS = new Set([
+  'was', 'kinder', 'over', 'dan', 'mag', 'non', 'come', 'dove', 'ore', 'die', 'den', 'son', 'sin', 'as', 'no', 'me', 'mi', 'lo',
+  'es', 'ma', 'par', 'piano', 'dura', 'hat', 'am', 'bin', 'man', 'war', 'also', 'sale', 'pie', 'era', 'mode', 'pan', 'ten',
+  'sit', 'fin', 'pain', 'dire', 'sol', 'tip', 'ha', 'sent', 'rose', 'so', 'her', 'hoe', 'mere', 'main', 'pour', 'plan',
+  'on', 'at', 'in', 'to', 'it', 'of', 'a', 'i', 'an', 'by', 'my', 'we', 'he', 'she', 'or', 'if',
+]);
 
 /** Common function words per Latin-script language (lowercase, accents kept). English is the baseline. */
 const STOPWORDS: [string, string[]][] = [
@@ -107,7 +120,7 @@ export function latinLanguage(question: string): string | null {
   // Only words that belong to exactly one list count ('posso', 'que', 'de', 'o' are shared and say nothing).
   const scores = STOPWORDS.map(([name, list]) => [
     name,
-    words.filter((w) => list.includes(w) && UNIQUE.has(w)).length + (MARKS[name]?.test(question) ? 1 : 0),
+    words.filter((w) => list.includes(w) && UNIQUE.has(w) && (name === 'English' || (w.length > 1 && !HOMOGRAPHS.has(w)))).length + (MARKS[name]?.test(question) ? 1 : 0),
   ] as const);
   const english = scores[0][1];
   const sorted = scores.slice(1).sort((a, b) => b[1] - a[1]);
