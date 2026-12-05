@@ -96,8 +96,8 @@
     <div style="margin-top:16pt" class="grid2">
       <div class="card">
         <h2 class="ct">This revision</h2>
-        <p class="meta" style="margin:0">Revision 4 · 2026-12-05<br>
-        Build state: Gate B passed and merged. Gate B2 (stand-out features) is at the gate, waiting for Idan's review. Gate C (live on AWS) not started.<br>
+        <p class="meta" style="margin:0">Revision 5 · 2026-12-05<br>
+        Build state: Gate B and Gate B2 passed and merged. Gate B3 (owner dashboard) is at the gate, waiting for Idan's review. Gate C (live on AWS) not started.<br>
         Source of truth: <code>STATE.md</code>, <code>REPORT.md</code>, <code>evals/*-report*.md</code>, <code>src/</code>.</p>
       </div>
       <div class="card">
@@ -141,13 +141,14 @@
   <tr><td>2026-12-05</td><td>Rev 2 (prospect crawl)</td><td>Prospect demos no longer need a sitemap at the site root: robots.txt <code>Sitemap:</code> lines and a sitemap under the start path are tried first, then links are followed from the start page (sections 2, 6.5, 8, 15.4, 16).</td></tr>
   <tr><td>2026-12-05</td><td>Rev 3 (B2, Task 24f)</td><td>Multilingual answers are now a <b>premium</b> feature (new <code>premium</code> switch; <code>languages</code> and the Sonnet option are refused without it). Supported languages chosen for the Upwork market: English, Spanish, French, German, Portuguese, Italian, Dutch, Arabic. Arabic (right-to-left) replaces Hebrew. Questions in other languages get a reply in the site's language listing the supported ones. Packages updated: answers in the visitor's language moved from Standard to Premium (sections 1, 2, 3).</td></tr>
   <tr><td>2026-12-05</td><td>Rev 4 (B2 at gate, Task 27)</td><td>Round 1 (Gate B2) is complete and at the gate. Status labels: gap fixer, languages, page-aware chips, Sonnet comparison and release check are now Built. New measured scores: languages held-out 37/38 (French 3/4 is below the 90% per-language floor), languages tuning 77/78, English tuning 69/70, Haiku vs Sonnet table ($0.33 vs $6.19 per 1,000 chats). Round 1 real-AI spend about $6.4. Page chips: no switch, in every package. Tests 775 unit + 21 e2e. New security scan results and known gaps (VS-16, VS-17) (sections 1, 2, 3, 10, 13, 16, 17).</td></tr>
+  <tr><td>2026-12-05</td><td>Rev 5 (B3 at gate, Task 34)</td><td>Owner dashboard (Gate B3) is built and at the gate. Owners now sign in with the digest link (30-day session, "sign out everywhere") and see chatbot usage with a previous-period comparison, what customers ask about, and missing information to answer or dismiss; prospects get a read-only sample dashboard. Replaces "No dashboard" in the FAQ and limits. Tests 859 unit + 23 e2e. New security scan results (VS-18 accepted; VS-19, VS-20 fixed). Real-AI cost of the round about $0.02-0.04. No new running cost: the dashboard makes no AI call (sections 1, 2, 6.7, 9, 10, 13, 16, 17).</td></tr>
 </table>
 </table>
-<p class="meta">Next expected updates: Idan's Gate B2 review, Gate C (live hosting, real email, measured AWS bill), and the first real customer.</p>
+<p class="meta">Next expected updates: Idan's Gate B3 review, Gate C (live hosting, real email, measured AWS bill), and the first real customer.</p>
 
 <h3>How to read the status labels</h3>
 <p><span class="pill done">Built</span> in the code on <code>build/chatbot</code>, tested, works locally with <code>npm run demo</code>.
-<span class="pill wip">In progress</span> being built (nothing is in this state at Rev 4).
+<span class="pill wip">In progress</span> being built (nothing is in this state at Rev 5).
 <span class="pill plan">Planned</span> designed but not built (mostly Gate C: hosting, real email, scheduled re-sync).</p>
 <div class="warn"><b>Honesty rule for sales:</b> nothing is hosted publicly yet. Until Gate C, every demo runs on your Mac (<code>npm run demo</code> or <code>npm run prospect</code>). Never tell a customer a <span class="pill plan">Planned</span> item exists today.</div>
 </section>
@@ -185,6 +186,7 @@
   <tr><td>The bot fixes its own gaps</td><td>Unanswered questions are grouped by meaning; a weekly digest links the owner to a private form; the owner types the answer once and the bot uses it at once, labelled "From &lt;business name&gt;". The bot never invents the missing answer.</td><td><span class="pill done">Built</span> (email delivery <span class="pill plan">Gate C</span>)</td></tr>
   <tr><td>Answers in the visitor's language</td><td>Premium plan. English pages, Spanish/French/German/Portuguese/Italian/Dutch/Arabic questions answered in that language; other languages get a polite reply in the site's language. Chosen for the Upwork market (US Hispanic, Canada/France, DACH, Brazil, Benelux, Gulf). Measured on a frozen language test set.</td><td><span class="pill done">Built</span>; measured on a frozen 7-language test set (held-out 37/38)</td></tr>
   <tr><td>Suggestions that match the page</td><td>Suggested-question chips per page, generated at ingest and kept only if the bot can answer them. No switch: in every package.</td><td><span class="pill done">Built</span></td></tr>
+  <tr><td>Owner dashboard</td><td>The owner signs in with the digest link and sees usage (conversations, questions, share answered, email handoffs, busiest pages, languages), what customers ask about, and the missing information to answer or dismiss. No AI call to view it, no scripts on the page, personal details masked.</td><td><span class="pill done">Built</span> (digest email <span class="pill plan">Gate C</span>)</td></tr>
   <tr><td>Personal prospect demo</td><td><code>npm run prospect -- https://their-site</code> builds a private, expiring demo trained on a prospect's own site, for outreach.</td><td><span class="pill done">Built</span> (local; hosted link <span class="pill plan">Gate C</span>)</td></tr>
 </table>
 </section>
@@ -202,6 +204,7 @@
   <tr><td>Email handoff</td><td>Visitor leaves email after "not sure"; stored 30 days; email to the business.</td><td><span class="pill done">Built</span> to an outbox table; real email (SES) <span class="pill plan">Gate C</span></td></tr>
   <tr><td>Slack handoff (SaaS)</td><td>Same handoff posted to a Slack incoming webhook.</td><td>Outbox <span class="pill done">Built</span>; live <span class="pill plan">Gate C</span></td></tr>
   <tr><td>Gap fixer + weekly digest</td><td>Grouping, digest, private owner page, owner answers cited in replies. Opt-in per business.</td><td><span class="pill done">Built</span>; sending + weekly schedule <span class="pill plan">Gate C</span></td></tr>
+  <tr><td>Owner dashboard</td><td>Sign-in by the digest link, 30-day session, "sign out everywhere"; usage with previous-period change (7, 30 or 90 days; none at 90); topics (questions grouped by meaning, most asked first, grouped at the weekly digest); missing information with Answer, Dismiss, and an Answered list to edit or delete; read-only sample dashboard for prospects. Needs the <code>gapFixer</code> switch.</td><td><span class="pill done">Built</span>; digest sending <span class="pill plan">Gate C</span></td></tr>
   <tr><td>Multilingual</td><td>8 supported languages (en es fr de pt it nl ar), Arabic right-to-left; reply-language detection for every script; language guard with one retry for Arabic; premium-only.</td><td><span class="pill done">Built</span>; frozen language set, held-out run done (37/38)</td></tr>
   <tr><td>Per-business answer model</td><td>Haiku 5.5 (default) or Sonnet 5.5 (premium option). Measured on the languages tuning set: no accuracy gain, about 19x the cost, so sell it only as an opt-in.</td><td><span class="pill done">Built</span>; comparison done: both 77/78, Sonnet about 19x the cost, so Haiku stays default</td></tr>
   <tr><td>Page-aware suggestion chips</td><td><code>POST /v1/suggest</code> (30 per 10 minutes per business, no AI call) + per-page chips; the widget asks once, when first opened, and keeps the owner's chips if there is no match.</td><td><span class="pill done">Built</span></td></tr>
@@ -209,7 +212,7 @@
   <tr><td>Prospect demo</td><td>URL in, private 7-day demo out: sitemap if one is found, else follows links from the start page; SSRF-guarded crawl, token-protected page.</td><td><span class="pill done">Built</span> (local)</td></tr>
   <tr><td>Hosting on AWS</td><td>Lambda + API Gateway (Stockholm), Neon Postgres (Frankfurt), SES, SSM, Terraform; <code>chat.idanhaitner.dev</code>, <code>demo.idanhaitner.dev</code>.</td><td><span class="pill plan">Gate C</span></td></tr>
   <tr><td>Scheduled re-sync</td><td>Re-crawl on a schedule so the bot follows site changes (today: run <code>npm run ingest</code> by hand).</td><td><span class="pill plan">Gate C</span></td></tr>
-  <tr><td>Not planned now</td><td>Admin dashboard and logins, CRM handoff, bot actions (bookings, orders), OCR of scanned PDFs, sites that render content with JavaScript only, customers bringing their own AI key into the shared deployment.</td><td>—</td></tr>
+  <tr><td>Not planned now</td><td>Customer accounts and passwords, CRM handoff, bot actions (bookings, orders), OCR of scanned PDFs, sites that render content with JavaScript only, customers bringing their own AI key into the shared deployment.</td><td>—</td></tr>
 </table>
 </section>
 
@@ -247,7 +250,7 @@
 </table>
 
 <h3>3.3 Upwork packages</h3>
-<p>Approved starting prices (portfolio plan, 2026-12-01): <b>$300 / $500 / $900</b>, plus a recurring monthly re-sync and support add-on. The original scope per tier named a "dashboard" and "CRM handoff"; the dashboard was replaced by the digest and gap fixer, and CRM handoff is not built. Suggested mapping to today's product (to confirm before publishing):</p>
+<p>Approved starting prices (portfolio plan, 2026-12-01): <b>$300 / $500 / $900</b>, plus a recurring monthly re-sync and support add-on. The original scope per tier named a "dashboard" and "CRM handoff"; the dashboard was first replaced by the digest and gap fixer, then built in Gate B3 (sign-in by the digest link, usage, topics and missing information), and CRM handoff is not built. Suggested mapping to today's product (to confirm before publishing):</p>
 <table>
   <tr><th style="width:16%">Package</th><th>Scope</th><th style="width:22%">Product config</th></tr>
   <tr><td><b>Starter $300</b></td><td>Up to ~30 pages, install on their site, branding (title, colour, 3 suggestions), email handoff, English answers, 7-day delivery.</td><td>Local tier, <code>gapFixer</code> off, <code>languages</code> off.</td></tr>
@@ -360,8 +363,17 @@
 <ol class="steps">
   <li>Unanswered questions of the last 7 days are embedded and grouped by meaning (cosine ≥ 0.75); a group = a gap with a label, up to 5 wordings and a count.</li>
   <li>The digest lists the top open gaps ("Can I bring my dog? asked 7 times in 3 wordings"). With <code>gapFixer</code> on, it carries a private link: <code>/o/&lt;tenant&gt;?t=&lt;64-hex token&gt;</code>, valid 14 days, only its sha256 stored.</li>
-  <li>The owner page lists gaps; the owner writes an answer (1-1,000 chars), or dismisses, edits or deletes. Same-origin POSTs only, rate-limited, one identical 404 for every bad link.</li>
+  <li>The owner page (now the dashboard, 6.4b) lists gaps; the owner writes an answer (1-1,000 chars), or dismisses, edits or deletes. Same-origin POSTs only, rate-limited, one identical 404 for every bad link.</li>
   <li>The answer is embedded and used at once; replies cite it as "From &lt;business name&gt;". The bot never writes a gap answer itself.</li>
+</ol>
+
+<h3>6.4b Owner dashboard (Gate B3)</h3>
+<ol class="steps">
+  <li>The owner opens the digest link. <code>GET /o/&lt;tenant&gt;?t=&lt;token&gt;</code> only shows a "Sign in" button (nothing is created, so link scanners cannot sign in).</li>
+  <li>The button posts same-origin to <code>/o/&lt;tenant&gt;/signin</code>. If the link is still valid, the server makes a session (32 random bytes, only the sha256 stored), sets the cookie <code>ssb_owner</code> (HttpOnly, SameSite=Strict, path <code>/o/&lt;tenant&gt;</code>, 30 days, Secure except plain localhost) and redirects to the clean URL with no token.</li>
+  <li>The dashboard shows: usage for 7, 30 or 90 days with a plain "vs previous period" line on conversations, questions, share answered and email handoffs (no comparison at 90 days); busiest pages; languages; topics (questions grouped by meaning, most asked first, grouped by the weekly digest run); missing information with Answer and Dismiss; an Answered list (all current owner answers) to edit or delete. Emails and phone numbers in visitor wordings are masked.</li>
+  <li>"Sign out everywhere" deletes every session and the link in one step; the owner needs a fresh link from the next digest. Every failure on <code>/o/*</code> returns the same 404.</li>
+  <li>Needs the <code>gapFixer</code> switch. The page has no scripts and makes no AI call. Prospects get a read-only sample (<code>/p/&lt;id&gt;/dashboard?t=</code>) with fictional numbers.</li>
 </ol>
 
 <h3>6.5 Prospect demo (sales)</h3>
@@ -374,7 +386,7 @@
 </ol>
 
 <h3>6.6 Data clean-up (purge)</h3>
-<p><code>npm run purge</code> deletes: handoffs past 30 days, outbox rows over 30 days, rate-limit rows over 1 day, expired owner links, answered/dismissed gaps closed over 90 days, and expired tenants with all their data. Scheduled at Gate C.</p>
+<p><code>npm run purge</code> deletes: handoffs past 30 days, outbox rows over 30 days, rate-limit rows over 1 day, expired owner links and sessions, topics with no question in 90 days, answered/dismissed gaps closed over 90 days, and expired tenants with all their data. Scheduled at Gate C.</p>
 </section>
 
 <!-- ============================== 7 ============================== -->
@@ -492,6 +504,9 @@
   <tr><td>Visitor key</td><td>Rate-limit table</td><td>HMAC hash only; rows pruned after 1 day</td></tr>
   <tr><td>Handoff (visitor email + question)</td><td>Database, outbox, email</td><td>30 days in the bot; the business's inbox keeps its own copy</td></tr>
   <tr><td>Gaps (visitor wordings)</td><td>Database</td><td>Open until handled; closed gaps deleted after 90 days</td></tr>
+  <tr><td>Topics (labels, up to 5 visitor wordings)</td><td>Database</td><td>Deleted when no question joined them for 90 days</td></tr>
+  <tr><td>Page path, conversation id and reply language per question</td><td>Database (with the chat message)</td><td>Same as chat messages; the path is cleaned and token-like segments replaced first</td></tr>
+  <tr><td>Owner sessions (sha256 of the id only)</td><td>Database; cookie in the owner's browser</td><td>30 days, or until "Sign out everywhere"</td></tr>
   <tr><td>Owner answers</td><td>Database</td><td>Until the owner deletes them or the tenant is removed</td></tr>
   <tr><td>Chat in the visitor's browser</td><td>sessionStorage of that tab</td><td>Until the tab closes; no cookies, no localStorage, no tracking</td></tr>
 </table>
@@ -540,8 +555,8 @@
 
 <h3>10.3 Other checks</h3>
 <ul>
-  <li>Unit + integration tests: 775 in 34 files, plus 21 Playwright e2e in offline (fake-AI) mode (incl. Spanish, French, German, Arabic RTL, Hebrew falling back to English, the owner page and page chips); all green, run on every push.</li>
-  <li>Security scan (Gate B, <code>vibe-security</code>): 0 Critical, 0 High, 4 Medium, 10 Low; npm audit 0; no secrets in history. Round 1 scan (Task 27, <code>report/security-scan.md</code>): new findings VS-16 and VS-17, both Low.</li>
+  <li>Unit + integration tests: 859, plus 23 Playwright e2e in offline (fake-AI) mode (incl. Spanish, French, German, Arabic RTL, the owner dashboard flows and page chips); all green, run on every push.</li>
+  <li>Security scan (Gate B, <code>vibe-security</code>): 0 Critical, 0 High, 4 Medium, 10 Low; npm audit 0; no secrets in history. Round 1 scan (Task 27, <code>report/security-scan.md</code>): new findings VS-16 and VS-17, both Low. Owner dashboard scan (Task 34): VS-18 to VS-20, all Low (VS-18 accepted, VS-19 and VS-20 fixed); 0 Critical, High or Medium.</li>
 </ul>
 
 <h3>10.4 Screenshots (real AI, Gate B)</h3>
@@ -650,8 +665,9 @@
   <tr><td>Gate B eval + attack runs (incl. post-rename re-run)</td><td class="n">~$0.56</td></tr>
   <tr><td>Gate B2 (Round 1) tuning, held-out, comparison and release-check runs logged in STATE.md (Tasks 18-27, approximate)</td><td class="n">~$6.4</td></tr>
   <tr><td>Unlogged probes and experiments (estimate)</td><td class="n">~$0.10-0.30</td></tr>
+  <tr><td>Gate B3 (owner dashboard): one accidental double real-AI end-to-end run (approximate)</td><td class="n">~$0.02-0.04</td></tr>
   <tr><td>Voyage embeddings, all development</td><td class="n">&lt; $0.01</td></tr>
-  <tr><td><b>AI API total</b></td><td class="n"><b>~$7.0-7.3</b></td></tr>
+  <tr><td><b>AI API total</b></td><td class="n"><b>~$7.0-7.4</b></td></tr>
 </table>
 <p class="small">Bounded by the build workspace's $10/month Anthropic limit and the $5/month Voyage budget. Not counted: your Claude subscription that runs the build sessions and the cloud routine (its weekly usage is the real constraint: the routine stops at 95%).</p>
 
@@ -753,6 +769,11 @@
 <div class="qa"><div class="q">Can I change how it looks?</div><div class="a">Title, brand colour and the starter questions; light and dark mode follow the visitor's system. Bigger visual changes are custom work.</div></div>
 <div class="qa"><div class="q">Does it work on phones?</div><div class="a">Yes, it opens full screen on small screens.</div></div>
 
+<h3>Owner dashboard</h3>
+<div class="qa"><div class="q">How does the owner sign in?</div><div class="a">There is no password. The weekly digest email carries a private link, valid 14 days. Opening it shows a "Sign in" button; pressing it keeps the owner signed in on that browser for 30 days. "Sign out everywhere" ends every sign-in and that link at once, and the next digest brings a new one. If the link is forwarded, whoever has it can sign in until it expires, so treat the digest like a password reset email.</div></div>
+<div class="qa"><div class="q">What does the owner see?</div><div class="a">Conversations, questions, the share the bot could answer and email handoffs for the last 7, 30 or 90 days (with a change against the previous period, except at 90 days), the busiest pages, the languages visitors use, what customers ask about, and the questions the bot could not answer, ready to answer or dismiss. Emails and phone numbers in visitor wordings are masked.</div></div>
+<div class="qa"><div class="q">Does the dashboard cost anything to run?</div><div class="a">No AI call. Grouping questions into topics happens at the weekly digest through the embedding provider's budget, about a cent at most per business per run.</div></div>
+
 <h3>Security and privacy</h3>
 <div class="qa"><div class="q">Can someone hack it or make it say bad things?</div><div class="a">It's tested against 100+ attacks from the OWASP LLM Top 10 (prompt injection, prompt leaks, malicious links, off-topic abuse, data fishing, cost attacks), with 100% pass on the critical categories. Reports available.</div></div>
 <div class="qa"><div class="q">Can someone run up my bill?</div><div class="a">No: per-visitor rate limits, a daily spend cap for your bot, and monthly limits at the AI providers. At the cap the bot shows a polite message and the email form.</div></div>
@@ -766,7 +787,7 @@
 <div class="qa"><div class="q">Do I need my own AI account?</div><div class="a">Not with the hosted plan (AI is included up to the cap). For a dedicated setup, you own the Anthropic account and pay it directly with a spend limit we set together.</div></div>
 <div class="qa"><div class="q">What if I stop paying / want to leave?</div><div class="a">Remove the script tag; your data is deleted. A dedicated deployment in your own AWS account stays yours.</div></div>
 <div class="qa"><div class="q">Uptime guarantee?</div><div class="a">No formal SLA. It runs on AWS serverless; if an AI provider is down, visitors get the email form instead of an error.</div></div>
-<div class="qa"><div class="q">Do I get reports?</div><div class="a">A weekly digest of unanswered questions (both tiers); the SaaS tier adds eval and attack reports on your content. No dashboard.</div></div>
+<div class="qa"><div class="q">Do I get reports?</div><div class="a">A weekly digest of unanswered questions (both tiers) and, with the owner tools on, a private dashboard: usage, what customers ask about and the questions to answer. The SaaS tier adds eval and attack reports on your content.</div></div>
 </section>
 
 <!-- ============================== 17 ============================== -->
@@ -777,7 +798,7 @@
   <li>Public, server-rendered content and text PDFs only; no JS rendering, no OCR, no logins, no Zendesk/Intercom API connectors.</li>
   <li>Text answers with links; no images, actions, bookings or CRM.</li>
   <li>200 pages per business; 500-character questions; 10-turn history; English-site quality measured, other site languages not yet.</li>
-  <li>No admin dashboard or customer logins; owner interaction is the digest link.</li>
+  <li>No passwords or customer accounts: the owner signs in with the digest link (30-day session). One owner view per business; no roles, no per-person logins.</li>
   <li>One Anthropic key per deployment (no per-customer keys in the shared deployment).</li>
 </ul>
 <h3>17.2 Known security gaps (to fix at Gate C)</h3>
@@ -787,6 +808,7 @@
   <tr><td>VS-03 (Med)</td><td>One caller can exhaust a tenant's daily cap</td><td>Global ledger, IPv6 /64 keys, per-tenant cross-visitor limit</td></tr>
   <tr><td>VS-04 (Med)</td><td>DNS rebinding window in the SSRF guard</td><td>Connect to the vetted IP</td></tr>
   <tr><td>VS-16 (Low)</td><td>An owner answer stores the visitor's wording as its question</td><td>Let the owner edit the question; warn on phone, email or link</td></tr>
+  <tr><td>VS-18 (Low)</td><td>An owner session can outlive the 14-day link that created it (up to 44 days), by design; the owner cannot see how many browsers are signed in</td><td>Cap the session at the link's expiry, or show "signed in on N browsers"</td></tr>
   <tr><td>VS-17 (Low)</td><td>Plain-text digest repeats visitor links, which mail clients make clickable</td><td>Defang links in the email adapter</td></tr>
   <tr><td>Low ×10</td><td>Incl. chat logs kept for the tenant's life, CI actions pinned to tags, ingest embeddings outside the tenant cap</td><td>See <code>report/security-scan.md</code></td></tr>
 </table>
@@ -797,10 +819,20 @@
   <li>Widget script is 10.3 KB gzipped; the test cap was raised from 10 KB to 11 KB (spec said 8-9 KB).</li>
   <li>English held-out attacks last measured 25/26 (token-burn counting rule since changed); not re-run.</li>
 </ul>
+<h3>17.2c Dashboard gaps (Gate B3)</h3>
+<ul>
+  <li>VS-18: sessions can outlive the sign-in link, by design (see 17.2).</li>
+  <li>The conversation count can be inflated by a scripted client that sends a new conversation id with each request (bounded by the rate limit and spend cap).</li>
+  <li>The 90-day view has no previous-period comparison.</li>
+  <li>Topic labels can shift between digest runs (a label is the most frequent wording).</li>
+  <li>English cannot be detected as a question language, so an English question on a non-English site is counted under the site language.</li>
+  <li>An opened Answer or Edit panel cannot collapse without reloading the page.</li>
+</ul>
 <h3>17.3 Roadmap</h3>
 <table>
   <tr><th style="width:22%">Milestone</th><th>Contents</th></tr>
-  <tr><td>B2 (at gate)</td><td>Done: gap fixer, 8 languages with held-out run, release check and CI job, Sonnet comparison, page-aware chips, e2e, security scan, report. Waiting for Idan's review and the merge.</td></tr>
+  <tr><td>B2 (done, merged)</td><td>Gap fixer, 8 languages with held-out run, release check and CI job, Sonnet comparison, page-aware chips, e2e, security scan, report.</td></tr>
+  <tr><td>B3 (at gate)</td><td>Done: owner dashboard (sign-in by link and 30-day session, usage with previous-period change, topics, missing information, prospect sample), message fields, e2e, security scan (VS-18 accepted, VS-19 and VS-20 fixed), report. Waiting for Idan's review and the merge.</td></tr>
   <tr><td>Gate C</td><td>Terraform (Lambda, API Gateway, SSM, SES), Neon, DNS on idanhaitner.dev, live demo sites, real email/Slack, scheduled ingest/digest/purge, VS-02..04 fixes, proof assets (README, write-up, video script, cover image).</td></tr>
   <tr><td>Later (parked)</td><td>Premium visual redesign, trust badge, per-tenant customer keys, retention setting for chat logs, more languages measured.</td></tr>
 </table>
