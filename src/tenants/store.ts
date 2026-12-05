@@ -52,6 +52,9 @@ function domainList(x: unknown, path: string): string[] {
   return list;
 }
 
+/** Env var name: uppercase letter first, then 2-63 uppercase letters, digits or underscores. */
+const ENV_NAME = /^[A-Z][A-Z0-9_]{2,63}$/;
+
 function positive(x: unknown, path: string): number {
   if (typeof x !== 'number' || !Number.isFinite(x) || x <= 0) fail(path, 'must be a positive number');
   return x;
@@ -79,6 +82,10 @@ export function parseTenant(x: unknown): Tenant {
   const slackWebhookEnv = optStr(ho.slackWebhookEnv, 'handoff.slackWebhookEnv');
   if (email !== undefined) handoff.email = email;
   if (slackWebhookEnv !== undefined) handoff.slackWebhookEnv = slackWebhookEnv;
+  if (ho.emailEnv !== undefined) {
+    if (typeof ho.emailEnv !== 'string' || !ENV_NAME.test(ho.emailEnv)) fail('handoff.emailEnv', 'must be an env var name like DEMO_OWNER_EMAIL');
+    handoff.emailEnv = ho.emailEnv;
+  }
 
   const tenant: Tenant = {
     id: str(o.id, 'id'),

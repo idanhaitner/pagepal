@@ -72,7 +72,7 @@ async function main() {
     const baseUrl = process.env.PUBLIC_BASE_URL || 'http://localhost:8787';
     const d = await buildGapDigest(db, embedder, tenant, { since, baseUrl });
     await createOutboxNotifier(db).send('email', tenant.id, {
-      kind: 'digest', to: tenant.handoff.email ?? null, subject: d.subject, text: d.text, markdown: d.markdown, link: d.link,
+      kind: 'digest', to: tenant.handoff.email ?? null, ...(tenant.handoff.emailEnv ? { toEnv: tenant.handoff.emailEnv } : {}), subject: d.subject, text: d.text, markdown: d.markdown, link: d.link,
     });
     console.log(`digest ${tenant.id}: ${d.gaps.length} gap(s) queued to outbox`);
     if (printLink && d.link) console.log(d.link);
