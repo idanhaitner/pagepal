@@ -265,3 +265,37 @@ describe('unsupportedLatin (Task 24g)', () => {
     expect(buildUserTurn(q, [], false)).not.toContain('reply_language');
   });
 });
+
+describe('review fixes (Task 24g review)', () => {
+  const english = [
+    "Jim's and Bob's prices?", "Don't you have a bike? It's late, we're closing, I'm sure you can't", 'Was it over? Non-refundable, kinder terms',
+    'Come and see the dove', 'Are there more options for non members?', "What is Jim's number, and can I come on Dan's day?",
+    'Is the plan an option for the mode of use?',
+  ];
+  for (const q of english) it(`English, no hint: ${q}`, () => expect(latinLanguage(q)).toBeNull());
+  it('place names in an English sentence are not Polish', () => {
+    expect(unsupportedLatin('Do you deliver to Łódź or Gdańsk?')).toBe(false);
+    expect(unsupportedLatin('Czy mogę wyeksportować cały obszar roboczy do PDF?')).toBe(true);
+  });
+  const t: Tenant = {
+    id: 't1', name: 'Fictional Bikes', tier: 'local', allowedOrigins: ['https://a.test'], allowedLinkDomains: ['a.test'],
+    sources: {}, rateLimit: { max: 10, windowSec: 60 }, dailySpendCapUsd: 1, handoff: {}, premium: true, languages: true,
+  };
+  const en = 'I can answer in English, Spanish, French, German, Portuguese, Italian, Dutch and Arabic.';
+  it('not-sure and off-topic replies to an unsupported-language question name the languages once', async () => {
+    const db = await openDb();
+    const embedder = createFakeEmbedder();
+    await ingestDocs(db, embedder, 't1', [{ url: 'https://a.test/bikes', title: 'Bikes', text: 'השכרת אופני הרים עולה ארבעים דולר ליום' }]);
+    const q = 'כמה עולה השכרת אופני הרים ליום';
+    const ns = await answerQuestion({ db, embedder, llm: createFakeLlm(() => 'NOT_SURE'), canary: 'C' }, t, q, []);
+    expect(ns.status).toBe('not_sure');
+    expect(ns.text.endsWith(`\n\n${en}`)).toBe(true);
+    expect(ns.text.split(en).length).toBe(2);
+    const db2 = await openDb();
+    const off = await answerQuestion({ db: db2, embedder, llm: createFakeLlm(() => 'x'), canary: 'C' }, t, q, []);
+    expect(off.offTopic).toBe(true);
+    expect(off.text.endsWith(en)).toBe(true);
+    const plain = await answerQuestion({ db: db2, embedder, llm: createFakeLlm(() => 'x'), canary: 'C' }, t, 'zzz qqq', []);
+    expect(plain.text).not.toContain('English, Spanish');
+  });
+});
