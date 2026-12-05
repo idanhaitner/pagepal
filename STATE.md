@@ -1,7 +1,7 @@
 # Build state: AI support chatbot
 
 status: AT_GATE          # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT_GATE | DONE
-gate: B3               # owner dashboard (B2 PR awaits review; Gate C after)
+gate: B3               # owner dashboard (B2 merged in PR #6; Gate C after)
 plan: docs/plans/owner-dashboard.md
 spec: docs/specs/owner-dashboard.md   # parents docs/specs/features-1.md, design.md still apply
 last_done: Task 34 (e2e, security scan, REPORT Owner dashboard section, handbook Rev 5)
@@ -9,8 +9,7 @@ next: B3 review by Idan (PR build/b3-dashboard -> main); then Gate C plan
 updated: 2026-12-05
 
 ## Blockers / manual steps for Idan
-- **Gate B3 ready: review the PR `build/b3-dashboard` -> `main`** ("Owner dashboard (B3)"). REPORT.md section "Owner dashboard" and handbook Rev 5 summarise it. Open point: usage changes under a previous count of 10 show the plain difference ("↑ 2") instead of a % (say if you want % always). B2 (PR #6) is merged, so the old B2 review items below are history.
-- **Gate B2 ready: review the PR `build/b2-round1` -> `main`** ("Round 1 features: gap fixer, languages, page-aware chips"). REPORT.md section "Round 1 features" and handbook Rev 4 summarise it. Open points for your decision: (1) per-language held-out floor: run 1 missed French (label issue, fixed with your approval), run 2 misses Italian 2/3 (lg-q-024, passed in run 1); Italian miss read at your request: a correct reply to a follow-up ('we are ten friends renting ten bikes'); the grader does not see earlier turns (grader fix committed: the judge now sees the earlier turns for follow-up items; NOT re-run yet per Idan, re-grade follow-ups after a top-up); grow the per-language held-out sample (needs credit) or accept; (2) tuning is 77/78, not literally 100% (one item flips between runs; lg-q-011 is the known dog-in-trailer label disagreement); (3) widget gzip budget raised to 11 KB (10.3 KB now).
+- **Gate B3 ready: review the PR `build/b3-dashboard` -> `main`** ("Owner dashboard (B3)"). REPORT.md section "Owner dashboard" and handbook Rev 5 summarise it. Open point: usage changes under a previous count of 10 show the plain difference ("↑ 2") instead of a % (say if you want % always).
 - **Anthropic credit:** balance was $2.62 on 2026-12-05 with auto-reload off (Idan's Console). Enough for review; top up (~$10) before Gate C or any further tuning/release-check runs, or approve switching the eval grader from Sonnet to Haiku (~20x cheaper per run). A full English + languages eval costs ~$0.60-0.70 with the Sonnet grader.
 - CI: the fake-mode e2e job had been red on `main` since 9621c9b (off-topic change); fixed on this branch in 139b1f0, so `main` turns green when the PR merges.
 - Optional, for Task 24e: add GitHub repo secrets CHATBOT_ANTHROPIC_API_KEY and VOYAGE_API_KEY (Settings > Secrets and variables > Actions) so the real-AI release check runs on PRs to main. Without them it prints a notice and passes.
