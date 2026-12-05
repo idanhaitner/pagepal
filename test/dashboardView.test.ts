@@ -109,11 +109,12 @@ describe('renderDashboard', () => {
 
   it('usage numbers show a plain change line against the previous period', () => {
     const html = render(busy());
-    // 412 vs 368 = +12%; 1,038 vs 1,041 = -0.3%; 91% vs 87% = +4 pts; 14 vs 4 (under 10) = +10.
-    expect(html).toMatch(/<span class="delta up">[\s\S]*?12% <span class="vs">vs previous 30 days<\/span>/);
-    expect(html).toMatch(/<span class="delta down">[\s\S]*?0\.3% <span class="vs">/);
-    expect(html).toMatch(/<span class="delta up">[\s\S]*?4 pts <span class="vs">/);
+    // 412 vs 368 = +12.0%; 1,038 vs 1,041 = -0.3%; 91% vs 87% relative = +4.6%; 14 vs 4 (previous under 10) = +10.
+    expect(html).toMatch(/<span class="delta up">[\s\S]*?>12\.0% <span class="vs">vs previous 30 days<\/span>/);
+    expect(html).toMatch(/<span class="delta down">[\s\S]*?>0\.3% <span class="vs">/);
+    expect(html).toMatch(/<span class="delta up">[\s\S]*?>4\.6% <span class="vs">/);
     expect(html).toMatch(/<span class="delta up">[\s\S]*?>10 <span class="vs">/);
+    expect(html).not.toContain('pts');
     const same = render(busy({ usage: { ...busy().usage, previous: { conversations: 412, questions: 1038, answeredPct: 91, emailRequests: 14 } } }));
     expect((same.match(/<span class="delta same">Same as previous 30 days<\/span>/g) ?? []).length).toBe(4);
   });
@@ -123,6 +124,20 @@ describe('renderDashboard', () => {
     const html = render(busy({ usage: { ...busy().usage, previous: { conversations: null, questions: 1000, answeredPct: null, emailRequests: 14 } } }));
     expect((html.match(/class="delta /g) ?? []).length).toBe(2);
     expect(render(empty())).not.toContain('class="delta');
+  });
+
+  it('shows every percentage to one decimal, Answered change relative, and "Same" when it rounds to 0.0%', () => {
+    const m = busy({ usage: { ...busy().usage, answeredPct: 91.3043, languages: [{ lang: 'en', pct: 78.24 }, { lang: 'es', pct: 15.06 }, { lang: 'de', pct: 6.7 }],
+      previous: { conversations: 412, questions: 100000, answeredPct: 87, emailRequests: 0 } } });
+    const html = render(m);
+    expect(html).toContain('>91.3%</span>');
+    for (const p of ['78.2%', '15.1%', '6.7%']) expect(html).toContain(`>${p}</span>`);
+    expect(html).toMatch(/<span class="delta up">[\s\S]*?>4\.9% <span class="vs">/); // (91.3 - 87.0) / 87.0
+    expect(html).toMatch(/<span class="delta down">[\s\S]*?>99\.0% <span class="vs">/); // 1,038 vs 100,000
+    expect(html).toMatch(/<span class="delta up">[\s\S]*?>14 <span class="vs">/); // email 14 vs 0: absolute
+    expect(html).toContain('<span class="delta same">Same as previous 30 days</span>'); // conversations 412 vs 412
+    const tiny = render(busy({ usage: { ...busy().usage, questions: 10001, previous: { conversations: 412, questions: 10000, answeredPct: 0, emailRequests: 14 } } }));
+    expect((tiny.match(/class="delta same"/g) ?? []).length).toBe(3); // +0.01% shows as Same; answered from 0 has no line
   });
 
   it('never puts a × after a count', () => {

@@ -87,7 +87,7 @@ describe('buildDashboardModel', () => {
     await db.query("insert into handoffs(tenant_id,email,question,created_at) values ('t1','a@b.co','q',$1),('t1','a@b.co','q',$2)", [ago(2), ago(40)]);
     const m = await buildDashboardModel(db, tenant('t1'), 30, NOW);
     expect(m.usage.questions).toBe(6);
-    expect(m.usage.answeredPct).toBe(83); // 5/6 = 83.33
+    expect(m.usage.answeredPct).toBeCloseTo(83.333, 3); // 5/6, unrounded: the view rounds
     expect(m.usage.conversations).toBe(3);
     expect(m.usage.emailRequests).toBe(1);
     expect(m.usage.topPages).toEqual(['/prices', '/bikes', '/faq']);
@@ -132,7 +132,8 @@ describe('buildDashboardModel', () => {
     await db.query("insert into handoffs(tenant_id,email,question,created_at) values ('t1','a@b.co','q',$1),('t1','a@b.co','q',$2),('t1','a@b.co','q',$3)", [ago(2), ago(40), ago(45)]);
     const m = await buildDashboardModel(db, tenant('t1'), 30, NOW);
     expect(m.usage.questions).toBe(5);
-    expect(m.usage.previous).toEqual({ conversations: 3, questions: 3, answeredPct: 67, emailRequests: 2 });
+    expect(m.usage.previous).toMatchObject({ conversations: 3, questions: 3, emailRequests: 2 });
+    expect(m.usage.previous!.answeredPct).toBeCloseTo(66.667, 3);
   });
 
   it('usage.previous: null without any previous message; conversations null when counting began later', async () => {
