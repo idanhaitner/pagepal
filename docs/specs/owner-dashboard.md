@@ -55,7 +55,7 @@ Can I bring my dog?          7×  ·  2 days ago
   [ Answer ]  [ Dismiss ]
 ```
 
-Shown only when the business has `gapFixer: true`.
+The whole dashboard follows the existing `gapFixer` flag (Claude's call: one switch for "owner tools", so packaging and the 404 rules stay as in B2). With the flag off there is no dashboard, no sign-in link in the digest and `/o/<id>` gives the same 404 as today.
 
 Personal details in any visitor wording shown on the dashboard (emails, phone numbers) are masked at display time, e.g. `j***@***.com`, `+44 ••• ••• 123` (Claude's call; the stored text is unchanged).
 
@@ -65,14 +65,15 @@ No passwords and no accounts (the parent specs' rule stands).
 
 Before Gate C (this round):
 1. The weekly digest (still written to the outbox until Gate C) carries a personal sign-in link `PUBLIC_BASE_URL/o/<tenantId>?t=<token>` (the existing owner link: 32 random bytes, only its sha256 stored, valid 14 days, one new link per digest).
-2. Opening the link exchanges it for a **session**: the server creates a random session id, stores only its sha256 with the tenant and an expiry of 30 days, sets it as a cookie and redirects to the clean URL `/o/<tenantId>` (token gone from the address bar and history). Cookie: `HttpOnly`, `Secure` (except plain-http localhost dev), `SameSite=Strict`, `Path=/o/<tenantId>`.
+2. Opening the link shows a small "Open your dashboard" page with one button; pressing it (a POST, so email scanners and link previews that only fetch the page do not use it up) exchanges the link for a **session**: the server creates a random session id, stores only its sha256 with the tenant and an expiry of 30 days, sets it as a cookie and redirects to the clean URL `/o/<tenantId>` (token gone from the address bar and history). Cookie: `HttpOnly`, `Secure` (except plain-http localhost dev), `SameSite=Strict`, `Path=/o/<tenantId>`.
 3. A visit with a valid session shows the dashboard; anything else (no session, expired, revoked, other tenant, unknown tenant, feature off) gets the same 404 bytes as today's owner page.
-4. **Sign out everywhere** deletes every session of that business.
-5. The owner link itself still expires after 14 days, so an old forwarded email stops working.
+4. **Sign out everywhere** deletes every session of that business **and every unexpired sign-in link**, so a forwarded email cannot sign anyone back in; the next weekly digest brings a fresh link.
+5. The sign-in link can be used more than once until it expires (the owner may open it on a phone and a laptop), and expires after 14 days, so an old forwarded email stops working.
+6. B2 links keep working: the link format is the same, it now leads to the sign-in step above. Owner-page actions (answer, dismiss, edit, delete) take the session instead of the token in the form; the token no longer appears in any page or form after sign-in.
 
 After Gate C (not this round): a "send me a sign-in link" box; a link is emailed only to the address the business registered. Needs real email (SES).
 
-Prospect demos: the prospect page links to that demo's dashboard with **sample data**, labelled as such, generated from the demo's own suggested questions and fictional counts, never from real visitors (Claude's call; the demo has no real traffic yet and the dashboard is a selling point).
+Prospect demos: the prospect page (already a secret, expiring, rate-limited URL) links to that demo's dashboard with **sample data**, labelled as such, generated from the demo's own suggested questions and fictional counts, never from real visitors (Claude's call; the demo has no real traffic yet and the dashboard is a selling point). The sample dashboard is reachable only through the prospect page's secret URL, read-only, expires with the demo and has its own rate limit; it never creates an owner session.
 
 ## Data
 
@@ -83,6 +84,9 @@ Prospect demos: the prospect page links to that demo's dashboard with **sample d
   - `topic_id`: the "what customers ask about" group of an answered question.
 - New table `topics` (per tenant: label, up to 5 sample wordings, label embedding), the answered-questions twin of `gaps`.
 - New table `owner_sessions` (sha256 of session id, tenant, created, expires).
+- "What customers ask about" includes every answered question, also those answered from an owner answer (they are things customers care about), so its counts match the Answered figure.
+- The first run of the grouping job groups the last 90 days of answered questions (backfill; one embedding batch, cheap with voyage-3.5-lite); later runs only new ones.
+- "Counting since <date>" is per business: the time of its first question stored with the new fields.
 - Grouping of answered questions reuses the gap clustering (`src/gaps/cluster.ts`: embeddings, greedy cosine ≥ 0.80) and runs in the same scheduled job as `updateGaps` (the digest script), not on page load. Embedding cost goes through the budgeted embedder as today.
 - Retention unchanged (Idan): stored questions are kept as today; the dashboard only reads the last 90 days. `npm run purge` also deletes expired `owner_sessions`, and `topics` with no question in the last 90 days.
 
@@ -127,11 +131,10 @@ Access: session cookie from the existing sign-in link (chosen) vs. keeping the t
 ## Decided
 
 - Idan: a dashboard, as its own round B3 between B2 and Gate C; three parts (usage, what customers ask about, missing information); answering gaps stays bot-only; history selectable up to 90 days; retention unchanged.
-- Claude's calls (correctable): 7/30/90-day choices; label = most frequent wording; top 10 topics; masking of emails/phones on display; 30-day session; sample data on prospect demos; conversation id generated by the widget.
+- Claude's calls (correctable): the dashboard follows `gapFixer` (no new flag); sign-in through a button (POST) so link scanners do not use it; links reusable for 14 days, and "sign out everywhere" also cancels open links; B2 links lead to the new sign-in; owner-answered questions count in the topics; 90-day backfill on first run; per-business "counting since"; sample dashboard only behind the prospect page's secret URL; 7/30/90-day choices; label = most frequent wording; top 10 topics; masking of emails/phones on display; 30-day session; sample data on prospect demos; conversation id generated by the widget.
 
 ## Left to the builder
 
-- New tenant flag or not: whether the dashboard has its own flag or follows `gapFixer` (see the builder-check questions).
 - Exact masking patterns, page layout and styling (match the B2 owner page; mobile-friendly).
 - Query shapes and indexes; how the "previous period" comparison is computed.
 - Where sample data for prospect demos is built.
