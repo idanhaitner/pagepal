@@ -15,8 +15,7 @@ import type { Tenant } from '../src/tenants/types.js';
 const NOW = new Date('2026-12-05T10:00:00Z');
 const DAY = 86_400_000;
 const ago = (d: number) => new Date(NOW.getTime() - d * DAY);
-const topic = (label: string, count: number, previous: number | null, isNew = false, wordings: string[] = [label]) =>
-  ({ label, count, previous, isNew, wordings });
+const topic = (label: string, count: number, wordings: string[] = [label]) => ({ label, count, wordings });
 
 const busy: DashboardModel = {
   tenantName: 'Tidewell Bike Rentals',
@@ -27,16 +26,17 @@ const busy: DashboardModel = {
     conversations: 412, questions: 1038, answeredPct: 91, emailRequests: 14,
     topPages: ['/prices', '/hours', '/bikes'],
     languages: [{ lang: 'en', pct: 78 }, { lang: 'es', pct: 15 }, { lang: 'de', pct: 7 }],
+    previous: { conversations: 368, questions: 1059, answeredPct: 87, emailRequests: 14 },
   },
   topics: [
-    topic('What are your opening hours?', 31, 22, false, ['What are your opening hours?', 'open on sunday?', 'what time do you close']),
-    topic('How much is a city bike for a day?', 24, 24),
-    topic('Do you have electric bikes?', 17, 11, false, ['Do you have electric bikes?', 'e-bike rental?']),
-    topic('Can I return the bike at the harbour?', 12, 15),
-    topic('Is there parking?', 9, 0, true),
-    topic('Do you rent child seats?', 7, 4),
-    topic('Is a helmet included?', 6, 6),
-    topic('Can I book for a group of 10?', 4, 0, true),
+    topic('What are your opening hours?', 31, ['What are your opening hours?', 'open on sunday?', 'what time do you close']),
+    topic('How much is a city bike for a day?', 24),
+    topic('Do you have electric bikes?', 17, ['Do you have electric bikes?', 'e-bike rental?']),
+    topic('Can I return the bike at the harbour?', 12),
+    topic('Is there parking?', 9),
+    topic('Do you rent child seats?', 7),
+    topic('Is a helmet included?', 6),
+    topic('Can I book for a group of 10?', 4),
   ],
   missing: {
     open: [
@@ -57,7 +57,7 @@ const empty: DashboardModel = {
   accent: '#1b5fd1',
   range: 30,
   countingSince: null,
-  usage: { conversations: null, questions: 0, answeredPct: null, emailRequests: 0, topPages: [], languages: [] },
+  usage: { conversations: null, questions: 0, answeredPct: null, emailRequests: 0, topPages: [], languages: [], previous: null },
   topics: [],
   missing: { open: [], answered: [] },
   sample: false,
@@ -73,11 +73,13 @@ const gapFixer: DashboardModel = {
     conversations: 38, questions: 61, answeredPct: 74, emailRequests: 3,
     topPages: ['/docs/getting-started/importing-from-another-wiki-with-attachments', '/pricing', '/docs/api'],
     languages: [{ lang: 'en', pct: 88 }, { lang: 'fr', pct: 8 }, { lang: 'nl', pct: 4 }],
+    // Counting began 3 days ago, so conversations have no fair comparison; email under 10 shows an absolute difference.
+    previous: { conversations: null, questions: 47, answeredPct: 78, emailRequests: 5 },
   },
   topics: [
-    topic('How do I invite my team?', 9, null),
-    topic('Does Quillmesh have an API?', 6, null),
-    topic('Can I export everything as Markdown?', 4, null),
+    topic('How do I invite my team?', 9),
+    topic('Does Quillmesh have an API?', 6),
+    topic('Can I export everything as Markdown?', 4),
   ],
   missing: {
     open: [
