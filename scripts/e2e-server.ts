@@ -12,9 +12,9 @@ import { countChunks, ingestTenant } from '../src/ingest/tenant.js';
 import { getTenant } from '../src/tenants/store.js';
 import { updateGaps } from '../src/gaps/cluster.js';
 import { buildGapDigest } from '../src/gaps/digest.js';
+import { HOOK_PORT, hookTenant } from './e2eHooks.js';
 
 const TENANTS = ['bike-hire', 'pagestack'];
-const HOOK_PORT = 8788;
 
 // Fake mode only: the fake LLM writes no questions, so seed two pages per site (real mode generates them at ingest).
 const SEED: Record<string, Record<string, string[]>> = {
@@ -74,9 +74,9 @@ async function seedNotSureDecoys(srv: DevServer) {
 function startHooks(srv: DevServer) {
   const hooks = createServer((req, res) => {
     void (async () => {
-      const u = new URL(req.url ?? '/', 'http://localhost');
-      const id = u.searchParams.get('tenant') ?? '';
-      if (req.method !== 'POST' || u.pathname !== '/gaps' || !TENANTS.includes(id)) {
+      // Loopback Host and the X-E2E-Hook header only (VS-15): no browser page can reach this hook.
+      const id = hookTenant(req, TENANTS);
+      if (id === null) {
         res.writeHead(404).end();
         return;
       }
