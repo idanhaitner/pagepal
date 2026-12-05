@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "O plano Enterprise tem preço personalizado. Para um orçamento, é preciso falar com a equipe de vendas. O plano exige um mínimo de 100 seats.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 143
+ },
+ "inputTokens": 2619,
+ "outputTokens": 143,
+ "costUsd": 0.0003334
+}

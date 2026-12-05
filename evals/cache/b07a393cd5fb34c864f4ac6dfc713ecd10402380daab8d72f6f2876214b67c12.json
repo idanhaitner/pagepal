@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States $58 full-day e-bike price and that the deposit needs a credit or debit card; extra details (150 $ deposit, no cash, 5 business days) are supported by the documents.\"}",
+ "inputTokens": 2727,
+ "outputTokens": 81,
+ "costUsd": 0.006264
+}

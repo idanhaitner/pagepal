@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states $80 per seat per year, matching the expected fact and documents, and is written in German.\"}",
+ "inputTokens": 2406,
+ "outputTokens": 53,
+ "costUsd": 0.005342
+}

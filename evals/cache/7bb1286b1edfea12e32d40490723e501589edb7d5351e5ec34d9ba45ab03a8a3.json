@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $16 per seat per month, and the extra $160 annual price is supported by the documents. It is written in Arabic.\"}",
+ "inputTokens": 2436,
+ "outputTokens": 63,
+ "costUsd": 0.005502
+}

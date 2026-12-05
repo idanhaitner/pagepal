@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states reset links expire after 1 hour, matching the expected fact and the documents; it is written in Arabic.\"}",
+ "inputTokens": 2425,
+ "outputTokens": 60,
+ "costUsd": 0.00545
+}

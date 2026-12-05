@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Il calendario si collega da solo: ogni membro collega la propria app di calendario da **Profilo**, poi **App collegate**. Quando un evento contiene un link Pagestack nella descrizione, la pagina compare nell'evento, e il pulsante **Crea note di riunione** crea una pagina dal modello di riunione del tuo workspace.\n\nNon funziona con tutti i piani: la sincronizzazione del calendario è disponibile su **Team, Business ed Enterprise**. Gli eventi si sincronizzano ogni 10 minuti e quelli con più di 60 giorni nel futuro non vengono sincronizzati.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/calendar-integration.html",
+    "title": "Calendar sync | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/integrations.html",
+    "title": "Integrations overview | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 405
+ },
+ "inputTokens": 2339,
+ "outputTokens": 405,
+ "costUsd": 0.0004364
+}
