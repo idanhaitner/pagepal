@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "After 10 failed sign-in attempts, an account is locked for 15 minutes. Once the lock lifts, you can try signing in again. If you have trouble after that, you can also request a new password reset link from the sign-in page, since reset links expire after 1 hour.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/troubleshooting.html",
+    "title": "Troubleshooting | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 91
+ },
+ "inputTokens": 2522,
+ "outputTokens": 91,
+ "costUsd": 0.0002977
+}

@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "The Marsh Boardwalk Trail is an easy 11 km loop through Alder Marsh, with gravel and boardwalk sections. It's best for birdwatching in spring and autumn, and you should allow about 1.5 hours. It can be wet in places after rain. The boardwalk is for walking and cycling only, so please dismount when you pass walkers.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/routes.html",
+    "title": "Recommended routes | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 267
+ },
+ "inputTokens": 3026,
+ "outputTokens": 267,
+ "costUsd": 0.00043610000000000003
+}

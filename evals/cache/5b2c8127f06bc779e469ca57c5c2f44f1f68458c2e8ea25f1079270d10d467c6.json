@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Yes, you can reserve a child seat when you book, and we recommend it because they run out on summer weekends. A child seat costs $5 per day. It fits children aged 1 to 4 weighing up to 18 kg (40 lb) and can only be fitted to city bikes, not e-bikes or tandems.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/kids.html",
+    "title": "Kids and child seats | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 106
+ },
+ "inputTokens": 2866,
+ "outputTokens": 106,
+ "costUsd": 0.0003396
+}

@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Your confirmation email should come from hello@portalderbikes.example. If it hasn't arrived within 15 minutes, please check your spam folder. If it still isn't there, contact us at hello@portalderbikes.example or call (555) 010-0142 during opening hours.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/booking.html",
+    "title": "How to book | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/contact.html",
+    "title": "Contact us | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 242
+ },
+ "inputTokens": 2307,
+ "outputTokens": 242,
+ "costUsd": 0.00035170000000000004
+}

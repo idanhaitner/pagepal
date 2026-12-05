@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states the 20% booking fee to confirm and that the rest is paid at pick-up; extra details about phone booking are supported by the documents.\"}",
+ "inputTokens": 2224,
+ "outputTokens": 61,
+ "costUsd": 0.005058
+}

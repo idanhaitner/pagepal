@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"States first puncture is free and later punctures cost $12 each, matching the expected facts and the documents.\"}",
+ "inputTokens": 2271,
+ "outputTokens": 46,
+ "costUsd": 0.005002
+}
