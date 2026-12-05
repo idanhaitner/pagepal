@@ -105,4 +105,23 @@ describe('updateTopics', () => {
     const m = await db.query<{ topic_id: number | null }>(`select topic_id from messages where question='are dogs allowed'`);
     expect(m.rows[0]!.topic_id).toBeNull();
   });
+
+  it('keeps at most 5 sample wordings', async () => {
+    const names = ['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7'];
+    names.forEach((n, i) => (VECS[n] = dogish(0.9 + i * 0.001)));
+    for (const n of names) await add(n);
+    await updateTopics(db, embedder, T, since);
+    const t = await topics();
+    expect(t).toHaveLength(1);
+    expect(t[0]!.wordings).toHaveLength(5);
+  });
+
+  it('updates last_seen when a later question joins a topic', async () => {
+    await add('are dogs allowed', { at: '2026-01-01T00:00:00Z' });
+    await updateTopics(db, embedder, T, since);
+    await add('new dog question', { at: '2026-03-01T00:00:00Z' });
+    await updateTopics(db, embedder, T, since);
+    const r = await db.query<{ last_seen: Date }>('select last_seen from topics');
+    expect(new Date(r.rows[0]!.last_seen).toISOString()).toBe('2026-03-01T00:00:00.000Z');
+  });
 });
