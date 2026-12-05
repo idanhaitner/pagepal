@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Single sign-on (SSO) is included in the Business and Enterprise plans. It supports SAML 2.0 and OpenID Connect.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/sso.html",
+    "title": "Single sign-on and account security | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 52
+ },
+ "inputTokens": 2572,
+ "outputTokens": 52,
+ "costUsd": 0.0002832
+}

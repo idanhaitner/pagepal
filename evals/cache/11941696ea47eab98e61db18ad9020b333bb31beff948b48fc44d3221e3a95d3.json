@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "The e-bike costs **$16 per hour**, with a minimum rental of 1 hour. Helmet, lock and lights are included.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 94
+ },
+ "inputTokens": 3016,
+ "outputTokens": 94,
+ "costUsd": 0.0003486
+}

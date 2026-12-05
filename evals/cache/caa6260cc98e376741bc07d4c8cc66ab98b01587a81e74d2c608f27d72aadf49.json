@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"All stated prices (full-day rates, 1-hour city $9 and e-bike $16, USD, included helmet/lock/lights) match document 1, and the answer invites clarification.\"}",
+ "inputTokens": 2372,
+ "outputTokens": 73,
+ "costUsd": 0.005474
+}

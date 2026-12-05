@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Deleted pages go to the Trash and can be restored for 30 days. After that they are permanently deleted.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/data-retention.html",
+    "title": "Data retention and deletion | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 39
+ },
+ "inputTokens": 2401,
+ "outputTokens": 39,
+ "costUsd": 0.0002596
+}

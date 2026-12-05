@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states $15 for a kids' bike half day (4 hours), and the included helmet, lock and lights are supported by the documents.\"}",
+ "inputTokens": 2560,
+ "outputTokens": 57,
+ "costUsd": 0.00569
+}

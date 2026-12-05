@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states the $5 per day cost and confirms booking is possible. Extra details (ages, weight, city bikes only, 10 seats, summer sellouts) are supported by the documents.\"}",
+ "inputTokens": 2486,
+ "outputTokens": 75,
+ "costUsd": 0.005722
+}

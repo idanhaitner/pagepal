@@ -5,8 +5,8 @@
 - Subset: all
 - Models: answer bike-hire `claude-haiku-5-5`, pagestack `claude-haiku-5-5`, judge `claude-sonnet-5-5`
 - MIN_SCORE: 0.35
-- API cost this run: $0.0000
-- Cached-equivalent cost (answers and verdicts served from cache): $0.3024
+- API cost this run: $0.1799
+- Cached-equivalent cost (answers and verdicts served from cache): $0.1220
 - Held-out runs only happen at milestones; the tuning set is used day to day.
 - Test sets were written by the builder before the bot; held-out sets were not used for tuning.
 
@@ -30,4 +30,4 @@
 
 | Id | Kind | Why | Answer (first 200 chars) |
 |---|---|---|---|
-| tw-q-007 | answerable | judge: The answer says closed on Tuesdays but omits that the shop is also closed on Wednesday, which the expected fact requires. | No, we're closed on Tuesdays in winter. From 1 October to 30 April we open Thursday to Monday, 10:00 am to 4:00 pm. |
+| tw-q-007 | answerable | judge: The answer says closed on Tuesdays but omits that the shop is also closed on Wednesday, which is a required fact. | Winter hours run Thursday to Monday, so we are closed on Tuesdays in winter. |
