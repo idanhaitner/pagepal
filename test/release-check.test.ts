@@ -119,3 +119,22 @@ describe('eval-only answer model override', () => {
     expect(reportName('default', 'eval-report', 'haiku')).toBe('eval-report');
   });
 });
+
+describe('withTempDir', () => {
+  it('removes the directory on success and on failure', async () => {
+    const { existsSync, mkdtempSync, writeFileSync } = await import('node:fs');
+    const { tmpdir } = await import('node:os');
+    const { join } = await import('node:path');
+    const { withTempDir } = await import('../src/evals/tempDir.js');
+    const base = mkdtempSync(join(tmpdir(), 'wtd-'));
+    let ok = '';
+    await withTempDir('a-', async (d) => { writeFileSync(join(d, 'f'), 'x'); ok = d; expect(existsSync(d)).toBe(true); }, base);
+    expect(existsSync(ok)).toBe(false);
+    let bad = '';
+    await expect(withTempDir('b-', async (d) => { bad = d; throw new Error('boom'); }, base)).rejects.toThrow('boom');
+    expect(existsSync(bad)).toBe(false);
+    await withTempDir('c-', async () => 1, base);
+    const { rmSync } = await import('node:fs');
+    rmSync(base, { recursive: true, force: true });
+  });
+});
