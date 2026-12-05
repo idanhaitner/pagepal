@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Les contenus de pages, les pièces jointes et les sauvegardes sont chiffrés au repos avec AES-256. En transit, tout le trafic utilise TLS 1.2 ou une version ultérieure, et les anciens protocoles sont refusés.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/encryption.html",
+    "title": "Encryption and infrastructure | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 92
+ },
+ "inputTokens": 2597,
+ "outputTokens": 92,
+ "costUsd": 0.0003057
+}

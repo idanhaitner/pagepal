@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states 50 GB storage and 100 MB max upload, matching the documents; written in Dutch. 'Per bestand' is a minor, reasonable addition.\"}",
+ "inputTokens": 2178,
+ "outputTokens": 77,
+ "costUsd": 0.005126
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the limit of 10 guests per workspace on Team, matching the expected fact and documents, and is written in Dutch.\"}",
+ "inputTokens": 2391,
+ "outputTokens": 64,
+ "costUsd": 0.005422
+}

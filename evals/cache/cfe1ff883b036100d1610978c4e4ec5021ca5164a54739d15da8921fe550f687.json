@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states Viewers are free, which matches the expected fact, and the extra details about paid seats are supported by the documents. It doesn't mention Commenters, but the question asks only about viewers.\"}",
+ "inputTokens": 2237,
+ "outputTokens": 76,
+ "costUsd": 0.005234
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer says walk-ins are welcome, which matches the expected fact. Its extra details (booking recommended in summer, booked customers get priority, e-bikes run out by 11 am on summer weekends) are supported by the documents.\"}",
+ "inputTokens": 2548,
+ "outputTokens": 96,
+ "costUsd": 0.006056
+}

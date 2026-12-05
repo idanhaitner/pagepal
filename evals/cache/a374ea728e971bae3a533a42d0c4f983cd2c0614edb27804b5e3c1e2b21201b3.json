@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Nee, een kinderzitje kan niet op een e-bike worden bevestigd. Kinderzitjes passen alleen op stadsfietsen, niet op e-bikes of tandems.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/kids.html",
+    "title": "Kids and child seats | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 72
+ },
+ "inputTokens": 2835,
+ "outputTokens": 72,
+ "costUsd": 0.0003195
+}

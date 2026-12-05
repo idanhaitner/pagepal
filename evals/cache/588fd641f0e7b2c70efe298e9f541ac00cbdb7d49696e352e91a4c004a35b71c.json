@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states that the Free plan keeps version history for 30 days, matching the expected facts and documents, and is written in Arabic.\"}",
+ "inputTokens": 2195,
+ "outputTokens": 64,
+ "costUsd": 0.00503
+}

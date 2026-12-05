@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "The Free plan includes 1 GB of storage, with a 25 MB maximum upload size.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 195
+ },
+ "inputTokens": 2619,
+ "outputTokens": 195,
+ "costUsd": 0.0003594
+}

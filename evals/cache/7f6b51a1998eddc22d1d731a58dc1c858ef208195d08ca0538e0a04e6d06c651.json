@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states the link is valid for 48 hours, matching the expected fact and documents, and is written in German.\"}",
+ "inputTokens": 2198,
+ "outputTokens": 56,
+ "costUsd": 0.004956
+}

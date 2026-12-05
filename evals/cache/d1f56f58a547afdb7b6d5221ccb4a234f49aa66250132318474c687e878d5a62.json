@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Kids' bikes are for children aged 5 to 10, roughly 110 to 140 cm tall. Children under 12 must be accompanied by an adult.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/kids.html",
+    "title": "Kids and child seats | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/bikes.html",
+    "title": "Our bikes and fleet | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 160
+ },
+ "inputTokens": 2821,
+ "outputTokens": 160,
+ "costUsd": 0.0003621
+}

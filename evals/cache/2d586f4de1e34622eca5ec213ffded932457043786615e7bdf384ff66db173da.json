@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"La respuesta indica que las páginas se restauran durante 30 días desde la Papelera, lo que coincide con el documento, y está escrita en español.\"}",
+ "inputTokens": 2113,
+ "outputTokens": 72,
+ "costUsd": 0.004946
+}

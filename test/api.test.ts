@@ -255,6 +255,47 @@ describe('POST /v1/chat', () => {
   });
 });
 
+describe('POST /v1/suggest', () => {
+  const sg = (path: unknown, origin: string | null = ORIGIN) => post('/v1/suggest', { tenantId: 't1', path }, origin);
+  const put = (url: string, qs: string[]) =>
+    db.query('insert into page_suggestions (tenant_id, url, content_hash, questions) values ($1, $2, $3, $4::jsonb)', ['t1', url, 'h', JSON.stringify(qs)]);
+  it('returns the stored questions for the page', async () => {
+    await put('https://a.test/bikes.html', ['How much?', 'Helmets?']);
+    const r = await sg('/bikes.html');
+    expect(r.status).toBe(200);
+    expect(r.headers.get('access-control-allow-origin')).toBe(ORIGIN);
+    expect(await r.json()).toEqual({ questions: ['How much?', 'Helmets?'] });
+    expect(llm.calls.length).toBe(0);
+  });
+  it('normalises query, hash, trailing slash and index.html', async () => {
+    await put('https://a.test/', ['Home?']);
+    await put('https://a.test/faq/index.html', ['Faq?']);
+    for (const p of ['/', '/index.html', '/?x=1', '/#top', '/index.html?a=b#c']) expect(await (await sg(p)).json()).toEqual({ questions: ['Home?'] });
+    for (const p of ['/faq', '/faq/', '/faq/index.html', '/faq?x=1']) expect(await (await sg(p)).json()).toEqual({ questions: ['Faq?'] });
+  });
+  it('unknown path or another tenant origin gives an empty list', async () => {
+    await put('https://a.test/bikes.html', ['x?']);
+    expect(await (await sg('/nope')).json()).toEqual({ questions: [] });
+    expect(await (await sg('/bikes.html/extra')).json()).toEqual({ questions: [] });
+  });
+  it('rejects bad paths with 400', async () => {
+    for (const p of ['bikes', '', 5, null, '/' + 'a'.repeat(300)]) expect((await sg(p)).status).toBe(400);
+    expect((await post('/v1/suggest', { tenantId: 't1' })).status).toBe(400);
+  });
+  it('rejects a wrong or missing origin and an unknown tenant', async () => {
+    expect((await sg('/', 'https://evil.test')).status).toBe(403);
+    expect((await sg('/', null)).status).toBe(403);
+    expect((await post('/v1/suggest', { tenantId: 'nope', path: '/' })).status).toBe(404);
+  });
+  it('has its own rate-limit bucket: chat still works once suggest is limited', async () => {
+    for (let i = 0; i < 30; i++) expect((await sg('/')).status).toBe(200);
+    const r = await sg('/');
+    expect(r.status).toBe(429);
+    expect(r.headers.get('retry-after')).not.toBeNull();
+    expect((await chat()).status).toBe(200);
+  });
+});
+
 describe('CORS preflight', () => {
   const pre = (origin: string) =>
     app.request('/v1/chat', { method: 'OPTIONS', headers: { origin, 'access-control-request-method': 'POST' } });

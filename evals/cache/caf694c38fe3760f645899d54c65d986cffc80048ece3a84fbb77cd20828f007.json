@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "La vitesse maximale assistée des e-bikes à pédalage assisté est de 25 km/h (15,5 mph).",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/bikes.html",
+    "title": "Our bikes and fleet | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 128
+ },
+ "inputTokens": 2980,
+ "outputTokens": 128,
+ "costUsd": 0.000362
+}

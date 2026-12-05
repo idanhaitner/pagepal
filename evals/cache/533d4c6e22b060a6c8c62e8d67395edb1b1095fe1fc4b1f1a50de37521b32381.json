@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": false, \"reason\": \"The answer names Business and Enterprise but never mentions SAML 2.0, which is an expected fact.\"}",
+ "inputTokens": 2178,
+ "outputTokens": 48,
+ "costUsd": 0.004836
+}

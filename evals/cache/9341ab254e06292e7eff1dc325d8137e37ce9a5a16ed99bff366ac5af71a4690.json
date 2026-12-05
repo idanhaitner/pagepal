@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "أجرة الدراجة المدينية ليوم كامل هي 32 دولارًا أمريكيًا، وتشمل الخوذة والقفل والأضواء.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 64
+ },
+ "inputTokens": 2898,
+ "outputTokens": 64,
+ "costUsd": 0.0003218
+}

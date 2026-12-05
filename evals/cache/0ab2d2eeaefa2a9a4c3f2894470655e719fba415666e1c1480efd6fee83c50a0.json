@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States $20 for a full day on a kids' bike, supported by documents. The extra mention of a 7-year-old daughter is odd, but likely from earlier context and not contradicted.\"}",
+ "inputTokens": 2647,
+ "outputTokens": 80,
+ "costUsd": 0.006094
+}

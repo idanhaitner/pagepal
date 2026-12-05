@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer says children from 8 years can join the Harbour Highlights tour, so under 8 is excluded. This matches the documents and the expected fact.\"}",
+ "inputTokens": 2621,
+ "outputTokens": 70,
+ "costUsd": 0.005942
+}

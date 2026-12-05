@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Für Einsteiger empfehlen wir den **Seawall Path**: Er ist flach, autofrei und asphaltiert, führt 6 km am Meer entlang zum Gull Beach und eignet sich auch für Kinder. Für eine Hinfahrt sollten Sie etwa 45 Minuten einplanen.\n\nDer **Marsh Boardwalk Trail** (11 km, leicht) ist ebenfalls einfach, aber der Untergrund ist Schotter und Holzsteg, der nach Regen stellenweise nass sein kann.\n\nVom **Quarry Hill Climb** raten wir Einsteigern ab. Die Strecke ist schwer, mit einem bis zu 9 % steilen Anstieg, und ist nur für erfahrene Fahrer mit E-Bike oder Fahrrad empfohlen.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/routes.html",
+    "title": "Recommended routes | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 471
+ },
+ "inputTokens": 3070,
+ "outputTokens": 471,
+ "costUsd": 0.0005425
+}

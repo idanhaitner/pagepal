@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "La limite de l'API sur le plan Business est de 1 000 requêtes par minute.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/api-limits.html",
+    "title": "API rate limits | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/faq.html",
+    "title": "Frequently asked questions | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 35
+ },
+ "inputTokens": 2514,
+ "outputTokens": 35,
+ "costUsd": 0.0002689
+}

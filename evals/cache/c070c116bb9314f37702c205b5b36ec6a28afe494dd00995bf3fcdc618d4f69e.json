@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States $49 per person for Lighthouse Loop, supported by documents; extras (age 12, +$15 e-bike, dates) are supported. Written in Portuguese.\"}",
+ "inputTokens": 2609,
+ "outputTokens": 78,
+ "costUsd": 0.005998
+}

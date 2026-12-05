@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States $160 per seat per year; extra details (10 seat minimum, 10 months equivalence, 17% savings, seat definitions) are supported by documents; written in Italian.\"}",
+ "inputTokens": 2457,
+ "outputTokens": 79,
+ "costUsd": 0.005704
+}

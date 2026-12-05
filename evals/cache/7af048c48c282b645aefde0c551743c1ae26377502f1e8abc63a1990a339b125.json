@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states the hold is released within 5 business days after an undamaged return, matching the expected fact and the documents.\"}",
+ "inputTokens": 2334,
+ "outputTokens": 50,
+ "costUsd": 0.005168
+}

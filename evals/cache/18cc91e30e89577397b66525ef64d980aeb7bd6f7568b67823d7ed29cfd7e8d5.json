@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States $10 per extra hour, with a 15-minute grace period supported by the documents; written in Dutch.\"}",
+ "inputTokens": 2435,
+ "outputTokens": 57,
+ "costUsd": 0.00544
+}

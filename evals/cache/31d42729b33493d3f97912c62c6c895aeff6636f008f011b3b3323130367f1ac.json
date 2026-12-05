@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"All stated closing times, dates, days open, and holiday closures match the hours document exactly; no unsupported specifics.\"}",
+ "inputTokens": 2335,
+ "outputTokens": 52,
+ "costUsd": 0.00519
+}

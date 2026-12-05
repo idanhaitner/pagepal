@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Una bici da bambino costa **$6 all'ora**. I prezzi sono in dollari USA e includono casco, lucchetto e luci.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/kids.html",
+    "title": "Kids and child seats | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 139
+ },
+ "inputTokens": 2990,
+ "outputTokens": 139,
+ "costUsd": 0.0003685
+}

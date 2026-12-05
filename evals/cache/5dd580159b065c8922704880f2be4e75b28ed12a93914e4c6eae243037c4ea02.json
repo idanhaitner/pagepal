@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Para una bici infantil, un día completo cuesta $20 (con casco, candado y luces incluidos). Si prefiere una bici de ciudad, el día completo cuesta $32.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 68
+ },
+ "inputTokens": 2944,
+ "outputTokens": 68,
+ "costUsd": 0.0003284
+}

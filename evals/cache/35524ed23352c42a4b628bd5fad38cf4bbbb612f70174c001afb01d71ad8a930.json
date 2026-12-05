@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Una bici da bambino costa $6 all'ora (prezzi in dollari USA). Casco, lucchetto e luci sono inclusi, e il noleggio minimo è di 1 ora. Per le bici da bambino è richiesto un deposito di $50.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/kids.html",
+    "title": "Kids and child seats | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 94
+ },
+ "inputTokens": 3007,
+ "outputTokens": 94,
+ "costUsd": 0.006954
+}

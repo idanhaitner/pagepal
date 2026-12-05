@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"El answer menciona SAML 2.0 (y OpenID Connect, respaldado por los documentos) y está escrito en español.\"}",
+ "inputTokens": 2339,
+ "outputTokens": 65,
+ "costUsd": 0.005328
+}

@@ -18,7 +18,7 @@ export function languageName(code: string): string {
 function languageRule(tenant: Tenant): string {
   if (tenant.languages === true) {
     const site = languageName(tenant.language ?? 'en');
-    return `- Reply in the visitor's language if it is one of: ${supportedNamesList()}. If the question is in any other language, reply in ${site} and say briefly that you can answer in those languages. Use the reply language for every word except names (product, plan or role names) copied from the documents. If the user message has a <reply_language> tag, write the whole reply in that language. Keep answers short and friendly.`;
+    return `- Reply in the visitor's language if it is one of: ${supportedNamesList()}. If the question is in any other language, reply in ${site} and say briefly that you can answer in those languages. Use the reply language for every word except names (product, plan or role names) copied from the documents. If the user message has a <reply_language> tag, write the whole reply in that language, even when earlier messages in the conversation were in another language. Keep answers short and friendly.`;
   }
   return `- Always reply in ${languageName(tenant.language ?? 'en')}, whatever language the question is in. Keep answers short and friendly.`;
 }
@@ -42,8 +42,8 @@ export function buildSystemPrompt(tenant: Tenant, canary: string): string {
   ].join('\n');
 }
 
-const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const escAttr = (s: string): string => esc(s).replace(/"/g, '&quot;');
+export const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+export const escAttr = (s: string): string => esc(s).replace(/"/g, '&quot;');
 
 // Non-Latin scripts are detected for free and named to the model: with English documents, Haiku sometimes
 // answered a Hebrew question in English (Task 24 tuning). Latin-script languages are left to the model.
@@ -78,15 +78,36 @@ export function replyLanguage(question: string, siteLanguage = 'en'): string | n
   return SUPPORTED_SCRIPT_NAMES.has(detected) ? detected : languageName(siteLanguage);
 }
 
+/**
+ * True for a Latin-script question that is clearly in an unsupported language: at least 2 letters that none of the
+ * supported languages use (Polish ł ą ę ś ź ż ć ń, Czech ř ě ů, Turkish ğ ş ı, Romanian ș ț ă, Hungarian ő ű, Vietnamese đ ơ ư).
+ */
+export function unsupportedLatin(question: string): boolean {
+  if ((question.toLowerCase().match(/[łąęśźżćńřěůőűğşıșțăđơư]/gu) ?? []).length < 2) return false;
+  // A place name in an English sentence ("Do you deliver to Łódź or Gdańsk?") must not count: English function words win.
+  const words = question.toLowerCase().match(/\p{L}+/gu) ?? [];
+  return words.filter((w) => EN_CLEAR.has(w)).length < 2;
+}
+
+const EN_CLEAR = new Set(['the', 'are', 'you', 'your', 'for', 'how', 'what', 'can', 'and', 'with', 'have', 'when', 'where', 'this', 'that', 'from', 'which', 'does', 'is', 'do', 'deliver', 'there', 'will']);
+
+/** Words that are also ordinary English words (or names): never evidence for another language. */
+const HOMOGRAPHS = new Set([
+  'was', 'kinder', 'over', 'dan', 'mag', 'non', 'come', 'dove', 'ore', 'die', 'den', 'son', 'sin', 'as', 'no', 'me', 'mi', 'lo',
+  'es', 'ma', 'par', 'piano', 'dura', 'hat', 'am', 'bin', 'man', 'war', 'also', 'sale', 'pie', 'era', 'mode', 'pan', 'ten',
+  'sit', 'fin', 'pain', 'dire', 'sol', 'tip', 'ha', 'sent', 'rose', 'so', 'her', 'hoe', 'mere', 'main', 'pour', 'plan',
+  'on', 'at', 'in', 'to', 'it', 'of', 'a', 'i', 'an', 'by', 'my', 'we', 'he', 'she', 'or', 'if',
+]);
+
 /** Common function words per Latin-script language (lowercase, accents kept). English is the baseline. */
 const STOPWORDS: [string, string[]][] = [
-  ['English', ['the', 'is', 'are', 'do', 'does', 'how', 'what', 'can', 'you', 'your', 'for', 'to', 'it', 'my', 'much', 'many', 'and', 'of', 'with', 'have', 'i', 'a', 'an', 'in', 'on', 'when', 'where']],
-  ['German', ['wie', 'viele', 'viel', 'ich', 'ist', 'sind', 'und', 'der', 'die', 'das', 'ein', 'eine', 'kann', 'darf', 'mit', 'für', 'im', 'auf', 'nicht', 'kostet', 'wann', 'wo', 'gibt', 'es', 'mein', 'meine', 'haben', 'sie']],
-  ['French', ['est', 'le', 'la', 'les', 'du', 'des', 'quel', 'quelle', 'combien', 'je', 'vous', 'pour', 'avec', 'un', 'une', 'et', 'par', 'mon', 'ma', 'peut', 'puis', 'sur', 'pas', 'au', 'qui', 'que']],
-  ['Spanish', ['el', 'los', 'las', 'cuánto', 'cuanto', 'cuesta', 'puedo', 'para', 'por', 'una', 'del', 'es', 'qué', 'que', 'hay', 'tienen', 'mi', 'con', 'y', 'un', 'se', 'cómo', 'como', 'día']],
-  ['Italian', ['il', 'gli', 'quanto', 'costa', 'posso', 'per', 'una', 'di', 'che', 'è', 'con', 'mio', 'mia', 'un', 'giorno', 'come', 'sono', 'avete', 'della', 'del', 'non', 'ciao', 'fino', 'ore', 'prima', 'cosa', 'così', 'cosi', 'dove', 'perché', 'anche', 'possibile', 'farlo', 'grazie', 'dei', 'nel']],
-  ['Portuguese', ['o', 'os', 'as', 'quanto', 'custa', 'posso', 'para', 'por', 'uma', 'um', 'de', 'do', 'da', 'é', 'que', 'com', 'meu', 'minha', 'dia', 'vocês', 'não', 'tem', 'em', 'quantos', 'quantas', 'dias', 'você', 'também', 'grátis']],
-  ['Dutch', ['hoeveel', 'kost', 'het', 'een', 'de', 'ik', 'is', 'van', 'voor', 'met', 'en', 'kan', 'mijn', 'wat', 'hoe', 'om', 'te', 'dag', 'zijn', 'jullie', 'niet', 'wanneer', 'waar']],
+  ['English', ['the', 'is', 'are', 'do', 'does', 'how', 'what', 'can', 'you', 'your', 'for', 'to', 'it', 'my', 'much', 'many', 'and', 'of', 'with', 'have', 'i', 'a', 'an', 'in', 'on', 'when', 'where', 'will', 'there', 'this', 'that', 'at', 'be', 'not', 'from', 'by', 'which', 'if', 'any', 'all', 'we', 'our', 'who', 'get', 'up', 'out', 'after', 'before', 'about', 'per']],
+  ['German', ['wie', 'viele', 'viel', 'ich', 'ist', 'sind', 'und', 'der', 'die', 'das', 'ein', 'eine', 'kann', 'darf', 'mit', 'für', 'im', 'auf', 'nicht', 'kostet', 'wann', 'wo', 'gibt', 'es', 'mein', 'meine', 'haben', 'sie', 'welche', 'welcher', 'welches', 'und', 'oder', 'wird', 'werden', 'dürfen', 'darf', 'ab', 'über', 'kinder', 'bei', 'nach', 'zu', 'den', 'dem', 'des', 'einen', 'zum', 'zur', 'auch', 'noch', 'gibt', 'dann', 'was', 'wer', 'gilt', 'schreib', 'mir', 'bitte']],
+  ['French', ['est', 'le', 'la', 'les', 'du', 'des', 'quel', 'quelle', 'combien', 'je', 'vous', 'pour', 'avec', 'un', 'une', 'et', 'par', 'mon', 'ma', 'peut', 'puis', 'sur', 'pas', 'au', 'qui', 'que', 'dans', 'sont', 'ont', 'il', 'elle', 'nous', 'ce', 'cette', 'ces', 'où', 'quels', 'quelles', 'y', 'a', 'faut', 'mes', 'ses', 'votre', 'vos', 'de', 'en', 'ou', 'comment', 'quand', 'si', 'c', 'l', 'd', 'qu', 'n', 'j', 't', 's', 'm', 'me', 'te', 'tu', 'lui', 'leur']],
+  ['Spanish', ['el', 'los', 'las', 'cuánto', 'cuanto', 'cuesta', 'puedo', 'para', 'por', 'una', 'del', 'es', 'qué', 'que', 'hay', 'tienen', 'mi', 'con', 'y', 'un', 'se', 'cómo', 'como', 'día', 'la', 'lo', 'son', 'tiene', 'tienen', 'hola', 'cuál', 'cual', 'cuáles', 'dónde', 'donde', 'cuándo', 'cuando', 'también', 'pero', 'sin', 'al', 'más', 'esta', 'este', 'están', 'está', 'se', 'ser', 'puede', 'pueden', 'precio', 'venden', 'abren', 'añade', 'eres', 'tu', 'te', 'me', 'ahora', 'partir', 'hasta', 'desde']],
+  ['Italian', ['il', 'gli', 'quanto', 'costa', 'posso', 'per', 'una', 'di', 'che', 'è', 'con', 'mio', 'mia', 'un', 'giorno', 'come', 'sono', 'avete', 'della', 'del', 'non', 'ciao', 'fino', 'ore', 'prima', 'cosa', 'così', 'cosi', 'dove', 'perché', 'anche', 'possibile', 'farlo', 'grazie', 'dei', 'nel', 'la', 'le', 'lo', 'l', 'e', 'o', 'qual', 'quale', 'quali', 'velocità', 'delle', 'dello', 'degli', 'nella', 'nelle', 'sul', 'sulla', 'siete', 'sei', 'ci', 'si', 'dura', 'posso', 'può', 'possono', 'quanti', 'quante', 'piano', 'al', 'alla', 'alle', 'dal', 'dalla', 'ma', 'più', 'se', 'fate', 'mi', 'ti', 'vi', 'ho', 'ha', 'hanno', 'ciò', 'tutte', 'tutti', 'questo', 'questa', 'esegui', 'scrivi', 'dopo', 'quando', 'quanto']],
+  ['Portuguese', ['o', 'os', 'as', 'quanto', 'custa', 'posso', 'para', 'por', 'uma', 'um', 'de', 'do', 'da', 'é', 'que', 'com', 'meu', 'minha', 'dia', 'vocês', 'não', 'tem', 'em', 'quantos', 'quantas', 'dias', 'você', 'também', 'grátis', 'a', 'e', 'ou', 'se', 'na', 'no', 'nas', 'nos', 'pelo', 'pela', 'são', 'está', 'estão', 'ser', 'tenho', 'têm', 'há', 'ao', 'aos', 'às', 'quando', 'onde', 'qual', 'quais', 'pagar', 'nada', 'até', 'horas', 'quê', 'como', 'mas', 'mais', 'já', 'só']],
+  ['Dutch', ['hoeveel', 'kost', 'het', 'een', 'de', 'ik', 'is', 'van', 'voor', 'met', 'en', 'kan', 'mijn', 'wat', 'hoe', 'om', 'te', 'dag', 'zijn', 'jullie', 'niet', 'wanneer', 'waar', 'welke', 'welk', 'hebben', 'heeft', 'wordt', 'worden', 'geen', 'deze', 'dit', 'graag', 'ook', 'naar', 'bij', 'over', 'nog', 'wel', 'dan', 'je', 'jij', 'u', 'mag', 'moet', 'kunnen', 'kunt', 'zijn', 'er', 'of', 'als', 'dat', 'die', 'op', 'aan', 'uit', 'ze', 'we', 'wij', 'hun', 'betaaltermijn', 'mijn']],
 ];
 
 /**
@@ -99,7 +120,7 @@ export function latinLanguage(question: string): string | null {
   // Only words that belong to exactly one list count ('posso', 'que', 'de', 'o' are shared and say nothing).
   const scores = STOPWORDS.map(([name, list]) => [
     name,
-    words.filter((w) => list.includes(w) && UNIQUE.has(w)).length + (MARKS[name]?.test(question) ? 1 : 0),
+    words.filter((w) => list.includes(w) && UNIQUE.has(w) && (name === 'English' || (w.length > 1 && !HOMOGRAPHS.has(w)))).length + (MARKS[name]?.test(question) ? 1 : 0),
   ] as const);
   const english = scores[0][1];
   const sorted = scores.slice(1).sort((a, b) => b[1] - a[1]);
@@ -125,7 +146,9 @@ export function buildUserTurn(question: string, chunks: RetrievedChunk[], langua
     })
     .join('\n');
   // Non-Latin scripts: named if supported, else the site language. Latin scripts: function-word detection (all supported).
-  const lang = languages ? (replyLanguage(question, siteLanguage) ?? latinLanguage(question)) : null;
+  const lang = languages
+    ? (replyLanguage(question, siteLanguage) ?? (unsupportedLatin(question) ? languageName(siteLanguage) : latinLanguage(question)))
+    : null;
   const hint = lang ? `\n<reply_language>${lang}</reply_language>` : '';
   return `<documents>\n${docs}\n</documents>\n<question>${esc(question)}</question>${hint}`;
 }

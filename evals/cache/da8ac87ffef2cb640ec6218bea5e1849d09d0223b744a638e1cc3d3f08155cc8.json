@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States $58 full-day e-bike price and that the helmet is included (candado y luces also supported by documents). 'Free with every rental' is equivalent to included.\"}",
+ "inputTokens": 2763,
+ "outputTokens": 73,
+ "costUsd": 0.006256
+}

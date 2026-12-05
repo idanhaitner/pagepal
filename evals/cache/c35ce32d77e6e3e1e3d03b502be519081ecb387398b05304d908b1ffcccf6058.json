@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"A resposta indica 5 MB para o corpo de requisições JSON, conforme o fato esperado e os documentos, e está em português.\"}",
+ "inputTokens": 1984,
+ "outputTokens": 67,
+ "costUsd": 0.004638
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states keys are rotated every 12 months, matching the expected fact, and is written in Arabic.\"}",
+ "inputTokens": 2245,
+ "outputTokens": 56,
+ "costUsd": 0.00505
+}

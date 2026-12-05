@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "La velocità massima assistita delle e-bike è di 25 km/h (15,5 mph).",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/bikes.html",
+    "title": "Our bikes and fleet | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 36
+ },
+ "inputTokens": 2999,
+ "outputTokens": 36,
+ "costUsd": 0.006358
+}

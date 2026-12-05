@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer says walk-ins are fine, and its extra details about booking priority and e-bikes running out by 11 am are supported by the documents. It is written in Arabic.\"}",
+ "inputTokens": 2518,
+ "outputTokens": 76,
+ "costUsd": 0.005796
+}

@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "The maximum page size for list endpoints in the Pagestack API is 200. The default is 50, and you set the size with the limit parameter.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/api-pagination.html",
+    "title": "API pagination | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 47
+ },
+ "inputTokens": 2052,
+ "outputTokens": 47,
+ "costUsd": 0.00022870000000000003
+}

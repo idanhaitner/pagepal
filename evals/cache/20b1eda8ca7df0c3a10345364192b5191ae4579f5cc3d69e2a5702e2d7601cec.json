@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States SSO is on Business and Enterprise, and SCIM is Enterprise only; details match documents; written in Arabic.\"}",
+ "inputTokens": 2420,
+ "outputTokens": 63,
+ "costUsd": 0.00547
+}

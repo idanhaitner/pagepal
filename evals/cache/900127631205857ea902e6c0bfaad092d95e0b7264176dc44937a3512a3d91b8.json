@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states SSO is on Business and Enterprise, and SCIM is Enterprise only, matching the documents. It is written in Arabic.\"}",
+ "inputTokens": 2421,
+ "outputTokens": 69,
+ "costUsd": 0.005532
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states a 10% discount for groups of 8-15 bikes, which matches the expected fact and the documents. It is written in Italian.\"}",
+ "inputTokens": 2345,
+ "outputTokens": 67,
+ "costUsd": 0.00536
+}

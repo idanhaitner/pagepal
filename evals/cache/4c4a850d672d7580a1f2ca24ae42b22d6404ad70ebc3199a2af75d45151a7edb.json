@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $25 per child for the first tour (Harbour Highlights), with extra details supported by the documents, and is written in Arabic.\"}",
+ "inputTokens": 2697,
+ "outputTokens": 67,
+ "costUsd": 0.006064
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States about 60 km per charge under typical conditions; the Lighthouse Loop detail (24 km return) is supported by the documents. Written in German.\"}",
+ "inputTokens": 2458,
+ "outputTokens": 70,
+ "costUsd": 0.005616
+}

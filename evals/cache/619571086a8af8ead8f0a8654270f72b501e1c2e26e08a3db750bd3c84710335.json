@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states summer hours as 8:30 am to 6:00 pm every day, 1 May to 30 September, matching the documents, and is written in Arabic.\"}",
+ "inputTokens": 2529,
+ "outputTokens": 74,
+ "costUsd": 0.005798
+}

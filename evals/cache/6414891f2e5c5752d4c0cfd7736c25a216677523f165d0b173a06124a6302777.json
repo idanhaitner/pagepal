@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Ja, für Gruppen gibt es Rabatte: 10 % Rabatt für 8 bis 15 Fahrräder und 15 % Rabatt für 16 oder mehr Fahrräder. Die maximale Gruppengröße beträgt 30 Fahrräder.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/groups.html",
+    "title": "Group bookings | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 105
+ },
+ "inputTokens": 2716,
+ "outputTokens": 105,
+ "costUsd": 0.0003241
+}

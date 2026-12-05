@@ -33,7 +33,8 @@
       "http://localhost:8787"
     ],
     "allowedLinkDomains": [
-      "localhost"
+      "localhost",
+      "pagestack.example"
     ],
     "sources": {
       "sitemapUrl": "http://localhost:8787/sites/pagestack/sitemap.xml"

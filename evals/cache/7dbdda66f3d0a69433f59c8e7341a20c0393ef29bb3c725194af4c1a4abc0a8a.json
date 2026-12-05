@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Uitnodigingslinks verlopen na 7 dagen. Je kunt een nieuwe sturen via Instellingen en daarna Leden.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/troubleshooting.html",
+    "title": "Troubleshooting | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 55
+ },
+ "inputTokens": 2550,
+ "outputTokens": 55,
+ "costUsd": 0.0002825
+}

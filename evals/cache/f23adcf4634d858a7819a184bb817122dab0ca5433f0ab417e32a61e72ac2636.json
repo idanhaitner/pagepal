@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states 1 GB of storage for the Free plan, which matches the expected fact and the documents.\"}",
+ "inputTokens": 2154,
+ "outputTokens": 55,
+ "costUsd": 0.004858
+}

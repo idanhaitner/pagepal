@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the payment term is net 30 days for Business annual invoices, which matches the expected fact and the documents, and it is written in Dutch.\"}",
+ "inputTokens": 2436,
+ "outputTokens": 69,
+ "costUsd": 0.005562
+}

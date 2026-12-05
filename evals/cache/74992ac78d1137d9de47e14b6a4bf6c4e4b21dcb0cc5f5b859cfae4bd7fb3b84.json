@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "De betaaltermijn is 30 dagen (net 30) na factuurdatum. Dit geldt voor Business-jaarabonnementen die per bankoverschrijving op factuur betalen.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/billing.html",
+    "title": "Billing and invoices | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 69
+ },
+ "inputTokens": 2697,
+ "outputTokens": 69,
+ "costUsd": 0.006084
+}

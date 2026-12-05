@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states failed deliveries are retried 5 times, matching the expected fact; extra details (exponential backoff, 24 hours, 2xx within 10s) are supported by the documents.\"}",
+ "inputTokens": 2191,
+ "outputTokens": 83,
+ "costUsd": 0.005212
+}

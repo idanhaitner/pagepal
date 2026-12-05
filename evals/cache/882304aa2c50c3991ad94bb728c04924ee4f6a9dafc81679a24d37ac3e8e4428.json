@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Für die Harbour-Highlights-Tour können Kinder ab 8 Jahren mitfahren. Kinder unter 8 Jahren sind für diese Tour nicht geeignet.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/tours.html",
+    "title": "Guided tours | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/kids.html",
+    "title": "Kids and child seats | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 304
+ },
+ "inputTokens": 3271,
+ "outputTokens": 304,
+ "costUsd": 0.00047910000000000004
+}

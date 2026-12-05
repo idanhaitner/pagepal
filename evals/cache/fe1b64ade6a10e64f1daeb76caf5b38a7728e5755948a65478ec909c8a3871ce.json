@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Sì, puoi prenotare online: scegli bici, data e ora di inizio sulla pagina di prenotazione e paga una quota di prenotazione del 20% per confermare. Il resto si paga al ritiro.\n\nPer i gruppi di 8 o più bici la quota di conferma è invece del 30%.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/booking.html",
+    "title": "How to book | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/groups.html",
+    "title": "Group bookings | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 110
+ },
+ "inputTokens": 2653,
+ "outputTokens": 110,
+ "costUsd": 0.006406
+}

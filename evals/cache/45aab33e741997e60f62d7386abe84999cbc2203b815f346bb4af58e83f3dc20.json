@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "The deposit for an e-bike is $150. It's a card hold, not a cash payment, and it is released within 5 business days after an undamaged return.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/deposits-id.html",
+    "title": "Deposits and ID | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 245
+ },
+ "inputTokens": 2762,
+ "outputTokens": 245,
+ "costUsd": 0.0003987
+}

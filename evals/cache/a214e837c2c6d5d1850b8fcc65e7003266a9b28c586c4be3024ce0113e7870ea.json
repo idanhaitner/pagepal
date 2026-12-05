@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States $18 per hour and that cash deposits are not accepted; the extra details ($100 card hold) match the documents. Written in Dutch.\"}",
+ "inputTokens": 2508,
+ "outputTokens": 68,
+ "costUsd": 0.005696
+}

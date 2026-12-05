@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Met een jaarabonnement betaalt u ongeveer 17% minder dan bij maandelijkse betaling. Een jaarabonnement kost namelijk gelijk aan 10 maanden.\n\nPer seat per jaar betekent dat bijvoorbeeld:\n- **Team:** $80 per jaar in plaats van $96 (8 × 12).\n- **Business:** $160 per jaar in plaats van $192 (16 × 12).",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 317
+ },
+ "inputTokens": 2629,
+ "outputTokens": 317,
+ "costUsd": 0.00042140000000000005
+}

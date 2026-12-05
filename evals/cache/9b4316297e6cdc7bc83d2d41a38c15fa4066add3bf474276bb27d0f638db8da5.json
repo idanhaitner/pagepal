@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "نعم، يجب أن يرافق طفلك البالغ من العمر 9 سنوات شخص بالغ، لأن الأطفال دون سن 12 عاماً يجب أن يكونوا برفقة شخص بالغ عند ركوب دراجات الأطفال.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/kids.html",
+    "title": "Kids and child seats | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/bikes.html",
+    "title": "Our bikes and fleet | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 249
+ },
+ "inputTokens": 2999,
+ "outputTokens": 249,
+ "costUsd": 0.0004244
+}

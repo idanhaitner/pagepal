@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states about 17% savings, matching the expected fact; extra figures ($80 vs $96, $160 vs $192) are supported by the pricing document. Written in Dutch.\"}",
+ "inputTokens": 2487,
+ "outputTokens": 81,
+ "costUsd": 0.005784
+}

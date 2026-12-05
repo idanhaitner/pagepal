@@ -180,7 +180,8 @@ describe('bundle', () => {
   it('is small and secret/innerHTML free', () => {
     expect(Buffer.byteLength(code)).toBeLessThan(32 * 1024);
     // Budget on what visitors download (gzip), plus a raw ceiling.
-    expect(gzipSync(code, { level: 9 }).byteLength).toBeLessThanOrEqual(10 * 1024);
+    // Cap raised 10 -> 11 KB (Idan's ruling) for the per-page chips lookup; measured 10386 B here (10277 B for dist/widget.js).
+    expect(gzipSync(code, { level: 9 }).byteLength).toBeLessThanOrEqual(11 * 1024);
     // The CSS string is minified at build time (no indentation or comment survives).
     expect(code).not.toMatch(/\}\n[.:@a-z]/);
     expect(code).not.toContain('/*');
@@ -249,6 +250,65 @@ describe('mounted widget', () => {
     expect(JSON.parse(fetchMock.mock.calls[0][1].body).message).toBe('Two?');
     expect(h.root.querySelector('button.chip')).toBeNull();
     expect(h.messages.querySelector('.typing')).toBeNull();
+  });
+
+  describe('page chips', () => {
+    const withChips = (extra: Record<string, string> = {}) =>
+      mountWidget({
+        tenant: 'bike-hire', api: 'http://localhost:8787', origin: ORIGIN,
+        theme: parseConfig((n) => ({ 'data-suggest': 'Generic?', ...extra })[n] ?? null),
+      })!;
+    const chipTexts = (h: ReturnType<typeof withChips>) => [...h.root.querySelectorAll('button.chip')].map((c) => c.textContent);
+    it('asks once on first open, not on load, and swaps the chips', async () => {
+      fetchMock.mockImplementation(() => json(200, { questions: ['A?', 'B?', 'C?', 'D?', '<img src=x onerror=alert(1)>'] }));
+      const h = withChips();
+      expect(fetchMock).not.toHaveBeenCalled();
+      h.launcher.click();
+      await vi.waitFor(() => expect(chipTexts(h)).toEqual(['A?', 'B?', 'C?']));
+      expect(fetchMock.mock.calls[0][0]).toBe('http://localhost:8787/v1/suggest');
+      expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({ tenantId: 'bike-hire', path: location.pathname });
+      h.launcher.click();
+      h.launcher.click();
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
+    it('never parses chip text as HTML and cleans it', async () => {
+      fetchMock.mockImplementation(() => json(200, { questions: ['<img src=x onerror=alert(1)>', 'x'.repeat(81), 'ok\u202e?', 5] }));
+      const h = withChips();
+      h.launcher.click();
+      await vi.waitFor(() => expect(chipTexts(h)).toEqual(['<img src=x onerror=alert(1)>', 'ok?']));
+      expect(h.root.querySelector('.chips img')).toBeNull();
+      expect((h.root.querySelector('button.chip') as HTMLElement).dir).toBe('auto');
+    });
+    it('keeps the fallback chips on error, bad status or empty list', async () => {
+      for (const make of [() => Promise.reject(new Error('net')), () => json(500, { error: 'x' }), () => json(200, { questions: [] }), () => json(200, 'junk')]) {
+        document.body.replaceChildren();
+        fetchMock.mockReset();
+        fetchMock.mockImplementation(make);
+        const h = withChips();
+        h.launcher.click();
+        await vi.waitFor(() => expect(fetchMock).toHaveBeenCalled());
+        await new Promise((r) => setTimeout(r, 5));
+        expect(chipTexts(h)).toEqual(['Generic?']);
+      }
+    });
+    it('data-suggest-mode=static makes no request', async () => {
+      const h = withChips({ 'data-suggest-mode': 'static' });
+      h.launcher.click();
+      await new Promise((r) => setTimeout(r, 5));
+      expect(fetchMock).not.toHaveBeenCalled();
+      expect(chipTexts(h)).toEqual(['Generic?']);
+    });
+    it('does not replace chips after the visitor has asked something', async () => {
+      let res!: (r: Response) => void;
+      fetchMock.mockImplementationOnce(() => new Promise<Response>((r) => (res = r)));
+      fetchMock.mockImplementation(() => json(200, { status: 'answered', text: 'ok', sources: [] }));
+      const h = withChips();
+      h.launcher.click();
+      await ask(h, 'hi');
+      res(new Response(JSON.stringify({ questions: ['Late?'] }), { status: 200 }));
+      await new Promise((r) => setTimeout(r, 5));
+      expect(h.root.querySelector('button.chip')).toBeNull();
+    });
   });
 
   it('shows a typing indicator while waiting', async () => {
@@ -322,7 +382,8 @@ describe('mounted widget', () => {
       expect(h2.launcher.getAttribute('aria-expanded')).toBe('true');
       expect(h2.root.querySelector('.chips')).toBeNull();
       await ask(h2, 'And on Sunday?');
-      const body = JSON.parse(fetchMock.mock.calls[1][1].body);
+      const chatCalls = fetchMock.mock.calls.filter((c) => String(c[0]).endsWith('/v1/chat'));
+      const body = JSON.parse(chatCalls[1][1].body);
       expect(body.history).toEqual([
         { role: 'user', content: 'When do you open?' },
         { role: 'assistant', content: 'We open at 9.' },

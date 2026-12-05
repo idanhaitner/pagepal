@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States 14 days from first purchase; the extra renewal 7-day detail is supported by the documents. Written in Italian.\"}",
+ "inputTokens": 2473,
+ "outputTokens": 61,
+ "costUsd": 0.005556
+}

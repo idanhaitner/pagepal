@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states that children under 12 must be accompanied by an adult, which matches the expected fact. The mention of a 9-year-old child is a plausible extra detail, not contradicted by the documents.\"}",
+ "inputTokens": 2383,
+ "outputTokens": 85,
+ "costUsd": 0.005616
+}

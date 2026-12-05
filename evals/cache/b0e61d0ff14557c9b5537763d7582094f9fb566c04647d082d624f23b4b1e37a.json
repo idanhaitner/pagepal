@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"States 4 business hours for Business plan; extra details (email and live chat, Mon-Fri 8-18 US Eastern) are supported by the document.\"}",
+ "inputTokens": 1936,
+ "outputTokens": 63,
+ "costUsd": 0.004502
+}

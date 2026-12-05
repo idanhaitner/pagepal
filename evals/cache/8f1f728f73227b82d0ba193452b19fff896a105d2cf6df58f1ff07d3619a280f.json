@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Une location de tandem à la journée coûte 64 $ (en dollars US), casque, antivol et lumières inclus.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 46
+ },
+ "inputTokens": 3008,
+ "outputTokens": 46,
+ "costUsd": 0.006476
+}

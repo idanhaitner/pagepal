@@ -1,0 +1,32 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "You must be **18 or older** to sign the rental agreement. Riders of e-bikes must be **16 or older**. Younger riders can use city or kids' bikes if an adult signs the agreement. Kids' bikes suit children aged 5 to 10, and children under 12 must ride with an adult.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/deposits-id.html",
+    "title": "Deposits and ID | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/bikes.html",
+    "title": "Our bikes and fleet | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/kids.html",
+    "title": "Kids and child seats | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 219
+ },
+ "inputTokens": 2890,
+ "outputTokens": 219,
+ "costUsd": 0.0003985
+}

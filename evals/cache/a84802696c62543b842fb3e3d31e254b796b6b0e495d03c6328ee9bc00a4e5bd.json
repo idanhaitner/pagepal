@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"Answer mentions the Retry-After header and exponential backoff; extra details (plan limits, burst limit, Idempotency-Key) are supported by the documents.\"}",
+ "inputTokens": 2059,
+ "outputTokens": 67,
+ "costUsd": 0.004788
+}

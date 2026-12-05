@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "O Lighthouse Loop custa **$49 por pessoa**, com idade mínima de 12 anos. Se quiser usar e-bike, são mais $15. O passeio acontece de 1 de maio a 30 de setembro.\n\nTambém preciso corrigir minha resposta anterior: os 24 km e a parada de 30 minutos no farol não constam nas informações que tenho. A duração de 3 horas está correta.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 631
+ },
+ "inputTokens": 2861,
+ "outputTokens": 631,
+ "costUsd": 0.0006016
+}

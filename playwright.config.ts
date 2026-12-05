@@ -18,12 +18,12 @@ export default defineConfig({
     launchOptions: process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {},
   },
   webServer: {
-    command: `rm -rf ${E2E_DATA_DIR} && npx tsx scripts/demo.ts`,
+    command: `rm -rf ${E2E_DATA_DIR} && npx tsx scripts/e2e-server.ts`,
     // Ready only once the demo has ingested both sites (the server listens earlier).
     wait: { stdout: /Demo ready/ },
     timeout: 180_000,
     reuseExistingServer: false,
-    env: { ...(process.env as Record<string, string>), DATA_DIR: E2E_DATA_DIR, PORT: String(PORT) },
+    env: { ...(process.env as Record<string, string>), E2E_HOOKS: '1', DATA_DIR: E2E_DATA_DIR, PORT: String(PORT) },
     stdout: 'pipe',
     stderr: 'pipe',
   },

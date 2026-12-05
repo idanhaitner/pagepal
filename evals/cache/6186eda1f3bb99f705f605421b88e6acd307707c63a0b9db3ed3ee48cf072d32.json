@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states one free reschedule up to 2 hours before start time for forecast-based cancellation, and the other details match the documents. It is written in Portuguese.\"}",
+ "inputTokens": 2691,
+ "outputTokens": 73,
+ "costUsd": 0.006112
+}

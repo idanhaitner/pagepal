@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the release shows within 5 business days (Werktagen), matching the expected fact, and the extra details are supported by the documents.\"}",
+ "inputTokens": 2558,
+ "outputTokens": 65,
+ "costUsd": 0.005766
+}

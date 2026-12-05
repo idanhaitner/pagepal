@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"States 18 or older to sign the rental agreement; extra details (e-bike 16+, kids' bikes ages, under 12 with adult) are supported by the documents.\"}",
+ "inputTokens": 2498,
+ "outputTokens": 68,
+ "costUsd": 0.005676
+}

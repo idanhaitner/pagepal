@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Port Alder Bike Hire è chiuso il 25 dicembre e il 1° gennaio.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/hours-location.html",
+    "title": "Hours and location | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 101
+ },
+ "inputTokens": 2821,
+ "outputTokens": 101,
+ "costUsd": 0.0003326
+}

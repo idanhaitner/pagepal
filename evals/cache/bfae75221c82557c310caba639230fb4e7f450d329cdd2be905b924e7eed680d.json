@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer gives 8:30 am to 6:00 pm every day, 1 May to 30 September, matching the document, and is written in Arabic.\"}",
+ "inputTokens": 2544,
+ "outputTokens": 69,
+ "costUsd": 0.005778
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States net 30 days payment term, supported by the billing document; written in Dutch.\"}",
+ "inputTokens": 2443,
+ "outputTokens": 48,
+ "costUsd": 0.005366
+}

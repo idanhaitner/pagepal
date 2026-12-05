@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states SSO is available on Business and Enterprise plans, matching the expected fact, and is written in Dutch.\"}",
+ "inputTokens": 2504,
+ "outputTokens": 61,
+ "costUsd": 0.005618
+}

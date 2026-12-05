@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States minimum 3 seats on Team, matching the expected fact; the maximum of 100 is supported by the documents. Written in Dutch.\"}",
+ "inputTokens": 2162,
+ "outputTokens": 68,
+ "costUsd": 0.005004
+}

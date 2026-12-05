@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer confirms whole-workspace export in Markdown, HTML or PDF; extra details (Owners/Admins only, emailed link expiring in 48 hours, attachments included, no page history) match the documents.\"}",
+ "inputTokens": 2161,
+ "outputTokens": 91,
+ "costUsd": 0.005232
+}

@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Die Kaution ist eine Kartenreservierung, die auf der Kreditkarte oder Debitkarte des Mieters liegt. Sie wird freigegeben, wenn Sie das Fahrrad unbeschädigt zurückgeben. Ihre Bank zeigt die Freigabe in der Regel innerhalb von 5 Werktagen an.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/deposits-id.html",
+    "title": "Deposits and ID | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 128
+ },
+ "inputTokens": 2780,
+ "outputTokens": 128,
+ "costUsd": 0.000342
+}

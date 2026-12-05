@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states 25 km/h, matching the expected fact and the documents; the extra 15.5 mph figure is supported by the documents. It is written in Italian.\"}",
+ "inputTokens": 2698,
+ "outputTokens": 74,
+ "costUsd": 0.006136
+}

@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "On the Business plan, the first response target is 4 business hours, via email and live chat. Business hours are Monday to Friday, 8:00 to 18:00 US Eastern time.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/support.html",
+    "title": "Contacting support | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 64
+ },
+ "inputTokens": 2330,
+ "outputTokens": 64,
+ "costUsd": 0.000265
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer says walk-ins are welcome, and the extra details (booked customers get priority, e-bikes sell out by 11:00 am, booking by phone) are supported by the documents. It is written in Arabic.\"}",
+ "inputTokens": 2574,
+ "outputTokens": 90,
+ "costUsd": 0.006048
+}

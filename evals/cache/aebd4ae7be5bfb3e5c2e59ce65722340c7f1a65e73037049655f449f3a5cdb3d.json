@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the API is available on all plans (\\\"disponibile su tutti i piani\\\"). The URL was replaced by a placeholder, but it is not an expected fact and nothing is contradicted.\"}",
+ "inputTokens": 2060,
+ "outputTokens": 85,
+ "costUsd": 0.00497
+}

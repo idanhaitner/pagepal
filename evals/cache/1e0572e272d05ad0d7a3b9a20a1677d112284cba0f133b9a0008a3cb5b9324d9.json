@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states backups run every 6 hours, matching the expected fact; the 35-day retention is supported by the documents. It is written in French.\"}",
+ "inputTokens": 2274,
+ "outputTokens": 66,
+ "costUsd": 0.005208
+}

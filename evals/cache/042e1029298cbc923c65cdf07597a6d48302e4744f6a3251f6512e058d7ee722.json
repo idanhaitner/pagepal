@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Per un gruppo (8 o più bici nello stesso giorno) bisogna prenotare almeno 48 ore prima, via email a groups@portalderbikes.example o per telefono.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/groups.html",
+    "title": "Group bookings | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 66
+ },
+ "inputTokens": 2811,
+ "outputTokens": 66,
+ "costUsd": 0.006282
+}
