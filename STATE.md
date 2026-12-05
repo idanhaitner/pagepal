@@ -1,11 +1,11 @@
 # Build state: AI support chatbot
 
-status: AT_GATE          # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT_GATE | DONE
-gate: B2               # current target gate (Round 1 stand-out features; Gate C after it)
-plan: docs/plans/features-1.md
-spec: docs/specs/features-1.md   # parent spec docs/specs/design.md still applies
+status: RUNNING          # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT_GATE | DONE
+gate: B3               # owner dashboard (B2 PR awaits review; Gate C after)
+plan: docs/plans/owner-dashboard.md
+spec: docs/specs/owner-dashboard.md   # parents docs/specs/features-1.md, design.md still apply
 last_done: Task 27 (e2e, security scan, REPORT Round 1 section, handbook Rev 4)
-next: Round 1 review by Idan (PR build/b2-round1 -> main); then Gate C plan (see "Next steps")
+next: Task 28 (message fields), then 29-32; Task 32 ends at the design gate
 updated: 2026-12-05
 
 ## Blockers / manual steps for Idan
@@ -129,6 +129,8 @@ updated: 2026-12-05
 - 2026-12-05 Idan (live) approved reading held-out lg-q-024 (Italian follow-up, 'Di quanto è lo sconto per noi?' after 'Siamo in dieci amici e vorremmo noleggiare dieci bici'): the reply '10% for groups of 8 to 15, so it applies to your ten bikes' is correct. Judge defect: judgeAnswer() is not given the conversation history, so follow-up items can fail for using facts the visitor stated earlier. Not fixed yet (re-grading follow-ups costs credit). With both held-out misses explained as grading issues, the languages set has no known bot error on held-out. lg-q-024 is no longer unseen.
 
 - 2026-12-05 Idan (live): judge fix done, not run. judgeAnswer() now gives follow-up items (non-empty `history`) the earlier turns in an escaped <conversation> block before <question>, plus one system rule: facts the visitor stated earlier count as given (turns are untrusted). Items without history keep the exact old prompt, so their judge cache keys do not change; only follow-up items are re-graded on the next run (est. ~$0.05-0.15 judge cost, plus answers if the pipeline hash changed). 3 unit tests (RED first); 778 unit green. Per Idan: do not re-run evals until he says so.
+
+- 2026-12-05 Idan (live): work Tasks 28 onward of the B3 plan on `build/b3-dashboard`. Status RUNNING on this branch (gate B3); B2 PR review items above stay open. (A stray `build/chatbot` branch was recreated from `main` by the scheduled run and set back to PAUSED; it holds no work.)
 
 ## Scores log
 - 2026-12-05 HELD-OUT languages run 2 (after approved lg-q-008 label fix): eval 37/38 $0.159; English tuning re-run 68/70 $0.178.
