@@ -4,11 +4,15 @@ This is the exact prompt the scheduled cloud routine runs (trigger `trig_01ERW4e
 "secure-support-bot build"). Keep it in sync with the routine: paste the block below into the routine's
 prompt whenever this file changes.
 
-Schedule: `45 */3 * * *` (every 3 hours, UTC). Model: Opus orchestrator.
+Trigger: **manual only** (Idan, 2026-12-06). The routine stays disabled so it never fires on a
+schedule; Idan starts each run himself with "Run now" on the routine page
+(https://claude.ai/code/routines/trig_01ERW4egrTuVJwukA6DBL52y). The stored cron `45 */3 * * *` is
+inert while disabled. The cloud environment stays as it is. Model: Opus orchestrator.
 
-Revision 2026-12-06 (Idan moved to the Max plan): runs every 3h instead of 5h, up to 8 tasks per run
-instead of 5, Opus implementers for security-sensitive tasks, a whole-gate security review before
-AT_GATE, and a stop when 3 routine PRs already wait for review. The weekly 95% rule is unchanged.
+Revision 2026-12-06 (Idan moved to the Max plan): up to 8 tasks per run instead of 5, Opus
+implementers for security-sensitive tasks, a whole-gate security review before AT_GATE, and a stop
+when 3 routine PRs already wait for review. The weekly 95% rule is unchanged. Every rule of the
+scheduled version is kept; only the automatic trigger is gone.
 
 Each run works on its own new branch and has a pull request to `main` from the moment it starts until it
 ends. The routine never merges into `main` itself (CLAUDE.md: unattended runs never push to `main`); Idan
