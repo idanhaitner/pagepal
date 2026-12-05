@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the 25 km/h top assisted speed, supported by the documents, and is written in Italian.\"}",
+ "inputTokens": 2692,
+ "outputTokens": 56,
+ "costUsd": 0.005944
+}

@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "O tamanho máximo do corpo de uma requisição JSON na API é de 5 MB. Uploads de arquivos seguem o limite de upload do seu plano.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/api-limits.html",
+    "title": "API rate limits | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 59
+ },
+ "inputTokens": 2264,
+ "outputTokens": 59,
+ "costUsd": 0.005118
+}

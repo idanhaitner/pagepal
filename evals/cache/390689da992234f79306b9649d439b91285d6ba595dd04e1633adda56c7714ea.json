@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Para reservas individuais, pode cancelar sem custos até 24 horas antes da hora de início e receberá o reembolso total da taxa de reserva. Se cancelar com menos de 24 horas de antecedência, ficamos com 50% da taxa. Reservas de grupo (8 ou mais bicicletas) seguem condições diferentes.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/weather-cancellation.html",
+    "title": "Weather and cancellation | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/rental-terms.pdf",
+    "title": "rental-terms.pdf"
+   }
+  ],
+  "outputTokens": 128
+ },
+ "inputTokens": 2848,
+ "outputTokens": 128,
+ "costUsd": 0.006976
+}

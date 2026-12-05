@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states 50 guests on Business per workspace, supported by documents; guest roles detail is also supported. Written in German.\"}",
+ "inputTokens": 2320,
+ "outputTokens": 62,
+ "costUsd": 0.00526
+}

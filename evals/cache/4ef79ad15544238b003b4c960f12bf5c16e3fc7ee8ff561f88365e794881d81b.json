@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Les données stockées sont chiffrées avec AES-256: le contenu des pages, les pièces jointes et les sauvegardes. Les clés de chiffrement sont renouvelées tous les 12 mois et conservées séparément des données.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/encryption.html",
+    "title": "Encryption and infrastructure | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 85
+ },
+ "inputTokens": 2614,
+ "outputTokens": 85,
+ "costUsd": 0.006078
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $9 per hour for a city bike, matching the expected fact. The extras (helmet, lock and lights included, 1-hour minimum) are supported by the documents. It is written in Spanish.\"}",
+ "inputTokens": 2770,
+ "outputTokens": 88,
+ "costUsd": 0.00642
+}

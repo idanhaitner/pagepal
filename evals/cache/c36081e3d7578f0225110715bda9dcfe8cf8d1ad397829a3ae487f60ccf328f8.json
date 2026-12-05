@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Ja, für Gruppen gibt es Rabatt: 10 % für 8 bis 15 Fahrräder und 15 % ab 16 Fahrrädern. Eine Gruppenbuchung gilt ab 8 Fahrrädern am selben Tag, die maximale Gruppengröße beträgt 30 Fahrräder. Bitte buchen Sie mindestens 48 Stunden im Voraus.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/groups.html",
+    "title": "Group bookings | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 150
+ },
+ "inputTokens": 2716,
+ "outputTokens": 150,
+ "costUsd": 0.006932
+}

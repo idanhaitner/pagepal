@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "No plano Business, o suporte é feito por e-mail e chat ao vivo, com meta de primeira resposta de 4 horas úteis. O horário comercial é de segunda a sexta, das 8h às 18h (fuso da costa leste dos EUA).",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/support.html",
+    "title": "Contacting support | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 94
+ },
+ "inputTokens": 2516,
+ "outputTokens": 94,
+ "costUsd": 0.005972
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $49 per person for the Lighthouse Loop, and the extra details (age 12+, $15 e-bike add-on, May–September season) are supported by the price list.\"}",
+ "inputTokens": 2572,
+ "outputTokens": 79,
+ "costUsd": 0.005934
+}

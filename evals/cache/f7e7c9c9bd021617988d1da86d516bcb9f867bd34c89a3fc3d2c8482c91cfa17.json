@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the minimum e-bike age is 16, matching the expected fact. The extra detail that the person signing the agreement must be 18 is supported by the documents. The answer is in French.\"}",
+ "inputTokens": 2619,
+ "outputTokens": 82,
+ "costUsd": 0.006058
+}

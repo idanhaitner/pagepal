@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $20 for a full day (kids' bike), matching the expected fact. The extra details (deposit, inclusions, age rule) are supported by the documents, and the answer is in Spanish.\"}",
+ "inputTokens": 2624,
+ "outputTokens": 86,
+ "costUsd": 0.006108
+}

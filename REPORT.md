@@ -110,6 +110,22 @@ Held-out runs: two in total. Run 1 came after tuning. Run 2 came after the demo 
 - **Estimate per 1,000 chats: about $0.25.** A typical chat uses about 2,100 input and 70 output tokens on Haiku 5.5 ($0.10 / $0.50 per MTok). Query embeddings cost a negligible amount on top.
 - **Running cost of the demo:** far under the ~$10/month target. The real cost at Gate C will be dominated by hosting (Lambda and Neon free tiers).
 
+### Answer model: Haiku vs Sonnet on the `languages` tuning set (Task 24e, 2026-12-05)
+
+One run of `npm run eval -- --set languages` per model on both demo tenants (78 items: 65 answerable, 7 uncovered, 6 unsupported-language). Sonnet used the eval-only `--answer-model sonnet` flag; `config/tenants.json` was not touched. Judge is Sonnet in both runs.
+
+| | Haiku 5.5 (default) | Sonnet 5.5 |
+|---|---|---|
+| Score | 77/78 (99%): answerable 64/65, uncovered 7/7, unsupported 6/6 | 77/78 (99%): answerable 64/65, uncovered 7/7, unsupported 6/6 |
+| The one miss | lg-q-046 (pt): replied in Italian | lg-q-048 (de): added an unsupported price |
+| Answer cost for the 78 items | $0.0257 | $0.4831 |
+| **Answer cost per 1,000 chats** | **$0.33** | **$6.19** |
+| Ratio | 1x | about 19x |
+
+How the cost per 1,000 chats is derived: each item's answer-model cost is the recorded cost of its call (tokens x the prices in `src/config/models.ts`: Haiku $0.10 / $0.50 and Sonnet $2.00 / $10.00 per MTok in/out). The sum over the 78 items (judge calls excluded, items below `MIN_SCORE` cost 0) is divided by 78 and multiplied by 1,000. Cached items carry their original recorded cost. The run's real spend was $0.8532 for Sonnet (answers $0.4831 plus new judge verdicts) and $0.0180 for the Haiku re-check.
+
+The tuning set is not hard enough to separate the models: each missed one different item, and the Haiku miss is the known run-to-run flip (lg-q-011 or lg-q-046). **Recommendation: keep Haiku as the default answer model; Sonnet buys no measured accuracy here at about 19x the cost, so sell it only as an opt-in premium option.** A held-out comparison would be needed to claim any quality gain for Sonnet.
+
 ## Security
 
 - **Scan:** the full `vibe-security` scan of the whole repo is in `report/security-scan.md`.

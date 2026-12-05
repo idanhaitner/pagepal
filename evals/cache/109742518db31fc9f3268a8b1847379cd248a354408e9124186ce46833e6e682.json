@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Dat hangt af van het plan:\n- **Team:** minimaal 3 zitplaatsen (maximaal 100)\n- **Business:** minimaal 10 zitplaatsen\n- **Enterprise:** minimaal 100 zitplaatsen\n- **Free:** maximaal 5 leden in totaal, geen minimum\n\nLet op: alleen Owners, Admins en Editors tellen als betaalde zitplaats.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/seats.html",
+    "title": "Seats and members | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 167
+ },
+ "inputTokens": 2624,
+ "outputTokens": 167,
+ "costUsd": 0.006918
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states retries happen 5 times, matching the expected fact; extra details (exponential backoff over 24 hours, 2xx within 10 seconds) are supported by the documents. Written in Portuguese.\"}",
+ "inputTokens": 2139,
+ "outputTokens": 90,
+ "costUsd": 0.005178
+}

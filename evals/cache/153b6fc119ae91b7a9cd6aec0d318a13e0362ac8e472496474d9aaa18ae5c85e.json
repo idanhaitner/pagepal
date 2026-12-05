@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer gives $64 for a full-day tandem rental, matching the expected fact and the documents (helmet, lock, lights included), and is written in French.\"}",
+ "inputTokens": 2723,
+ "outputTokens": 71,
+ "costUsd": 0.006156
+}

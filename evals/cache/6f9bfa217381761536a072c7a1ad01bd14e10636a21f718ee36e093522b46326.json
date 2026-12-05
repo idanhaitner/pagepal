@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Se o pagamento falhar, tentamos cobrar novamente no 3º, 5º e 7º dia após o vencimento e enviamos um e-mail ao contato de cobrança a cada tentativa. Se continuar sem pagamento após 14 dias, o workspace passa a ser somente leitura. Ao pagar a fatura pendente, a edição é restaurada imediatamente. Os dados nunca são excluídos por causa de um pagamento com falha.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/billing.html",
+    "title": "Billing and invoices | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 160
+ },
+ "inputTokens": 2422,
+ "outputTokens": 160,
+ "costUsd": 0.006444
+}

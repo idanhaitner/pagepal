@@ -1,0 +1,32 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "L'âge minimum pour rouler en vélo électrique est de 16 ans. Notez que la personne qui signe le contrat de location doit avoir au moins 18 ans.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/bikes.html",
+    "title": "Our bikes and fleet | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/kids.html",
+    "title": "Kids and child seats | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/deposits-id.html",
+    "title": "Deposits and ID | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 74
+ },
+ "inputTokens": 2903,
+ "outputTokens": 74,
+ "costUsd": 0.006546
+}

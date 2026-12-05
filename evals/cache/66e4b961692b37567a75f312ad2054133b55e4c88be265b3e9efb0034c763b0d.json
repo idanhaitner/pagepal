@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states up to 10 webhook endpoints per workspace, and the HTTPS requirement is supported by the documents. It is written in Italian.\"}",
+ "inputTokens": 2181,
+ "outputTokens": 70,
+ "costUsd": 0.005062
+}

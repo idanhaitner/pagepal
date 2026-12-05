@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states daily departure at 10:00, matching the expected fact; extra details (2 hours, May–September, from the shop) are supported by the documents. Written in Portuguese.\"}",
+ "inputTokens": 2804,
+ "outputTokens": 80,
+ "costUsd": 0.006408
+}

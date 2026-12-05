@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States about 60 km typical range per charge, matching the expected fact; extra details (full battery, 24 km loop) are supported by the documents. Written in German.\"}",
+ "inputTokens": 2481,
+ "outputTokens": 72,
+ "costUsd": 0.005682
+}

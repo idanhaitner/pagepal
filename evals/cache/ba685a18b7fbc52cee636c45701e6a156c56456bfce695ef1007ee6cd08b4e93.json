@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": false, \"languageOk\": true, \"reason\": \"The answer states 8+ and that under 8 is unsuitable, but it adds an unsupported price ($25 for ages 8-15) that the documents don't mention.\"}",
+ "inputTokens": 2648,
+ "outputTokens": 75,
+ "costUsd": 0.006046
+}

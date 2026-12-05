@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states the 5 MB JSON limit, matching the expected fact; the file upload note is supported by the documents. Written in Portuguese.\"}",
+ "inputTokens": 2007,
+ "outputTokens": 69,
+ "costUsd": 0.004704
+}

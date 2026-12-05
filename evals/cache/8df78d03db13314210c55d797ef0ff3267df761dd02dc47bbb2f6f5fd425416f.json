@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Sim! Entregas com falha são reenviadas 5 vezes, com backoff exponencial ao longo de 24 horas. Seu endpoint precisa responder com status 2xx em até 10 segundos. Se um endpoint falhar 100 entregas seguidas, ele é desativado e o Owner recebe um e-mail.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/webhooks.html",
+    "title": "Webhooks | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 115
+ },
+ "inputTokens": 2339,
+ "outputTokens": 115,
+ "costUsd": 0.005828
+}
