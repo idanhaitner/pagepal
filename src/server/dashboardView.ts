@@ -61,7 +61,6 @@ const ICON = {
   gap: '<circle cx="12" cy="12" r="8"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4"/><path d="M12 16.8v.2"/>',
   up: '<path d="M12 18V6"/><path d="m6.5 11.5 5.5-5.5 5.5 5.5"/>',
   down: '<path d="M12 6v12"/><path d="m6.5 12.5 5.5 5.5 5.5-5.5"/>',
-  flat: '<path d="M6 12h12"/>',
   page: '<path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4"/>',
   lock: '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/>',
   arrow: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
@@ -79,7 +78,11 @@ function style(accent: string): string {
 --ground:#0c0d0f;--surface:#15171a;--raised:#1c1f23;--border:#26292e;--rule:#202328;--control:#3a3e45;
 --text:#f3f4f6;--muted:#adb2ba;--faint:#979ca5;--primary:#f3f4f6;--on-primary:#101318;
 --data:color-mix(in srgb,var(--accent) 72%,#ffffff);--track:#25282d;--tint:color-mix(in srgb,var(--accent) 22%,var(--surface));
---bad:#ff8a80;--bad-bg:#2c1717;--shadow:none}}
+--bad:#ff8a80;--bad-bg:#2c1717;--shadow:none}
+body .chip.up{--c-bg:#14291c;--c-ink:#72d39b}
+body .chip.down{--c-bg:#331816;--c-ink:#ff9b90}
+body .chip.same{--c-bg:#24272c;--c-ink:#b9bec6}
+body .chip.new{--c-bg:#16223a;--c-ink:#93b5ff}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ground);color:var(--text);
@@ -143,16 +146,27 @@ h3.lbl{font-size:13px;font-weight:500;color:var(--muted);margin-bottom:10px}
 .empty{padding:14px 16px;border:1px dashed var(--control);border-radius:10px;color:var(--muted);font-size:14px}
 .card-b>.empty{margin-top:12px}
 .topics{list-style:none;margin:0;padding:0}
-.topic{display:grid;grid-template-columns:minmax(0,1fr) 64px 132px;align-items:center;gap:8px 20px;padding:14px 0;border-bottom:1px solid var(--rule)}
-.plain .topic{grid-template-columns:minmax(0,1fr) 64px}
+.t-cols,.topic{display:grid;grid-template-columns:minmax(0,1fr) 72px 96px;column-gap:24px;grid-template-areas:"label count chip" "bar count chip" "more count chip"}
+.plain .t-cols,.plain .topic{grid-template-columns:minmax(0,1fr) 72px;grid-template-areas:"label count" "bar count" "more count"}
+.t-cols{padding:14px 0 10px;border-bottom:1px solid var(--rule);font-size:12.5px;color:var(--muted);font-weight:500;grid-template-areas:"label count chip"}
+.plain .t-cols{grid-template-areas:"label count"}
+.t-cols .h-q{grid-area:label}
+.t-cols .h-n{grid-area:count;text-align:right}
+.t-cols .h-c{grid-area:chip;text-align:center}
+.topic{padding:14px 0;border-bottom:1px solid var(--rule)}
 .topic:last-child{border-bottom:0}
-.t-main{min-width:0}
-.t-label{font-size:15px;font-weight:550;overflow-wrap:anywhere}
-.t-bar{margin-top:9px;height:4px}
-.t-count{text-align:right;font-size:17px;font-weight:600;letter-spacing:-.01em}
-.trend{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);white-space:nowrap}
-.trend .ic{width:14px;height:14px;color:var(--muted)}
-.pill{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;background:var(--tint);color:var(--text);font-size:12px;font-weight:600}
+.t-label{grid-area:label;font-size:15px;font-weight:550;overflow-wrap:anywhere;min-width:0}
+.t-bar{grid-area:bar;align-self:center;margin-top:9px;height:4px}
+.topic details.more{grid-area:more}
+.t-count{grid-area:count;align-self:center;text-align:right;font-size:17px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.t-chip{grid-area:chip;align-self:center;justify-self:center}
+.chip{display:inline-flex;align-items:center;justify-content:center;gap:4px;width:84px;height:26px;border-radius:999px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;background:var(--c-bg);color:var(--c-ink)}
+.chip svg{width:14px;height:14px;flex:none;stroke-width:2.4}
+.chip.up{--c-bg:#e2f4e8;--c-ink:#17633a}
+.chip.down{--c-bg:#fde8e6;--c-ink:#a3261d}
+.chip.same{--c-bg:#edeff2;--c-ink:#4b515a}
+.chip.new{--c-bg:#e4ecfb;--c-ink:#1e4fc2}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 details.more{margin-top:6px}
 details.more summary{cursor:pointer;color:var(--muted);font-size:13px;list-style:none;display:inline-flex;align-items:center;gap:4px}
 details.more summary::-webkit-details-marker{display:none}
@@ -221,11 +235,14 @@ h1{font-size:21px}
 .split{grid-template-columns:1fr}
 .split>div{padding:18px}
 .split>div+div{border-left:0;border-top:1px solid var(--rule)}
-.topic{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
-.t-main{grid-column:1/-1}
-.plain .topic{grid-template-columns:1fr}
-.t-count{text-align:left;font-size:15px}
-.trend{justify-content:flex-end}
+.t-cols,.topic{grid-template-columns:minmax(0,1fr) 44px 84px;column-gap:14px;grid-template-areas:"label label label" "bar count chip" "more more more"}
+.plain .t-cols,.plain .topic{grid-template-columns:minmax(0,1fr) 44px;grid-template-areas:"label label" "bar count" "more more"}
+.t-cols{grid-template-areas:"label count chip"}
+.plain .t-cols{grid-template-areas:"label count"}
+.t-bar{margin-top:0}
+.t-count{font-size:16px;margin-top:6px}
+.t-chip{margin-top:6px}
+.chip{width:80px}
 .card-h{flex-wrap:wrap;gap:2px 12px}
 .btn{min-height:44px}
 .foot{flex-direction:column;align-items:flex-start}
@@ -256,7 +273,7 @@ export function renderDashboard(model: DashboardModel, opts: DashboardViewOption
   const perDay = questions / range;
 
   // ---------- header ----------
-  const initial = esc((name.trim()[0] ?? '?').toUpperCase());
+  const initial = esc((Array.from(name.trim())[0] ?? '?').toUpperCase());
   const rangeNav = ([7, 30, 90] as const)
     .map((r) => `<a href="?range=${r}"${r === range ? ' aria-current="page"' : ''}>${r} days</a>`)
     .join('');
@@ -271,12 +288,13 @@ export function renderDashboard(model: DashboardModel, opts: DashboardViewOption
   const kpi = (label: string, value: string | null, note: string, extra = '') =>
     `<div class="kpi"><dt>${esc(label)}</dt><dd><span class="val num${value === null ? ' none' : ''}">${value === null ? '—' : esc(value)}</span><span class="note">${esc(note)}</span>${extra}</dd></div>`;
   const conv = fmt(u.conversations);
+  const email = finite(u.emailRequests) ? Math.max(0, Math.round(u.emailRequests)) : 0;
   const pct = finite(u.answeredPct) && questions > 0 ? Math.max(0, Math.min(100, Math.round(u.answeredPct))) : null;
   const kpis = `<dl class="kpis">
 ${kpi('Conversations', conv, conv === null ? 'Counting from the next chat' : countingNote ?? 'Chats with a question')}
 ${kpi('Questions', fmt(questions), questions === 0 ? 'No questions yet' : perDay >= 1 ? `About ${fmt(perDay)} a day` : `${plural(questions, 'question')} in ${range} days`)}
 ${kpi('Answered', pct === null ? null : `${pct}%`, pct === null ? 'No questions yet' : 'Had an answer ready', pct === null ? '' : `<span class="meter" aria-hidden="true"><i style="width:${pct}%"></i></span>`)}
-${kpi('Asked for email', fmt(finite(u.emailRequests) ? u.emailRequests : 0), 'Visitors handed to you')}
+${kpi('Asked for email', fmt(email), email === 0 ? 'No one handed over yet' : email === 1 ? 'Visitor handed to you' : 'Visitors handed to you')}
 </dl>`;
   const pagesList = (Array.isArray(u.topPages) ? u.topPages : []).filter((p) => typeof p === 'string' && p !== '');
   const langs = (Array.isArray(u.languages) ? u.languages : []).filter((l) => l && typeof l.lang === 'string' && finite(l.pct));
@@ -300,28 +318,35 @@ ${kpis}
   const topics = (Array.isArray(model.topics) ? model.topics : []).filter((t) => t && finite(t.count));
   const maxCount = Math.max(1, ...topics.map((t) => t.count));
   const hasPrev = topics.some((t) => finite(t.previous));
-  const trend = (t: DashboardModel['topics'][number]): string => {
-    if (t.isNew) return '<span class="pill">New</span>';
-    if (!finite(t.previous)) return '';
-    if (t.previous === t.count) return `<span class="trend">${icon('flat')}Same as before</span>`;
-    const up = t.count > t.previous;
-    return `<span class="trend">${icon(up ? 'up' : 'down')}<span class="num">from ${esc(fmt(t.previous))}</span></span>`;
+  // One chip shape for every state; the arrow or word carries the meaning, colour only reinforces it.
+  const chip = (t: DashboardModel['topics'][number]): string => {
+    const prevNote = finite(t.previous) ? `${fmt(t.previous)} in the previous ${range} days` : '';
+    const title = prevNote ? ` title="${esc(prevNote)}"` : '';
+    const sr = prevNote ? `<span class="sr"> (${esc(prevNote)})</span>` : '';
+    if (t.isNew) return `<span class="chip new"${title}>New${sr}</span>`;
+    if (!finite(t.previous)) return `<span class="chip same">—<span class="sr"> no earlier data</span></span>`;
+    const d = Math.round(t.count - t.previous);
+    if (d === 0) return `<span class="chip same"${title}>Same${sr}</span>`;
+    const up = d > 0;
+    return `<span class="chip ${up ? 'up' : 'down'}"${title}>${icon(up ? 'up' : 'down', '')}${up ? '+' : '\u2212'}${esc(fmt(Math.abs(d)))}${sr}</span>`;
   };
-  const anyTrend = topics.some((t) => trend(t) !== '');
+  // range 90 (no previous window): no change column at all.
+  const showChange = hasPrev;
   const topicItems = topics.map((t) => {
     const others = (Array.isArray(t.wordings) ? t.wordings : []).filter((w) => typeof w === 'string' && w !== t.label);
     const more = others.length
       ? `<details class="more"><summary>${esc(plural(others.length, 'other wording'))}</summary><ul>${others.map((w) => `<li class="q">${esc(w)}</li>`).join('')}</ul></details>`
       : '';
-    return `<li class="topic"><div class="t-main"><p class="t-label">${esc(t.label)}</p><div class="t-bar" aria-hidden="true"><i style="width:${Math.max(2, Math.round((t.count / maxCount) * 100))}%"></i></div>${more}</div>
-<span class="t-count num" aria-label="${esc(plural(t.count, 'time'))}">${esc(fmt(t.count))}×</span>${anyTrend ? `<span>${trend(t)}</span>` : ''}</li>`;
+    return `<li class="topic"><p class="t-label">${esc(t.label)}</p><div class="t-bar" aria-hidden="true"><i style="width:${Math.max(2, Math.round((t.count / maxCount) * 100))}%"></i></div>${more}
+<span class="t-count">${esc(fmt(t.count))}<span class="sr"> times</span></span>${showChange ? `<span class="t-chip">${chip(t)}</span>` : ''}</li>`;
   });
+  const cols = `<div class="t-cols" aria-hidden="true"><span class="h-q">Question</span><span class="h-n">Asked</span>${showChange ? '<span class="h-c">Change</span>' : ''}</div>`;
   const topicsEmpty = questions === 0
     ? `No questions yet in the last ${range} days. When visitors start asking, the most common questions show here, grouped by meaning.`
     : `No answered questions to group yet in the last ${range} days.`;
   const topicsSec = `<section class="card" aria-labelledby="s-topics">
-<div class="card-h"><h2 id="s-topics">${icon('spark')}What customers ask about</h2><span class="aside">${topics.length ? (hasPrev ? `vs previous ${range} days` : 'Most asked first') : ''}</span></div>
-<div class="card-b">${topics.length ? `<ol class="topics${anyTrend ? '' : ' plain'}">${topicItems.join('\n')}</ol>` : `<p class="empty">${esc(topicsEmpty)}</p>`}</div>
+<div class="card-h"><h2 id="s-topics">${icon('spark')}What customers ask about</h2><span class="aside">${topics.length ? (hasPrev ? `Change vs previous ${range} days` : 'Most asked first') : ''}</span></div>
+<div class="card-b">${topics.length ? `<div class="${showChange ? '' : 'plain'}">${cols}<ol class="topics">${topicItems.join('\n')}</ol></div>` : `<p class="empty">${esc(topicsEmpty)}</p>`}</div>
 </section>`;
 
   // ---------- 3. missing information ----------
@@ -336,7 +361,7 @@ ${kpis}
       const wc = finite(g.wordingCount) ? g.wordingCount : 0;
       const quotes = (Array.isArray(g.wordings) ? g.wordings : []).filter((w) => typeof w === 'string' && w !== g.label);
       return `<li class="gap"><h3>${esc(g.label)}</h3>
-<p class="meta"><b class="num">Asked ${esc(fmt(count))}×</b> in total · ${esc(plural(wc, 'wording'))} · last asked ${esc(ago(g.lastSeen, now))}</p>
+<p class="meta"><b class="num">Asked ${esc(count === 1 ? 'once' : `${fmt(count)} times`)}</b> in total · ${esc(plural(wc, 'wording'))} · last asked ${esc(ago(g.lastSeen, now))}</p>
 ${quotes.length ? `<ul class="quotes" aria-label="How visitors asked">${quotes.map((w) => `<li class="q">“${esc(w)}”</li>`).join('')}</ul>` : ''}
 <div class="acts"><details class="act"${i === 0 ? ' open' : ''}><summary class="btn primary">Answer</summary>
 ${form('answer', `${hidden('gap_id', g.gapId)}<div class="editor"><label for="a-${id}">Your answer</label>
