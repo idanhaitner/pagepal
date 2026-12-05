@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Puoi configurare fino a 10 endpoint webhook per workspace.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/webhooks.html",
+    "title": "Webhooks | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 29
+ },
+ "inputTokens": 2349,
+ "outputTokens": 29,
+ "costUsd": 0.0002494
+}

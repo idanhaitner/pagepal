@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Pour rouler en vélo électrique, il faut avoir au moins 16 ans.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/bikes.html",
+    "title": "Our bikes and fleet | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/kids.html",
+    "title": "Kids and child seats | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 37
+ },
+ "inputTokens": 2903,
+ "outputTokens": 37,
+ "costUsd": 0.0003088
+}

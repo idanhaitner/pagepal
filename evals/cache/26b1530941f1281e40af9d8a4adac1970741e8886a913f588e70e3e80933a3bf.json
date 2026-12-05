@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States 120 kg maximum rider weight for city bike, matching the expected fact and documents; written in Portuguese.\"}",
+ "inputTokens": 2579,
+ "outputTokens": 60,
+ "costUsd": 0.005758
+}

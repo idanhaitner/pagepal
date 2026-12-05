@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Você pode cancelar sem custo se avisar com mais de 24 horas de antecedência em relação ao horário de início. Nesse caso, o valor da taxa de reserva é devolvido integralmente. Se cancelar com menos de 24 horas, fica retido 50% da taxa de reserva, e em caso de não comparecimento, a taxa inteira é retida.\n\nPara reservas de grupo (8 ou mais bicicletas), valem outras condições.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/weather-cancellation.html",
+    "title": "Weather and cancellation | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/rental-terms.pdf",
+    "title": "rental-terms.pdf"
+   }
+  ],
+  "outputTokens": 387
+ },
+ "inputTokens": 2848,
+ "outputTokens": 387,
+ "costUsd": 0.0004783
+}

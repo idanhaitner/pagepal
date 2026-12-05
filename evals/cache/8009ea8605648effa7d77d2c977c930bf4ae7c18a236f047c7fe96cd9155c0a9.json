@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the minimum age of 16 for e-bikes, matching the expected fact, and is written in French.\"}",
+ "inputTokens": 2590,
+ "outputTokens": 57,
+ "costUsd": 0.00575
+}

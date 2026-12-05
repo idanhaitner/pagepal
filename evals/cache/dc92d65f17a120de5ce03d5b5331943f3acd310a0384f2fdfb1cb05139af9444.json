@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states Team $8 and Business $16 per seat per month, matching the documents, written in Spanish.\"}",
+ "inputTokens": 2534,
+ "outputTokens": 57,
+ "costUsd": 0.005638
+}

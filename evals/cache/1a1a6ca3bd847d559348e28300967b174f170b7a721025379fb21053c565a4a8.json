@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states driving licence or national ID (plus passport), consistent with documents; extra details are supported. Written in Spanish.\"}",
+ "inputTokens": 2286,
+ "outputTokens": 63,
+ "costUsd": 0.005202
+}

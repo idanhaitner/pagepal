@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "الوديعة المطلوبة للدراجة الكهربائية هي 150 دولارًا أمريكيًا، وتُحجز كمبلغ مُعلّق على بطاقة ائتمان أو بطاقة خصم باسم المستأجر.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/deposits-id.html",
+    "title": "Deposits and ID | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 137
+ },
+ "inputTokens": 5570,
+ "outputTokens": 137,
+ "costUsd": 0.0006255000000000001
+}

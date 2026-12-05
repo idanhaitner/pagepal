@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Para una bici infantil, un día completo cuesta $20 (sin contar extras como el asiento para niños, que son $5 al día). Todos los precios incluyen casco, candado y luces. Si tu hija tiene entre 5 y 10 años, la bici infantil es la adecuada. Además, el depósito de $50 para la bici infantil se paga con tarjeta.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/kids.html",
+    "title": "Kids and child seats | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 136
+ },
+ "inputTokens": 2961,
+ "outputTokens": 136,
+ "costUsd": 0.0003641
+}

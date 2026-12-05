@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Sie können folgende Dateiformate importieren: Markdown (.md), HTML, CSV (als Tabelle), Klartext sowie ein ZIP-Archiv, das aus einem anderen Wiki-Tool exportiert wurde.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/import-export.html",
+    "title": "Importing and exporting | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 87
+ },
+ "inputTokens": 2165,
+ "outputTokens": 87,
+ "costUsd": 0.00026
+}

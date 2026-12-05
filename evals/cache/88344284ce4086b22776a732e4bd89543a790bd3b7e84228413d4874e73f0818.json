@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Sie können folgende Dateiformate importieren: Markdown (.md), HTML, CSV (als Tabelle), Klartext und ein ZIP-Archiv, das aus einem anderen Wiki-Tool exportiert wurde. Die maximale Importgröße beträgt 500 MB pro ZIP-Datei bzw. 25 MB pro einzelne Datei.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/import-export.html",
+    "title": "Importing and exporting | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 136
+ },
+ "inputTokens": 2165,
+ "outputTokens": 136,
+ "costUsd": 0.0002845
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $6 per hour for a kids' bike, matching the expected fact and the documents, and is written in Italian.\"}",
+ "inputTokens": 2698,
+ "outputTokens": 61,
+ "costUsd": 0.006006
+}

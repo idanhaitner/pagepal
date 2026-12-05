@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states $5 per day and city bikes only (not e-bikes); extra reservation advice is supported by documents; written in Portuguese.\"}",
+ "inputTokens": 2838,
+ "outputTokens": 68,
+ "costUsd": 0.006356
+}

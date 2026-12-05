@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"L'answer states 90 days default expiry for personal access tokens, supported by the documents, and is written in French.\"}",
+ "inputTokens": 2132,
+ "outputTokens": 57,
+ "costUsd": 0.004834
+}

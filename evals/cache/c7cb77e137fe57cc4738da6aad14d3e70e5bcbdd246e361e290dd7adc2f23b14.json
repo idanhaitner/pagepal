@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer lists Markdown (.md) plus other formats supported by the documents, and is written in German.\"}",
+ "inputTokens": 1939,
+ "outputTokens": 54,
+ "costUsd": 0.004418
+}

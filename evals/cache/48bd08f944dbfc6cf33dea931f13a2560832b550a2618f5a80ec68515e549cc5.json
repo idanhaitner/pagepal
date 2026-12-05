@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $160 per seat per year, matching the expected fact. Extra details (monthly $16, seat definition, 10 minimum) are supported by the documents.\"}",
+ "inputTokens": 2423,
+ "outputTokens": 75,
+ "costUsd": 0.005596
+}

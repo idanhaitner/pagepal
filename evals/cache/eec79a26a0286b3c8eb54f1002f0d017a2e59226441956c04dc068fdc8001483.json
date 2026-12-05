@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States free cancellation more than 24 hours before start time, consistent with documents; extra details are supported; written in Portuguese.\"}",
+ "inputTokens": 2652,
+ "outputTokens": 62,
+ "costUsd": 0.005924
+}

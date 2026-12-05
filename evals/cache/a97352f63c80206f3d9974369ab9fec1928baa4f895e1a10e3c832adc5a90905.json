@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States Monday to Friday, 8:00 to 18:00 (6 PM), plus US Eastern time zone supported by the document.\"}",
+ "inputTokens": 2192,
+ "outputTokens": 65,
+ "costUsd": 0.005034
+}
