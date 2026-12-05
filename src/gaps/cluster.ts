@@ -10,20 +10,6 @@ const MAX_WORDINGS = 5;
 export type Gap = { id: number; label: string; wordings: string[]; count: number; lastSeen: Date };
 
 type Row = { id: number; question: string; created_at: Date };
-type Cand = {
-  id: number | null; // null until inserted
-  isNew: boolean;
-  status: string;
-  label: string;
-  labelVec: number[];
-  wordings: string[];
-  count: number;
-  prevCount: number;
-  bestRun: number; // highest in-run wording count that set the label
-  lastSeen: Date;
-  touched: boolean;
-};
-
 function cosine(a: number[], b: number[]): number {
   let dot = 0, na = 0, nb = 0;
   const n = Math.min(a.length, b.length);
@@ -36,6 +22,59 @@ function cosine(a: number[], b: number[]): number {
 }
 
 const parseVec = (v: unknown): number[] => (typeof v === 'string' ? (JSON.parse(v) as number[]) : Array.isArray(v) ? (v as number[]) : []);
+
+export type GroupCand = {
+  id: number | null; // null until inserted
+  isNew: boolean;
+  label: string;
+  labelVec: number[];
+  wordings: string[];
+  count: number;
+  prevCount: number;
+  bestRun: number; // highest in-run wording count that set the label
+  lastSeen: Date;
+  touched: boolean;
+};
+type Cand = GroupCand & { status: string };
+export type WordingGroup = { w: string; n: number; vec: number[]; ids: number[]; last: Date };
+
+export { cosine, parseVec };
+export const MAX_SAMPLE_WORDINGS = MAX_WORDINGS;
+
+/**
+ * Greedy grouping shared by gaps and topics. `ordered` is most frequent first; each wording joins the most similar
+ * candidate with cosine >= GAP_SIMILARITY, else starts a new one via `makeNew`. Returns candidate -> message ids.
+ */
+export function greedyGroup<C extends GroupCand>(ordered: WordingGroup[], cands: C[], makeNew: (g: WordingGroup) => C): Map<C, number[]> {
+  const assign = new Map<C, number[]>();
+  for (const g of ordered) {
+    const { w, n, vec } = g;
+    let best: C | null = null;
+    let bestSim = -Infinity;
+    for (const c of cands) {
+      const s = cosine(vec, c.labelVec);
+      if (s > bestSim) { bestSim = s; best = c; }
+    }
+    let c: C;
+    if (best && bestSim >= GAP_SIMILARITY) {
+      c = best;
+      c.count += n;
+      if (g.last > c.lastSeen) c.lastSeen = g.last;
+      if (!c.wordings.includes(w) && c.wordings.length < MAX_WORDINGS) c.wordings.push(w);
+      if (n > Math.max(c.prevCount, c.bestRun) && w !== c.label) {
+        c.label = w;
+        c.labelVec = vec;
+        c.bestRun = n;
+      }
+    } else {
+      c = makeNew(g);
+      cands.push(c);
+    }
+    c.touched = true;
+    assign.set(c, [...(assign.get(c) ?? []), ...g.ids]);
+  }
+  return assign;
+}
 
 export async function updateGaps(
   db: Db,
@@ -97,37 +136,14 @@ export async function updateGaps(
       touched: false,
     }));
 
-    const assign = new Map<Cand, number[]>();
-    for (const { w, n } of ordered) {
-      const vec = vecOf.get(w)!;
-      const g = groups.get(w)!;
-      let best: Cand | null = null;
-      let bestSim = -Infinity;
-      for (const c of cands) {
-        const s = cosine(vec, c.labelVec);
-        if (s > bestSim) { bestSim = s; best = c; }
-      }
-      let c: Cand;
-      if (best && bestSim >= GAP_SIMILARITY) {
-        c = best;
-        c.count += n;
-        if (g.last > c.lastSeen) c.lastSeen = g.last;
-        if (!c.wordings.includes(w) && c.wordings.length < MAX_WORDINGS) c.wordings.push(w);
-        if (n > Math.max(c.prevCount, c.bestRun) && w !== c.label) {
-          c.label = w;
-          c.labelVec = vec;
-          c.bestRun = n;
-        }
-      } else {
-        c = {
-          id: null, isNew: true, status: 'open', label: w, labelVec: vec, wordings: [w], count: n,
-          prevCount: 0, bestRun: n, lastSeen: g.last, touched: true,
-        };
-        cands.push(c);
-      }
-      c.touched = true;
-      assign.set(c, [...(assign.get(c) ?? []), ...g.ids]);
-    }
+    const assign = greedyGroup(
+      ordered.map(({ w }) => ({ w, n: groups.get(w)!.ids.length, vec: vecOf.get(w)!, ids: groups.get(w)!.ids, last: groups.get(w)!.last })),
+      cands,
+      (g): Cand => ({
+        id: null, isNew: true, status: 'open', label: g.w, labelVec: g.vec, wordings: [g.w], count: g.n,
+        prevCount: 0, bestRun: g.n, lastSeen: g.last, touched: true,
+      }),
+    );
 
     let created = 0, updated = 0;
     for (const c of cands) {

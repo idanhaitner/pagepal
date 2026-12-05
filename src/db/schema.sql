@@ -121,3 +121,15 @@ alter table messages add column if not exists reply_lang text;        -- languag
 alter table messages add column if not exists topic_id int;
 create index if not exists messages_tenant_created_idx on messages (tenant_id, created_at);
 alter table messages add column if not exists gap_id int;   -- set once a not_sure message is grouped
+
+create table if not exists topics (
+  id serial primary key,
+  tenant_id text not null,
+  label text not null,
+  wordings jsonb not null default '[]',
+  label_embedding vector(1024),
+  created_at timestamptz not null default now(),
+  last_seen timestamptz
+);
+create index if not exists topics_tenant_idx on topics (tenant_id);
+create index if not exists messages_topic_idx on messages (topic_id);

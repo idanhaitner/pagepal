@@ -34,7 +34,7 @@ test('openDb is idempotent on the same data dir and keeps schema and data', asyn
       `select table_name from information_schema.tables where table_schema='public' order by 1`,
     );
     expect(tables.rows.map((r) => r.table_name)).toEqual(
-      ['chunks', 'gaps', 'handoffs', 'messages', 'outbox', 'owner_answers', 'owner_links', 'owner_sessions', 'page_suggestions', 'provider_usage', 'rate_limits', 'tenants', 'usage'],
+      ['chunks', 'gaps', 'handoffs', 'messages', 'outbox', 'owner_answers', 'owner_links', 'owner_sessions', 'page_suggestions', 'provider_usage', 'rate_limits', 'tenants', 'topics', 'usage'],
     );
     await second.close();
   } finally {
