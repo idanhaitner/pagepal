@@ -73,16 +73,13 @@ function style(accent: string): string {
 --ground:#f6f7f9;--surface:#ffffff;--raised:#f3f4f6;--border:#e5e7eb;--rule:#eef0f2;--control:#d0d4da;
 --text:#101318;--muted:#5b616b;--faint:#6b7079;--primary:#15181d;--on-primary:#ffffff;
 --data:var(--accent);--track:#eceef1;--tint:color-mix(in srgb,var(--accent) 10%,var(--surface));
---bad:#b3261e;--bad-bg:#fdecea;--shadow:0 1px 2px rgba(16,19,24,.04),0 8px 24px -16px rgba(16,19,24,.14)}
+--bad:#b3261e;--bad-bg:#fdecea;--up:#18794a;--down:#c0281d;--shadow:0 1px 2px rgba(16,19,24,.04),0 8px 24px -16px rgba(16,19,24,.14)}
 @media (prefers-color-scheme:dark){:root{
 --ground:#0c0d0f;--surface:#15171a;--raised:#1c1f23;--border:#26292e;--rule:#202328;--control:#3a3e45;
 --text:#f3f4f6;--muted:#adb2ba;--faint:#979ca5;--primary:#f3f4f6;--on-primary:#101318;
 --data:color-mix(in srgb,var(--accent) 72%,#ffffff);--track:#25282d;--tint:color-mix(in srgb,var(--accent) 22%,var(--surface));
---bad:#ff8a80;--bad-bg:#2c1717;--shadow:none}
-body .chip.up{--c-bg:#14291c;--c-ink:#72d39b}
-body .chip.down{--c-bg:#331816;--c-ink:#ff9b90}
-body .chip.same{--c-bg:#24272c;--c-ink:#b9bec6}
-body .chip.new{--c-bg:#16223a;--c-ink:#93b5ff}}
+--bad:#ff8a80;--bad-bg:#2c1717;--up:#5cc98a;--down:#ff8a80;--shadow:none}
+}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ground);color:var(--text);
@@ -146,26 +143,22 @@ h3.lbl{font-size:13px;font-weight:500;color:var(--muted);margin-bottom:10px}
 .empty{padding:14px 16px;border:1px dashed var(--control);border-radius:10px;color:var(--muted);font-size:14px}
 .card-b>.empty{margin-top:12px}
 .topics{list-style:none;margin:0;padding:0}
-.t-cols,.topic{display:grid;grid-template-columns:minmax(0,1fr) 72px 96px;column-gap:24px;grid-template-areas:"label count chip" "bar count chip" "more count chip"}
-.plain .t-cols,.plain .topic{grid-template-columns:minmax(0,1fr) 72px;grid-template-areas:"label count" "bar count" "more count"}
-.t-cols{padding:14px 0 10px;border-bottom:1px solid var(--rule);font-size:12.5px;color:var(--muted);font-weight:500;grid-template-areas:"label count chip"}
-.plain .t-cols{grid-template-areas:"label count"}
+.t-cols,.topic{display:grid;grid-template-columns:minmax(0,1fr) 72px;column-gap:24px;grid-template-areas:"label count" "bar count" "more count"}
+.t-cols{padding:14px 0 10px;border-bottom:1px solid var(--rule);font-size:12.5px;color:var(--muted);font-weight:500;grid-template-areas:"label count"}
 .t-cols .h-q{grid-area:label}
 .t-cols .h-n{grid-area:count;text-align:right}
-.t-cols .h-c{grid-area:chip;text-align:center}
 .topic{padding:14px 0;border-bottom:1px solid var(--rule)}
 .topic:last-child{border-bottom:0}
 .t-label{grid-area:label;font-size:15px;font-weight:550;overflow-wrap:anywhere;min-width:0}
 .t-bar{grid-area:bar;align-self:center;margin-top:9px;height:4px}
 .topic details.more{grid-area:more}
 .t-count{grid-area:count;align-self:center;text-align:right;font-size:17px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-.t-chip{grid-area:chip;align-self:center;justify-self:center}
-.chip{display:inline-flex;align-items:center;justify-content:center;gap:4px;width:84px;height:26px;border-radius:999px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;background:var(--c-bg);color:var(--c-ink)}
-.chip svg{width:14px;height:14px;flex:none;stroke-width:2.4}
-.chip.up{--c-bg:#e2f4e8;--c-ink:#17633a}
-.chip.down{--c-bg:#fde8e6;--c-ink:#a3261d}
-.chip.same{--c-bg:#edeff2;--c-ink:#4b515a}
-.chip.new{--c-bg:#e4ecfb;--c-ink:#1e4fc2}
+.delta{display:block;margin-top:6px;font-size:13px;line-height:1.4;font-weight:550;font-variant-numeric:tabular-nums;color:var(--muted)}
+.delta svg{width:13px;height:13px;vertical-align:-2px;margin-right:3px;stroke-width:2.4}
+.delta.up{color:var(--up)}
+.delta.down{color:var(--down)}
+.delta .vs{color:var(--muted);font-weight:400}
+.delta.same{font-weight:400}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 details.more{margin-top:6px}
 details.more summary{cursor:pointer;color:var(--muted);font-size:13px;list-style:none;display:inline-flex;align-items:center;gap:4px}
@@ -235,14 +228,11 @@ h1{font-size:21px}
 .split{grid-template-columns:1fr}
 .split>div{padding:18px}
 .split>div+div{border-left:0;border-top:1px solid var(--rule)}
-.t-cols,.topic{grid-template-columns:minmax(0,1fr) 44px 84px;column-gap:14px;grid-template-areas:"label label label" "bar count chip" "more more more"}
-.plain .t-cols,.plain .topic{grid-template-columns:minmax(0,1fr) 44px;grid-template-areas:"label label" "bar count" "more more"}
-.t-cols{grid-template-areas:"label count chip"}
-.plain .t-cols{grid-template-areas:"label count"}
+.t-cols,.topic{grid-template-columns:minmax(0,1fr) 52px;column-gap:14px;grid-template-areas:"label label" "bar count" "more more"}
+.t-cols{grid-template-areas:"label count"}
 .t-bar{margin-top:0}
 .t-count{font-size:16px;margin-top:6px}
-.t-chip{margin-top:6px}
-.chip{width:80px}
+.delta .vs{display:block;margin-top:1px}
 .card-h{flex-wrap:wrap;gap:2px 12px}
 .btn{min-height:44px}
 .foot{flex-direction:column;align-items:flex-start}
@@ -286,16 +276,35 @@ export function renderDashboard(model: DashboardModel, opts: DashboardViewOption
 </header>`;
 
   // ---------- 1. usage ----------
-  const kpi = (label: string, value: string | null, note: string, extra = '') =>
-    `<div class="kpi"><dt>${esc(label)}</dt><dd><span class="val num${value === null ? ' none' : ''}">${value === null ? '—' : esc(value)}</span><span class="note">${esc(note)}</span>${extra}</dd></div>`;
+  const kpi = (label: string, value: string | null, note: string, extra = '', delta = '') =>
+    `<div class="kpi"><dt>${esc(label)}</dt><dd><span class="val num${value === null ? ' none' : ''}">${value === null ? '—' : esc(value)}</span>${delta}<span class="note">${esc(note)}</span>${extra}</dd></div>`;
+  const prev = u.previous && typeof u.previous === 'object' ? u.previous : null;
+  const vs = `vs previous ${range} days`;
+  /**
+   * One plain-text line under a number, against the previous window. Counts: % change when the previous value is 10 or more,
+   * otherwise the absolute difference (a % of a tiny base misleads). Answered: percentage points. Nothing when there is no fair comparison.
+   */
+  const delta = (cur: unknown, before: unknown, kind: 'count' | 'pts'): string => {
+    if (!finite(cur) || !finite(before) || before < 0) return '';
+    const diff = cur - before;
+    if (Math.round(diff) === 0) return `<span class="delta same">Same as previous ${range} days</span>`;
+    const up = diff > 0;
+    let amount: string;
+    if (kind === 'pts') amount = `${Math.abs(Math.round(diff))} pts`;
+    else if (before >= 10) {
+      const p = Math.abs((diff / before) * 100);
+      amount = `${p < 1 ? p.toFixed(1) : Math.round(p).toLocaleString('en-US')}%`;
+    } else amount = fmt(Math.abs(diff))!;
+    return `<span class="delta ${up ? 'up' : 'down'}">${icon(up ? 'up' : 'down', '')}<span class="sr">${up ? 'Up' : 'Down'} </span>${esc(amount)} <span class="vs">${esc(vs)}</span></span>`;
+  };
   const conv = fmt(u.conversations);
   const email = finite(u.emailRequests) ? Math.max(0, Math.round(u.emailRequests)) : 0;
   const pct = finite(u.answeredPct) && questions > 0 ? Math.max(0, Math.min(100, Math.round(u.answeredPct))) : null;
   const kpis = `<dl class="kpis">
-${kpi('Conversations', conv, conv === null ? 'Counting from the next chat' : countingNote ?? 'Chats with a question')}
-${kpi('Questions', fmt(questions), questions === 0 ? 'No questions yet' : perDay >= 1 ? `About ${fmt(perDay)} a day` : `${plural(questions, 'question')} in ${range} days`)}
-${kpi('Answered', pct === null ? null : `${pct}%`, pct === null ? 'No questions yet' : 'Had an answer ready', pct === null ? '' : `<span class="meter" aria-hidden="true"><i style="width:${pct}%"></i></span>`)}
-${kpi('Asked for email', fmt(email), email === 0 ? 'No one handed over yet' : email === 1 ? 'Visitor handed to you' : 'Visitors handed to you')}
+${kpi('Conversations', conv, conv === null ? 'Counting from the next chat' : countingNote ?? 'Chats with a question', '', conv === null ? '' : delta(u.conversations, prev?.conversations, 'count'))}
+${kpi('Questions', fmt(questions), questions === 0 ? 'No questions yet' : perDay >= 1 ? `About ${fmt(perDay)} a day` : `${plural(questions, 'question')} in ${range} days`, '', delta(questions, prev?.questions, 'count'))}
+${kpi('Answered', pct === null ? null : `${pct}%`, pct === null ? 'No questions yet' : 'Had an answer ready', pct === null ? '' : `<span class="meter" aria-hidden="true"><i style="width:${pct}%"></i></span>`, pct === null ? '' : delta(pct, prev?.answeredPct, 'pts'))}
+${kpi('Asked for email', fmt(email), email === 0 ? 'No one handed over yet' : email === 1 ? 'Visitor handed to you' : 'Visitors handed to you', '', delta(email, prev?.emailRequests, 'count'))}
 </dl>`;
   const pagesList = (Array.isArray(u.topPages) ? u.topPages : []).filter((p) => typeof p === 'string' && p !== '');
   const langs = (Array.isArray(u.languages) ? u.languages : []).filter((l) => l && typeof l.lang === 'string' && finite(l.pct));
@@ -318,36 +327,21 @@ ${kpis}
   // ---------- 2. topics ----------
   const topics = (Array.isArray(model.topics) ? model.topics : []).filter((t) => t && finite(t.count));
   const maxCount = Math.max(1, ...topics.map((t) => t.count));
-  const hasPrev = topics.some((t) => finite(t.previous));
-  // One chip shape for every state; the arrow or word carries the meaning, colour only reinforces it.
-  const chip = (t: DashboardModel['topics'][number]): string => {
-    const prevNote = finite(t.previous) ? `${fmt(t.previous)} in the previous ${range} days` : '';
-    const title = prevNote ? ` title="${esc(prevNote)}"` : '';
-    const sr = prevNote ? `<span class="sr"> (${esc(prevNote)})</span>` : '';
-    if (t.isNew) return `<span class="chip new"${title}>New${sr}</span>`;
-    if (!finite(t.previous)) return `<span class="chip same">—<span class="sr"> no earlier data</span></span>`;
-    const d = Math.round(t.count - t.previous);
-    if (d === 0) return `<span class="chip same"${title}>Same${sr}</span>`;
-    const up = d > 0;
-    return `<span class="chip ${up ? 'up' : 'down'}"${title}>${icon(up ? 'up' : 'down', '')}${up ? '+' : '\u2212'}${esc(fmt(Math.abs(d)))}${sr}</span>`;
-  };
-  // range 90 (no previous window): no change column at all.
-  const showChange = hasPrev;
   const topicItems = topics.map((t) => {
     const others = (Array.isArray(t.wordings) ? t.wordings : []).filter((w) => typeof w === 'string' && w !== t.label);
     const more = others.length
       ? `<details class="more"><summary>${esc(plural(others.length, 'other wording'))}</summary><ul>${others.map((w) => `<li class="q">${esc(w)}</li>`).join('')}</ul></details>`
       : '';
     return `<li class="topic"><p class="t-label">${esc(t.label)}</p><div class="t-bar" aria-hidden="true"><i style="width:${Math.max(2, Math.round((t.count / maxCount) * 100))}%"></i></div>${more}
-<span class="t-count">${esc(fmt(t.count))}<span class="sr"> times</span></span>${showChange ? `<span class="t-chip">${chip(t)}</span>` : ''}</li>`;
+<span class="t-count">${esc(fmt(t.count))}<span class="sr"> times</span></span></li>`;
   });
-  const cols = `<div class="t-cols" aria-hidden="true"><span class="h-q">Question</span><span class="h-n">Asked</span>${showChange ? '<span class="h-c">Change</span>' : ''}</div>`;
+  const cols = `<div class="t-cols" aria-hidden="true"><span class="h-q">Question</span><span class="h-n">Asked</span></div>`;
   const topicsEmpty = questions === 0
     ? `No questions yet in the last ${range} days. When visitors start asking, the most common questions show here, grouped by meaning.`
     : `No answered questions to group yet in the last ${range} days.`;
   const topicsSec = `<section class="card" aria-labelledby="s-topics">
-<div class="card-h"><h2 id="s-topics">${icon('spark')}What customers ask about</h2><span class="aside">${topics.length ? (hasPrev ? `Change vs previous ${range} days` : 'Most asked first') : ''}</span></div>
-<div class="card-b">${topics.length ? `<div class="${showChange ? '' : 'plain'}">${cols}<ol class="topics">${topicItems.join('\n')}</ol></div>` : `<p class="empty">${esc(topicsEmpty)}</p>`}</div>
+<div class="card-h"><h2 id="s-topics">${icon('spark')}What customers ask about</h2><span class="aside">${topics.length ? 'Most asked first' : ''}</span></div>
+<div class="card-b">${topics.length ? `<div>${cols}<ol class="topics">${topicItems.join('\n')}</ol></div>` : `<p class="empty">${esc(topicsEmpty)}</p>`}</div>
 </section>`;
 
   // ---------- 3. missing information ----------

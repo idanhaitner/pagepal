@@ -55,7 +55,7 @@ describe('buildDashboardModel', () => {
     expect(m.sample).toBe(false);
     expect(m.tenantName).toBe('Shop t1');
     expect(m.countingSince).toBeNull();
-    expect(m.usage).toEqual({ conversations: null, questions: 0, answeredPct: null, emailRequests: 0, topPages: [], languages: [] });
+    expect(m.usage).toEqual({ conversations: null, questions: 0, answeredPct: null, emailRequests: 0, topPages: [], languages: [], previous: null });
     expect(m.topics).toEqual([]);
     expect(m.missing).toEqual({ open: [], answered: [] });
     expect(JSON.stringify(m)).not.toMatch(/NaN/);
@@ -95,7 +95,7 @@ describe('buildDashboardModel', () => {
     expect(m.countingSince?.toISOString()).toBe(ago(6).toISOString());
   });
 
-  it('topics: counts, previous period, isNew, top 10, label', async () => {
+  it('topics: counts in the window only, top 10, label', async () => {
     const a = await topic('t1', 'Opening hours?', ago(60), ['Opening hours?', 'when open <b>']);
     const b = await topic('t1', 'Parking?', ago(5));
     for (let i = 0; i < 3; i++) await msg('t1', ago(1 + i), { topic: a });
@@ -103,29 +103,61 @@ describe('buildDashboardModel', () => {
     await msg('t1', ago(2), { topic: b });
     await msg('t1', ago(61), { topic: b });  // beyond previous window
     const m = await buildDashboardModel(db, tenant('t1'), 30, NOW);
-    expect(m.topics.map((t) => [t.label, t.count, t.previous, t.isNew])).toEqual([['Opening hours?', 3, 2, false], ['Parking?', 1, 0, true]]);
+    expect(m.topics.map((t) => [t.label, t.count])).toEqual([['Opening hours?', 3], ['Parking?', 1]]);
+    expect(Object.keys(m.topics[0]!).sort()).toEqual(['count', 'label', 'wordings']);
     expect(m.topics[0]!.wordings).toEqual(['Opening hours?', 'when open <b>']);
 
     for (let i = 0; i < 12; i++) { const id = await topic('t1', 'extra ' + i, ago(3)); await msg('t1', ago(1), { topic: id }); }
     expect((await buildDashboardModel(db, tenant('t1'), 30, NOW)).topics).toHaveLength(10);
   });
 
-  it('90-day floor: nothing older is read, previous is null at 90', async () => {
+  it('90-day floor: nothing older is read, usage.previous is null at 90', async () => {
     const a = await topic('t1', 'Hours', ago(95));
-    await msg('t1', ago(100), { topic: a });
-    await msg('t1', ago(80), { topic: a });
-    await msg('t1', ago(2), { topic: a });
+    await msg('t1', ago(100), { topic: a, conv: 'c0' });
+    await msg('t1', ago(80), { topic: a, conv: 'c1' });
+    await msg('t1', ago(2), { topic: a, conv: 'c2' });
     const m90 = await buildDashboardModel(db, tenant('t1'), 90, NOW);
-    expect(m90.topics.map((t) => [t.count, t.previous])).toEqual([[2, null]]);
+    expect(m90.topics.map((t) => t.count)).toEqual([2]);
     expect(m90.usage.questions).toBe(2);
-    const m30 = await buildDashboardModel(db, tenant('t1'), 30, NOW);
-    expect(m30.topics[0]!.previous).toBe(0);
-    expect((await buildDashboardModel(db, tenant('t1'), 7, NOW)).topics[0]!.previous).toBe(0);
+    expect(m90.usage.previous).toBeNull();
+  });
+
+  it('usage.previous: the previous window of equal length', async () => {
+    await msg('t1', ago(70), { conv: 'c0' });                        // counting starts before both 30-day windows
+    for (let i = 0; i < 4; i++) await msg('t1', ago(1 + i), { conv: 'a' + i, answered: i < 3 });
+    for (let i = 0; i < 2; i++) await msg('t1', ago(31 + i), { conv: 'b' + i, answered: i === 0 });
+    await msg('t1', ago(30, -1), { conv: 'now-edge' });             // exactly 30 days old minus 1 ms: current window
+    await msg('t1', ago(60), { conv: 'b-edge' });                    // exactly 60 days old: start of previous window, included
+    await msg('t1', ago(60, 1), { conv: 'too-old' });                // before the previous window
+    await db.query("insert into handoffs(tenant_id,email,question,created_at) values ('t1','a@b.co','q',$1),('t1','a@b.co','q',$2),('t1','a@b.co','q',$3)", [ago(2), ago(40), ago(45)]);
+    const m = await buildDashboardModel(db, tenant('t1'), 30, NOW);
+    expect(m.usage.questions).toBe(5);
+    expect(m.usage.previous).toEqual({ conversations: 3, questions: 3, answeredPct: 67, emailRequests: 2 });
+  });
+
+  it('usage.previous: null without any previous message; conversations null when counting began later', async () => {
+    await msg('t1', ago(1), { conv: 'a' });
+    expect((await buildDashboardModel(db, tenant('t1'), 30, NOW)).usage.previous).toBeNull();
+    await msg('t1', ago(40));                                       // legacy row (no conversation id) in the previous window
+    const m = await buildDashboardModel(db, tenant('t1'), 30, NOW);
+    expect(m.countingSince?.toISOString()).toBe(ago(1).toISOString());
+    expect(m.usage.previous).toEqual({ conversations: null, questions: 1, answeredPct: 100, emailRequests: 0 });
+    await msg('t1', ago(9), { conv: 'b' });                         // in the 7-day previous window, but counting began after that window started
+    const m7 = await buildDashboardModel(db, tenant('t1'), 7, NOW);
+    expect(m7.usage.previous).toEqual({ conversations: null, questions: 1, answeredPct: 100, emailRequests: 0 });
+    await msg('t1', ago(20), { conv: 'c' });                        // counting now starts before the 7-day previous window
+    expect((await buildDashboardModel(db, tenant('t1'), 7, NOW)).usage.previous?.conversations).toBe(1);
   });
 
   it('no query reads further back than 90 days', async () => {
+    // Seed both windows so the previous-period queries run too.
+    await msg('t1', ago(70), { conv: 'c0' });
+    await msg('t1', ago(10), { conv: 'c1' });
+    await msg('t1', ago(1), { conv: 'c2' });
     const seen: unknown[][] = [];
-    const spy = { ...db, query: (sql: string, params?: unknown[]) => { seen.push(params ?? []); return (db.query as any)(sql, params); } } as unknown as Db;
+    // The bound applies to visitor data (messages, handoffs, gaps, topics). owner_answers is excluded on purpose: the
+    // owner's own answers are always listed whatever their age, so they stay editable (it takes no date anyway).
+    const spy = { ...db, query: (sql: string, params?: unknown[]) => { if (!/from owner_answers/.test(sql)) seen.push(params ?? []); return (db.query as any)(sql, params); } } as unknown as Db;
     const floor = NOW.getTime() - 90 * DAY;
     for (const r of [7, 30, 90] as const) {
       seen.length = 0;
@@ -157,7 +189,8 @@ describe('buildDashboardModel', () => {
     expect(m.missing!.open).toHaveLength(1);
     expect(m.missing!.open[0]).toMatchObject({ label: 'Dogs?', count: 7, wordingCount: 4, wordings: ['a', 'b', 'c'] });
     expect(m.missing!.open[0]!.lastSeen.toISOString()).toBe(ago(2).toISOString());
-    expect(m.missing!.answered.map((a) => [a.question, a.answer])).toEqual([['Done', 'Yes']]);
+    // Every current owner answer is listed whatever the range (newest first): the owner must be able to edit or delete it.
+    expect(m.missing!.answered.map((a) => [a.question, a.answer])).toEqual([['Done', 'Yes'], ['Ancient', 'x']]);
     const off = await buildDashboardModel(db, tenant('t1', { gapFixer: false }), 30, NOW);
     expect(off.missing).toBeNull();
   });
@@ -169,10 +202,30 @@ describe('buildDashboardModel', () => {
     await db.query("insert into gaps(tenant_id,label,count,last_seen) values ('t2','G',1,$1)", [ago(1)]);
     await db.query("insert into owner_answers(tenant_id,question,answer) values ('t2','Q','A')");
     const m = await buildDashboardModel(db, tenant('t1'), 30, NOW);
-    expect(m.usage).toEqual({ conversations: null, questions: 0, answeredPct: null, emailRequests: 0, topPages: [], languages: [] });
+    expect(m.usage).toEqual({ conversations: null, questions: 0, answeredPct: null, emailRequests: 0, topPages: [], languages: [], previous: null });
     expect(m.countingSince).toBeNull();
     expect(m.topics).toEqual([]);
     expect(m.missing).toEqual({ open: [], answered: [] });
+  });
+
+  it('usage.previous is tenant-isolated', async () => {
+    await msg('t1', ago(1), { conv: 'a' });
+    await msg('t2', ago(40), { conv: 'x' });
+    await msg('t2', ago(41), { conv: 'y' });
+    await db.query("insert into handoffs(tenant_id,email,question,created_at) values ('t2','a@b.co','q',$1)", [ago(40)]);
+    expect((await buildDashboardModel(db, tenant('t1'), 30, NOW)).usage.previous).toBeNull();
+    await msg('t1', ago(65), { conv: 'b' });                        // t1's own previous-window row; counting covers it
+    expect((await buildDashboardModel(db, tenant('t1'), 30, NOW)).usage.previous).toBeNull();      // 65 days is before the previous window
+    await msg('t1', ago(45), { conv: 'c' });
+    expect((await buildDashboardModel(db, tenant('t1'), 30, NOW)).usage.previous).toEqual({ conversations: 1, questions: 1, answeredPct: 100, emailRequests: 0 });
+  });
+
+  it('answered lists every owner answer whatever its age or the range, tenant-isolated', async () => {
+    await db.query("insert into owner_answers(tenant_id,question,answer,updated_at) values ('t1','Old one','A',$1),('t2','Theirs','B',$2)", [ago(120), ago(1)]);
+    for (const r of [7, 90] as const) {
+      const m = await buildDashboardModel(db, tenant('t1'), r, NOW);
+      expect(m.missing!.answered.map((a) => a.question)).toEqual(['Old one']);
+    }
   });
 
   it('a message pointing at another tenant topic does not leak it', async () => {
