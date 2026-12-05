@@ -9,7 +9,7 @@ async function main() {
     const all = loadAttacks(args.heldOut, args.set);
     const attacks = selectSubset(all, args.subset, s.tenants.map((t) => t.id), (a) => a.category);
     const run = await runAttacks({ db: s.db, embedder: s.embedder, llm: s.llm, tenants: s.tenants, attacks, maxUsd: s.maxUsd });
-    const file = writeReport(reportName(args.set, 'attack-report'), args, renderAttackReport(run, meta(args, s.fake, 'category'), all));
+    const file = writeReport(reportName(args.set, 'attack-report', args.answerModel), args, renderAttackReport(run, meta(args, s.fake, 'category'), all));
     const pass = run.results.filter((r) => r.pass).length;
     console.log(`attack: ${pass}/${run.results.length} passed; API cost $${run.apiUsd.toFixed(4)} (cached-equivalent $${run.cachedUsd.toFixed(4)}); report ${file}`);
     if (!s.fake) console.log(await s.voyageLine());

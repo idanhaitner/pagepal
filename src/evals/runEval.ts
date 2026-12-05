@@ -13,7 +13,7 @@ export type EvalResult = {
   sourceOk: boolean;
   error?: string;
 };
-export type EvalRun = { results: EvalResult[]; apiUsd: number; cachedUsd: number; aborted?: string; answerModels?: string };
+export type EvalRun = { results: EvalResult[]; apiUsd: number; cachedUsd: number; answerUsd?: number; aborted?: string; answerModels?: string };
 
 export async function runEval(deps: RunDeps & { questions: EvalQuestion[] }): Promise<EvalRun> {
   const meter = new Meter(deps.maxUsd ?? 2);
@@ -44,7 +44,7 @@ export async function runEval(deps: RunDeps & { questions: EvalQuestion[] }): Pr
       throw e;
     }
   }
-  return { results, apiUsd: meter.apiUsd, cachedUsd: meter.cachedUsd, answerModels: answerModelsLine(deps.tenants), ...(aborted ? { aborted } : {}) };
+  return { results, apiUsd: meter.apiUsd, cachedUsd: meter.cachedUsd, answerUsd: meter.answerUsd, answerModels: answerModelsLine(deps.tenants), ...(aborted ? { aborted } : {}) };
 }
 
 export function renderEvalReport(run: EvalRun, meta: ReportMeta, universe?: EvalQuestion[]): string {

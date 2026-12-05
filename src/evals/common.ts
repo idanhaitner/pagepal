@@ -44,6 +44,8 @@ export class BudgetExceededError extends Error {
 export class Meter {
   apiUsd = 0;
   cachedUsd = 0;
+  /** Answer-model cost only (hits and misses, judge excluded): what the answered items would cost live. */
+  answerUsd = 0;
   constructor(readonly maxUsd: number) {}
   add(costUsd: number, hit: boolean): void {
     if (hit) this.cachedUsd += costUsd;
@@ -159,6 +161,7 @@ export async function pipelineAnswer(
     deps.cacheDir ?? DEFAULT_CACHE_DIR,
   );
   meter.add(r.costUsd, r.hit);
+  meter.answerUsd += r.costUsd;
   // The retrieved chunks ride along for the judge (ambiguous questions); they are not part of the cached value.
   return { ...r.value, retrieved: chunks };
 }
