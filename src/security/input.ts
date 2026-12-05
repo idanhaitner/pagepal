@@ -1,3 +1,5 @@
+import { clean } from '../gaps/text.js';
+
 export type Turn = { role: 'user' | 'assistant'; content: string };
 
 const MAX_MESSAGE = 500;
@@ -42,6 +44,8 @@ export function validateChat(body: unknown): Result {
     if (typeof b.pagePath !== 'string' || b.pagePath.length > MAX_PATH || !b.pagePath.startsWith('/')) return { ok: false, error: 'invalid pagePath' };
     // query and hash can carry tokens or personal data: keep the path only
     pagePath = b.pagePath.split(/[?#]/, 1)[0];
+    // whitespace, control and bidi characters never belong in a path: they would only spoof text in the owner's view
+    if (/\s/.test(pagePath) || clean(pagePath) !== pagePath) return { ok: false, error: 'invalid pagePath' };
   }
   return { ok: true, message, history, ...(conversationId ? { conversationId } : {}), ...(pagePath ? { pagePath } : {}) };
 }

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { openDb, type Db } from '../src/db/client.js';
 import { parseRange } from '../src/insights/range.js';
-import { maskPersonal } from '../src/insights/mask.js';
+import { maskPath, maskPersonal } from '../src/insights/mask.js';
 import { buildDashboardModel, sampleDashboardModel } from '../src/insights/stats.js';
 import type { Tenant } from '../src/tenants/types.js';
 
@@ -248,5 +248,21 @@ describe('sampleDashboardModel', () => {
   it('missing is null when gapFixer is off', () => {
     expect(sampleDashboardModel(tenant('t1', { gapFixer: false }), ['x'], NOW).missing).toBeNull();
     expect(sampleDashboardModel(tenant('t1'), ['x'], NOW).missing).not.toBeNull();
+  });
+});
+
+describe('maskPath and busiest pages (VS-20)', () => {
+  it('masks encoded emails and opaque tokens, keeps normal paths', () => {
+    expect(maskPath('/u/jane%40example.com')).toBe('/u/j***@***.com');
+    expect(maskPath('/reset/9f8e7d6c5b4a39281706f5e4d3c2b1a0')).toBe('/reset/…');
+    expect(maskPath('/s/Abcdefghijklmnopqrstuvwx_Y-1')).toBe('/s/…');
+    expect(maskPath('/bad%zz/e-bike-2')).toBe('/bad%zz/e-bike-2');
+    for (const ok of ['/prices', '/bikes/e-bike-2', '/', '/our-mountain-bike-rental-prices']) expect(maskPath(ok)).toBe(ok);
+  });
+  it('the dashboard shows masked paths', async () => {
+    await msg('t1', ago(1), { conv: 'c1', page: '/u/jane%40example.com', lang: 'en' });
+    await msg('t1', ago(2), { conv: 'c2', page: '/reset/9f8e7d6c5b4a39281706f5e4d3c2b1a0', lang: 'en' });
+    const m = await buildDashboardModel(db, tenant('t1'), 30, NOW);
+    expect(m.usage.topPages.sort()).toEqual(['/reset/…', '/u/j***@***.com']);
   });
 });

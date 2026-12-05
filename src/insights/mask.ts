@@ -12,3 +12,23 @@ export function maskPersonal(s: string): string {
     return (m.startsWith('+') ? '+' : '') + '•'.repeat(digits.length - 3) + digits.slice(-3);
   });
 }
+
+/**
+ * Mask a visitor page path for display. Percent-decodes first (so `jane%40example.com` is seen as an email), masks
+ * personal details, then replaces opaque token segments with an ellipsis: 16+ hex characters, or 24+ of [A-Za-z0-9_-]
+ * that contain a digit or capital (lowercase hyphenated slugs such as `/our-mountain-bike-rental-prices` stay readable).
+ */
+export function maskPath(p: string): string {
+  let d = p;
+  try {
+    d = decodeURIComponent(p);
+  } catch {
+    // malformed escapes: keep the raw path
+  }
+  // tokens first: maskPersonal would otherwise chew the digit runs inside them
+  const tokens = d
+    .split('/')
+    .map((seg) => (/^[0-9a-fA-F]{16,}$/.test(seg) || (/^[A-Za-z0-9_-]{24,}$/.test(seg) && /[0-9A-Z]/.test(seg)) ? '…' : seg))
+    .join('/');
+  return maskPersonal(tokens);
+}
