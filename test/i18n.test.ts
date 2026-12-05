@@ -9,7 +9,7 @@ import { mountWidget } from '../widget/src/widget.js';
 const ORIGIN = 'https://shop.example';
 
 describe('string tables', () => {
-  it('lists the 8 languages', () => expect([...LANGS]).toEqual(['en', 'es', 'fr', 'de', 'it', 'pt', 'nl', 'he']));
+  it('lists the 8 languages', () => expect([...LANGS]).toEqual(['en', 'es', 'fr', 'de', 'it', 'pt', 'nl', 'ar']));
   for (const l of LANGS) {
     it(`${l} has exactly the English keys, none empty`, () => {
       expect(Object.keys(STRINGS[l]).sort()).toEqual(Object.keys(STRINGS.en).sort());
@@ -24,15 +24,15 @@ describe('string tables', () => {
     expect(fromBusiness(STRINGS.en, '$&')).toBe('From $&');
     expect(fromBusiness(STRINGS.en, '{name}')).toBe('From {name}');
     expect(fromBusiness(STRINGS.de, "$'")).toBe("Von $'");
-    expect(fromBusiness(STRINGS.he, '$1')).toBe('מאת $1');
+    expect(fromBusiness(STRINGS.ar, '$1')).toBe('من $1');
   });
-  it('fills the business name literally', () => expect(fromBusiness(STRINGS.he, 'A $& B')).toBe('מאת A $& B'));
+  it('fills the business name literally', () => expect(fromBusiness(STRINGS.ar, 'A $& B')).toBe('من A $& B'));
 });
 
 describe('pickLang', () => {
   it('data-lang wins when supported', () => expect(pickLang('de', ['fr-FR'])).toBe('de'));
   it('unsupported data-lang falls back to the browser', () => expect(pickLang('xx', ['pt-BR', 'en'])).toBe('pt'));
-  it('first supported navigator language, by primary subtag', () => expect(pickLang(null, ['ja-JP', 'he-IL', 'fr'])).toBe('he'));
+  it('first supported navigator language, by primary subtag', () => expect(pickLang(null, ['ja-JP', 'ar-SA', 'fr'])).toBe('ar'));
   it('else English', () => {
     expect(pickLang(null, ['ja', 'zh-CN'])).toBe('en');
     expect(pickLang(null, [])).toBe('en');
@@ -45,7 +45,7 @@ describe('widget in a language', () => {
   const json = (status: number, body: unknown) =>
     Promise.resolve(new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } }));
   const mount = (lang: string | null) =>
-    mountWidget({ tenant: 'bike-hire', api: 'http://localhost:8787', origin: ORIGIN, theme: parseConfig((n) => (n === 'data-lang' ? lang : n === 'data-suggest' ? 'שלום?|Hello?' : null)) })!;
+    mountWidget({ tenant: 'bike-hire', api: 'http://localhost:8787', origin: ORIGIN, theme: parseConfig((n) => (n === 'data-lang' ? lang : n === 'data-suggest' ? 'مرحبا?|Hello?' : null)) })!;
   const ask = async (h: ReturnType<typeof mount>, q: string) => {
     h.input.value = q;
     h.form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
@@ -59,20 +59,20 @@ describe('widget in a language', () => {
     vi.stubGlobal('fetch', fetchMock);
   });
 
-  it('he: panel is rtl, chips are dir=auto, bubbles follow the majority script of their text, labels are Hebrew', async () => {
+  it('ar: panel is rtl, chips are dir=auto, bubbles follow the majority script of their text, labels are Arabic', async () => {
     fetchMock.mockImplementationOnce(() => json(200, { status: 'answered', text: 'hi', sources: [] }));
-    const h = mount('he');
+    const h = mount('ar');
     expect(h.panel.getAttribute('dir')).toBe('rtl');
-    expect(h.launcher.getAttribute('aria-label')).toBe(STRINGS.he.open);
-    expect(h.input.placeholder).toBe(STRINGS.he.placeholder);
+    expect(h.launcher.getAttribute('aria-label')).toBe(STRINGS.ar.open);
+    expect(h.input.placeholder).toBe(STRINGS.ar.placeholder);
     const chips = [...h.root.querySelectorAll('.chip')];
     expect(chips.length).toBe(2);
     for (const c of chips) expect(c.getAttribute('dir')).toBe('auto');
-    await ask(h, 'שאלה');
+    await ask(h, 'سؤال');
     expect(h.messages.querySelector('.m.user')?.getAttribute('dir')).toBe('rtl');
     expect(h.messages.querySelector('.m.bot')?.getAttribute('dir')).toBe('ltr'); // reply 'hi'
   });
-  it('non-Hebrew panel is ltr', () => expect(mount('fr').panel.getAttribute('dir')).toBe('ltr'));
+  it('non-Arabic panel is ltr', () => expect(mount('fr').panel.getAttribute('dir')).toBe('ltr'));
   it('uses the logical-property CSS (no left/right text-align)', () => {
     const src = readFileSync('widget/src/widget.ts', 'utf8');
     expect(src).not.toMatch(/text-align:left/);
@@ -110,8 +110,8 @@ describe('widget in a language', () => {
   });
   it('owner source label uses the localized template and falls back to the localized "this business"', () => {
     const el = document.createElement('div');
-    renderMessage(el, { status: 'answered', text: 'hi', sources: [{ kind: 'owner', url: null, title: 'Café Bar' }] }, ORIGIN, '', STRINGS.he);
-    expect(el.querySelector('.srcs')?.textContent).toBe('מאת Café Bar');
+    renderMessage(el, { status: 'answered', text: 'hi', sources: [{ kind: 'owner', url: null, title: 'Café Bar' }] }, ORIGIN, '', STRINGS.ar);
+    expect(el.querySelector('.srcs')?.textContent).toBe('من Café Bar');
     const e2 = document.createElement('div');
     renderMessage(e2, { status: 'answered', text: 'hi', sources: [{ kind: 'owner', url: null, title: '' }] }, ORIGIN, '', STRINGS.fr);
     expect(e2.querySelector('.srcs')?.textContent).toBe('De cette entreprise');
@@ -139,26 +139,29 @@ describe('bundle has no HTML sinks for i18n strings', () => {
 describe('pickLang: tags, legacy codes and garbage', () => {
   it('region tags map to the primary language', () => {
     expect(pickLang('pt-BR')).toBe('pt');
-    expect(pickLang('he-IL')).toBe('he');
+    expect(pickLang('ar-SA')).toBe('ar');
+    expect(pickLang('AR_eg')).toBe('ar');
     expect(pickLang('PT_br')).toBe('pt');
     expect(pickLang(null, ['pt-BR'])).toBe('pt');
-    expect(pickLang(null, ['he-IL'])).toBe('he');
+    expect(pickLang(null, ['ar-SA'])).toBe('ar');
     expect(pickLang(null, ['de-AT', 'en-US'])).toBe('de');
     expect(pickLang(null, ['nl-BE'])).toBe('nl');
   });
-  it('the legacy Hebrew code iw is Hebrew', () => {
-    expect(pickLang('iw')).toBe('he');
-    expect(pickLang('iw-IL')).toBe('he');
-    expect(pickLang(null, ['iw'])).toBe('he');
-    expect(pickLang(null, ['ja', 'iw-IL'])).toBe('he');
+  it('Hebrew (he, iw) is no longer supported: next navigator language, else English', () => {
+    for (const h of ['he', 'he-IL', 'iw', 'iw-IL']) {
+      expect(pickLang(h)).toBe('en');
+      expect(pickLang(null, [h])).toBe('en');
+      expect(pickLang(null, [h, 'fr'])).toBe('fr');
+      expect(pickLang(h, ['ar-SA'])).toBe('ar');
+    }
   });
   it('an unsupported first browser language falls through to the next supported one', () => {
     expect(pickLang(null, ['ja-JP', 'ru', 'it-IT', 'fr'])).toBe('it');
     expect(pickLang(null, ['zh-Hans-CN', 'es-MX'])).toBe('es');
   });
   it('data-lang beats the browser, in any case and with whitespace', () => {
-    expect(pickLang('  FR ', ['he'])).toBe('fr');
-    expect(pickLang('en', ['he'])).toBe('en');
+    expect(pickLang('  FR ', ['ar'])).toBe('fr');
+    expect(pickLang('en', ['ar'])).toBe('en');
   });
   it('garbage data-lang is ignored, never thrown on', () => {
     for (const g of ['', '   ', '-', '--', '_', '<script>', "'; drop", 'english', 'xx-yy', '😀', '\u0000', '__proto__', 'constructor', 'toString', 'length', '0', 'a'.repeat(5000)]) {
@@ -170,8 +173,8 @@ describe('pickLang: tags, legacy codes and garbage', () => {
     expect(pickLang(null, ['', '-', '__proto__', 'constructor', undefined as unknown as string, null as unknown as string, 'de'])).toBe('de');
     expect(pickLang(null, ['', '*'])).toBe('en');
   });
-  it('only Hebrew is rtl', () => {
-    for (const l of LANGS) expect(isRtl(l)).toBe(l === 'he');
+  it('only Arabic is rtl', () => {
+    for (const l of LANGS) expect(isRtl(l)).toBe(l === 'ar');
   });
 });
 
@@ -227,7 +230,7 @@ describe('every language renders every string in the widget', () => {
     it(`${l}: static chrome shows its own strings and no raw "{" or "undefined"`, () => {
       const h = mount(l);
       const r = h.root;
-      expect(h.panel.getAttribute('dir')).toBe(l === 'he' ? 'rtl' : 'ltr');
+      expect(h.panel.getAttribute('dir')).toBe(l === 'ar' ? 'rtl' : 'ltr');
       expect(h.launcher.getAttribute('aria-label')).toBe(t.open);
       expect(h.launcher.textContent).toBe(t.launcher);
       expect(r.querySelector('.hdr .st')?.textContent).toBe(t.status);
@@ -317,11 +320,11 @@ describe('every language renders every string in the widget', () => {
     });
   }
 
-  it('rtl panel: a bubble mixing Hebrew, a price and an English product name is rtl', async () => {
-    const text = 'המחיר של Mountain Bike Pro הוא $12 ליום';
+  it('rtl panel: a bubble mixing Arabic, a price and an English product name is rtl', async () => {
+    const text = 'سعر Mountain Bike Pro هو $12 في اليوم';
     fetchMock.mockImplementationOnce(() => json(200, { status: 'answered', text, sources: [{ url: 'https://shop.example/bikes', title: 'Bikes' }] }));
-    const h = mount('he');
-    await ask(h, 'כמה עולה Mountain Bike Pro?');
+    const h = mount('ar');
+    await ask(h, 'كم سعر Mountain Bike Pro؟');
     expect(h.panel.getAttribute('dir')).toBe('rtl');
     const bubbles = [...h.root.querySelectorAll('.m:not(.typing)')];
     expect(bubbles.length).toBe(3); // intro, user, bot
@@ -332,12 +335,12 @@ describe('every language renders every string in the widget', () => {
     expect(bot.textContent).toContain('Mountain Bike Pro');
     // restored bubbles get the same direction
     document.body.replaceChildren();
-    const h2 = mount('he');
+    const h2 = mount('ar');
     for (const b of h2.root.querySelectorAll('.m.user, .m.bot')) expect(b.getAttribute('dir')).toBe('rtl');
   });
 
-  it('ltr panel: a Hebrew answer still gets dir=rtl on its bubble', async () => {
-    fetchMock.mockImplementationOnce(() => json(200, { status: 'answered', text: 'שלום, אנחנו פתוחים', sources: [] }));
+  it('ltr panel: an Arabic answer still gets dir=rtl on its bubble', async () => {
+    fetchMock.mockImplementationOnce(() => json(200, { status: 'answered', text: 'مرحبا، نحن مفتوحون', sources: [] }));
     const h = mount('en');
     await ask(h, 'hours?');
     expect(h.panel.getAttribute('dir')).toBe('ltr');
@@ -357,10 +360,24 @@ describe('every language renders every string in the widget', () => {
     }
   });
 
-  it('data-lang with a region tag or iw sets the panel language and direction', () => {
+  it('data-lang with a region tag sets the panel language and direction; he/iw give English', () => {
     expect(mount('pt-BR').launcher.getAttribute('aria-label')).toBe(STRINGS.pt.open);
-    const he = mount('iw');
-    expect(he.launcher.getAttribute('aria-label')).toBe(STRINGS.he.open);
-    expect(he.panel.getAttribute('dir')).toBe('rtl');
+    const ar = mount('ar-SA');
+    expect(ar.launcher.getAttribute('aria-label')).toBe(STRINGS.ar.open);
+    expect(ar.panel.getAttribute('dir')).toBe('rtl');
+    for (const code of ['iw', 'he-IL']) {
+      document.body.replaceChildren();
+      const h = mount(code);
+      expect(h.launcher.getAttribute('aria-label')).toBe(STRINGS.en.open);
+      expect(h.panel.getAttribute('dir')).toBe('ltr');
+    }
+  });
+});
+
+import { SUPPORTED_LANGS } from '../src/rag/languages.js';
+import { LANGS as WIDGET_LANGS } from '../widget/src/i18n.js';
+describe('widget and server language lists', () => {
+  it('the widget offers exactly the languages the server answers in', () => {
+    expect([...WIDGET_LANGS].sort()).toEqual([...SUPPORTED_LANGS].sort());
   });
 });
