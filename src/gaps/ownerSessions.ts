@@ -40,8 +40,30 @@ export async function checkOwnerSession(db: Db, tenantId: string, sessionId: unk
 /** Expiry of a valid session, or null. */
 export const ownerSessionExpiry = lookup;
 
-/** Sign out everywhere: end every session and cancel every open owner link of the tenant. */
+/**
+ * Sign in with an owner link: the session row is inserted only while that link still exists for the tenant and is
+ * unexpired, in one statement, so a concurrent "sign out everywhere" cannot leave a fresh session behind.
+ */
+export async function signInWithLink(
+  db: Db, tenantId: string, token: string, now: Date = new Date(),
+): Promise<{ sessionId: string; expiresAt: Date } | null> {
+  const sessionId = randomBytes(32).toString('hex');
+  const expiresAt = new Date(+now + OWNER_SESSION_DAYS * 86_400_000);
+  const res = await db.query(
+    `insert into owner_sessions(session_hash, tenant_id, created_at, expires_at)
+     select $1, $2, $3::timestamptz, $4::timestamptz
+     where exists (select 1 from owner_links where token_hash = $5 and tenant_id = $2 and expires_at > $3::timestamptz)
+     returning 1`,
+    [sha256(sessionId), tenantId, now.toISOString(), expiresAt.toISOString(), sha256(token)],
+  );
+  return res.rows.length === 1 ? { sessionId, expiresAt } : null;
+}
+
+/** Sign out everywhere: end every session and cancel every open owner link of the tenant, in one statement. */
 export async function revokeAll(db: Db, tenantId: string): Promise<void> {
-  await db.query('delete from owner_sessions where tenant_id = $1', [tenantId]);
-  await db.query('delete from owner_links where tenant_id = $1', [tenantId]);
+  await db.query(
+    `with s as (delete from owner_sessions where tenant_id = $1 returning 1)
+     delete from owner_links where tenant_id = $1`,
+    [tenantId],
+  );
 }

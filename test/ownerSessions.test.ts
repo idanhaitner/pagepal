@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { openDb, type Db } from '../src/db/client.js';
 import { createOwnerLink, checkOwnerLink } from '../src/gaps/ownerLinks.js';
-import { OWNER_SESSION_DAYS, checkOwnerSession, createOwnerSession, revokeAll } from '../src/gaps/ownerSessions.js';
+import { OWNER_SESSION_DAYS, checkOwnerSession, createOwnerSession, revokeAll, signInWithLink } from '../src/gaps/ownerSessions.js';
 import { purgeExpired } from '../src/notify/purge.js';
 
 const NOW = new Date('2030-01-01T00:00:00Z');
@@ -60,5 +60,21 @@ describe('owner sessions', () => {
     expect(r.ownerSessions).toBe(1);
     expect(await checkOwnerSession(db, 't1', old.sessionId, new Date('2000-01-02T00:00:00Z'))).toBe(false);
     expect(await checkOwnerSession(db, 't1', live.sessionId, NOW)).toBe(true);
+  });
+
+  it('signInWithLink makes no session when the link was revoked after the check', async () => {
+    const { token } = await createOwnerLink(db, 't1', NOW);
+    expect(await checkOwnerLink(db, 't1', token, NOW)).toBe(true); // the route's check passes...
+    await revokeAll(db, 't1'); // ...then sign out everywhere wins
+    expect(await signInWithLink(db, 't1', token, NOW)).toBeNull();
+    expect((await db.query('select 1 from owner_sessions')).rows).toHaveLength(0);
+  });
+
+  it('signInWithLink needs an unexpired link of the same tenant', async () => {
+    const { token } = await createOwnerLink(db, 't1', NOW);
+    expect(await signInWithLink(db, 't2', token, NOW)).toBeNull();
+    expect(await signInWithLink(db, 't1', token, day(15))).toBeNull();
+    const ok = await signInWithLink(db, 't1', token, NOW);
+    expect(ok && (await checkOwnerSession(db, 't1', ok.sessionId, NOW))).toBe(true);
   });
 });
