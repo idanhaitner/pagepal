@@ -110,6 +110,32 @@ describe('buildDashboardModel', () => {
     expect((await buildDashboardModel(db, tenant('t1'), 30, NOW)).topics).toHaveLength(10);
   });
 
+  it('90-day floor: nothing older is read, previous is null at 90', async () => {
+    const a = await topic('t1', 'Hours', ago(95));
+    await msg('t1', ago(100), { topic: a });
+    await msg('t1', ago(80), { topic: a });
+    await msg('t1', ago(2), { topic: a });
+    const m90 = await buildDashboardModel(db, tenant('t1'), 90, NOW);
+    expect(m90.topics.map((t) => [t.count, t.previous])).toEqual([[2, null]]);
+    expect(m90.usage.questions).toBe(2);
+    const m30 = await buildDashboardModel(db, tenant('t1'), 30, NOW);
+    expect(m30.topics[0]!.previous).toBe(0);
+    expect((await buildDashboardModel(db, tenant('t1'), 7, NOW)).topics[0]!.previous).toBe(0);
+  });
+
+  it('no query reads further back than 90 days', async () => {
+    const seen: unknown[][] = [];
+    const spy = { ...db, query: (sql: string, params?: unknown[]) => { seen.push(params ?? []); return (db.query as any)(sql, params); } } as unknown as Db;
+    const floor = NOW.getTime() - 90 * DAY;
+    for (const r of [7, 30, 90] as const) {
+      seen.length = 0;
+      await buildDashboardModel(spy, tenant('t1'), r, NOW);
+      const dates = seen.flat().filter((p): p is Date => p instanceof Date);
+      expect(dates.length).toBeGreaterThan(0);
+      for (const d of dates) expect(d.getTime()).toBeGreaterThanOrEqual(floor);
+    }
+  });
+
   it('wordings are masked', async () => {
     const id = await topic('t1', 'write to anna@example.com', ago(1), ['call +44 20 7946 0123']);
     await msg('t1', ago(1), { topic: id });
@@ -164,5 +190,9 @@ describe('sampleDashboardModel', () => {
     expect(m.topics.map((t) => t.label)).toEqual(['Is there parking?', 'Do you deliver?']);
     expect(m.usage.questions).toBeGreaterThan(0);
     expect(m.countingSince).toBeNull();
+  });
+  it('missing is null when gapFixer is off', () => {
+    expect(sampleDashboardModel(tenant('t1', { gapFixer: false }), ['x'], NOW).missing).toBeNull();
+    expect(sampleDashboardModel(tenant('t1'), ['x'], NOW).missing).not.toBeNull();
   });
 });
