@@ -98,16 +98,44 @@ describe('renderDashboard', () => {
     expect(text(render(m))).not.toMatch(/NaN|undefined/);
   });
 
-  it('shows trends against the previous period, and none when previous is null', () => {
-    const t = text(render(busy()));
-    expect(t).toMatch(/from 22/);
-    expect(t).toMatch(/new/i);
-    const n = text(render(busy({ range: 90, topics: [{ label: 'Hours?', count: 5, previous: null, isNew: false, wordings: [] }] })));
-    expect(n).not.toMatch(/from \d/);
+  it('shows one change chip per topic: up, down, same and new, each with its class and sign', () => {
+    const html = render(busy({
+      topics: [
+        { label: 'Up', count: 31, previous: 22, isNew: false, wordings: [] },
+        { label: 'Down', count: 12, previous: 15, isNew: false, wordings: [] },
+        { label: 'Same', count: 6, previous: 6, isNew: false, wordings: [] },
+        { label: 'Fresh', count: 4, previous: 0, isNew: true, wordings: [] },
+      ],
+    }));
+    expect(html).toMatch(/<span class="chip up"[^>]*>[\s\S]*?\+9</);
+    expect(html).toMatch(/<span class="chip down"[^>]*>[\s\S]*?\u22123</);
+    expect(html).toMatch(/<span class="chip same"[^>]*>Same/);
+    expect(html).toMatch(/<span class="chip new"[^>]*>New/);
+    expect(html).toContain('title="22 in the previous 30 days"');
+    expect(text(html)).toMatch(/Asked/);
+    expect(text(html)).toMatch(/Change/);
+  });
+
+  it('hides the change column and chips when there is no previous period (90 days)', () => {
+    const html = render(busy({ range: 90, topics: [{ label: 'Hours?', count: 5, previous: null, isNew: false, wordings: [] }] }));
+    expect(html).not.toMatch(/class="chip/);
+    expect(html).not.toContain('class="h-c"');
+    expect(text(html)).toMatch(/Asked/);
+  });
+
+  it('never puts a × after a count', () => {
+    expect(render(busy())).not.toContain('×');
   });
 
   it('words an open gap count as its stored total', () => {
-    expect(text(render(busy()))).toMatch(/asked 7×/i);
+    expect(text(render(busy()))).toMatch(/asked 7 times\s+in total/i);
+  });
+
+  it('uses the first full character for the monogram and words a zero handoff count', () => {
+    const html = render({ ...empty(), tenantName: '\u{1F6B2} Bikes' });
+    expect(html).toContain('<span class="mark" aria-hidden="true">\u{1F6B2}</span>');
+    expect(text(html)).toMatch(/No one handed over yet/);
+    expect(text(html)).not.toMatch(/Visitors handed to you/);
   });
 
   it('hides the missing-information section when missing is null', () => {
