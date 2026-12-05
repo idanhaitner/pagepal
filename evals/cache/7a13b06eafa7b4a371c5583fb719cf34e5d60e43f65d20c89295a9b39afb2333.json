@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "O Lighthouse Loop custa **$49 por pessoa** (3 horas, idade mínima de 12 anos). Se quiser fazer o passeio de e-bike, some **$15**. Os passeios guiados são de 1 de maio a 30 de setembro.\n\nUma correção à minha resposta anterior: os documentos não indicam a distância de 24 km nem a parada de 30 minutos no farol. Para detalhes do percurso, entre em contacto em hello@portalderbikes.example ou pelo (555) 010-0142.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/index.html",
+    "title": "Seaside bike rentals in Port Alder | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 526
+ },
+ "inputTokens": 2878,
+ "outputTokens": 526,
+ "costUsd": 0.0005507999999999999
+}

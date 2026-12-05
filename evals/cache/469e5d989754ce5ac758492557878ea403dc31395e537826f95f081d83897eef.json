@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "The Team plan costs **$8 per seat per month** (or $80 per seat per year, which saves about 17%). Prices are in US dollars, and a seat is an Owner, Admin or Editor.\n\nI can answer in English, Spanish, French, German, Portuguese, Italian, Dutch and Arabic.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 149
+ },
+ "inputTokens": 2653,
+ "outputTokens": 149,
+ "costUsd": 0.0003398
+}

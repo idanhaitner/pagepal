@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States $20 for a kids' bike full day, and the extra $32 city bike price is supported by the documents. Written in Spanish.\"}",
+ "inputTokens": 2605,
+ "outputTokens": 64,
+ "costUsd": 0.00585
+}

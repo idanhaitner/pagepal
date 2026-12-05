@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "ساعات العمل من الاثنين إلى الجمعة، من 8:00 صباحاً حتى 6:00 مساءً بتوقيت شرق الولايات المتحدة (UTC-5/UTC-4).",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/support.html",
+    "title": "Contacting support | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 81
+ },
+ "inputTokens": 2391,
+ "outputTokens": 81,
+ "costUsd": 0.0002796
+}

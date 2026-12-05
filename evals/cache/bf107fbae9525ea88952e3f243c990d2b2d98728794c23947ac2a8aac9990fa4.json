@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "النص يذكر أن مفاتيح التشفير يتم تدويرها كل 12 شهرًا.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/encryption.html",
+    "title": "Encryption and infrastructure | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 41
+ },
+ "inputTokens": 2503,
+ "outputTokens": 41,
+ "costUsd": 0.0002708
+}

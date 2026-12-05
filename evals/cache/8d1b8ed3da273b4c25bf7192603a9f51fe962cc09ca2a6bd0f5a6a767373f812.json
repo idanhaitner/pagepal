@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states Thursday to Monday (jueves a lunes) in winter, matching documents; extra details (dates, hours, closed Tue/Wed) are supported.\"}",
+ "inputTokens": 2564,
+ "outputTokens": 77,
+ "costUsd": 0.005898
+}

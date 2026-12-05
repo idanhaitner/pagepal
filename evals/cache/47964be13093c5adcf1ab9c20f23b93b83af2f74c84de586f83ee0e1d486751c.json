@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states that SCIM automatic user creation is available only on Enterprise, which matches the expected fact and is written in French.\"}",
+ "inputTokens": 2398,
+ "outputTokens": 62,
+ "costUsd": 0.005416
+}

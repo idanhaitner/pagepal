@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states webhook failures are retried 5 times, matching the expected fact; extra details are supported by the documents, and it is in Portuguese.\"}",
+ "inputTokens": 2183,
+ "outputTokens": 69,
+ "costUsd": 0.005056
+}

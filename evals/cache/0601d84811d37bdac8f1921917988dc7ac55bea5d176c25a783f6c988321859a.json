@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "En été (du 1er mai au 30 septembre), Port Alder Bike Hire est ouvert tous les jours de 8h30 à 18h00. Vous pouvez donc louer un city bike pendant ces horaires.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/index.html",
+    "title": "Seaside bike rentals in Port Alder | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 171
+ },
+ "inputTokens": 3006,
+ "outputTokens": 171,
+ "costUsd": 0.0003861
+}

@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Para alquilar una bici necesitas un documento de identidad con foto emitido por el gobierno: pasaporte, carnet de conducir o documento nacional de identidad. No se acepta la tarjeta de estudiante. La persona que firma el contrato debe tener al menos 18 años.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/deposits-id.html",
+    "title": "Deposits and ID | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/rental-terms.pdf",
+    "title": "rental-terms.pdf"
+   }
+  ],
+  "outputTokens": 102
+ },
+ "inputTokens": 2527,
+ "outputTokens": 102,
+ "costUsd": 0.00030370000000000006
+}

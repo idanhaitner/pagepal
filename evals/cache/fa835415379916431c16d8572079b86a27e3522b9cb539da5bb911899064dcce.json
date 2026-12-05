@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Im Winter (1. Oktober bis 30. April) ist Port Alder Bike Hire donnerstags bis montags von 10:00 bis 16:00 Uhr geöffnet. Dienstags und mittwochs bleibt der Laden geschlossen.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/hours-location.html",
+    "title": "Hours and location | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 96
+ },
+ "inputTokens": 2968,
+ "outputTokens": 96,
+ "costUsd": 0.00034480000000000003
+}

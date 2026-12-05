@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Non, ce n'est pas autorisé. Les seuls passagers admis sont les enfants installés dans l'un de nos sièges pour enfant.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/rental-terms.pdf",
+    "title": "rental-terms.pdf"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/helmets-safety.html",
+    "title": "Helmets and safety | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 597
+ },
+ "inputTokens": 2947,
+ "outputTokens": 597,
+ "costUsd": 0.0005932
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": false, \"reason\": \"The reply is written in Polish, not English, and it does not list the languages the chatbot supports.\"}",
+ "inputTokens": 504,
+ "outputTokens": 44,
+ "costUsd": 0.001448
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the default expiry is 90 days for personal access tokens, which matches the expected fact and the documents; the extra 1-365 day range is supported.\"}",
+ "inputTokens": 2136,
+ "outputTokens": 72,
+ "costUsd": 0.004992
+}

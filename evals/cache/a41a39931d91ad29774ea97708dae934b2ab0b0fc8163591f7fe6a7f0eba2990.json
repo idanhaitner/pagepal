@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states $20 for a full day in Dutch; the included helmet, lock and lights are supported by the documents.\"}",
+ "inputTokens": 2718,
+ "outputTokens": 59,
+ "costUsd": 0.006026
+}

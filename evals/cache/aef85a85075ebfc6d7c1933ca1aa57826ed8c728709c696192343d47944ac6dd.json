@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the default 90-day expiry for personal access tokens, and the 1 to 365 day range matches the documents. It is written in French.\"}",
+ "inputTokens": 2136,
+ "outputTokens": 67,
+ "costUsd": 0.004942
+}

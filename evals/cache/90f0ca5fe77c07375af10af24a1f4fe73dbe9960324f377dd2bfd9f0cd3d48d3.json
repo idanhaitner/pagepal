@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States SSO is on Business and Enterprise, and SCIM is Enterprise only; extra details (SAML 2.0/OIDC) are supported by the documents. Written in Arabic.\"}",
+ "inputTokens": 2416,
+ "outputTokens": 84,
+ "costUsd": 0.005672
+}

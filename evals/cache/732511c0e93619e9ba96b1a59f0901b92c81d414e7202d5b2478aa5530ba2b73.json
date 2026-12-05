@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "يفتح Port Alder Bike Hire يوميًا في فصل الصيف، أي من 1 مايو حتى 30 سبتمبر، من الساعة 8:30 صباحًا حتى 6:00 مساءً. آخر إيجار بالساعة يبدأ قبل الإغلاق بـ 90 دقيقة، وينبغي إعادة جميع الدراجات بحلول وقت الإغلاق.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/hours-location.html",
+    "title": "Hours and location | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 153
+ },
+ "inputTokens": 2796,
+ "outputTokens": 153,
+ "costUsd": 0.00035610000000000004
+}

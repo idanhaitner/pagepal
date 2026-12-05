@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": false, \"languageOk\": true, \"reason\": \"The answer gives no URL (the link was removed) and does not say the API is available on all plans, so the expected fact is missing.\"}",
+ "inputTokens": 2046,
+ "outputTokens": 61,
+ "costUsd": 0.004702
+}

@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Single sign-on (SSO) is beschikbaar op de abonnementen Business en Enterprise. Op het Enterprise-abonnement is ook SCIM-provisioning beschikbaar.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/sso.html",
+    "title": "Single sign-on and account security | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 76
+ },
+ "inputTokens": 2758,
+ "outputTokens": 76,
+ "costUsd": 0.00031380000000000004
+}

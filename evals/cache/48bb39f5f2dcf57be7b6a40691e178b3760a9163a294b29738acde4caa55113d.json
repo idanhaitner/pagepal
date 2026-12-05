@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "O passeio Harbour Highlights sai todos os dias às 10:00.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/tours.html",
+    "title": "Guided tours | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 156
+ },
+ "inputTokens": 3048,
+ "outputTokens": 156,
+ "costUsd": 0.00038280000000000003
+}

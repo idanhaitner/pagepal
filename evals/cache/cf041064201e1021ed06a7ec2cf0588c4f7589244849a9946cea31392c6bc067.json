@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Single sign-on (SSO) is beschikbaar op de abonnementen Business en Enterprise. SSO werkt via SAML 2.0 of OpenID Connect.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/sso.html",
+    "title": "Single sign-on and account security | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/faq.html",
+    "title": "Frequently asked questions | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 67
+ },
+ "inputTokens": 2775,
+ "outputTokens": 67,
+ "costUsd": 0.000311
+}
