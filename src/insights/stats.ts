@@ -3,6 +3,14 @@ import type { Tenant } from '../tenants/types.js';
 import { maskPersonal } from './mask.js';
 import { MAX_RANGE_DAYS, type Range } from './range.js';
 
+export type UsagePrevious = {
+  /** Null when conversation counting started after the previous window began (no misleading "up from 0"). */
+  conversations: number | null;
+  questions: number;
+  answeredPct: number | null;
+  emailRequests: number;
+};
+
 export type DashboardModel = {
   tenantName: string;
   accent: string;
@@ -15,8 +23,10 @@ export type DashboardModel = {
     emailRequests: number;
     topPages: string[];
     languages: { lang: string; pct: number }[];
+    /** The same figures for the previous window of equal length, or null when there is nothing fair to compare (see buildDashboardModel). */
+    previous: UsagePrevious | null;
   };
-  topics: { label: string; count: number; previous: number | null; isNew: boolean; wordings: string[] }[];
+  topics: { label: string; count: number; wordings: string[] }[];
   missing: {
     open: { gapId: number; label: string; count: number; wordingCount: number; lastSeen: Date; wordings: string[] }[];
     answered: { answerId: number; question: string; answer: string; updatedAt: Date }[];
@@ -36,9 +46,9 @@ const strings = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is
 
 /**
  * Everything the owner dashboard shows, read from the db for one tenant. No AI call.
- * Window = [now - range days, now]; `previous` = [now - 2*range days, now - range days), or null when that would reach past 90 days. Rows older than 90 days are never read.
- * Topic `isNew`: the topic row was created inside the window.
- * Open gaps are those last asked in the window (their `count` is the gap's stored count); answers are those updated in the window.
+ * Window = [now - range days, now]. `usage.previous` covers [now - 2*range days, now - range days) and is null when that
+ * window would reach past the 90-day floor (range 90) or held no messages at all. Rows older than 90 days are never read.
+ * Open gaps are those last asked in the window (their `count` is the gap's stored count); answers are all of the tenant's current owner answers, newest first.
  */
 export async function buildDashboardModel(db: Db, tenant: Tenant, range: Range, now: Date = new Date()): Promise<DashboardModel> {
   const t = tenant.id;
@@ -47,7 +57,6 @@ export async function buildDashboardModel(db: Db, tenant: Tenant, range: Range, 
   const floor = new Date(now.getTime() - MAX_RANGE_DAYS * DAY_MS);
   // The previous window is compared only when it fits inside the 90-day floor; otherwise `previous` is null and nothing older is read.
   const hasPrev = prevSince >= floor;
-  const lower = hasPrev ? prevSince : since;
 
   const base = await db.query<{ questions: number; answered: number; conversations: number }>(
     `select count(*)::int as questions, count(*) filter (where answered)::int as answered,
@@ -82,15 +91,37 @@ export async function buildDashboardModel(db: Db, tenant: Tenant, range: Range, 
   );
   const langTotal = langs.rows.reduce((s, r) => s + r.n, 0);
 
-  const tops = await db.query<{ label: string; wordings: unknown; created_at: Date; n: number; prev: number }>(
-    `select tp.label, tp.wordings, tp.created_at,
-            count(*) filter (where m.created_at >= $2 and m.created_at <= $4)::int as n,
-            count(*) filter (where m.created_at >= $3 and m.created_at < $2)::int as prev
+  let previous: UsagePrevious | null = null;
+  if (hasPrev) {
+    const pb = await db.query<{ questions: number; answered: number; conversations: number }>(
+      `select count(*)::int as questions, count(*) filter (where answered)::int as answered,
+              count(distinct conversation_id)::int as conversations
+         from messages where tenant_id = $1 and created_at >= $2 and created_at < $3`,
+      [t, prevSince, since],
+    );
+    const p = pb.rows[0]!;
+    // No messages at all in the previous window: show no comparison rather than "+100%".
+    if (p.questions > 0) {
+      const ph = await db.query<{ n: number }>(
+        'select count(*)::int as n from handoffs where tenant_id = $1 and created_at >= $2 and created_at < $3',
+        [t, prevSince, since],
+      );
+      previous = {
+        // Conversations are compared only when counting covered the whole previous window.
+        conversations: countingSince && countingSince <= prevSince ? p.conversations : null,
+        questions: p.questions,
+        answeredPct: Math.round((p.answered / p.questions) * 100),
+        emailRequests: ph.rows[0]?.n ?? 0,
+      };
+    }
+  }
+
+  const tops = await db.query<{ label: string; wordings: unknown; n: number }>(
+    `select tp.label, tp.wordings, count(*)::int as n
        from messages m join topics tp on tp.id = m.topic_id and tp.tenant_id = m.tenant_id
-      where m.tenant_id = $1 and m.created_at >= $3 and m.created_at <= $4
-      group by tp.id having count(*) filter (where m.created_at >= $2 and m.created_at <= $4) > 0
-      order by n desc, tp.label asc limit ${TOP_TOPICS}`,
-    [t, since, lower, now],
+      where m.tenant_id = $1 and m.created_at >= $2 and m.created_at <= $3
+      group by tp.id order by n desc, tp.label asc limit ${TOP_TOPICS}`,
+    [t, since, now],
   );
 
   let missing: DashboardModel['missing'] = null;
@@ -101,11 +132,13 @@ export async function buildDashboardModel(db: Db, tenant: Tenant, range: Range, 
         order by count desc, last_seen desc, id asc limit ${MAX_LIST}`,
       [t, since, now],
     );
+    // All current owner answers whatever the range: they are the owner's own content (still served by the bot), not
+    // visitor activity, so they must stay editable and deletable. The 90-day bound applies to visitor data only.
     const ans = await db.query<{ id: number; question: string; answer: string; updated_at: Date }>(
       `select id, question, answer, updated_at from owner_answers
-        where tenant_id = $1 and updated_at >= $2 and updated_at <= $3
+        where tenant_id = $1
         order by updated_at desc, id desc limit ${MAX_LIST}`,
-      [t, since, now],
+      [t],
     );
     missing = {
       open: open.rows.map((g) => {
@@ -132,11 +165,9 @@ export async function buildDashboardModel(db: Db, tenant: Tenant, range: Range, 
       emailRequests: handoffs.rows[0]?.n ?? 0,
       topPages: pages.rows.map((r) => maskPersonal(r.page_path)),
       languages: langs.rows.map((r) => ({ lang: r.reply_lang, pct: Math.round((r.n / langTotal) * 100) })),
+      previous,
     },
-    topics: tops.rows.map((r) => ({
-      label: maskPersonal(r.label), count: r.n, previous: hasPrev ? r.prev : null,
-      isNew: new Date(r.created_at) >= since, wordings: strings(r.wordings).map(maskPersonal),
-    })),
+    topics: tops.rows.map((r) => ({ label: maskPersonal(r.label), count: r.n, wordings: strings(r.wordings).map(maskPersonal) })),
     missing,
     sample: false,
   };
@@ -145,10 +176,7 @@ export async function buildDashboardModel(db: Db, tenant: Tenant, range: Range, 
 /** Fixed, clearly fictional numbers for the sample dashboard (prospect demos). Touches no database. */
 export function sampleDashboardModel(tenant: Tenant, suggestions: string[], now: Date = new Date()): DashboardModel {
   const counts = [31, 24, 17, 9, 6];
-  const prev = [22, 24, 0, 12, 0];
-  const topics = suggestions.slice(0, counts.length).map((label, i) => ({
-    label, count: counts[i]!, previous: prev[i]!, isNew: prev[i] === 0, wordings: [label],
-  }));
+  const topics = suggestions.slice(0, counts.length).map((label, i) => ({ label, count: counts[i]!, wordings: [label] }));
   return {
     tenantName: tenant.name,
     accent: DEFAULT_ACCENT,
@@ -158,6 +186,7 @@ export function sampleDashboardModel(tenant: Tenant, suggestions: string[], now:
       conversations: 412, questions: 1038, answeredPct: 91, emailRequests: 14,
       topPages: ['/prices', '/hours', '/bikes'],
       languages: [{ lang: 'en', pct: 78 }, { lang: 'es', pct: 15 }, { lang: 'de', pct: 7 }],
+      previous: { conversations: 371, questions: 902, answeredPct: 87, emailRequests: 16 },
     },
     topics,
     missing: !tenant.gapFixer ? null : {

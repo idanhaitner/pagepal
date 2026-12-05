@@ -16,10 +16,11 @@ function busy(over: Partial<DashboardModel> = {}): DashboardModel {
       conversations: 412, questions: 1038, answeredPct: 91, emailRequests: 14,
       topPages: ['/prices', '/hours', '/bikes'],
       languages: [{ lang: 'en', pct: 78 }, { lang: 'es', pct: 15 }, { lang: 'de', pct: 7 }],
+      previous: { conversations: 368, questions: 1041, answeredPct: 87, emailRequests: 4 },
     },
     topics: [
-      { label: 'What are your opening hours?', count: 31, previous: 22, isNew: false, wordings: ['What are your opening hours?', 'when do you open'] },
-      { label: 'Is there parking?', count: 9, previous: 0, isNew: true, wordings: ['Is there parking?'] },
+      { label: 'What are your opening hours?', count: 31, wordings: ['What are your opening hours?', 'when do you open'] },
+      { label: 'Is there parking?', count: 9, wordings: ['Is there parking?'] },
     ],
     missing: {
       open: [{ gapId: 12, label: 'Can I bring my dog?', count: 7, wordingCount: 3, lastSeen: new Date(NOW.getTime() - 2 * DAY), wordings: ['dog in trailer?', 'pets allowed?', 'can my dog come'] }],
@@ -33,7 +34,7 @@ function busy(over: Partial<DashboardModel> = {}): DashboardModel {
 function empty(): DashboardModel {
   return {
     tenantName: 'Quillmesh', accent: '#1b5fd1', range: 30, countingSince: null,
-    usage: { conversations: null, questions: 0, answeredPct: null, emailRequests: 0, topPages: [], languages: [] },
+    usage: { conversations: null, questions: 0, answeredPct: null, emailRequests: 0, topPages: [], languages: [], previous: null },
     topics: [], missing: { open: [], answered: [] }, sample: false,
   };
 }
@@ -56,7 +57,7 @@ describe('renderDashboard', () => {
     const html = render(busy({
       tenantName: `Bad ${x}`,
       usage: { ...busy().usage, topPages: [`/p${x}`], languages: [{ lang: `x${x}`, pct: 10 }] },
-      topics: [{ label: `T ${x}`, count: 3, previous: 1, isNew: false, wordings: [`W ${x}`] }],
+      topics: [{ label: `T ${x}`, count: 3, wordings: [`W ${x}`] }],
       missing: {
         open: [{ gapId: 1, label: `G ${x}`, count: 2, wordingCount: 1, lastSeen: NOW, wordings: [`GW ${x}`] }],
         answered: [{ answerId: 2, question: `Q ${x}`, answer: `A ${x}`, updatedAt: NOW }],
@@ -98,29 +99,30 @@ describe('renderDashboard', () => {
     expect(text(render(m))).not.toMatch(/NaN|undefined/);
   });
 
-  it('shows one change chip per topic: up, down, same and new, each with its class and sign', () => {
-    const html = render(busy({
-      topics: [
-        { label: 'Up', count: 31, previous: 22, isNew: false, wordings: [] },
-        { label: 'Down', count: 12, previous: 15, isNew: false, wordings: [] },
-        { label: 'Same', count: 6, previous: 6, isNew: false, wordings: [] },
-        { label: 'Fresh', count: 4, previous: 0, isNew: true, wordings: [] },
-      ],
-    }));
-    expect(html).toMatch(/<span class="chip up"[^>]*>[\s\S]*?\+9</);
-    expect(html).toMatch(/<span class="chip down"[^>]*>[\s\S]*?\u22123</);
-    expect(html).toMatch(/<span class="chip same"[^>]*>Same/);
-    expect(html).toMatch(/<span class="chip new"[^>]*>New/);
-    expect(html).toContain('title="22 in the previous 30 days"');
-    expect(text(html)).toMatch(/Asked/);
-    expect(text(html)).toMatch(/Change/);
+  it('topics show only Question and Asked: no change column, chips or New badge', () => {
+    const html = render(busy());
+    const t = text(html);
+    expect(html).not.toMatch(/class="chip|class="h-c"|class="pill"/);
+    expect(t).toMatch(/Question\s+Asked/);
+    expect(t).not.toMatch(/\bChange\b|\bNew\b/);
   });
 
-  it('hides the change column and chips when there is no previous period (90 days)', () => {
-    const html = render(busy({ range: 90, topics: [{ label: 'Hours?', count: 5, previous: null, isNew: false, wordings: [] }] }));
-    expect(html).not.toMatch(/class="chip/);
-    expect(html).not.toContain('class="h-c"');
-    expect(text(html)).toMatch(/Asked/);
+  it('usage numbers show a plain change line against the previous period', () => {
+    const html = render(busy());
+    // 412 vs 368 = +12%; 1,038 vs 1,041 = -0.3%; 91% vs 87% = +4 pts; 14 vs 4 (under 10) = +10.
+    expect(html).toMatch(/<span class="delta up">[\s\S]*?12% <span class="vs">vs previous 30 days<\/span>/);
+    expect(html).toMatch(/<span class="delta down">[\s\S]*?0\.3% <span class="vs">/);
+    expect(html).toMatch(/<span class="delta up">[\s\S]*?4 pts <span class="vs">/);
+    expect(html).toMatch(/<span class="delta up">[\s\S]*?>10 <span class="vs">/);
+    const same = render(busy({ usage: { ...busy().usage, previous: { conversations: 412, questions: 1038, answeredPct: 91, emailRequests: 14 } } }));
+    expect((same.match(/<span class="delta same">Same as previous 30 days<\/span>/g) ?? []).length).toBe(4);
+  });
+
+  it('shows no change line when there is no previous period, or a field is null', () => {
+    expect(render(busy({ range: 90, usage: { ...busy().usage, previous: null } }))).not.toContain('class="delta');
+    const html = render(busy({ usage: { ...busy().usage, previous: { conversations: null, questions: 1000, answeredPct: null, emailRequests: 14 } } }));
+    expect((html.match(/class="delta /g) ?? []).length).toBe(2);
+    expect(render(empty())).not.toContain('class="delta');
   });
 
   it('never puts a × after a count', () => {
