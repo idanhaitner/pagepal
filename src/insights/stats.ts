@@ -16,7 +16,7 @@ export type DashboardModel = {
     topPages: string[];
     languages: { lang: string; pct: number }[];
   };
-  topics: { label: string; count: number; previous: number; isNew: boolean; wordings: string[] }[];
+  topics: { label: string; count: number; previous: number | null; isNew: boolean; wordings: string[] }[];
   missing: {
     open: { gapId: number; label: string; count: number; wordingCount: number; lastSeen: Date; wordings: string[] }[];
     answered: { answerId: number; question: string; answer: string; updatedAt: Date }[];
@@ -36,7 +36,7 @@ const strings = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is
 
 /**
  * Everything the owner dashboard shows, read from the db for one tenant. No AI call.
- * Window = [now - range days, now]; `previous` = [now - 2*range days, now - range days). Rows older than 90 days are never read.
+ * Window = [now - range days, now]; `previous` = [now - 2*range days, now - range days), or null when that would reach past 90 days. Rows older than 90 days are never read.
  * Topic `isNew`: the topic row was created inside the window.
  * Open gaps are those last asked in the window (their `count` is the gap's stored count); answers are those updated in the window.
  */
@@ -45,6 +45,9 @@ export async function buildDashboardModel(db: Db, tenant: Tenant, range: Range, 
   const since = new Date(now.getTime() - range * DAY_MS);
   const prevSince = new Date(since.getTime() - range * DAY_MS);
   const floor = new Date(now.getTime() - MAX_RANGE_DAYS * DAY_MS);
+  // The previous window is compared only when it fits inside the 90-day floor; otherwise `previous` is null and nothing older is read.
+  const hasPrev = prevSince >= floor;
+  const lower = hasPrev ? prevSince : since;
 
   const base = await db.query<{ questions: number; answered: number; conversations: number }>(
     `select count(*)::int as questions, count(*) filter (where answered)::int as answered,
@@ -87,7 +90,7 @@ export async function buildDashboardModel(db: Db, tenant: Tenant, range: Range, 
       where m.tenant_id = $1 and m.created_at >= $3 and m.created_at <= $4
       group by tp.id having count(*) filter (where m.created_at >= $2 and m.created_at <= $4) > 0
       order by n desc, tp.label asc limit ${TOP_TOPICS}`,
-    [t, since, prevSince, now],
+    [t, since, lower, now],
   );
 
   let missing: DashboardModel['missing'] = null;
@@ -131,7 +134,7 @@ export async function buildDashboardModel(db: Db, tenant: Tenant, range: Range, 
       languages: langs.rows.map((r) => ({ lang: r.reply_lang, pct: Math.round((r.n / langTotal) * 100) })),
     },
     topics: tops.rows.map((r) => ({
-      label: maskPersonal(r.label), count: r.n, previous: r.prev,
+      label: maskPersonal(r.label), count: r.n, previous: hasPrev ? r.prev : null,
       isNew: new Date(r.created_at) >= since, wordings: strings(r.wordings).map(maskPersonal),
     })),
     missing,
@@ -157,7 +160,7 @@ export function sampleDashboardModel(tenant: Tenant, suggestions: string[], now:
       languages: [{ lang: 'en', pct: 78 }, { lang: 'es', pct: 15 }, { lang: 'de', pct: 7 }],
     },
     topics,
-    missing: {
+    missing: !tenant.gapFixer ? null : {
       open: [{
         gapId: 0, label: 'Can I bring my dog?', count: 7, wordingCount: 3,
         lastSeen: new Date(now.getTime() - 2 * DAY_MS), wordings: ['dog in trailer?', 'pets allowed?', 'can my dog come'],
