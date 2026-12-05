@@ -275,7 +275,8 @@ export function renderDashboard(model: DashboardModel, opts: DashboardViewOption
   // ---------- header ----------
   const initial = esc((Array.from(name.trim())[0] ?? '?').toUpperCase());
   const rangeNav = ([7, 30, 90] as const)
-    .map((r) => `<a href="?range=${r}"${r === range ? ' aria-current="page"' : ''}>${r} days</a>`)
+    // The read-only sample has no range of its own and its private link must not be rewritten: no hrefs there.
+    .map((r) => `<a${ro ? '' : ` href="?range=${r}"`}${r === range ? ' aria-current="page"' : ''}>${r} days</a>`)
     .join('');
   const head = `<header class="head">
 <div class="who"><span class="mark" aria-hidden="true">${initial}</span><div class="who-t">

@@ -3,17 +3,19 @@ import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { bodyLimit } from 'hono/body-limit';
 import type { Db } from '../db/client.js';
 import type { Embedder } from '../ai/embedder.js';
-import { openGaps } from '../gaps/cluster.js';
 import {
-  deleteOwnerAnswer, dismissGap, getOpenGapLabel, getOwnerAnswer, listOwnerAnswers, saveOwnerAnswer, updateOwnerAnswer,
+  deleteOwnerAnswer, dismissGap, getOpenGapLabel, getOwnerAnswer, saveOwnerAnswer, updateOwnerAnswer,
 } from '../gaps/ownerAnswers.js';
 import { checkOwnerLink } from '../gaps/ownerLinks.js';
 import { OWNER_SESSION_DAYS, signInWithLink, ownerSessionExpiry, revokeAll } from '../gaps/ownerSessions.js';
 import { clean } from '../gaps/text.js';
+import { parseRange, type Range } from '../insights/range.js';
+import { buildDashboardModel } from '../insights/stats.js';
 import { checkRateLimit } from '../security/rateLimit.js';
 import { visitorKey } from '../security/visitor.js';
 import { getTenant } from '../tenants/store.js';
 import { esc } from './esc.js';
+import { renderDashboard } from './dashboardView.js';
 import type { Tenant } from '../tenants/types.js';
 
 export type OwnerPageDeps = {
@@ -32,7 +34,7 @@ const TOKEN_SHAPE = /^[0-9a-f]{64}$/;
 const NUM_ID = /^[0-9]{1,9}$/;
 const MAX_ANSWER = 1000;
 const MAX_BODY = 8 * 1024;
-const CSP = "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'";
+export const OWNER_CSP = "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'";
 
 const STYLE = `:root{--fg:#1d2230;--mut:#5a6275;--bg:#f6f5f2;--card:#fff;--line:#e3e1db;--acc:#1b5fd1;--bad:#a4281c}
 *{box-sizing:border-box}
@@ -74,59 +76,6 @@ ${body}
 </html>`;
 }
 
-const plural = (n: number) => (n === 1 ? 'asked 1 time' : `asked ${n} times`);
-
-export async function renderOwnerPage(
-  db: Db, tenant: Tenant, expires: Date | null, error?: string,
-): Promise<string> {
-  const gaps = await openGaps(db, tenant.id, 50);
-  const answers = await listOwnerAnswers(db, tenant.id);
-  const base = `/o/${tenant.id}`;
-  const form = (action: string, inner: string) => `<form method="post" action="${esc(`${base}/${action}`)}">${inner}</form>`;
-
-  const gapCards = gaps
-    .map((g) => {
-      const others = g.wordings.filter((w) => w !== g.label);
-      return `<section class="card">
-<h3>${esc(g.label)}</h3>
-<p class="meta">${esc(plural(g.count))}</p>
-${others.length ? `<ul>${others.map((w) => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}
-${form('answer', `<input type="hidden" name="gap_id" value="${esc(String(g.id))}">
-<label class="meta" for="a-${esc(String(g.id))}">Your answer</label>
-<textarea id="a-${esc(String(g.id))}" name="answer" maxlength="${esc(String(MAX_ANSWER))}" required></textarea>
-<div class="row"><button type="submit">Save answer</button></div>`)}
-${form('dismiss', `<input type="hidden" name="gap_id" value="${esc(String(g.id))}"><div class="row" style="margin-top:8px"><button class="sec" type="submit">Not relevant</button></div>`)}
-</section>`;
-    })
-    .join('\n');
-
-  const answerCards = answers
-    .map(
-      (a) => `<section class="card">
-<h3>${esc(a.question)}</h3>
-${form('edit', `<input type="hidden" name="answer_id" value="${esc(String(a.id))}">
-<label class="meta" for="e-${esc(String(a.id))}">Answer</label>
-<textarea id="e-${esc(String(a.id))}" name="answer" maxlength="${esc(String(MAX_ANSWER))}" required>${esc(a.answer)}</textarea>
-<div class="row"><button type="submit">Save changes</button></div>`)}
-${form('delete', `<input type="hidden" name="answer_id" value="${esc(String(a.id))}"><div class="row" style="margin-top:8px"><button class="sec" type="submit">Delete</button></div>`)}
-</section>`,
-    )
-    .join('\n');
-
-  const exp = expires ? `You are signed in on this browser until ${esc(expires.toISOString().slice(0, 10))}.` : '';
-  return shell(
-    `${tenant.name}: questions your bot couldn't answer`,
-    `<h1 id="saved">${esc(tenant.name)}: questions your bot couldn&#39;t answer</h1>
-<p>${exp}</p>
-${error ? `<p class="err" role="alert">${esc(error)}</p>` : ''}
-${gapCards || '<p>No open questions right now. Nice work.</p>'}
-<h2>Your answers</h2>
-${answerCards || '<p>You have not answered anything yet.</p>'}
-<p class="note">Only you have access to this page. Answers are shown to visitors as &#39;From ${esc(tenant.name)}&#39;.</p>
-${form('signout-all', '<p>Lost your link or used a shared computer? This signs out every browser and cancels every owner link. You will need a new link from us to get back in.</p><div class="row"><button class="sec" type="submit">Sign out everywhere</button></div>')}`,
-  );
-}
-
 const send = (c: Context, html: string, status: 200 | 400 | 403 | 404 | 413 | 415 | 429 | 503) =>
   c.body(html, status, { 'Content-Type': 'text/html; charset=utf-8' });
 
@@ -144,7 +93,7 @@ export function registerOwnerPage(app: Hono, deps: OwnerPageDeps): void {
     c.header('Referrer-Policy', 'no-referrer');
     c.header('Cache-Control', 'no-store');
     c.header('X-Frame-Options', 'DENY');
-    c.header('Content-Security-Policy', CSP);
+    c.header('Content-Security-Policy', OWNER_CSP);
     const rl = await checkRateLimit(db, 'owner-page', visitorKey(deps.clientIp(c), 'owner-page', deps.visitorSecret), { max: 60, windowSec: 600 });
     if (!rl.allowed) {
       c.header('Retry-After', String(Math.max(1, Math.ceil(rl.retryAfterSec))));
@@ -188,6 +137,13 @@ export function registerOwnerPage(app: Hono, deps: OwnerPageDeps): void {
     return tenant ? { tenant, expires } : null;
   }
 
+  /** The dashboard for one tenant: live data, nothing older than 90 days, every visitor wording masked and escaped. */
+  async function dashboard(c: Context, tenant: Tenant, expires: Date, range: Range, status: 200 | 400 | 503, error?: string) {
+    const now = deps.now?.() ?? new Date();
+    const model = await buildDashboardModel(db, tenant, range, now);
+    return send(c, renderDashboard(model, { tenantId: tenant.id, now, expires, error }), status);
+  }
+
   app.get('/o/:tenantId', async (c) => {
     const token = c.req.query('t');
     if (token !== undefined) {
@@ -200,7 +156,7 @@ export function registerOwnerPage(app: Hono, deps: OwnerPageDeps): void {
     }
     const s = await gateSession(c);
     if (!s) return notFound(c);
-    return send(c, await renderOwnerPage(db, s.tenant, s.expires), 200);
+    return dashboard(c, s.tenant, s.expires, parseRange(c.req.query('range')), 200);
   });
 
   // Static, no lookups and no data: the same page whatever the id.
@@ -262,7 +218,9 @@ export function registerOwnerPage(app: Hono, deps: OwnerPageDeps): void {
     }),
   );
 
-  const back = (c: Context, tenant: Tenant) => c.redirect(`/o/${tenant.id}#saved`, 303);
+  /** The range the owner was looking at (hidden form field); anything but 7/90 is 30. */
+  const rangeOf = (f: Form): Range => parseRange(field(f, 'range'));
+  const back = (c: Context, tenant: Tenant, f: Form) => c.redirect(`/o/${tenant.id}?range=${rangeOf(f)}#saved`, 303);
   const numId = (f: Form, k: string): number | null => {
     const v = field(f, k);
     return v !== undefined && NUM_ID.test(v) ? Number(v) : null;
@@ -274,10 +232,10 @@ export function registerOwnerPage(app: Hono, deps: OwnerPageDeps): void {
     const s = clean(a);
     return s.length >= 1 && s.length <= MAX_ANSWER ? s : null;
   };
-  const invalid = async (c: Context, tenant: Tenant, expires: Date) =>
-    send(c, await renderOwnerPage(db, tenant, expires, `Please write an answer of 1 to ${MAX_ANSWER} characters.`), 400);
-  const unavailable = async (c: Context, tenant: Tenant, expires: Date) =>
-    send(c, await renderOwnerPage(db, tenant, expires, 'Could not save right now, please try again later.'), 503);
+  const invalid = (c: Context, tenant: Tenant, f: Form, expires: Date) =>
+    dashboard(c, tenant, expires, rangeOf(f), 400, `Please write an answer of 1 to ${MAX_ANSWER} characters.`);
+  const unavailable = (c: Context, tenant: Tenant, f: Form, expires: Date) =>
+    dashboard(c, tenant, expires, rangeOf(f), 503, 'Could not save right now, please try again later.');
 
   /** Embed before any database write so a failure leaves nothing behind. */
   async function embedAnswer(question: string, answer: string): Promise<number[] | null> {
@@ -296,11 +254,11 @@ export function registerOwnerPage(app: Hono, deps: OwnerPageDeps): void {
       const label = gapId === null ? null : await getOpenGapLabel(db, tenant.id, gapId);
       if (gapId === null || label === null) return notFound(c);
       const answer = cleanAnswer(f);
-      if (answer === null) return invalid(c, tenant, expires);
+      if (answer === null) return invalid(c, tenant, f, expires);
       const vec = await embedAnswer(label, answer);
-      if (!vec) return unavailable(c, tenant, expires);
+      if (!vec) return unavailable(c, tenant, f, expires);
       if ((await saveOwnerAnswer(db, tenant.id, gapId, answer, vec)) === null) return notFound(c);
-      return back(c, tenant);
+      return back(c, tenant, f);
     }),
   );
 
@@ -308,7 +266,7 @@ export function registerOwnerPage(app: Hono, deps: OwnerPageDeps): void {
     post(c, async (tenant, f, expires) => {
       const gapId = numId(f, 'gap_id');
       if (gapId === null || !(await dismissGap(db, tenant.id, gapId))) return notFound(c);
-      return back(c, tenant);
+      return back(c, tenant, f);
     }),
   );
 
@@ -318,11 +276,11 @@ export function registerOwnerPage(app: Hono, deps: OwnerPageDeps): void {
       const row = id === null ? null : await getOwnerAnswer(db, tenant.id, id);
       if (id === null || row === null) return notFound(c);
       const answer = cleanAnswer(f);
-      if (answer === null) return invalid(c, tenant, expires);
+      if (answer === null) return invalid(c, tenant, f, expires);
       const vec = await embedAnswer(row.question, answer);
-      if (!vec) return unavailable(c, tenant, expires);
+      if (!vec) return unavailable(c, tenant, f, expires);
       if (!(await updateOwnerAnswer(db, tenant.id, id, answer, vec))) return notFound(c);
-      return back(c, tenant);
+      return back(c, tenant, f);
     }),
   );
 
@@ -330,7 +288,7 @@ export function registerOwnerPage(app: Hono, deps: OwnerPageDeps): void {
     post(c, async (tenant, f, expires) => {
       const id = numId(f, 'answer_id');
       if (id === null || !(await deleteOwnerAnswer(db, tenant.id, id))) return notFound(c);
-      return back(c, tenant);
+      return back(c, tenant, f);
     }),
   );
 }

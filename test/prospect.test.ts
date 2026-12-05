@@ -141,3 +141,77 @@ describe('createProspectDemo', () => {
     await expect(createProspectDemo('file:///etc/passwd', deps())).rejects.toThrow();
   });
 });
+
+describe('GET /p/:tenantId/dashboard (sample owner dashboard)', () => {
+  async function demo() {
+    const r = await createProspectDemo(`${ORIGIN}/`, deps());
+    const token = new URL(r.url).searchParams.get('t')!;
+    await db.query('insert into page_suggestions(tenant_id, url, content_hash, questions) values ($1,$2,$3,$4::jsonb)', [
+      r.tenantId, `${ORIGIN}/`, 'h', JSON.stringify(['What <b>do</b> you offer?', 'Where are you based?']),
+    ]);
+    return { r, token, path: `/p/${r.tenantId}/dashboard` };
+  }
+
+  it('renders the read-only sample with no session, no cookie and the owner-page headers', async () => {
+    const { r, token, path } = await demo();
+    const sessions = async () => (await db.query<{ n: number }>('select count(*)::int as n from owner_sessions')).rows[0]!.n;
+    const before = await sessions();
+    const res = await mkApp().request(`${path}?t=${token}`);
+    expect(res.status).toBe(200);
+    expect(res.headers.get('set-cookie')).toBeNull();
+    expect(res.headers.get('content-security-policy')).toBe(
+      "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+    );
+    expect(res.headers.get('x-robots-tag')).toContain('noindex');
+    expect(res.headers.get('referrer-policy')).toBe('no-referrer');
+    expect(res.headers.get('cache-control')).toBe('no-store');
+    expect(res.headers.get('x-frame-options')).toBe('DENY');
+    const html = await res.text();
+    expect(html).toContain('Sample data');
+    expect(html).toContain('Where are you based?');
+    expect(html).toContain('What &lt;b&gt;do&lt;/b&gt; you offer?'); // escaped, not markup
+    expect(html).not.toMatch(/<script|<b>/i);
+    expect(html).not.toContain(token); // no token leaks into the page
+    const buttons = html.match(/<button\b[^>]*>/g) ?? [];
+    expect(buttons.length).toBeGreaterThan(0);
+    for (const b of buttons) expect(b).toContain('disabled');
+    for (const t of html.match(/<textarea\b[^>]*>/g) ?? []) expect(t).toContain('disabled');
+    expect(await sessions()).toBe(before);
+    expect(r.tenantId).toBeTruthy();
+  });
+
+  it('uses the same 404 bytes as the demo page for a wrong, missing or expired token and a foreign tenant', async () => {
+    const { r, token, path } = await demo();
+    const app = mkApp();
+    const ref = await app.request(`/p/${r.tenantId}?t=${'0'.repeat(32)}`);
+    const refBody = await ref.text();
+    for (const p of [`${path}?t=${'0'.repeat(32)}`, path, `${path}?t=short`, `/p/p-nope-abcdef/dashboard?t=${token}`, `/p/bike-hire/dashboard?t=${token}`]) {
+      const res = await app.request(p);
+      expect(res.status, p).toBe(404);
+      expect(await res.text()).toBe(refBody);
+      expect(res.headers.get('x-robots-tag')).toContain('noindex');
+      expect(res.headers.get('set-cookie')).toBeNull();
+    }
+    now = new Date(now.getTime() + 8 * 86_400_000);
+    const expired = await app.request(`${path}?t=${token}`);
+    expect(expired.status).toBe(404);
+    expect(await expired.text()).toBe(refBody);
+  });
+
+  it('is rate limited in its own bucket', async () => {
+    const { token, path, r } = await demo();
+    const app = mkApp();
+    for (let i = 0; i < 60; i++) expect((await app.request(`${path}?t=bad`)).status).toBe(404);
+    const limited = await app.request(`${path}?t=${token}`);
+    expect(limited.status).toBe(429);
+    expect(limited.headers.get('retry-after')).toBeTruthy();
+    // the demo page itself has a separate bucket
+    expect((await app.request(`/p/${r.tenantId}?t=${token}`)).status).toBe(200);
+  });
+
+  it('is linked from the demo page, same-origin, with the token escaped', async () => {
+    const { r, token } = await demo();
+    const html = await (await mkApp().request(`/p/${r.tenantId}?t=${token}`)).text();
+    expect(html).toContain(`href="/p/${r.tenantId}/dashboard?t=${token}"`);
+  });
+});

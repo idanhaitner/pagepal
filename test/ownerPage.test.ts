@@ -30,8 +30,8 @@ const mk = (id: string, over: Partial<Tenant> = {}): Tenant => ({
 });
 async function gap(tenant: string, label: string, over: { wordings?: string[]; count?: number; status?: string } = {}): Promise<number> {
   const r = await db.query<{ id: number }>(
-    'insert into gaps(tenant_id, label, wordings, count, status) values ($1,$2,$3::jsonb,$4,$5) returning id',
-    [tenant, label, JSON.stringify(over.wordings ?? []), over.count ?? 3, over.status ?? 'open'],
+    'insert into gaps(tenant_id, label, wordings, count, status, last_seen) values ($1,$2,$3::jsonb,$4,$5,$6) returning id',
+    [tenant, label, JSON.stringify(over.wordings ?? []), over.count ?? 3, over.status ?? 'open', NOW],
   );
   return r.rows[0]!.id;
 }
@@ -62,6 +62,8 @@ function post(app: App, path: string, fields: Record<string, string>, headers: R
 }
 const ph = (cookie: string | undefined, extra: Record<string, string> = { Origin: BASE }) =>
   cookie === undefined ? extra : { ...extra, Cookie: `ssb_owner=${cookie}` };
+/** The db stamps rows with the real clock; the tests' clock is NOW, so move answers into the dashboard window. */
+const touchAnswers = () => db.query('update owner_answers set updated_at = $1', [NOW]);
 const status = async (id: number) => (await db.query<{ status: string; closed_at: Date | null }>('select status, closed_at from gaps where id=$1', [id])).rows[0]!;
 
 beforeEach(async () => {
@@ -98,13 +100,14 @@ describe('GET /o/:tenantId', () => {
       "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
     );
     const html = await res.text();
-    expect(html).toContain('Biz biz-one: questions your bot couldn&#39;t answer');
+    expect(html).toContain('Chatbot usage');
+    expect(html).toContain('What customers ask about');
+    expect(html).toContain('Missing information');
     expect(html).toContain('Do you allow dogs?');
-    expect(html).toContain('asked 7 times');
-    expect(html).toContain('can I bring a dog');
     expect(html).toContain('maxlength="1000"');
-    expect(html).toContain('2030-01-31'); // OWNER_SESSION_DAYS after NOW
+    expect(html).toContain('31 Jan 2030'); // OWNER_SESSION_DAYS after NOW
     expect(html).toContain('From Biz ');
+    expect(html).not.toContain('Sample data');
     expect(html).not.toMatch(/<script/i);
     expect(html).not.toMatch(/\son[a-z]+\s*=/i);
   });
@@ -164,7 +167,41 @@ describe('GET /o/:tenantId', () => {
     expect(html).toContain('&lt;script&gt;alert(1)&lt;/script&gt;');
     expect(html).toContain('&quot;&gt;&lt;img src=x onerror=alert(1)&gt;');
     expect(html).toContain('javascript:alert(1)'); // plain text only
-    expect(html).not.toMatch(/href\s*=/i);
+    expect(html).not.toMatch(/href\s*=\s*["']?javascript/i);
+  });
+
+  it('visitor text is escaped and masked everywhere', async () => {
+    const evil = '<script>alert(1)</script> mail me at jo@example.com or +44 20 7946 0123';
+    await gap(T1, evil, { wordings: [evil, 'second wording'] });
+    const tp = (await db.query<{ id: number }>('insert into topics(tenant_id, label, wordings) values ($1,$2,$3::jsonb) returning id', [T1, evil, JSON.stringify([evil, 'other wording'])])).rows[0]!.id;
+    await db.query(
+      "insert into messages(tenant_id, question, answer, conversation_id, answered, topic_id, created_at) values ($1,'q','a','c1',true,$2,$3)",
+      [T1, tp, new Date(NOW.getTime() - 86_400_000)],
+    );
+    const html = await (await get(mkApp(), T1, sid)).text();
+    expect(html).not.toContain('<script');
+    expect(html).toContain('&lt;script&gt;alert(1)&lt;/script&gt;');
+    expect(html).not.toContain('jo@example.com');
+    expect(html).not.toContain('7946');
+    expect(html).not.toContain('+44 20');
+  });
+
+  it('shows real seeded usage and topics, and keeps ?range= to 7/30/90 (anything else is 30)', async () => {
+    const tp = (await db.query<{ id: number }>("insert into topics(tenant_id, label, wordings) values ($1,'Opening hours','[]') returning id", [T1])).rows[0]!.id;
+    const ins = (days: number) => db.query(
+      "insert into messages(tenant_id, question, answer, conversation_id, answered, topic_id, created_at) values ($1,'q','a','c1',true,$2,$3)",
+      [T1, tp, new Date(NOW.getTime() - days * 86_400_000)],
+    );
+    await ins(1); await ins(2); await ins(20);
+    const app = mkApp();
+    const at = async (q: string) => (await app.request(`/o/${T1}${q}`, { headers: { Cookie: `ssb_owner=${sid}` } })).text();
+    const d7 = await at('?range=7');
+    expect(d7).toContain('Opening hours');
+    expect(d7).toContain('last 7 days');
+    expect(await at('?range=90')).toContain('last 90 days');
+    for (const q of ['', '?range=1', '?range=abc', '?range=30%00']) {
+      expect(await at(q)).toContain('last 30 days');
+    }
   });
 });
 
@@ -248,7 +285,7 @@ describe('answer / dismiss / edit / delete', () => {
     const g = await gap(T1, 'Do you allow dogs?');
     const res = await post(mkApp(), `/o/${T1}/answer`, { gap_id: String(g), answer: '  Yes,   on a leash.  ' }, ph(sid));
     expect(res.status).toBe(303);
-    expect(res.headers.get('location')).toBe(`/o/${T1}#saved`);
+    expect(res.headers.get('location')).toBe(`/o/${T1}?range=30#saved`);
     expect(embedCalls).toEqual([{ texts: ['Do you allow dogs?\nYes, on a leash.'], kind: 'document' }]);
     const rows = (await db.query<{ tenant_id: string; gap_id: number; question: string; answer: string; has: boolean }>(
       'select tenant_id, gap_id, question, answer, embedding is not null as has from owner_answers',
@@ -257,9 +294,32 @@ describe('answer / dismiss / edit / delete', () => {
     const s = await status(g);
     expect(s.status).toBe('answered');
     expect(s.closed_at).not.toBeNull();
+    await touchAnswers();
     const html = await (await get(mkApp(), T1, sid)).text();
-    expect(html).toContain('Yes, on a leash.');
-    expect(html).toContain('Your answers');
+    const [open, answered] = html.split('<h3>Answered</h3>');
+    expect(open).not.toContain('Do you allow dogs?'); // moved out of Missing
+    expect(answered).toContain('Do you allow dogs?');
+    expect(answered).toContain('Yes, on a leash.');
+  });
+
+  it('actions redirect back with the range from the form, and a bad range falls back to 30', async () => {
+    const app = mkApp();
+    const g1 = await gap(T1, 'a?'); const g2 = await gap(T1, 'b?'); const g3 = await gap(T1, 'c?');
+    const r1 = await post(app, `/o/${T1}/dismiss`, { gap_id: String(g1), range: '7' }, ph(sid));
+    expect(r1.headers.get('location')).toBe(`/o/${T1}?range=7#saved`);
+    const r2 = await post(app, `/o/${T1}/answer`, { gap_id: String(g2), answer: 'yes', range: '90' }, ph(sid));
+    expect(r2.headers.get('location')).toBe(`/o/${T1}?range=90#saved`);
+    const r3 = await post(app, `/o/${T1}/dismiss`, { gap_id: String(g3), range: '"><x>' }, ph(sid));
+    expect(r3.headers.get('location')).toBe(`/o/${T1}?range=30#saved`);
+  });
+
+  it('error re-renders keep the range', async () => {
+    const g = await gap(T1, 'q?');
+    const r = await post(mkApp(), `/o/${T1}/answer`, { gap_id: String(g), answer: '', range: '7' }, ph(sid));
+    expect(r.status).toBe(400);
+    const html = await r.text();
+    expect(html).toContain('Please write an answer');
+    expect(html).toContain('last 7 days');
   });
 
   it('re-renders 400 for empty, control-only, too long or non-string answers; nothing written', async () => {
@@ -308,7 +368,7 @@ describe('answer / dismiss / edit / delete', () => {
     const g = await gap(T1, 'q?');
     const r = await post(mkApp(), `/o/${T1}/dismiss`, { gap_id: String(g) }, ph(sid));
     expect(r.status).toBe(303);
-    expect(r.headers.get('location')).toBe(`/o/${T1}#saved`);
+    expect(r.headers.get('location')).toBe(`/o/${T1}?range=30#saved`);
     expect((await status(g)).status).toBe('dismissed');
     expect(embedCalls).toHaveLength(0);
   });
