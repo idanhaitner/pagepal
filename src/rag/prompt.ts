@@ -78,6 +78,14 @@ export function replyLanguage(question: string, siteLanguage = 'en'): string | n
   return SUPPORTED_SCRIPT_NAMES.has(detected) ? detected : languageName(siteLanguage);
 }
 
+/**
+ * True for a Latin-script question that is clearly in an unsupported language: at least 2 letters that none of the
+ * supported languages use (Polish ł ą ę ś ź ż ć ń, Czech ř ě ů, Turkish ğ ş ı, Romanian ș ț ă, Hungarian ő ű, Vietnamese đ ơ ư).
+ */
+export function unsupportedLatin(question: string): boolean {
+  return (question.toLowerCase().match(/[łąęśźżćńřěůőűğşıșțăđơư]/gu) ?? []).length >= 2;
+}
+
 /** Common function words per Latin-script language (lowercase, accents kept). English is the baseline. */
 const STOPWORDS: [string, string[]][] = [
   ['English', ['the', 'is', 'are', 'do', 'does', 'how', 'what', 'can', 'you', 'your', 'for', 'to', 'it', 'my', 'much', 'many', 'and', 'of', 'with', 'have', 'i', 'a', 'an', 'in', 'on', 'when', 'where', 'will', 'there', 'this', 'that', 'at', 'be', 'not', 'from', 'by', 'which', 'if', 'any', 'all', 'we', 'our', 'who', 'get', 'up', 'out', 'after', 'before', 'about', 'per']],
@@ -125,7 +133,9 @@ export function buildUserTurn(question: string, chunks: RetrievedChunk[], langua
     })
     .join('\n');
   // Non-Latin scripts: named if supported, else the site language. Latin scripts: function-word detection (all supported).
-  const lang = languages ? (replyLanguage(question, siteLanguage) ?? latinLanguage(question)) : null;
+  const lang = languages
+    ? (replyLanguage(question, siteLanguage) ?? (unsupportedLatin(question) ? languageName(siteLanguage) : latinLanguage(question)))
+    : null;
   const hint = lang ? `\n<reply_language>${lang}</reply_language>` : '';
   return `<documents>\n${docs}\n</documents>\n<question>${esc(question)}</question>${hint}`;
 }
