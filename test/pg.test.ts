@@ -13,9 +13,11 @@ type Call = { sql: string };
 function fakeClient(behaviour: (sql: string, n: number) => unknown, log: Call[]) {
   let n = 0;
   const fake = {
+    onError: undefined as undefined | ((e: Error) => void),
     async connect() {},
     async end() {},
-    on() {
+    on(event: string, fn: (e: Error) => void) {
+      if (event === 'error') fake.onError = fn;
       return fake;
     },
     async query(sql: string) {
@@ -99,6 +101,96 @@ describe.skipIf(!URL_)('Postgres adapter (TEST_DATABASE_URL)', () => {
     expect(made).toBe(2);
     expect(log.map((c) => c.sql)).toEqual(['select 1 as ok', 'select 1 as ok']);
     await tdb.close();
+  });
+
+  test('ECONNRESET on an insert outside a transaction is rethrown, not retried (it may have run)', async () => {
+    const log: Call[] = [];
+    let made = 0;
+    const tdb = await openPgDb(URL_, {
+      connect: () => {
+        made++;
+        return fakeClient(
+          (sql) => (sql.startsWith('with') ? new Error('Connection terminated unexpectedly') : errCode('ECONNRESET')),
+          log,
+        );
+      },
+    });
+    await expect(tdb.query(`insert into tenants(id) values ('x')`)).rejects.toMatchObject({ code: 'ECONNRESET' });
+    expect(made).toBe(1);
+    expect(log).toHaveLength(1);
+    // "Connection terminated" on a data-modifying CTE is not retried either.
+    await expect(
+      tdb.query(`with d as (delete from tenants returning id) select * from d`),
+    ).rejects.toThrow(/Connection terminated/);
+    expect(made).toBe(2); // the lost connection is replaced for the next statement, but the CTE ran only once
+    expect(log).toHaveLength(2);
+    await tdb.close();
+  });
+
+  test('a client that reports not queryable before the write is replaced and the write retried once', async () => {
+    const log: Call[] = [];
+    let made = 0;
+    const tdb = await openPgDb(URL_, {
+      connect: () => {
+        made++;
+        return made === 1
+          ? fakeClient(() => new Error('Client was closed and is not queryable'), log)
+          : fakeClient(() => [], log);
+      },
+    });
+    await tdb.query(`insert into tenants(id) values ('y')`);
+    expect(made).toBe(2);
+    await tdb.close();
+  });
+
+  test("an 'error' event between statements sends the next statement to a new client", async () => {
+    const clients: ReturnType<typeof fakeClient>[] = [];
+    const seen: string[] = [];
+    const tdb = await openPgDb(URL_, {
+      connect: () => {
+        const id = clients.length;
+        const c = fakeClient((sql) => {
+          seen.push(`${id}:${sql}`);
+          return [];
+        }, []);
+        clients.push(c);
+        return c;
+      },
+    });
+    await tdb.query('select 1');
+    (clients[0] as unknown as { onError: (e: Error) => void }).onError(new Error('idle drop'));
+    await tdb.query(`insert into tenants(id) values ('z')`);
+    expect(clients).toHaveLength(2);
+    expect(seen).toEqual(['0:select 1', `1:insert into tenants(id) values ('z')`]);
+    await tdb.close();
+  });
+
+  test('concurrent statements on a broken connection share one reconnect', async () => {
+    const clients: ReturnType<typeof fakeClient>[] = [];
+    const tdb = await openPgDb(URL_, {
+      connect: () => {
+        const c = fakeClient(() => [], []);
+        clients.push(c);
+        return c;
+      },
+    });
+    (clients[0] as unknown as { onError: (e: Error) => void }).onError(new Error('idle drop'));
+    await Promise.all([tdb.query('select 1'), tdb.query('select 2'), tdb.exec('select 3')]);
+    expect(clients).toHaveLength(2);
+    await tdb.close();
+  });
+
+  test('use after close throws instead of reconnecting', async () => {
+    let made = 0;
+    const tdb = await openPgDb(URL_, {
+      connect: () => {
+        made++;
+        return fakeClient(() => [], []);
+      },
+    });
+    await tdb.close();
+    await expect(tdb.query('select 1')).rejects.toThrow(/closed/);
+    expect(made).toBe(1);
   });
 
   test('admin shutdown (57P01) also reconnects once, but a second failure is thrown', async () => {

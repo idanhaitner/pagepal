@@ -7,9 +7,12 @@ import type { Db } from '../src/db/client.js';
 export async function createTestSchema(url: string) {
   const name = `t_${randomUUID().replaceAll('-', '')}`;
   const admin = new pg.Client({ connectionString: url });
-  await admin.connect();
-  await admin.query(`create schema ${name}`);
-  await admin.end();
+  try {
+    await admin.connect();
+    await admin.query(`create schema ${name}`);
+  } finally {
+    await admin.end().catch(() => {});
+  }
   return {
     name,
     /** Open a Db whose search_path is this schema (then public, where the vector extension lives). */
@@ -23,9 +26,12 @@ export async function createTestSchema(url: string) {
     },
     async drop() {
       const c = new pg.Client({ connectionString: url });
-      await c.connect();
-      await c.query(`drop schema if exists ${name} cascade`);
-      await c.end();
+      try {
+        await c.connect();
+        await c.query(`drop schema if exists ${name} cascade`);
+      } finally {
+        await c.end().catch(() => {});
+      }
     },
   };
 }
