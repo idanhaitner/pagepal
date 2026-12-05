@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Il piano Business costa 160 $ all'anno per seat (equivalente a 16 $ al mese per seat, con pagamento mensile). Un seat è un Owner, Admin o Editor; Viewer e Commenter sono gratuiti.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 87
+ },
+ "inputTokens": 2613,
+ "outputTokens": 87,
+ "costUsd": 0.00030480000000000004
+}

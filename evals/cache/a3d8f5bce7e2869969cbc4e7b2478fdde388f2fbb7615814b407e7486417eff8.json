@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer names a driving licence (carné de conducir) and national ID as accepted documents. Extra details (passport, student card not accepted, age 18) are supported by the documents.\"}",
+ "inputTokens": 2283,
+ "outputTokens": 78,
+ "costUsd": 0.005346
+}

@@ -1,0 +1,32 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "El alquiler de una bici eléctrica cuesta **$58 por día completo**. También hay tarifa de medio día (4 horas) por $38.\n\nSí, el casco va incluido, junto con el candado y las luces, sin coste extra.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/bikes.html",
+    "title": "Our bikes and fleet | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 204
+ },
+ "inputTokens": 3041,
+ "outputTokens": 204,
+ "costUsd": 0.0004061
+}

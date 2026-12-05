@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states AES-256 for data at rest, and the extra details (TLS 1.2+, 12-month key rotation, separate key storage) match the documents. It is written in French.\"}",
+ "inputTokens": 2410,
+ "outputTokens": 79,
+ "costUsd": 0.00561
+}

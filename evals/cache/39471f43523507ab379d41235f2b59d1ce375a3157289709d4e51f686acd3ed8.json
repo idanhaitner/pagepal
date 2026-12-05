@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States $18 per hour and no cash deposit; the $100 card hold is supported by the documents. 'Wegreservering' is odd wording but understandable, and the answer is in Dutch.\"}",
+ "inputTokens": 2486,
+ "outputTokens": 83,
+ "costUsd": 0.005802
+}

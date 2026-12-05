@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Een late terugbrenging kost $10 per extra uur, na een coulance van 15 minuten. Fietsen moeten bij sluitingstijd teruggebracht worden.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 68
+ },
+ "inputTokens": 2743,
+ "outputTokens": 68,
+ "costUsd": 0.0003083
+}

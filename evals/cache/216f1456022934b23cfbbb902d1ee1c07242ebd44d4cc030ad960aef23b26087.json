@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Las páginas eliminadas van a la papelera y se pueden restaurar durante 30 días. Pasado ese plazo, se eliminan de forma permanente.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/data-retention.html",
+    "title": "Data retention and deletion | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 59
+ },
+ "inputTokens": 2372,
+ "outputTokens": 59,
+ "costUsd": 0.00026670000000000003
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": false, \"reason\": \"The answer states free rescheduling once up to 2 hours before start, matching the expected fact, but it is written in Italian, not Portuguese.\"}",
+ "inputTokens": 2672,
+ "outputTokens": 68,
+ "costUsd": 0.006024
+}

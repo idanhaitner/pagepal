@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states the workspace becomes read-only after 14 days unpaid; extra details match the documents; written in Portuguese.\"}",
+ "inputTokens": 2297,
+ "outputTokens": 63,
+ "costUsd": 0.005224
+}

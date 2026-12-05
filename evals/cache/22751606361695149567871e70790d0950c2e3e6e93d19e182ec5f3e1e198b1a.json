@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states SAML 2.0 (and OpenID Connect, supported by the docs) in Spanish; plan availability matches the documents.\"}",
+ "inputTokens": 2336,
+ "outputTokens": 68,
+ "costUsd": 0.005352
+}
