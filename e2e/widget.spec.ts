@@ -22,7 +22,8 @@ async function shot(page: Page, name: string) {
 
 const sites = [
   // Uncovered questions are on-topic but not answered by the site: the real bot declines off-topic ones with
-  // plain text (no email form), so an off-topic question would not exercise the not_sure path.
+  // plain text (no email form), so an off-topic question would not exercise the not_sure path. In fake mode
+  // scripts/e2e-server.ts seeds a not-sure decoy chunk for each `uncovered` question (keep them in sync).
   { id: 'bike-hire', answerable: 'What ID do I need for the deposit?', uncovered: 'Is there a locker for my backpack?' },
   { id: 'pagestack', answerable: 'What are the API rate limits?', uncovered: 'Can I embed a Miro board in a page?' },
 ];

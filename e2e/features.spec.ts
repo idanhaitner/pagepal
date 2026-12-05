@@ -86,8 +86,6 @@ test.describe('Arabic browser', () => {
 });
 
 test('owner flow: not-sure, owner answers via the private link, the bot then answers "From <business>"', async ({ page, request }) => {
-  // The fake embedder never scores in the not-sure band (the fake-mode widget tests fail the same way), so this needs real AI.
-  test.skip(!REAL_AI, 'needs real embeddings and LLM');
   const tenantName = 'Port Alder Bike Hire';
   const question = 'Do you hire out dog trailers for bikes?';
   await page.goto('/sites/bike-hire/');

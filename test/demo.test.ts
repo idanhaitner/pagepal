@@ -16,6 +16,19 @@ describe('createDemoFakeLlm', () => {
     );
     expect(r.text).toBe('A full day city bike costs $32 including a helmet. [1]');
   });
+  it('is NOT_SURE when doc 1 carries the fake not-sure marker', async () => {
+    const r = await createDemoFakeLlm().complete(
+      req('<documents>\n<doc n="1" url="u" title="t">FAKE_NOT_SURE Can I embed a Miro board in a page?</doc>\n</documents>\n<question>q</question>'),
+    );
+    expect(r.text).toBe('NOT_SURE');
+  });
+  it('lets an owner answer win over a marked doc', async () => {
+    const r = await createDemoFakeLlm().complete(
+      req('<documents>\n<doc n="1" url="u" title="t">FAKE_NOT_SURE Do you hire dog trailers?</doc>\n<doc n="2" source="owner" title="From X">Q: Do you hire dog trailers?\nA: Yes, we hire dog trailers for 6 euros a day.</doc>\n</documents>\n<question>q</question>'),
+    );
+    expect(r.text).toContain('[2]');
+    expect(r.text).toContain('dog trailers');
+  });
   it('is NOT_SURE without context', async () => {
     expect((await createDemoFakeLlm().complete(req('hello'))).text).toBe('NOT_SURE');
   });
