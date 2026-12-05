@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"O answer states a 4 business hours first response for Business, matching the expected fact and documents, and is written in Portuguese.\"}",
+ "inputTokens": 2276,
+ "outputTokens": 61,
+ "costUsd": 0.005162
+}

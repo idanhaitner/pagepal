@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": false, \"languageOk\": true, \"reason\": \"The answer replaces the URL with '[link removed]' and never states https://api.pagestack.example/v1, so the expected fact is missing.\"}",
+ "inputTokens": 2054,
+ "outputTokens": 67,
+ "costUsd": 0.004778
+}
