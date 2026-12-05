@@ -7,15 +7,33 @@ export type PgDbOptions = {
   connect?: () => pg.Client;
 };
 
-/** Error codes that mean the connection itself is gone, so a fresh connection may succeed. */
-const RECONNECT_CODES = new Set(['ECONNRESET', '57P01']);
-const NOT_CONNECTED = /not queryable|not connected|connection terminated|client has encountered a connection error/i;
+/**
+ * Failures where the statement certainly never ran: the client was already closed or broken before
+ * the write ("not queryable"), or the server was shutting the session down (57P01).
+ */
+const UNSENT = /not queryable|not connected/i;
+/** The connection dropped after the write may have been sent: only safe to repeat a read-only statement. */
+const LOST_AFTER_SEND = /connection terminated/i;
 
-function isConnectionLost(err: unknown): boolean {
+function isUnsent(err: unknown): boolean {
   const e = err as { code?: unknown; message?: unknown } | null;
   if (!e) return false;
-  if (typeof e.code === 'string' && RECONNECT_CODES.has(e.code)) return true;
-  return typeof e.message === 'string' && NOT_CONNECTED.test(e.message);
+  if (e.code === '57P01') return true;
+  return typeof e.message === 'string' && UNSENT.test(e.message);
+}
+
+function isLostAfterSend(err: unknown): boolean {
+  const e = err as { code?: unknown; message?: unknown } | null;
+  if (!e) return false;
+  if (e.code === 'ECONNRESET') return true;
+  return typeof e.message === 'string' && LOST_AFTER_SEND.test(e.message);
+}
+
+/** A plain read: `select ...`, or `with ...` that contains no data-modifying statement. */
+export function isReadOnly(sql: string): boolean {
+  const s = sql.trim().toLowerCase();
+  if (/^select\b/.test(s)) return true;
+  return /^with\b/.test(s) && !/\b(insert|update|delete|merge)\b/.test(s);
 }
 
 /** Every form of the connection string and its password that could show up in a message. */
@@ -61,16 +79,19 @@ function txChange(sql: string): 'open' | 'close' | null {
 
 /**
  * Open a Postgres (e.g. Neon) database on one connection. Retries a statement once on a fresh
- * connection when the old one was lost (ECONNRESET, 57P01 admin shutdown, or not connected),
- * but never inside an open transaction. Errors never include the URL or its password.
+ * connection only when it certainly did not run (client already broken or closed, or 57P01 admin
+ * shutdown), or when it is a read-only statement and the connection dropped (ECONNRESET,
+ * connection terminated). Never retries inside an open transaction. Errors never include the URL or its password.
  * Does not apply the schema: call `applySchema` (or `npm run migrate`).
  */
 export async function openPgDb(url: string, opts: PgDbOptions = {}): Promise<Db> {
   const secrets = secretsOf(url);
   const make = opts.connect ?? (() => new pg.Client({ connectionString: url }));
   let client: pg.Client | null = null;
+  let connecting: Promise<pg.Client> | null = null;
   let broken = false;
   let inTx = false;
+  let closed = false;
 
   async function fresh(): Promise<pg.Client> {
     const old = client;
@@ -92,24 +113,39 @@ export async function openPgDb(url: string, opts: PgDbOptions = {}): Promise<Db>
     return c;
   }
 
+  /** One connect at a time: concurrent callers share the same in-flight attempt. */
+  function reconnect(): Promise<pg.Client> {
+    if (!connecting) connecting = fresh().finally(() => (connecting = null));
+    return connecting;
+  }
+
+  function current(): Promise<pg.Client> {
+    if (connecting) return connecting;
+    if (client && !(broken && !inTx)) return Promise.resolve(client);
+    return reconnect();
+  }
+
   async function run(sql: string, params?: unknown[]): Promise<{ rows: any[] }> {
+    if (closed) throw new Error('database is closed');
     const change = txChange(sql);
     try {
-      if (!client || (broken && !inTx)) await fresh();
+      const c = await current();
       let res: { rows: any[] };
       try {
-        res = await client!.query(sql, params as any[]);
+        res = await c.query(sql, params as any[]);
       } catch (err) {
-        if (inTx || !isConnectionLost(err)) throw err;
-        await fresh();
-        res = await client!.query(sql, params as any[]);
+        // Retry once, only when the statement certainly did not run (or is a read), never inside a transaction.
+        const retry = !inTx && (isUnsent(err) || (isLostAfterSend(err) && isReadOnly(sql)));
+        if (!retry) throw err;
+        const next = client === c && !connecting ? await reconnect() : await current();
+        res = await next.query(sql, params as any[]);
       }
       if (change === 'open') inTx = true;
       if (change === 'close') inTx = false;
       return { rows: res.rows ?? [] };
     } catch (err) {
-      if (isConnectionLost(err)) {
-        // The transaction (if any) died with the connection; the next statement starts clean.
+      if (isUnsent(err) || isLostAfterSend(err)) {
+        // The transaction (if any) died with the connection; the next statement starts on a fresh one.
         broken = true;
         inTx = false;
       } else if (change === 'close') {
@@ -120,7 +156,7 @@ export async function openPgDb(url: string, opts: PgDbOptions = {}): Promise<Db>
   }
 
   try {
-    await fresh();
+    await reconnect();
   } catch (err) {
     throw scrub(err, secrets);
   }
@@ -133,6 +169,7 @@ export async function openPgDb(url: string, opts: PgDbOptions = {}): Promise<Db>
       await run(sql);
     },
     async close() {
+      closed = true;
       const c = client;
       client = null;
       if (c) await c.end().catch(() => {});
@@ -143,6 +180,6 @@ export async function openPgDb(url: string, opts: PgDbOptions = {}): Promise<Db>
 /** Apply `schema.sql` (idempotent). The file sits beside this module, and beside index.mjs in the Lambda bundle. */
 export async function applySchema(db: Db, sql?: string): Promise<void> {
   const schema = sql ?? readFileSync(new URL('./schema.sql', import.meta.url), 'utf8');
-  await db.exec('create extension if not exists vector');
+  await db.exec('create extension if not exists vector schema public');
   await db.exec(schema);
 }
