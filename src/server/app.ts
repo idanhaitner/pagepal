@@ -10,6 +10,7 @@ import { UpstreamError } from '../ai/errors.js';
 import { handleHandoff } from '../notify/handoff.js';
 import type { Notifier } from '../notify/notifier.js';
 import { answerQuestion } from '../rag/answer.js';
+import { visitorLang } from '../rag/prompt.js';
 import { isAllowedOrigin } from '../security/origin.js';
 import { validateChat } from '../security/input.js';
 import { checkRateLimit } from '../security/rateLimit.js';
@@ -173,12 +174,15 @@ export function createApp(deps: AppDeps): Hono {
         v.message,
         v.history,
       );
-      await db.query('insert into messages (tenant_id, question, answer, answered, sources) values ($1, $2, $3, $4, $5)', [
+      await db.query('insert into messages (tenant_id, question, answer, answered, sources, conversation_id, page_path, reply_lang) values ($1, $2, $3, $4, $5, $6, $7, $8)', [
         tenant.id,
         v.message,
         a.text,
         a.status === 'answered',
         [...a.sources.filter((s) => s.kind === 'page').map((s) => s.url as string), ...(a.ownerIds ?? []).map((id) => `owner:${id}`)],
+        v.conversationId ?? null,
+        v.pagePath ?? null,
+        visitorLang(v.message, tenant),
       ]);
       return c.json({ status: a.status, text: a.text, sources: a.sources, ...(a.offTopic ? { handoff: false } : {}) });
     } catch (e) {
