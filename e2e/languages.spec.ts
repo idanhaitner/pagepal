@@ -25,17 +25,17 @@ const LOCALES: { locale: string; lang: Lang }[] = [
   { locale: 'es-ES', lang: 'es' },
   { locale: 'fr-FR', lang: 'fr' },
   { locale: 'de-DE', lang: 'de' },
-  { locale: 'he-IL', lang: 'he' },
+  { locale: 'ar-SA', lang: 'ar' },
 ];
 const ANSWERABLE = 'What are the API rate limits?';
 const UNCOVERED = 'Can I embed a Miro board in a page?';
 
 // On-topic-looking but not in the site's pages, so the fake retrieval is below the score gate: always not-sure.
 const NATIVE_UNCOVERED: Record<string, string> = {
-  es: '¿Venden comida para gatos?',
-  fr: 'Vendez-vous de la nourriture pour chats ?',
-  de: 'Verkaufen Sie Katzenfutter?',
-  he: 'האם אתם מוכרים אוכל לחתולים?',
+  es: '¿Puedo insertar un tablero de Miro en una página?',
+  fr: 'Puis-je intégrer un tableau Miro dans une page ?',
+  de: 'Kann ich ein Miro-Board in eine Seite einbetten?',
+  ar: 'هل يمكنني تضمين لوحة Miro في صفحة؟',
 };
 
 for (const { locale, lang } of LOCALES) {
@@ -50,7 +50,7 @@ for (const { locale, lang } of LOCALES) {
       await expect(launcher).toHaveText(t.launcher);
       await launcher.click();
 
-      await expect(page.locator('.panel')).toHaveAttribute('dir', lang === 'he' ? 'rtl' : 'ltr');
+      await expect(page.locator('.panel')).toHaveAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
       const input = page.locator('#ssb-q');
       await expect(input).toBeVisible();
       await expect(input).toHaveAttribute('placeholder', t.placeholder);
@@ -62,13 +62,13 @@ for (const { locale, lang } of LOCALES) {
 
       // The rendered direction, not just the attribute.
       const direction = await page.locator('.panel').evaluate((e) => getComputedStyle(e).direction);
-      expect(direction).toBe(lang === 'he' ? 'rtl' : 'ltr');
+      expect(direction).toBe(lang === 'ar' ? 'rtl' : 'ltr');
 
       await input.fill(ANSWERABLE);
       await input.press('Enter');
       const bot = page.locator('.m.bot').first();
       await expect(bot).toBeVisible({ timeout: 30_000 });
-      await expect(bot).toHaveAttribute('dir', 'auto');
+      await expect(bot).toHaveAttribute('dir', /^(ltr|rtl)$/);
       await expect(bot.locator('a[href*="/sites/pagestack/"]').first()).toBeVisible();
       await expect(bot.locator('form.ho')).toHaveCount(0);
       await expect(page.locator('.m.user').first()).toHaveText(ANSWERABLE);
@@ -80,7 +80,7 @@ for (const { locale, lang } of LOCALES) {
       await expect(second).toContainText(t.notSure);
       await expect(second.locator('form.ho label')).toHaveText(t.email);
       await expect(second.locator('form.ho button')).toHaveText(t.emailBtn);
-      await expect(second).toHaveAttribute('dir', 'auto');
+      await expect(second).toHaveAttribute('dir', /^(ltr|rtl)$/);
       await shot(page, `lang-${lang}`);
     });
 
@@ -96,9 +96,9 @@ for (const { locale, lang } of LOCALES) {
       await expect(page.locator('.m.user').first()).toHaveText(q);
       await expect(bot).toContainText(t.notSure);
       await expect(bot.locator('form.ho button')).toHaveText(t.emailBtn);
-      await expect(bot).toHaveAttribute('dir', 'auto');
-      if (lang === 'he') {
-        // A Hebrew bubble lays out right-to-left by its own text (dir=auto), not just by attribute.
+      await expect(bot).toHaveAttribute('dir', /^(ltr|rtl)$/);
+      if (lang === 'ar') {
+        // An Arabic bubble lays out right-to-left by its own text (dir=auto), not just by attribute.
         expect(await bot.locator('p').first().evaluate((e) => getComputedStyle(e).direction)).toBe('rtl');
         expect(await page.locator('.m.user p').first().evaluate((e) => getComputedStyle(e).direction)).toBe('rtl');
       }
@@ -113,7 +113,7 @@ for (const { locale, lang } of LOCALES) {
       await expect(page.locator('.m.bot').first().locator('form.ho')).toBeVisible({ timeout: 30_000 });
 
       await page.reload();
-      await expect(page.locator('.panel')).toHaveAttribute('dir', lang === 'he' ? 'rtl' : 'ltr');
+      await expect(page.locator('.panel')).toHaveAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
       const restored = page.locator('.m.bot').first();
       await expect(restored).toContainText(t.notSure);
       await expect(page.locator('.m.user').first()).toHaveText(UNCOVERED);
@@ -121,6 +121,16 @@ for (const { locale, lang } of LOCALES) {
     });
   });
 }
+
+test.describe('Hebrew browser locale (no longer supported)', () => {
+  test.use({ locale: 'he-IL' });
+  test('gets the English interface, left to right', async ({ page }) => {
+    await page.goto('/sites/pagestack/');
+    await expect(page.locator('button.launcher')).toHaveAttribute('aria-label', STRINGS.en.open);
+    await page.locator('button.launcher').click();
+    await expect(page.locator('.panel')).toHaveAttribute('dir', 'ltr');
+  });
+});
 
 test.describe('unsupported browser locale', () => {
   test.use({ locale: 'ja-JP' });

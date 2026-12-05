@@ -76,27 +76,36 @@ describe('wrongScript', () => {
 });
 
 describe('language guard', () => {
-  const HEQ = 'האם אפשר בבקשה להפעיל את זה אצלנו בחשבון SSO single sign-on security settings Owner';
-  const HE = 'כן, רק ה-Owner יכול להפעיל את SSO בהגדרות האבטחה. [1]';
+  const HEQ_HE = 'האם אפשר בבקשה להפעיל את זה אצלנו בחשבון SSO single sign-on security settings Owner';
+  const HEQ = 'هل يمكن من فضلك تفعيل هذا عندنا في الحساب SSO single sign-on security settings Owner';
+  const HE = 'نعم، فقط ال Owner يمكنه تفعيل SSO من إعدادات الأمان. [1]';
   const EN = 'Yes, only the owner can enable it in the security settings. [1]';
   const go = (t: Tenant, script: (n: number) => string, q = HEQ) => {
     let n = 0;
     const llm = createFakeLlm(() => script(n++));
     return { llm, p: answerQuestion({ db, embedder, llm, canary: CANARY }, t, q, []) };
   };
-  it('English first then Hebrew returns Hebrew after one retry, 2 usage rows worth of calls', async () => {
+  it('English first then Arabic returns Arabic after one retry, 2 usage rows worth of calls', async () => {
     const { llm, p } = go(multi, (n) => (n === 0 ? EN : HE));
     const a = await p;
     expect(a.status).toBe('answered');
-    expect(a.text).toContain('רק');
+    expect(a.text).toContain('فقط');
     expect(llm.calls.length).toBe(2);
     const last = llm.calls[1]!.messages;
     expect(last.map((m) => m.role)).toEqual(['user', 'assistant', 'user']);
-    expect(last[2]!.content).toBe('Your previous reply was not entirely in Hebrew. Rewrite the whole reply in Hebrew. Keep names from the documents as they are. Keep the [n] citations.');
+    expect(last[2]!.content).toBe('Your previous reply was not entirely in Arabic. Rewrite the whole reply in Arabic. Keep names from the documents as they are. Keep the [n] citations.');
     // usage is one row per tenant/day: it must hold both calls' tokens
     const { rows } = await db.query<{ input_tokens: string }>('select input_tokens from usage where tenant_id = $1', ['t1']);
     const len = (i: number) => llm.calls[i]!.system.length + llm.calls[i]!.messages.reduce((n, m) => n + m.content.length, 0);
     expect(Number(rows[0]!.input_tokens)).toBe(Math.ceil(len(0) / 4) + Math.ceil(len(1) / 4));
+  });
+  it('unsupported script (Hebrew) on an English site answered in English: no retry', async () => {
+    const { llm, p } = go(multi, () => EN, HEQ_HE);
+    const a = await p;
+    expect(llm.calls.length).toBe(1);
+    expect(a.status).toBe('answered');
+    expect(a.text).toContain('Yes');
+    expect(llm.calls[0]!.messages.at(-1)!.content).toContain('<reply_language>English</reply_language>');
   });
   it('good first reply: no retry', async () => {
     const { llm, p } = go(multi, () => HE);
