@@ -2,6 +2,9 @@
 // production: it exists only as a script, and its hooks listen on a second loopback port, only when E2E_HOOKS=1.
 // PGlite cannot be opened by two processes, so the test seeds and drives the db through these hooks.
 import { createServer } from 'node:http';
+import { FAKE_NOT_SURE_MARKER } from '../src/ai/demoLlm.js';
+import { toVector } from '../src/ingest/ingest.js';
+import { createHash } from 'node:crypto';
 import { buildWidget } from './build-widget.js';
 import { loadDotEnv, missingAiEnv, missingEnvMessage } from '../src/server/demoEnv.js';
 import { MissingEnvError, startDevServer, type DevServer } from '../src/server/devServer.js';
@@ -32,6 +35,37 @@ async function seedSuggestions(srv: DevServer) {
         `insert into page_suggestions(tenant_id, url, content_hash, questions) values ($1, $2, 'e2e', $3::jsonb)
          on conflict (tenant_id, url) do update set questions = excluded.questions`,
         [tenant, `http://localhost:${srv.port}/sites/${tenant}/${page}`, JSON.stringify(questions)],
+      );
+    }
+  }
+}
+
+// Fake mode only: the fake embedder is lexical, so an off-site question never scores above MIN_SCORE and the product
+// (correctly) treats it as off-topic: no email form. To still exercise the real on-topic not-sure + email flow, seed one
+// decoy chunk per "uncovered" question the specs ask. It passes the score gate (same words), and the fake LLM answers
+// NOT_SURE for it, so the answer path is the real one: retrieve, gate, LLM not-sure, localized reply plus handoff.
+// Keep in sync with UNCOVERED / NATIVE_UNCOVERED (e2e/languages.spec.ts), `uncovered` (widget.spec.ts) and the owner-flow question (features.spec.ts).
+const NOT_SURE_QUESTIONS: Record<string, string[]> = {
+  'bike-hire': ['Is there a locker for my backpack?', 'Do you hire out dog trailers for bikes?'],
+  pagestack: [
+    'Can I embed a Miro board in a page?',
+    '¿Puedo insertar un tablero de Miro en una página?',
+    'Puis-je intégrer un tableau Miro dans une page ?',
+    'Kann ich ein Miro-Board in eine Seite einbetten?',
+    'هل يمكنني تضمين لوحة Miro في صفحة؟',
+  ],
+};
+
+async function seedNotSureDecoys(srv: DevServer) {
+  for (const [tenant, questions] of Object.entries(NOT_SURE_QUESTIONS)) {
+    const contents = questions.map((q) => `${FAKE_NOT_SURE_MARKER} ${q}`);
+    const vectors = await srv.embedder.embed(contents, 'document');
+    for (let i = 0; i < contents.length; i++) {
+      const hash = createHash('sha256').update(`e2e-not-sure:${contents[i]}`).digest('hex');
+      await srv.db.query(
+        `insert into chunks(tenant_id, url, title, content, content_hash, embedding)
+         values ($1, $2, 'Not covered', $3, $4, $5::vector) on conflict (tenant_id, content_hash) do nothing`,
+        [tenant, `http://localhost:${srv.port}/sites/${tenant}/not-covered-${i}.html`, contents[i], hash, toVector(vectors[i]!)],
       );
     }
   }
@@ -80,7 +114,10 @@ async function main() {
     const r = await ingestTenant(srv.db, srv.embedder, id, srv.llm);
     console.log(`ingest ${id}: added ${r.added}${r.suggestions ? `, suggestions ${r.suggestions.kept} on ${r.suggestions.generated} pages` : ''}`);
   }
-  if (srv.fakeAi) await seedSuggestions(srv);
+  if (srv.fakeAi) {
+    await seedSuggestions(srv);
+    await seedNotSureDecoys(srv);
+  }
   if (process.env.E2E_HOOKS === '1') startHooks(srv);
   console.log(`\nDemo ready${srv.fakeAi ? ' (fake AI)' : ''}`);
 }
