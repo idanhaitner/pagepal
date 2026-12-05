@@ -1,17 +1,22 @@
 # Build state: AI support chatbot
 
-status: AT_GATE          # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT_GATE | DONE
-gate: B3               # owner dashboard (B2 merged in PR #6; Gate C after)
-plan: docs/plans/owner-dashboard.md
-spec: docs/specs/owner-dashboard.md   # parents docs/specs/features-1.md, design.md still apply
-last_done: Task 34 (e2e, security scan, REPORT Owner dashboard section, handbook Rev 5)
-next: B3 review by Idan (PR build/b3-dashboard -> main); then Gate C plan
-updated: 2026-12-05
+status: PAUSED          # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT_GATE | DONE
+gate: C                # deploy (B3 merged in PR #8)
+plan: docs/plans/gate-c.md   # not written yet; Claude drafts it in a live session for Idan's approval
+spec: docs/specs/design.md   # Gate C section; features-1.md and owner-dashboard.md still apply
+last_done: Gate B3 merged (PR #8, ad9aaa9)
+next: Claude writes docs/plans/gate-c.md; Idan approves it and the steps below, then sets RUNNING
+updated: 2026-12-06
 
 ## Blockers / manual steps for Idan
-- **Gate B3 ready: review the PR `build/b3-dashboard` -> `main`** ("Owner dashboard (B3)"). REPORT.md section "Owner dashboard" and handbook Rev 5 summarise it. Open point: usage changes under a previous count of 10 show the plain difference ("↑ 2") instead of a % (say if you want % always).
-- **Anthropic credit:** balance was $2.62 on 2026-12-05 with auto-reload off (Idan's Console). Enough for review; top up (~$10) before Gate C or any further tuning/release-check runs, or approve switching the eval grader from Sonnet to Haiku (~20x cheaper per run). A full English + languages eval costs ~$0.60-0.70 with the Sonnet grader.
-- CI: the fake-mode e2e job had been red on `main` since 9621c9b (off-topic change); fixed on this branch in 139b1f0, so `main` turns green when the PR merges.
+- **Before the routine starts Gate C** (status stays PAUSED until all are done):
+  1. Approve `docs/plans/gate-c.md` (Claude drafts it in a live session).
+  2. Anthropic API credit: Max covers Claude Code usage only, not the app's `CHATBOT_ANTHROPIC_API_KEY` calls. Balance was $2.62 on 2026-12-05 with auto-reload off: top up ~$10, or approve switching the eval grader from Sonnet to Haiku (~20x cheaper). A full English + languages eval costs ~$0.60-0.70 with the Sonnet grader.
+  3. Cloud environment network: add `registry.terraform.io` and `releases.hashicorp.com` to the routine environment's allowed domains (claude.ai > Code > environments), so runs can `terraform init` / `validate` (no AWS access needed or given).
+  4. Answer: did you create the Cloudflare DNS token (gate-c-setup.md step 4.3)? yes/no.
+  5. Decide the parked "match the client's site design" item: before Gate C, or in the premium-look round.
+  6. Then set `status: RUNNING` here (or tell Claude to) and enable the routine (claude.ai/code/routines/trig_01ERW4egrTuVJwukA6DBL52y).
+- 2026-12-06 Idan moved to the Max plan. Routine revised (ROUTINE.md): every 3h, up to 8 tasks per run, Opus implementers for security-sensitive tasks, whole-gate security review before AT_GATE, stops while 3 routine PRs wait for review. Weekly 95% rule unchanged.
 - Optional, for Task 24e: add GitHub repo secrets CHATBOT_ANTHROPIC_API_KEY and VOYAGE_API_KEY (Settings > Secrets and variables > Actions) so the real-AI release check runs on PRs to main. Without them it prints a notice and passes.
 - Gate C: prerequisites done by Idan on 2026-12-04 (domain idanhaitner.dev on Cloudflare DNS, AWS CLI profile `ssb` in eu-north-1, Neon project in Frankfurt with vector, Anthropic `ssb-demo` workspace at $5/month, second Voyage key; checklist docs/gate-c-setup.md). The remaining Gate C manual steps come from the Gate C plan later: secrets into SSM (script), `terraform apply` from his Mac, DNS records (or a Cloudflare token), SES production access.
 - Decide (open question from 2026-12-05): add "match the client's site design" tasks now or keep them for the later premium-look round with mockups. See "Parked ideas".
@@ -22,8 +27,8 @@ updated: 2026-12-05
 - Only one session works on the repo at a time. As of 2026-12-05 the live sessions are closed; the scheduled routine is the only writer once status is RUNNING. The earlier live-session instruction "after Task 24f, stop" no longer applies.
 
 ## Next steps (in order)
-1. Idan reviews the B2 PR.
-2. After Idan approves B2: Gate C (deploy) with its own plan.
+1. Claude drafts `docs/plans/gate-c.md` (Terraform for Lambda + API Gateway + SSM, deploy script, `scripts/put-secrets.sh`, real SES/Slack adapters, live-site checks); Idan approves.
+2. Idan clears the "Before the routine starts Gate C" list above; the routine builds Gate C and stops at the `terraform apply` step for Idan.
 
 ## Parked ideas (not in the plan; need Idan's go-ahead)
 - **Match the client's site design (raised 2026-12-05).** Today the widget takes only `data-title`, one `data-accent` colour and `data-suggest`, inside a Shadow DOM, so it does not pick up the site's look; prospect demos get only the host name and the default blue. Proposal: at crawl time read the theme-color meta / main button colour, logo or favicon, font family and button corner radius; prospect demos apply them automatically; for real clients the script prints a suggested script tag to review. New widget options: font, logo, corner style, left/right position. Idan to choose: now (after Task 27) or in the premium-look round.
