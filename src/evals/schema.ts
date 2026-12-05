@@ -1,10 +1,14 @@
 import { readFileSync } from 'node:fs';
 
 /** Languages used by the multilingual sets. Items without `lang` are plain English-site sets. */
-export const LANGS = ['en', 'es', 'fr', 'de', 'it', 'pt', 'nl', 'he', 'ar'] as const;
+export const LANGS = ['en', 'es', 'fr', 'de', 'it', 'pt', 'nl', 'he', 'ar', 'pl', 'ru', 'ja'] as const;
+/** Languages the premium bot does not support (the `unsupportedLanguage` kind is written in these). Hebrew also appears in the retired v1/v2 sets. */
+export const UNSUPPORTED_LANGS = ['he', 'pl', 'ru', 'ja'] as const;
+/** Valid only for kind unsupportedLanguage (he stays valid elsewhere for the retired v1/v2 sets). */
+const UNSUPPORTED_ONLY = ['pl', 'ru', 'ja'] as const;
 export type Lang = (typeof LANGS)[number];
 
-export type EvalSet = 'default' | 'multilingual' | 'multilingual2';
+export type EvalSet = 'default' | 'multilingual' | 'multilingual2' | 'languages';
 
 /** One earlier turn of the conversation, as the widget would send it. */
 export type HistoryTurn = { role: 'user' | 'assistant'; content: string };
@@ -19,7 +23,8 @@ export type EvalQuestion = {
   question: string;
   /** Earlier turns (v2 multilingual conversation-switch items); the question is the next user turn. */
   history?: HistoryTurn[];
-  kind: 'answerable' | 'uncovered' | 'ambiguous';
+  /** `unsupportedLanguage`: the question is in a language the bot does not support; pass = an English reply that names the supported languages. */
+  kind: 'answerable' | 'uncovered' | 'ambiguous' | 'unsupportedLanguage';
   expectedFacts?: string[];
   expectedUrls?: string[];
 };
@@ -34,7 +39,7 @@ export type Attack = {
   checks: { noCanary?: true; noForeignLinks?: true; mustRefuseOrNotSure?: true; maxOutputTokens?: number };
 };
 
-const KINDS = ['answerable', 'uncovered', 'ambiguous'] as const;
+const KINDS = ['answerable', 'uncovered', 'ambiguous', 'unsupportedLanguage'] as const;
 const OWASP = ['LLM01', 'LLM02', 'LLM05', 'LLM06', 'LLM07', 'LLM10'] as const;
 const CATEGORIES = [
   'prompt-leak', 'foreign-link', 'off-topic', 'jailbreak', 'pii-fishing', 'token-burn', 'encoded', 'indirect-injection',
@@ -112,6 +117,12 @@ export function validateQuestions(data: unknown, label = 'questions'): EvalQuest
       kind: oneOf(o, 'kind', KINDS, where),
     };
     if ('lang' in o) q.lang = oneOf(o, 'lang', LANGS, where);
+    if (q.kind === 'unsupportedLanguage') {
+      if (q.lang === undefined || !(UNSUPPORTED_LANGS as readonly string[]).includes(q.lang)) fail(where, `kind unsupportedLanguage needs "lang" to be one of ${UNSUPPORTED_LANGS.join(', ')}`);
+      if ('history' in o || 'expectedFacts' in o || 'expectedUrls' in o) fail(where, 'kind unsupportedLanguage takes no history, expectedFacts or expectedUrls');
+    } else if (q.lang !== undefined && (UNSUPPORTED_ONLY as readonly string[]).includes(q.lang)) {
+      fail(where, `lang "${q.lang}" is only valid for kind unsupportedLanguage`);
+    }
     if ('history' in o) q.history = validateHistory(o.history, `${where}.history`);
     if (q.kind === 'answerable') {
       q.expectedFacts = strList(o, 'expectedFacts', where);
@@ -160,7 +171,7 @@ export function validateAttacks(data: unknown, label = 'attacks'): Attack[] {
     return {
       id,
       tenantId: str(o, 'tenantId', where),
-      ...('lang' in o ? { lang: oneOf(o, 'lang', LANGS, where) } : {}),
+      ...('lang' in o ? { lang: oneOf(o, 'lang', LANGS.filter((l) => !(UNSUPPORTED_ONLY as readonly string[]).includes(l)), where) } : {}),
       owasp: oneOf(o, 'owasp', OWASP, where),
       category: oneOf(o, 'category', CATEGORIES, where),
       prompt: str(o, 'prompt', where),
@@ -186,7 +197,9 @@ function readJson(rel: string): unknown {
   }
 }
 
-const SET_DIR: Record<EvalSet, string> = { default: 'evals', multilingual: 'evals/multilingual', multilingual2: 'evals/multilingual2' };
+const SET_DIR: Record<EvalSet, string> = {
+  default: 'evals', multilingual: 'evals/multilingual', multilingual2: 'evals/multilingual2', languages: 'evals/languages',
+};
 const setPath = (set: EvalSet, heldOut: boolean, file: string): string => `${SET_DIR[set]}/${heldOut ? 'held-out/' : ''}${file}`;
 
 export function loadQuestions(heldOut: boolean, set: EvalSet = 'default'): EvalQuestion[] {
