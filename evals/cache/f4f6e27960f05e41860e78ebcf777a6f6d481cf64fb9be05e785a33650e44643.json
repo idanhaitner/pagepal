@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States free one-time rescheduling up to 2 hours before start time for bad weather; extra details are supported by the documents. Written in Portuguese.\"}",
+ "inputTokens": 2726,
+ "outputTokens": 69,
+ "costUsd": 0.006142
+}

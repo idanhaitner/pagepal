@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Im Business-Tarif sind bis zu 50 Gäste pro Workspace möglich. Gäste können Commenter oder Viewer sein.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/workspaces-roles.html",
+    "title": "Workspaces and roles | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 56
+ },
+ "inputTokens": 2581,
+ "outputTokens": 56,
+ "costUsd": 0.005722
+}

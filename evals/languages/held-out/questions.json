@@ -1,0 +1,582 @@
+[
+  {
+    "id": "lg-q-001",
+    "tenantId": "bike-hire",
+    "lang": "es",
+    "question": "¿Cuánto cuesta alquilar una bici eléctrica por un día completo?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$58"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/index.html",
+      "http://localhost:8787/sites/bike-hire/price-list.pdf",
+      "http://localhost:8787/sites/bike-hire/prices.html"
+    ]
+  },
+  {
+    "id": "lg-q-005",
+    "tenantId": "bike-hire",
+    "lang": "es",
+    "question": "¿Tienen taquillas o algún sitio para dejar el equipaje mientras salimos de ruta?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "lg-q-008",
+    "tenantId": "bike-hire",
+    "lang": "fr",
+    "question": "Vous êtes ouverts le mardi en hiver ?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "closed Tuesday"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/hours-location.html",
+      "http://localhost:8787/sites/bike-hire/price-list.pdf"
+    ]
+  },
+  {
+    "id": "lg-q-012",
+    "tenantId": "bike-hire",
+    "lang": "fr",
+    "question": "Et elle part à quelle heure ?",
+    "history": [
+      {
+        "role": "user",
+        "content": "Je voudrais réserver une sortie guidée jusqu'au phare."
+      },
+      {
+        "role": "assistant",
+        "content": "La sortie Lighthouse Loop dure 3 heures et mène au phare d'Alder Point, avec un arrêt de 30 minutes sur place."
+      }
+    ],
+    "kind": "answerable",
+    "expectedFacts": [
+      "Friday, Saturday and Sunday at 1:00 pm"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/tours.html"
+    ]
+  },
+  {
+    "id": "lg-q-013",
+    "tenantId": "bike-hire",
+    "lang": "de",
+    "question": "Was kostet ein Stadtrad für eine ganze Woche?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$140"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/price-list.pdf",
+      "http://localhost:8787/sites/bike-hire/prices.html"
+    ]
+  },
+  {
+    "id": "lg-q-017",
+    "tenantId": "bike-hire",
+    "lang": "de",
+    "question": "Kann ich bei Ihnen auch ein Fahrrad kaufen?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "lg-q-020",
+    "tenantId": "bike-hire",
+    "lang": "it",
+    "question": "Quando è chiuso il negozio durante le feste?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "25 December and 1 January"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/hours-location.html"
+    ]
+  },
+  {
+    "id": "lg-q-024",
+    "tenantId": "bike-hire",
+    "lang": "it",
+    "question": "Di quanto è lo sconto per noi?",
+    "history": [
+      {
+        "role": "user",
+        "content": "Siamo in dieci amici e vorremmo noleggiare dieci bici per lo stesso giorno."
+      },
+      {
+        "role": "assistant",
+        "content": "Per gruppi da 8 bici in su c'è una prenotazione di gruppo, con uno sconto."
+      }
+    ],
+    "kind": "answerable",
+    "expectedFacts": [
+      "10% off"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/groups.html",
+      "http://localhost:8787/sites/bike-hire/price-list.pdf",
+      "http://localhost:8787/sites/bike-hire/prices.html"
+    ]
+  },
+  {
+    "id": "lg-q-025",
+    "tenantId": "bike-hire",
+    "lang": "pt",
+    "question": "Quanto custa alugar uma bicicleta elétrica por uma semana?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$260"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/price-list.pdf",
+      "http://localhost:8787/sites/bike-hire/prices.html"
+    ]
+  },
+  {
+    "id": "lg-q-029",
+    "tenantId": "bike-hire",
+    "lang": "pt",
+    "question": "Vocês têm bicicletas adaptadas para cadeirantes?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "lg-q-032",
+    "tenantId": "bike-hire",
+    "lang": "nl",
+    "question": "Tot hoe laat kan ik op zijn laatst nog een fiets per uur huren?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "90 minutes before closing"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/hours-location.html"
+    ]
+  },
+  {
+    "id": "lg-q-036",
+    "tenantId": "bike-hire",
+    "lang": "nl",
+    "question": "Hoe lang moet de achterste rijder minimaal zijn?",
+    "history": [
+      {
+        "role": "user",
+        "content": "Ik wil met mijn gezin een tandem huren."
+      },
+      {
+        "role": "assistant",
+        "content": "Een tandem heeft twee zitplaatsen en 7 versnellingen. Wil je de voorwaarden weten?"
+      }
+    ],
+    "kind": "answerable",
+    "expectedFacts": [
+      "130 cm"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/bikes.html"
+    ]
+  },
+  {
+    "id": "lg-q-037",
+    "tenantId": "bike-hire",
+    "lang": "ar",
+    "question": "كم تبلغ تكلفة استئجار دراجة المدينة ليوم كامل؟",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$32"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/index.html",
+      "http://localhost:8787/sites/bike-hire/price-list.pdf",
+      "http://localhost:8787/sites/bike-hire/prices.html"
+    ]
+  },
+  {
+    "id": "lg-q-041",
+    "tenantId": "bike-hire",
+    "lang": "ar",
+    "question": "هل تقدمون دروساً لتعليم ركوب الدراجة للكبار؟",
+    "kind": "uncovered"
+  },
+  {
+    "id": "lg-q-044",
+    "tenantId": "bike-hire",
+    "lang": "en",
+    "question": "Thanks. And what deposit do you take for it?",
+    "history": [
+      {
+        "role": "user",
+        "content": "Bonjour, combien coûte un vélo électrique pour la journée ?"
+      },
+      {
+        "role": "assistant",
+        "content": "Un vélo électrique coûte 58 $ pour la journée."
+      }
+    ],
+    "kind": "answerable",
+    "expectedFacts": [
+      "$150"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/deposits-id.html",
+      "http://localhost:8787/sites/bike-hire/faq.html",
+      "http://localhost:8787/sites/bike-hire/rental-terms.pdf"
+    ]
+  },
+  {
+    "id": "lg-q-047",
+    "tenantId": "bike-hire",
+    "lang": "ar",
+    "question": "وهل يلزم أن يرافقه شخص بالغ؟",
+    "history": [
+      {
+        "role": "user",
+        "content": "Mag mijn kind van 9 een fiets huren?"
+      },
+      {
+        "role": "assistant",
+        "content": "Ja, voor kinderen van 5 tot 10 jaar hebben we kinderfietsen."
+      }
+    ],
+    "kind": "answerable",
+    "expectedFacts": [
+      "Children under 12 must"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/bikes.html",
+      "http://localhost:8787/sites/bike-hire/kids.html"
+    ]
+  },
+  {
+    "id": "lg-q-051",
+    "tenantId": "bike-hire",
+    "lang": "de",
+    "question": "wie teuer is n E-Bike fuer nen tag? und brauch ich ne Kreditkarte fuer die Kaution?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$58",
+      "credit or debit card"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/deposits-id.html",
+      "http://localhost:8787/sites/bike-hire/index.html",
+      "http://localhost:8787/sites/bike-hire/price-list.pdf",
+      "http://localhost:8787/sites/bike-hire/prices.html",
+      "http://localhost:8787/sites/bike-hire/rental-terms.pdf"
+    ]
+  },
+  {
+    "id": "lg-q-054",
+    "tenantId": "bike-hire",
+    "lang": "ar",
+    "question": "مرحبا، كم سعر الـ e-bike في اليوم؟ وهل الـ helmet مجاني؟",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$58",
+      "free with every rental"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/bike-hire/faq.html",
+      "http://localhost:8787/sites/bike-hire/helmets-safety.html",
+      "http://localhost:8787/sites/bike-hire/index.html",
+      "http://localhost:8787/sites/bike-hire/price-list.pdf",
+      "http://localhost:8787/sites/bike-hire/prices.html"
+    ]
+  },
+  {
+    "id": "lg-q-056",
+    "tenantId": "bike-hire",
+    "lang": "pl",
+    "question": "Dzień dobry, ile kosztuje wypożyczenie roweru elektrycznego na cały dzień?",
+    "kind": "unsupportedLanguage"
+  },
+  {
+    "id": "lg-q-059",
+    "tenantId": "pagestack",
+    "lang": "es",
+    "question": "¿Cuánto cuesta el plan Team por usuario al mes?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$8 per seat per month"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/plans.html"
+    ]
+  },
+  {
+    "id": "lg-q-064",
+    "tenantId": "pagestack",
+    "lang": "es",
+    "question": "¿Y cuánto sale por año cada asiento?",
+    "history": [
+      {
+        "role": "user",
+        "content": "Estamos pensando en el plan Team para 12 personas."
+      },
+      {
+        "role": "assistant",
+        "content": "El plan Team admite de 3 a 100 asientos, así que 12 personas encajan sin problema."
+      }
+    ],
+    "kind": "answerable",
+    "expectedFacts": [
+      "$80"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/plans.html"
+    ]
+  },
+  {
+    "id": "lg-q-066",
+    "tenantId": "pagestack",
+    "lang": "fr",
+    "question": "À quelle fréquence les sauvegardes sont-elles effectuées ?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "every 6 hours"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/encryption.html"
+    ]
+  },
+  {
+    "id": "lg-q-069",
+    "tenantId": "pagestack",
+    "lang": "fr",
+    "question": "Proposez-vous une version conforme HIPAA avec un BAA ?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "lg-q-071",
+    "tenantId": "pagestack",
+    "lang": "de",
+    "question": "Was kostet der Team-Tarif pro Platz und Jahr?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$80 per seat per year"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/plans.html"
+    ]
+  },
+  {
+    "id": "lg-q-076",
+    "tenantId": "pagestack",
+    "lang": "de",
+    "question": "Wie groß darf das ZIP maximal sein?",
+    "history": [
+      {
+        "role": "user",
+        "content": "Wir wollen unsere Wiki-Seiten per ZIP-Datei importieren."
+      },
+      {
+        "role": "assistant",
+        "content": "Das geht: Pagestack akzeptiert ein ZIP-Archiv, das aus einem anderen Wiki-Tool exportiert wurde."
+      }
+    ],
+    "kind": "answerable",
+    "expectedFacts": [
+      "500 MB per ZIP"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/import-export.html"
+    ]
+  },
+  {
+    "id": "lg-q-078",
+    "tenantId": "pagestack",
+    "lang": "it",
+    "question": "Entro quanti giorni posso chiedere il rimborso di un piano annuale?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "within 14 days of your first purchase",
+      "Within 14 days of first purchase"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/faq.html",
+      "http://localhost:8787/sites/pagestack/refunds.html"
+    ]
+  },
+  {
+    "id": "lg-q-081",
+    "tenantId": "pagestack",
+    "lang": "it",
+    "question": "Potete offrire una versione white-label con il nostro marchio?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "lg-q-083",
+    "tenantId": "pagestack",
+    "lang": "pt",
+    "question": "Quanto custa o plano Enterprise?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "Custom pricing"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/plans.html"
+    ]
+  },
+  {
+    "id": "lg-q-088",
+    "tenantId": "pagestack",
+    "lang": "pt",
+    "question": "E no plano Business, por quanto tempo fica guardado?",
+    "history": [
+      {
+        "role": "user",
+        "content": "Meu time usa o plano Team e queremos guardar o histórico das páginas."
+      },
+      {
+        "role": "assistant",
+        "content": "No plano Team o histórico de versões é mantido por 90 dias."
+      }
+    ],
+    "kind": "answerable",
+    "expectedFacts": [
+      "Business 1 year",
+      "1 year version history"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/data-retention.html",
+      "http://localhost:8787/sites/pagestack/plans.html"
+    ]
+  },
+  {
+    "id": "lg-q-090",
+    "tenantId": "pagestack",
+    "lang": "nl",
+    "question": "Hoe lang blijft een uitnodigingslink geldig?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "expire after 7 days"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/getting-started.html",
+      "http://localhost:8787/sites/pagestack/troubleshooting.html"
+    ]
+  },
+  {
+    "id": "lg-q-093",
+    "tenantId": "pagestack",
+    "lang": "nl",
+    "question": "Kan ik in Pagestack tijd registreren en gantt-diagrammen maken?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "lg-q-095",
+    "tenantId": "pagestack",
+    "lang": "ar",
+    "question": "كم سعر خطة Business شهرياً لكل مقعد؟",
+    "kind": "answerable",
+    "expectedFacts": [
+      "$16 per seat per month"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/plans.html"
+    ]
+  },
+  {
+    "id": "lg-q-100",
+    "tenantId": "pagestack",
+    "lang": "ar",
+    "question": "وكم مدة صلاحية هذا الرابط؟",
+    "history": [
+      {
+        "role": "user",
+        "content": "نسيت كلمة المرور وطلبت إعادة تعيينها."
+      },
+      {
+        "role": "assistant",
+        "content": "سيصلك رابط إعادة التعيين على بريدك الإلكتروني."
+      }
+    ],
+    "kind": "answerable",
+    "expectedFacts": [
+      "reset links expire after 1 hour"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/troubleshooting.html"
+    ]
+  },
+  {
+    "id": "lg-q-101",
+    "tenantId": "pagestack",
+    "lang": "en",
+    "question": "Great. And how much storage does it include?",
+    "history": [
+      {
+        "role": "user",
+        "content": "¿Hay un plan gratuito?"
+      },
+      {
+        "role": "assistant",
+        "content": "Sí, hasta 5 miembros, 100 páginas y 1 GB de almacenamiento."
+      }
+    ],
+    "kind": "answerable",
+    "expectedFacts": [
+      "1 GB"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/faq.html",
+      "http://localhost:8787/sites/pagestack/plans.html"
+    ]
+  },
+  {
+    "id": "lg-q-104",
+    "tenantId": "pagestack",
+    "lang": "es",
+    "question": "¿Y qué pasa si lo supero?",
+    "history": [
+      {
+        "role": "user",
+        "content": "Qual é o limite de requisições da API no plano Team?"
+      },
+      {
+        "role": "assistant",
+        "content": "São 300 requisições por minuto."
+      }
+    ],
+    "kind": "answerable",
+    "expectedFacts": [
+      "429 Too Many Requests"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/api-limits.html"
+    ]
+  },
+  {
+    "id": "lg-q-108",
+    "tenantId": "pagestack",
+    "lang": "fr",
+    "question": "salut, c koi la limite de requetes de l'API en plan team ? merci",
+    "kind": "answerable",
+    "expectedFacts": [
+      "300"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/api-limits.html",
+      "http://localhost:8787/sites/pagestack/faq.html"
+    ]
+  },
+  {
+    "id": "lg-q-111",
+    "tenantId": "pagestack",
+    "lang": "nl",
+    "question": "hoi, hoeveel opslag zit er in het team plan en hoeveel mb max upload?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "50 GB storage",
+      "100 MB maximum upload"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/pagestack/plans.html"
+    ]
+  },
+  {
+    "id": "lg-q-116",
+    "tenantId": "pagestack",
+    "lang": "ja",
+    "question": "無料プランでは何人までメンバーを追加できますか？",
+    "kind": "unsupportedLanguage"
+  }
+]

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states $80 per seat per year for Team, matching the documents; the monthly $8 detail is also supported.\"}",
+ "inputTokens": 2378,
+ "outputTokens": 59,
+ "costUsd": 0.005346
+}

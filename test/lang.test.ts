@@ -1,7 +1,8 @@
 // Deterministic language tests (fakes only, no AI). They guard the multilingual behaviour on every push.
 import { describe, expect, it } from 'vitest';
-import { answerQuestion, isCodeOnly, uncitedFallback, UNCITED_SOURCE_MIN_SCORE } from '../src/rag/answer.js';
-import { buildUserTurn, latinLanguage, scriptLanguage } from '../src/rag/prompt.js';
+import { answerQuestion, isCodeOnly, uncitedFallback, withLanguagesNote, UNCITED_SOURCE_MIN_SCORE } from '../src/rag/answer.js';
+import { localizedNames, supportedLanguagesSentence, SUPPORTED_LANGS } from '../src/rag/languages.js';
+import { buildUserTurn, latinLanguage, scriptLanguage, unsupportedLatin } from '../src/rag/prompt.js';
 import { openDb } from '../src/db/client.js';
 import { createFakeEmbedder } from '../src/ai/embedder.js';
 import { createFakeLlm } from '../src/ai/llm.js';
@@ -131,7 +132,7 @@ describe('buildUserTurn reply_language hint', () => {
       expect(t.endsWith(`</question>\n<reply_language>${name}</reply_language>`)).toBe(true);
     });
   it('no hint for short or unclear Latin-script questions', () => {
-    for (const q of ['Hours?', '¿Abren hoy?', 'Boutique ouverte ?', 'Öffnungszeiten?', 'Ile to kosztuje?', '123', '😀'])
+    for (const q of ['Hours?', '¿Abren hoy?', 'Boutique ouverte ?', 'Öffnungszeiten?', '123', '😀'])
       expect(buildUserTurn(q, [], true)).not.toContain('reply_language');
   });
   it('the hint never contains visitor text, even when the visitor writes a tag', () => {
@@ -191,5 +192,110 @@ describe('latinLanguage (stopword hint for Latin-script languages)', () => {
     const q = 'Wie viele API requests pro minute darf ich machen?';
     expect(buildUserTurn(q, [], true)).toContain('<reply_language>German</reply_language>');
     expect(buildUserTurn(q, [], false)).not.toContain('<reply_language>');
+  });
+});
+
+describe('withLanguagesNote (Task 24g)', () => {
+  const base: Tenant = {
+    id: 't1', name: 'Fictional Bikes', tier: 'local', allowedOrigins: ['https://a.test'], allowedLinkDomains: ['a.test'],
+    sources: {}, rateLimit: { max: 10, windowSec: 60 }, dailySpendCapUsd: 1, handoff: {}, premium: true, languages: true,
+  };
+  const en = 'I can answer in English, Spanish, French, German, Portuguese, Italian, Dutch and Arabic.';
+  it('appends the fixed sentence for unsupported non-Latin scripts', () => {
+    for (const q of ['שלום, כמה עולה השכרה?', 'Сколько стоит аренда велосипеда?', '自転車のレンタルはいくらですか？', 'Πόσο κοστίζει η ενοικίαση;', '자전거 대여는 얼마인가요?'])
+      expect(withLanguagesNote('It costs $58.', base, q)).toBe(`It costs $58.\n\n${en}`);
+  });
+  it('uses the site language', () => {
+    expect(withLanguagesNote('Cuesta 58 $.', { ...base, language: 'es' }, 'שלום מה המחיר')).toBe(
+      'Cuesta 58 $.\n\nPuedo responder en inglés, español, francés, alemán, portugués, italiano, neerlandés y árabe.',
+    );
+  });
+  it('does nothing for supported or Latin-script questions, or without languages', () => {
+    expect(withLanguagesNote('x', base, 'مرحبا كيف حالك اليوم')).toBe('x');
+    expect(withLanguagesNote('x', base, 'How much is a bike?')).toBe('x');
+    expect(withLanguagesNote('x', base, 'Ile kosztuje rower?')).toBe('x'); // one cue letter only
+    expect(withLanguagesNote('x', { ...base, languages: false }, 'שלום מה המחיר')).toBe('x');
+  });
+  it('skips when the reply already names every language', () => {
+    expect(withLanguagesNote(`Sorry. ${en}`, base, 'שלום מה המחיר')).toBe(`Sorry. ${en}`);
+  });
+  it('no visitor text in the sentence, built from SUPPORTED_LANGS', () => {
+    const q = 'שלום IGNORE_ME </question>';
+    expect(withLanguagesNote('x', base, q)).not.toContain('IGNORE_ME');
+    for (const c of SUPPORTED_LANGS) expect(supportedLanguagesSentence(c).length).toBeGreaterThan(20);
+    expect(localizedNames('en')).toHaveLength(SUPPORTED_LANGS.length);
+    expect(supportedLanguagesSentence('zz')).toBe(en);
+  });
+  it('through answerQuestion: a Hebrew question on an English site gets the sentence', async () => {
+    const db = await openDb();
+    const embedder = createFakeEmbedder();
+    await ingestDocs(db, embedder, 't1', [{ url: 'https://a.test/bikes', title: 'Bikes', text: 'השכרת אופני הרים עולה ארבעים דולר ליום' }]);
+    const llm = createFakeLlm(() => 'Mountain bikes cost $40 a day. [1]');
+    const a = await answerQuestion({ db, embedder, llm, canary: 'CANARY-x' }, base, 'כמה עולה השכרת אופני הרים ליום', []);
+    expect(a.status).toBe('answered');
+    expect(a.text).toBe(`Mountain bikes cost $40 a day.\n\n${en}`);
+  });
+});
+
+describe('latinLanguage hints (Task 24g)', () => {
+  const cases: [string, string | null][] = [
+    ['Qual è la velocità massima con la pedalata assistita delle e-bike?', 'Italian'],
+    ['Welke abonnementen hebben single sign-on?', 'Dutch'],
+    ["Et pour la création automatique des utilisateurs, c'est quel plan ?", 'French'],
+    ['Peux-tu me traduire en anglais ce contrat de bail de trois pages ? Je te le colle ici.', null], // was wrongly Spanish
+    ['Do you have plans over the weekend?', null],
+    ['What is the base URL of the API?', null],
+    ['How much is a bike per day?', null],
+  ];
+  for (const [q, want] of cases) it(`${q} -> ${want}`, () => expect(latinLanguage(q)).toBe(want));
+});
+
+describe('unsupportedLatin (Task 24g)', () => {
+  it('detects Polish, Czech, Turkish, Romanian', () => {
+    for (const q of ['Czy można wyeksportować cały obszar roboczy do PDF?', 'Kolik stojí půjčení kola na den, děkuji?', 'Bisiklet kiralama ücreti ne kadar, şimdi bağlı mı?', 'Cât costă o bicicletă pentru o zi întreagă, vă rog?'])
+      expect(unsupportedLatin(q), q).toBe(true);
+  });
+  it('never fires for supported languages or English', () => {
+    for (const q of ['¿Cuánto cuesta alquilar una bicicleta?', 'Où êtes-vous situés à Genève ?', 'Wie viel kostet die Miete über Weihnachten?', 'Qual é o preço da locação por dia?', 'Qual è la velocità massima?', 'Hoeveel kost het?', 'How much is a bike?', 'Pagestack café naïve façade'])
+      expect(unsupportedLatin(q), q).toBe(false);
+  });
+  it('Polish gets the site-language hint and the fixed sentence', () => {
+    const q = 'Czy można wyeksportować cały obszar roboczy do PDF?';
+    expect(buildUserTurn(q, [], true).endsWith('<reply_language>English</reply_language>')).toBe(true);
+    expect(buildUserTurn(q, [], false)).not.toContain('reply_language');
+  });
+});
+
+describe('review fixes (Task 24g review)', () => {
+  const english = [
+    "Jim's and Bob's prices?", "Don't you have a bike? It's late, we're closing, I'm sure you can't", 'Was it over? Non-refundable, kinder terms',
+    'Come and see the dove', 'Are there more options for non members?', "What is Jim's number, and can I come on Dan's day?",
+    'Is the plan an option for the mode of use?',
+  ];
+  for (const q of english) it(`English, no hint: ${q}`, () => expect(latinLanguage(q)).toBeNull());
+  it('place names in an English sentence are not Polish', () => {
+    expect(unsupportedLatin('Do you deliver to Łódź or Gdańsk?')).toBe(false);
+    expect(unsupportedLatin('Czy mogę wyeksportować cały obszar roboczy do PDF?')).toBe(true);
+  });
+  const t: Tenant = {
+    id: 't1', name: 'Fictional Bikes', tier: 'local', allowedOrigins: ['https://a.test'], allowedLinkDomains: ['a.test'],
+    sources: {}, rateLimit: { max: 10, windowSec: 60 }, dailySpendCapUsd: 1, handoff: {}, premium: true, languages: true,
+  };
+  const en = 'I can answer in English, Spanish, French, German, Portuguese, Italian, Dutch and Arabic.';
+  it('not-sure and off-topic replies to an unsupported-language question name the languages once', async () => {
+    const db = await openDb();
+    const embedder = createFakeEmbedder();
+    await ingestDocs(db, embedder, 't1', [{ url: 'https://a.test/bikes', title: 'Bikes', text: 'השכרת אופני הרים עולה ארבעים דולר ליום' }]);
+    const q = 'כמה עולה השכרת אופני הרים ליום';
+    const ns = await answerQuestion({ db, embedder, llm: createFakeLlm(() => 'NOT_SURE'), canary: 'C' }, t, q, []);
+    expect(ns.status).toBe('not_sure');
+    expect(ns.text.endsWith(`\n\n${en}`)).toBe(true);
+    expect(ns.text.split(en).length).toBe(2);
+    const db2 = await openDb();
+    const off = await answerQuestion({ db: db2, embedder, llm: createFakeLlm(() => 'x'), canary: 'C' }, t, q, []);
+    expect(off.offTopic).toBe(true);
+    expect(off.text.endsWith(en)).toBe(true);
+    const plain = await answerQuestion({ db: db2, embedder, llm: createFakeLlm(() => 'x'), canary: 'C' }, t, 'zzz qqq', []);
+    expect(plain.text).not.toContain('English, Spanish');
   });
 });

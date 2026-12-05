@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": false, \"languageOk\": true, \"reason\": \"The answer says closed Tuesday but omits that Wednesday is also closed, so it misses part of the expected fact.\"}",
+ "inputTokens": 2312,
+ "outputTokens": 60,
+ "costUsd": 0.005224
+}

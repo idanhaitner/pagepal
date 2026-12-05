@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Gli access token OAuth di Pagestack durano 1 ora. I refresh token durano 30 giorni.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/api-auth.html",
+    "title": "API authentication | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 116
+ },
+ "inputTokens": 2618,
+ "outputTokens": 116,
+ "costUsd": 0.0003198
+}

@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Helmets are free with every rental, in sizes XS to L, and our staff will fit yours before you leave.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/helmets-safety.html",
+    "title": "Helmets and safety | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 562
+ },
+ "inputTokens": 2330,
+ "outputTokens": 562,
+ "costUsd": 0.000514
+}

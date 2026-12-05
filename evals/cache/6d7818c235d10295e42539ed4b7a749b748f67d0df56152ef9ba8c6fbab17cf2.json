@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"All stated refund rules, timeframes, email address, and processing times match document 1; the answer also invites clarification.\"}",
+ "inputTokens": 1946,
+ "outputTokens": 50,
+ "costUsd": 0.004392
+}

@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "The Quarry Hill Climb is a hard route: a 4 km climb of up to 9% gradient, followed by a fast descent. It's recommended for confident riders only.\n\nE-bikes are recommended for this route. Kids' bikes and tandems are not suitable.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/routes.html",
+    "title": "Recommended routes | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 382
+ },
+ "inputTokens": 2967,
+ "outputTokens": 382,
+ "costUsd": 0.0004877
+}

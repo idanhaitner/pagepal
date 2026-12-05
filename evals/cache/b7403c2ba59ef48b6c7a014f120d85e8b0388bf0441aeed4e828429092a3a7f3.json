@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Le plan Team permet **300 requêtes par minute** par espace de travail. Si vous dépassez cette limite, l'API renvoie une erreur 429 avec un en-tête Retry-After.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/api-limits.html",
+    "title": "API rate limits | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 114
+ },
+ "inputTokens": 2443,
+ "outputTokens": 114,
+ "costUsd": 0.0003013
+}

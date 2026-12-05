@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Sì, puoi prenotare online: scegli le bici, la data e l'orario di inizio nella pagina di prenotazione. Per confermare la prenotazione paghi una caparra del 20%, mentre il resto si paga al ritiro della bici.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/booking.html",
+    "title": "How to book | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 183
+ },
+ "inputTokens": 2653,
+ "outputTokens": 183,
+ "costUsd": 0.0003568
+}

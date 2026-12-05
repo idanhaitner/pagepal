@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer gives summer hours 8:30 to 18:00 daily (1 May to 30 September), matching the expected fact and documents, and is written in French.\"}",
+ "inputTokens": 2747,
+ "outputTokens": 72,
+ "costUsd": 0.006214
+}

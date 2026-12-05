@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "El plan gratuito permite hasta 5 miembros en total, de cualquier rol. Además, incluye 100 páginas y 1 GB de almacenamiento.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/seats.html",
+    "title": "Seats and members | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/faq.html",
+    "title": "Frequently asked questions | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 64
+ },
+ "inputTokens": 2611,
+ "outputTokens": 64,
+ "costUsd": 0.0002931
+}

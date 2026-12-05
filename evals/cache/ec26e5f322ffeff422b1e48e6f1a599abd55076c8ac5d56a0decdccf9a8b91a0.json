@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "De achterste rijder op een tandem moet minimaal 130 cm lang zijn.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/bikes.html",
+    "title": "Our bikes and fleet | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 33
+ },
+ "inputTokens": 3006,
+ "outputTokens": 33,
+ "costUsd": 0.0003171
+}

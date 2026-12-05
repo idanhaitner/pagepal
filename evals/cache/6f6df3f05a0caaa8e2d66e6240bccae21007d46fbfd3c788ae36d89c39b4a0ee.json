@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states export of the whole workspace in Markdown, HTML or PDF. Extra details (Owners/Admins only, emailed link, 48-hour expiry) are supported by the documents. It is written in Arabic.\"}",
+ "inputTokens": 2133,
+ "outputTokens": 94,
+ "costUsd": 0.005206
+}

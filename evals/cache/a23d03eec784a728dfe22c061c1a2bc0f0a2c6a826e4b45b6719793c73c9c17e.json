@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states 50 guests on Business, which matches the expected fact and the documents, and it is written in German.\"}",
+ "inputTokens": 2325,
+ "outputTokens": 56,
+ "costUsd": 0.00521
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $64 for a full-day tandem rental, matching the expected fact and the documents, and it is written in French.\"}",
+ "inputTokens": 2727,
+ "outputTokens": 60,
+ "costUsd": 0.006054
+}

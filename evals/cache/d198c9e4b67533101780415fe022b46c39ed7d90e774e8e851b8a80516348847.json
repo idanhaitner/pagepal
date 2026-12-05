@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"Mentions waiting per the Retry-After header and using exponential backoff; extra details (per-workspace rolling minute, X-RateLimit-Remaining, Idempotency-Key) are supported by the documents.\"}",
+ "inputTokens": 2043,
+ "outputTokens": 84,
+ "costUsd": 0.004926
+}

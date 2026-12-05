@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer lists driving licence and national ID (plus passport), matching the documents; extra details about age and student card are supported. Written in Spanish.\"}",
+ "inputTokens": 2287,
+ "outputTokens": 68,
+ "costUsd": 0.005254
+}

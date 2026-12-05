@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the saving is about 17% (10 months paid instead of 12), matching the expected fact and the documents, and it is written in Dutch.\"}",
+ "inputTokens": 2404,
+ "outputTokens": 69,
+ "costUsd": 0.005498
+}

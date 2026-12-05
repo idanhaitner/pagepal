@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Only the workspace Owner can see or change billing settings.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/billing.html",
+    "title": "Billing and invoices | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/workspaces-roles.html",
+    "title": "Workspaces and roles | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 26
+ },
+ "inputTokens": 2691,
+ "outputTokens": 26,
+ "costUsd": 0.0002821
+}

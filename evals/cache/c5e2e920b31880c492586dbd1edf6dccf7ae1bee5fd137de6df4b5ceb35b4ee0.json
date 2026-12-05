@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Een uitnodigingslink blijft 7 dagen geldig. Je kunt een nieuwe link opnieuw verzenden via Instellingen, daarna Leden.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/troubleshooting.html",
+    "title": "Troubleshooting | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 62
+ },
+ "inputTokens": 2550,
+ "outputTokens": 62,
+ "costUsd": 0.000286
+}

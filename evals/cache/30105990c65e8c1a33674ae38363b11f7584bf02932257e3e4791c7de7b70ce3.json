@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states about 17% savings in Dutch; the extra per-seat figures are correct and supported by the documents (10 months price, $8/$16 monthly).\"}",
+ "inputTokens": 2497,
+ "outputTokens": 75,
+ "costUsd": 0.005744
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states free one-time rescheduling up to 2 hours before start time for weather forecast; other details are supported by the documents.\"}",
+ "inputTokens": 2764,
+ "outputTokens": 63,
+ "costUsd": 0.006158
+}

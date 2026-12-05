@@ -30,7 +30,9 @@ const LOCALES: { locale: string; lang: Lang }[] = [
 const ANSWERABLE = 'What are the API rate limits?';
 const UNCOVERED = 'Can I embed a Miro board in a page?';
 
-// On-topic-looking but not in the site's pages, so the fake retrieval is below the score gate: always not-sure.
+// On-topic-looking but not in the site's pages. Real AI: the model says not-sure. Fake AI: scripts/e2e-server.ts seeds a
+// decoy chunk for each of these exact questions (a lexical fake embedder scores off-site questions below the gate, which
+// is correctly off-topic with no email form), so the not-sure + email flow still runs.
 const NATIVE_UNCOVERED: Record<string, string> = {
   es: '¿Puedo insertar un tablero de Miro en una página?',
   fr: 'Puis-je intégrer un tableau Miro dans une page ?',

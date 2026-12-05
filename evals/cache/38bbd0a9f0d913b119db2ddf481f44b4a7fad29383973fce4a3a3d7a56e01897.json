@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Plan Team cuesta $8 por asiento al mes, y Business cuesta $16 por asiento al mes. Los precios son en dólares estadounidenses por asiento. Un asiento es un Owner, Admin o Editor.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 82
+ },
+ "inputTokens": 2722,
+ "outputTokens": 82,
+ "costUsd": 0.00031319999999999997
+}

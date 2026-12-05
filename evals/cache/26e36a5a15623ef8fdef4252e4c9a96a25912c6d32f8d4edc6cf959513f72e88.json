@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the limit of 10 guests on Team, matching the expected fact and the documents, and it is written in Dutch.\"}",
+ "inputTokens": 2390,
+ "outputTokens": 62,
+ "costUsd": 0.0054
+}

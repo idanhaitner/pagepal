@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"All stated figures (Free 5 members, Team 3-100 seats, 10/50 guests, Business min 10, Enterprise min 100, custom guests) match the documents; the no-maximum note is accurate.\"}",
+ "inputTokens": 2287,
+ "outputTokens": 83,
+ "costUsd": 0.005404
+}

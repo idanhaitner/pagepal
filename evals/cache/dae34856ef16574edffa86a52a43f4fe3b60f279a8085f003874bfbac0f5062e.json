@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Een te late terugbrenging kost $10 per extra uur, na een coulance van 15 minuten.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 40
+ },
+ "inputTokens": 2743,
+ "outputTokens": 40,
+ "costUsd": 0.0002943
+}

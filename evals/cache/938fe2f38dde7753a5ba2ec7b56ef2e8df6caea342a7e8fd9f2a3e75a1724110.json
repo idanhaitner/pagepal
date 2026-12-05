@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states at least 48 hours ahead, matching the expected fact. The extra details (8+ bikes, email, phone) are supported by the documents, and the answer is in Italian.\"}",
+ "inputTokens": 2511,
+ "outputTokens": 81,
+ "costUsd": 0.005832
+}

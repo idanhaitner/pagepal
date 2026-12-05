@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "الجولة الأولى هي Harbour Highlights، وتكلفتها 25$ للطفل الذي تتراوح أعماره بين 8 و15 عامًا.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/tours.html",
+    "title": "Guided tours | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 65
+ },
+ "inputTokens": 3017,
+ "outputTokens": 65,
+ "costUsd": 0.0003342
+}

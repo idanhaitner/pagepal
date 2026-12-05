@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states ages 8 and older, children under 8 not allowed, matching the expected 'under 8' fact and supported by the documents (Harbour Highlights tour 8 or older).\"}",
+ "inputTokens": 2623,
+ "outputTokens": 83,
+ "costUsd": 0.006076
+}

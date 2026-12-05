@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer says the helmet is free with every rental. The sizes XS to L and the staff fitting are both supported by the documents. It is written in French.\"}",
+ "inputTokens": 2632,
+ "outputTokens": 68,
+ "costUsd": 0.005944
+}

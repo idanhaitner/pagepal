@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states 1 Werktag (1 business day) first response for Team via email, matching docs; extra details are supported; written in German.\"}",
+ "inputTokens": 2142,
+ "outputTokens": 64,
+ "costUsd": 0.004924
+}

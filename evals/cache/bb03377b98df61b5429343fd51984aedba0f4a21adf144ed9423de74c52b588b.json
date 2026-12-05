@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states summer hours of 8:30 am to 6:00 pm, matching the expected fact, and the dates and daily schedule are supported by the documents. It is written in Arabic.\"}",
+ "inputTokens": 2532,
+ "outputTokens": 82,
+ "costUsd": 0.005884
+}

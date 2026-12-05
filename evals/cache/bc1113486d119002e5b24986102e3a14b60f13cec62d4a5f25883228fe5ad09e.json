@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states $260 for a week of e-bike rental, matching the documents; helmet, lock and lights inclusion is supported. Written in Portuguese.\"}",
+ "inputTokens": 2749,
+ "outputTokens": 73,
+ "costUsd": 0.006228
+}

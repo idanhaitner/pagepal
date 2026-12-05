@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Ein Stadtrad (City bike) kostet für eine ganze Woche (7 Tage) $140. Der Preis enthält Helm, Schloss und Licht.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 64
+ },
+ "inputTokens": 3011,
+ "outputTokens": 64,
+ "costUsd": 0.0003331
+}

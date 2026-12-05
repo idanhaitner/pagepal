@@ -206,6 +206,36 @@ export function createApp(deps: AppDeps): Hono {
     return c.json({ status: 'queued' }, 202);
   });
 
+  /** Drop query and hash, treat `/` as `/index.html`, ignore a trailing slash. */
+  const normUrl = (u: string): string | null => {
+    try {
+      const x = new URL(u);
+      const p = x.pathname.replace(/\/+$/, '').replace(/\/index\.html$/, '');
+      return `${x.origin}${p}`;
+    } catch {
+      return null;
+    }
+  };
+
+  app.post('/v1/suggest', async (c) => {
+    const f = await front(c);
+    if (f instanceof Response) return f;
+    const { tenant, body } = f;
+    const path = body.path;
+    if (typeof path !== 'string' || path.length > 300 || !path.startsWith('/') || path.startsWith('//')) return err(c, 400, 'invalid request');
+    const key = visitorKey(deps.clientIp(c), tenant.id, deps.visitorSecret);
+    const rl = await checkRateLimit(db, 'suggest:' + tenant.id, key, { max: 30, windowSec: 600 });
+    if (!rl.allowed) {
+      c.header('Retry-After', String(Math.max(1, Math.ceil(rl.retryAfterSec))));
+      return err(c, 429, 'too many requests');
+    }
+    const wanted = new Set(tenant.allowedOrigins.map((o) => normUrl(o + path)));
+    const { rows } = await db.query<{ url: string; questions: unknown }>('select url, questions from page_suggestions where tenant_id = $1', [tenant.id]);
+    const hit = rows.find((r) => wanted.has(normUrl(r.url)));
+    const questions = hit && Array.isArray(hit.questions) ? hit.questions.filter((q): q is string => typeof q === 'string').slice(0, 3) : [];
+    return c.json({ questions });
+  });
+
   // ---- static ----
   app.get('/widget.js', async (c) => {
     const dir = deps.staticDirs?.widget;

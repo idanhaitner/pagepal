@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Op het Team-abonnement moet u minimaal 3 zitplaatsen afnemen. Het maximum is 100 zitplaatsen.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/seats.html",
+    "title": "Seats and members | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 193
+ },
+ "inputTokens": 2607,
+ "outputTokens": 193,
+ "costUsd": 0.0003572
+}

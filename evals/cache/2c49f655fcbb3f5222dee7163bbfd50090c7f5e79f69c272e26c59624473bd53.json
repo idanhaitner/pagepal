@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states $58 per day and that a credit or debit card is needed for the deposit; extra details (e-bike deposit $150, no cash) are supported by the documents.\"}",
+ "inputTokens": 2717,
+ "outputTokens": 76,
+ "costUsd": 0.006194
+}

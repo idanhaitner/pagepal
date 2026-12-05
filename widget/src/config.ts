@@ -7,6 +7,8 @@ export interface Theme {
   lang: Lang;
   title: string;
   suggest: string[];
+  /** 'static' turns the per-page lookup off. */
+  staticChips: boolean;
   /** Brand colour and the text colour placed on it (both #rrggbb). */
   acc: string;
   accFg: string;
@@ -22,7 +24,7 @@ export const DARK_BG = '#16181c';
 const INK = '#0f1115';
 const HEX = /^#[0-9a-f]{6}$/i;
 
-const clean = (s: string): string =>
+export const clean = (s: string): string =>
   s.replace(/\s+/g, ' ').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, '').trim();
 
 const rgb = (h: string): number[] => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -63,5 +65,5 @@ export function parseConfig(attr: (name: string) => string | null): Theme {
     .filter((q) => q.length > 0 && q.length <= 80)
     .slice(0, 3);
   const nav = typeof navigator === 'undefined' ? [] : navigator.languages ?? [navigator.language];
-  return { lang: pickLang(attr('data-lang'), nav), title, suggest, acc, accFg, link: ensureContrast(acc, LIGHT_BG), linkDark: ensureContrast(acc, DARK_BG) };
+  return { lang: pickLang(attr('data-lang'), nav), title, suggest, staticChips: attr('data-suggest-mode') === 'static', acc, accFg, link: ensureContrast(acc, LIGHT_BG), linkDark: ensureContrast(acc, DARK_BG) };
 }

@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Hello! In summer (1 May to 30 September) we are open every day from 8:30 am to 6:00 pm, and all bikes must be back by closing time.\n\nI can answer in English, Spanish, French, German, Portuguese, Italian, Dutch and Arabic.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/hours-location.html",
+    "title": "Hours and location | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 175
+ },
+ "inputTokens": 2772,
+ "outputTokens": 175,
+ "costUsd": 0.0003647
+}

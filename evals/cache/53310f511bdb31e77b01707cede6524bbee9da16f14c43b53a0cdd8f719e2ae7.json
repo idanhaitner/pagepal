@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Una bici de ciudad cuesta $9 por hora (precios en dólares estadounidenses). Incluye casco, candado y luces. El alquiler mínimo es de 1 hora.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 69
+ },
+ "inputTokens": 3052,
+ "outputTokens": 69,
+ "costUsd": 0.006794
+}

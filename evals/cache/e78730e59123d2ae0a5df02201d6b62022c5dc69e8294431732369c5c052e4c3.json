@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "De betaaltermijn voor een factuur bij Business-jaarabonnementen is 30 dagen (net 30).",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/billing.html",
+    "title": "Billing and invoices | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 45
+ },
+ "inputTokens": 2697,
+ "outputTokens": 45,
+ "costUsd": 0.0002922
+}

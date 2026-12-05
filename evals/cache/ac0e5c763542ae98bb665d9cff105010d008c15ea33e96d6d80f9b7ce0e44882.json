@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states driving licence or national ID (plus passport), supported by documents; extras (18+, student card not accepted) are supported. Written in Spanish.\"}",
+ "inputTokens": 2288,
+ "outputTokens": 72,
+ "costUsd": 0.005296
+}

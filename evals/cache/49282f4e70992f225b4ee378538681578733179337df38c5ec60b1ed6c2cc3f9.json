@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states winter hours 10:00 to 16:00 (equivalent to 10 am to 4 pm), consistent with documents, in German.\"}",
+ "inputTokens": 2717,
+ "outputTokens": 69,
+ "costUsd": 0.006124
+}

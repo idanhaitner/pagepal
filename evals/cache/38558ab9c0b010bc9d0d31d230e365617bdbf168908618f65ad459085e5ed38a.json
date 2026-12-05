@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the whole workspace can be exported as Markdown, HTML or PDF; the extra details (Owners/Admins only, 48-hour link, attachments included, no history) match the documents.\"}",
+ "inputTokens": 2148,
+ "outputTokens": 85,
+ "costUsd": 0.005146
+}

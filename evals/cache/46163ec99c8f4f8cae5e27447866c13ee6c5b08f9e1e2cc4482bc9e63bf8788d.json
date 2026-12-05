@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states 120 kg, matching the expected fact and the documents. The 265 lb figure is also supported by the documents. It is written in Portuguese.\"}",
+ "inputTokens": 2579,
+ "outputTokens": 72,
+ "costUsd": 0.005878
+}

@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Se piove solo leggermente, non è un motivo per cancellare gratis, ma vi diamo mantelle impermeabili gratuite. Se chiudiamo per tempesta, ghiaccio o vento sostenuto superiore a 50 km/h, potete scegliere un rimborso totale o riprogrammare gratuitamente entro 12 mesi. Se cancellate per una previsione di maltempo, potete riprogrammare una volta gratis fino a 2 ore prima dell'inizio.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/weather-cancellation.html",
+    "title": "Weather and cancellation | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/rental-terms.pdf",
+    "title": "rental-terms.pdf"
+   }
+  ],
+  "outputTokens": 449
+ },
+ "inputTokens": 2871,
+ "outputTokens": 449,
+ "costUsd": 0.0005116000000000001
+}

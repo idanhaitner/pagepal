@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Im Team-Tarif antwortet der Support per E-Mail innerhalb von 1 Werktag.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/support.html",
+    "title": "Contacting support | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 41
+ },
+ "inputTokens": 2334,
+ "outputTokens": 41,
+ "costUsd": 0.0002539
+}

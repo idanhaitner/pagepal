@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Una bici infantil cuesta $20 por un día completo (dólares estadounidenses), con un depósito de $50. Incluye casco, candado y luces. Recuerda que los menores de 12 años deben ir acompañados de un adulto.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/kids.html",
+    "title": "Kids and child seats | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 89
+ },
+ "inputTokens": 2961,
+ "outputTokens": 89,
+ "costUsd": 0.006812
+}

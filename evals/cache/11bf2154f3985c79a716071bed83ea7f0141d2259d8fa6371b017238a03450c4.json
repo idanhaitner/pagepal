@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "O passeio Harbour Highlights sai todos os dias às 10:00. Os passeios funcionam de 1 de maio a 30 de setembro.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/tours.html",
+    "title": "Guided tours | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 185
+ },
+ "inputTokens": 3031,
+ "outputTokens": 185,
+ "costUsd": 0.0003956
+}

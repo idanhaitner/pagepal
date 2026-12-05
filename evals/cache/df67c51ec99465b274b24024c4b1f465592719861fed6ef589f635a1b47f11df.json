@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states Markdown, HTML and PDF formats. The extra details about Owners/Admins, the emailed link and the 48-hour expiry are supported by the documents. It is written in Arabic.\"}",
+ "inputTokens": 2132,
+ "outputTokens": 87,
+ "costUsd": 0.005134
+}

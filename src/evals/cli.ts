@@ -11,11 +11,13 @@ import type { Tenant } from '../tenants/types.js';
 import { BudgetExceededError, selectSubset, type ReportMeta } from './common.js';
 import type { EvalSet } from './schema.js';
 
-export type CliArgs = { heldOut: boolean; subset: number | null; tenant: string | null; set: EvalSet };
+/** `answerModel` is an eval-only override (`--answer-model sonnet`): it changes the in-memory tenants, never config/tenants.json or the db seed. */
+export type CliArgs = { heldOut: boolean; subset: number | null; tenant: string | null; set: EvalSet; answerModel: 'haiku' | 'sonnet' | null };
 
-/** Report file stem: `eval-report`, `multilingual-eval-report` or `multilingual2-eval-report` by set. */
-export function reportName(set: EvalSet, base: 'eval-report' | 'attack-report'): string {
-  return set === 'default' ? base : `${set}-${base}`;
+/** Report file stem: `eval-report`, `multilingual-eval-report`, `multilingual2-eval-report` or `languages-eval-report` by set. */
+export function reportName(set: EvalSet, base: 'eval-report' | 'attack-report', answerModel: CliArgs['answerModel'] = null): string {
+  const stem = set === 'default' ? base : `${set}-${base}`;
+  return answerModel === 'sonnet' ? `${stem}-sonnet` : stem;
 }
 
 export function die(msg: string, code = 1): never {
@@ -24,7 +26,7 @@ export function die(msg: string, code = 1): never {
 }
 
 export function parseArgs(argv: string[]): CliArgs {
-  const a: CliArgs = { heldOut: false, subset: null, tenant: null, set: 'default' };
+  const a: CliArgs = { heldOut: false, subset: null, tenant: null, set: 'default', answerModel: null };
   for (let i = 0; i < argv.length; i++) {
     const f = argv[i];
     if (f === '--held-out') a.heldOut = true;
@@ -34,8 +36,12 @@ export function parseArgs(argv: string[]): CliArgs {
       a.subset = n;
     } else if (f === '--set') {
       const v = argv[++i];
-      if (v !== 'multilingual' && v !== 'multilingual2') die('--set needs a set name (multilingual or multilingual2)');
+      if (v !== 'multilingual' && v !== 'multilingual2' && v !== 'languages') die('--set needs a set name (multilingual, multilingual2 or languages)');
       a.set = v;
+    } else if (f === '--answer-model') {
+      const v = argv[++i];
+      if (v !== 'haiku' && v !== 'sonnet') die('--answer-model needs haiku or sonnet');
+      a.answerModel = v;
     } else if (f === '--tenant') a.tenant = argv[++i] ?? die('--tenant needs an id');
     else die(`Unknown flag: ${f}`);
   }
@@ -89,7 +95,10 @@ export async function setup(args: CliArgs): Promise<Setup> {
   const raw = JSON.parse(readFileSync(new URL('../../config/tenants.json', import.meta.url), 'utf8')) as unknown;
   const all = (Array.isArray(raw) ? raw : (raw as { tenants: unknown[] }).tenants).map(parseTenant);
   await seedTenants(db, all);
-  const tenants = args.tenant ? all.filter((t) => t.id === args.tenant) : all;
+  const picked = args.tenant ? all.filter((t) => t.id === args.tenant) : all;
+  // Eval-only override, applied after seeding so the stored tenants (and config/tenants.json) are untouched.
+  const override = args.answerModel;
+  const tenants = override ? picked.map((t) => ({ ...t, answerModel: override })) : picked;
   if (tenants.length === 0) die(`Unknown tenant: ${args.tenant}`);
   for (const t of tenants) {
     const { rows } = await db.query<{ n: string | number }>('select count(*) as n from chunks where tenant_id = $1', [t.id]);

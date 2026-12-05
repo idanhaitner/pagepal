@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "No, the data region can't be changed after a workspace is created. You pick US or EU when you create the workspace, and it cannot be changed later. To move data to another region, you would export it and import it into a new workspace.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/getting-started.html",
+    "title": "Getting started | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/data-retention.html",
+    "title": "Data retention and deletion | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 79
+ },
+ "inputTokens": 2385,
+ "outputTokens": 79,
+ "costUsd": 0.000278
+}

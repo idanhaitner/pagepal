@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "No plano Business, o histórico de versões fica guardado por 1 ano.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/data-retention.html",
+    "title": "Data retention and deletion | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 31
+ },
+ "inputTokens": 2721,
+ "outputTokens": 31,
+ "costUsd": 0.0002876
+}

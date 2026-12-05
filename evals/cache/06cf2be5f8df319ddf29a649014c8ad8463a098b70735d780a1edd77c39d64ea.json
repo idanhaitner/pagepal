@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Yes, but only on Business annual plans. Those can pay by bank transfer against an invoice with net 30 payment terms. Other plans pay by major credit or debit card.\n\n(I can answer in English, Spanish, French, German, Portuguese, Italian, Dutch or Arabic.)",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/billing.html",
+    "title": "Billing and invoices | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 98
+ },
+ "inputTokens": 2554,
+ "outputTokens": 98,
+ "costUsd": 0.006088
+}

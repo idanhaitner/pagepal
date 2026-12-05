@@ -1,4 +1,4 @@
-import { parseConfig, type Theme } from './config.js';
+import { clean, parseConfig, type Theme } from './config.js';
 import { ICONS, icon } from './icons.js';
 import { renderMessage, textDir, type WidgetAnswer } from './render.js';
 import { STRINGS, isRtl } from './i18n.js';
@@ -168,11 +168,14 @@ export function mountWidget(cfg: WidgetConfig): WidgetHandles | null {
   const intro = bubble('m hi');
   intro.append(el('p', undefined, t.hello), el('p', undefined, t.how));
   let chips: HTMLElement | null = null;
-  if (theme.suggest.length) {
+  const setChips = (list: string[]) => {
+    chips?.remove();
+    chips = null;
+    if (!list.length) return;
     chips = el('div', 'chips');
     chips.setAttribute('role', 'group');
     chips.setAttribute('aria-label', t.suggested);
-    for (const q of theme.suggest) {
+    for (const q of list) {
       const c = el('button', 'chip', q);
       c.dir = 'auto';
       c.type = 'button';
@@ -180,7 +183,8 @@ export function mountWidget(cfg: WidgetConfig): WidgetHandles | null {
       chips.append(c);
     }
     intro.append(chips);
-  }
+  };
+  setChips(theme.suggest);
   const messages = el('div', 'msgs');
   messages.setAttribute('aria-live', 'polite');
   sc.append(intro, messages);
@@ -220,7 +224,22 @@ export function mountWidget(cfg: WidgetConfig): WidgetHandles | null {
     history.splice(0, Math.max(0, history.length - 10));
   };
 
+  let looked = theme.staticChips || saved.items.length > 0;
+  const lookup = async () => {
+    looked = true;
+    try {
+      const d = await (await post('/v1/suggest', { tenantId: cfg.tenant, path: location.pathname })).json();
+      const qs = (Array.isArray(d.questions) ? d.questions : [])
+        .map((q: unknown) => (typeof q == 'string' ? clean(q) : ''))
+        .filter((q: string) => q && q.length <= 80)
+        .slice(0, 3);
+      if (qs.length && !messages.children.length) setChips(qs);
+    } catch {
+      /* keep data-suggest */
+    }
+  };
   const showOpen = (open: boolean) => {
+    if (open && !looked) void lookup();
     wrap.classList.toggle('open', open);
     launcher.setAttribute('aria-expanded', String(open));
   };
@@ -308,8 +327,7 @@ export function mountWidget(cfg: WidgetConfig): WidgetHandles | null {
     input.disabled = true;
     send.disabled = true;
     lastQuestion = q;
-    chips?.remove();
-    chips = null;
+    setChips([]);
     addMsg('user', q);
     const typing = bubble('m typing');
     typing.append(el('span', 'sr', t.typing), el('i'), el('i'), el('i'));
@@ -371,10 +389,7 @@ export function mountWidget(cfg: WidgetConfig): WidgetHandles | null {
     messages.append(m);
     remember(q, a);
   }
-  if (saved.items.length) {
-    chips?.remove();
-    chips = null;
-  }
+  if (saved.items.length) setChips([]);
   showOpen(saved.open);
 
   document.body.append(host);

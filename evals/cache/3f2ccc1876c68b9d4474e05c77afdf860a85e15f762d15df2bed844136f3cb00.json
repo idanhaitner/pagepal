@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Single sign-on is included on the Business and Enterprise plans. It works with SAML 2.0 or OpenID Connect. Enterprise also adds SCIM provisioning for automatic user creation and removal.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/sso.html",
+    "title": "Single sign-on and account security | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 79
+ },
+ "inputTokens": 2572,
+ "outputTokens": 79,
+ "costUsd": 0.0002967
+}

@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Hi! Yes, for Business annual plans you can pay by bank transfer against an invoice, with payment terms of net 30 days. Only the workspace Owner can see or change billing.\n\nI can answer in English, Spanish, French, German, Portuguese, Italian, Dutch and Arabic.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/billing.html",
+    "title": "Billing and invoices | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 341
+ },
+ "inputTokens": 2537,
+ "outputTokens": 341,
+ "costUsd": 0.00042420000000000007
+}

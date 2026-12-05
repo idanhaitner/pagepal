@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Bei der Tour Harbour Highlights können Kinder ab 8 Jahren mitfahren (für Kinder von 8 bis 15 Jahren kostet sie 25 $). Für Kinder unter 8 Jahren ist sie nicht geeignet.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/tours.html",
+    "title": "Guided tours | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/kids.html",
+    "title": "Kids and child seats | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 96
+ },
+ "inputTokens": 3271,
+ "outputTokens": 96,
+ "costUsd": 0.007502
+}

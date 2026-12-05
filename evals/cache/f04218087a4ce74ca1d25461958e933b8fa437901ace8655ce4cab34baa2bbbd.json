@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "نعم، يمكنك تصدير مساحة العمل بأكملها، لكن هذا متاح فقط لمالكي مساحة العمل والمسؤولين (Owners وAdmins). ويمكن التصدير بصيغ **Markdown** أو **HTML** أو **PDF**. يتم إرسال رابط التنزيل إليك بالبريد الإلكتروني، وينتهي صلاحيته بعد 48 ساعة. كما يتضمن التصدير المرفقات، لكنه لا يتضمن سجل الصفحات.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/import-export.html",
+    "title": "Importing and exporting | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 311
+ },
+ "inputTokens": 2292,
+ "outputTokens": 311,
+ "costUsd": 0.0003847
+}

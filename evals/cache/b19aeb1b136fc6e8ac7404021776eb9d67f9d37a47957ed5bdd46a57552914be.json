@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "A cadeira para criança custa **$5 por dia**. Ela só pode ser instalada em **bicicletas urbanas (city bikes)**, não em e-bikes nem em tandems. Então, infelizmente, não dá para usar na e-bike.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/kids.html",
+    "title": "Kids and child seats | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 175
+ },
+ "inputTokens": 3027,
+ "outputTokens": 175,
+ "costUsd": 0.0003902
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the $58 full-day e-bike price and that the helmet is free with every rental. It is in Arabic and matches the documents.\"}",
+ "inputTokens": 2672,
+ "outputTokens": 66,
+ "costUsd": 0.006004
+}

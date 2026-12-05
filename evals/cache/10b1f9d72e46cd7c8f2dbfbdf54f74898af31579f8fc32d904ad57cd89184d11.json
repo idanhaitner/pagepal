@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Nee, een kinderzitje kan alleen op een stadsfiets worden gemonteerd, niet op een e-bike of tandem.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/kids.html",
+    "title": "Kids and child seats | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 196
+ },
+ "inputTokens": 2818,
+ "outputTokens": 196,
+ "costUsd": 0.0003798
+}

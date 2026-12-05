@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Gives $58 full-day e-bike price and states helmet is included at no extra cost; the $38 half-day price is supported by the documents.\"}",
+ "inputTokens": 2795,
+ "outputTokens": 67,
+ "costUsd": 0.00626
+}

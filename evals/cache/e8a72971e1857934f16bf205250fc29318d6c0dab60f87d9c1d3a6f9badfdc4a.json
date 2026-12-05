@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"All stated limits (Free 5 members, Team 3-100 seats, 10 guests, Business 10 min and 50 guests, Enterprise 100 min and custom guests) match the documents.\"}",
+ "inputTokens": 2256,
+ "outputTokens": 77,
+ "costUsd": 0.005282
+}

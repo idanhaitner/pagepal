@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the Team plan minimum of 3 seats (max 100), matching the documents, and is written in Dutch.\"}",
+ "inputTokens": 2153,
+ "outputTokens": 61,
+ "costUsd": 0.004916
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states a 14-day trial with no credit card needed. The extra detail about moving to the Free plan after the trial is supported by document 2.\"}",
+ "inputTokens": 2073,
+ "outputTokens": 60,
+ "costUsd": 0.004746
+}

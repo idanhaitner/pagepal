@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States Monday to Friday, 8:00 to 18:00 (6 PM) in US Eastern time, matching the documents; written in Arabic.\"}",
+ "inputTokens": 2201,
+ "outputTokens": 70,
+ "costUsd": 0.005102
+}

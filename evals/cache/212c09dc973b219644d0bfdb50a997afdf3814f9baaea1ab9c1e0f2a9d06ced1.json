@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer gives $140 for a city bike per week, matching the expected fact. The helmet, lock and lights claim is supported by the documents. It is written in German.\"}",
+ "inputTokens": 2721,
+ "outputTokens": 73,
+ "costUsd": 0.006172
+}
