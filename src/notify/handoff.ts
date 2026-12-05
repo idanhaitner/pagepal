@@ -4,7 +4,7 @@ import type { Notifier } from './notifier.js';
 
 const RETENTION_MS = 30 * 86_400_000;
 
-/** Store the handoff (kept 30 days), then notify. Slack payloads carry only the env var NAME, never the webhook URL. */
+/** Store the handoff (kept 30 days), then notify. Slack payloads carry only the env var NAME, never the webhook URL; likewise `toEnv` names the env var holding the owner address, resolved only by the live notifier. */
 export async function handleHandoff(
   deps: { db: Db; notifier: Notifier },
   tenant: Tenant,
@@ -22,6 +22,7 @@ export async function handleHandoff(
   await deps.notifier.send('email', tenant.id, {
     kind: 'handoff',
     to: tenant.handoff.email ?? null,
+    ...(tenant.handoff.emailEnv ? { toEnv: tenant.handoff.emailEnv } : {}),
     visitorEmail: email,
     question,
   });
