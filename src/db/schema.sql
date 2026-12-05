@@ -108,4 +108,9 @@ create table if not exists page_suggestions (
   primary key (tenant_id, url)
 );
 
+alter table messages add column if not exists conversation_id text;  -- widget-generated id, groups one visitor's questions
+alter table messages add column if not exists page_path text;         -- path only (no query/hash) the question was asked on
+alter table messages add column if not exists reply_lang text;        -- language code of the question (see visitorLang)
+alter table messages add column if not exists topic_id int;
+create index if not exists messages_tenant_created_idx on messages (tenant_id, created_at);
 alter table messages add column if not exists gap_id int;   -- set once a not_sure message is grouped

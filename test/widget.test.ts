@@ -365,6 +365,38 @@ describe('mounted widget', () => {
     expect(Object.keys(sessionStorage)).toEqual(['ssb:chat:bike-hire']);
   });
 
+  describe('conversation id and page path (Task 28)', () => {
+    const bodies = () => fetchMock.mock.calls.filter((c) => String(c[0]).endsWith('/v1/chat')).map((c) => JSON.parse(c[1].body));
+    it('sends one conversationId across messages and page loads, a new one after the transcript is cleared, and the pathname', async () => {
+      fetchMock.mockImplementation(() => json(200, { status: 'answered', text: 'ok', sources: [] }));
+      const h = mount()!;
+      await ask(h, 'one');
+      await ask(h, 'two');
+      document.body.replaceChildren();
+      const h2 = mount()!;
+      await ask(h2, 'three');
+      const [a, b, c] = bodies();
+      expect(a.conversationId).toMatch(/^[A-Za-z0-9_-]{16,32}$/);
+      expect(b.conversationId).toBe(a.conversationId);
+      expect(c.conversationId).toBe(a.conversationId);
+      expect(a.pagePath).toBe(location.pathname);
+      sessionStorage.clear();
+      document.body.replaceChildren();
+      const h3 = mount()!;
+      await ask(h3, 'four');
+      const d = bodies()[3];
+      expect(d.conversationId).toMatch(/^[A-Za-z0-9_-]{16,32}$/);
+      expect(d.conversationId).not.toBe(a.conversationId);
+    });
+    it('ignores a tampered stored conversation id', async () => {
+      fetchMock.mockImplementation(() => json(200, { status: 'answered', text: 'ok', sources: [] }));
+      sessionStorage.setItem('ssb:chat:bike-hire', JSON.stringify({ open: false, items: [], cid: 'bad id!' }));
+      const h = mount()!;
+      await ask(h, 'one');
+      expect(bodies()[0].conversationId).toMatch(/^[A-Za-z0-9_-]{16,32}$/);
+    });
+  });
+
   describe('conversation survives moving between pages (same tab)', () => {
     const newPage = () => {
       document.body.replaceChildren();
