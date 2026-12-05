@@ -1,18 +1,20 @@
 # Build state: AI support chatbot
 
-status: PAUSED          # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT_GATE | DONE
+status: AT_GATE          # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT_GATE | DONE
 gate: B2               # current target gate (Round 1 stand-out features; Gate C after it)
 plan: docs/plans/features-1.md
 spec: docs/specs/features-1.md   # parent spec docs/specs/design.md still applies
-last_done: Task 26 (/v1/suggest + per-page chips in the widget)
-next: Task 27 (e2e, security scan, REPORT, handbook, AT_GATE, PR) (see "Next steps")
+last_done: Task 27 (e2e, security scan, REPORT Round 1 section, handbook Rev 4)
+next: Round 1 review by Idan (PR build/b2-round1 -> main); then Gate C plan (see "Next steps")
 updated: 2026-12-05
 
 ## Blockers / manual steps for Idan
-- Status is PAUSED. To resume the routine: set `status: RUNNING` in STATE.md on `main` (the routine creates `build/chatbot` from `main`).
-- Optional, for Task 24e: add GitHub repo secrets CHATBOT_ANTHROPIC_API_KEY and VOYAGE_API_KEY (Settings > Secrets and variables > Actions) so the real-AI release check runs on PRs to main.
+- **Gate B2 ready: review the PR `build/b2-round1` -> `main`** ("Round 1 features: gap fixer, languages, page-aware chips"). REPORT.md section "Round 1 features" and handbook Rev 4 summarise it. Open points for your decision: (1) French held-out 3/4 is below the 90% per-language floor (one item, not inspected); grow the per-language held-out sample or accept; (2) tuning is 77/78, not literally 100% (one item flips between runs; lg-q-011 is the known dog-in-trailer label disagreement); (3) widget gzip budget raised to 11 KB (10.3 KB now).
+- **Anthropic credit:** balance was $2.62 on 2026-12-05 with auto-reload off (Idan's Console). Enough for review; top up (~$10) before Gate C or any further tuning/release-check runs, or approve switching the eval grader from Sonnet to Haiku (~20x cheaper per run). A full English + languages eval costs ~$0.60-0.70 with the Sonnet grader.
+- CI: the fake-mode e2e job had been red on `main` since 9621c9b (off-topic change); fixed on this branch in 139b1f0, so `main` turns green when the PR merges.
+- Optional, for Task 24e: add GitHub repo secrets CHATBOT_ANTHROPIC_API_KEY and VOYAGE_API_KEY (Settings > Secrets and variables > Actions) so the real-AI release check runs on PRs to main. Without them it prints a notice and passes.
 - Gate C: prerequisites done by Idan on 2026-12-04 (domain idanhaitner.dev on Cloudflare DNS, AWS CLI profile `ssb` in eu-north-1, Neon project in Frankfurt with vector, Anthropic `ssb-demo` workspace at $5/month, second Voyage key; checklist docs/gate-c-setup.md). The remaining Gate C manual steps come from the Gate C plan later: secrets into SSM (script), `terraform apply` from his Mac, DNS records (or a Cloudflare token), SES production access.
-- Decide (open question from 2026-12-05): add "match the client's site design" tasks now (after Task 27) or keep them for the later premium-look round with mockups. See "Parked ideas".
+- Decide (open question from 2026-12-05): add "match the client's site design" tasks now or keep them for the later premium-look round with mockups. See "Parked ideas".
 
 ## Where things live
 - 2026-12-05 live session (Idan: "work on a brand new branch"): Round 1 work continues on branch `build/b2-round1` (from `main` d1934ec), not `build/chatbot`. Status stays PAUSED so the routine does not start a parallel run.
@@ -20,7 +22,7 @@ updated: 2026-12-05
 - Only one session works on the repo at a time. As of 2026-12-05 the live sessions are closed; the scheduled routine is the only writer once status is RUNNING. The earlier live-session instruction "after Task 24f, stop" no longer applies.
 
 ## Next steps (in order)
-1. Task 27: e2e, vibe-security scan of the new code, REPORT section, handbook, status AT_GATE (gate B2), PR `build/b2-round1` -> `main`.
+1. Idan reviews the B2 PR.
 2. After Idan approves B2: Gate C (deploy) with its own plan.
 
 ## Parked ideas (not in the plan; need Idan's go-ahead)
@@ -119,6 +121,8 @@ updated: 2026-12-05
 - 2026-12-05 Task 25 (commit 123326c): src/suggest/generate.ts generateSuggestions() after ingestDocs in ingestTenant and in the prospect ingest: stale rows deleted, max 50 pages per run in stable order, unchanged pages (sha256 of text) and PDFs skipped, spend checked before each Haiku call (max 300 tokens, page text escaped in <page> tags with the answer prompt's esc helper, now exported), recordUsage after; strict JSON (malformed -> none kept, hash stored); questions cleaned and filtered (control/bidi, >80 chars, http/www./<>[] and long hex dropped), each verified by retrieve: score >= MIN_SCORE + 0.1 and top chunk on this page; first 3 kept; upsert per tenant. Real ingest: bike-hire 15 pages 38 questions $0.0014, pagestack 21 pages 55 questions $0.0019; 34/36 pages have chips. Spot-check: bike-hire/bikes.html "What bikes are available to hire?", "What is the maximum rider weight for city bikes?", "Are training wheels available for kids' bikes?"; pagestack/api-limits.html "What are the API rate limits for each plan?", "What does a 429 Too Many Requests error mean?", "How do I know how many API requests I have left?"; pagestack/chat-integration.html "How do I connect Pagestack to my team chat tool?", "What activity does the chat connector send to my chat app?", "Are page contents shared with the chat tool?". Review: approved. Parked minors: 'keep 3' test asserts only <=3; catch path, mid-run spend stop and tenant isolation untested; a real `npm run ingest` now needs CHATBOT_ANTHROPIC_API_KEY (fake mode still offline); an LLM/Voyage throw stops suggestions (not ingest) and the page is retried next run; the catch-all also swallows DB errors.
 
 - 2026-12-05 Task 26 (commit b68c5d4): POST /v1/suggest {tenantId, path}: front() (tenant + origin + CORS as chat) -> path string <= 300 chars starting with '/' -> own rate-limit bucket 'suggest:'+tenant (30 per 10 min) before the lookup -> tenant-scoped match of allowed origin + normalised path (query/hash dropped, '/' = '/index.html', trailing slash ignored) against page_suggestions; {questions} (empty when none); no AI call. Widget: on first open only (unless data-suggest-mode="static") posts location.pathname; replaces the chips when questions come back (max 3, cleaned again, textContent, dir=auto), keeps data-suggest on error/empty. Prospect page unchanged (its data-suggest is the fallback; the lookup applies automatically). Widget gzip 10123 -> 10277 B (dist); ruling: test cap raised from 10 KB to 11 KB (spec said 8 KB, 9 KB if i18n; Arabic + i18n had already passed 10 KB in Task 24f) — logged here for Idan. Review: approved. Ruling: the product-handbook update for Tasks 24g-26 is done once in Task 27 (gate). Parked minors: cross-tenant test checks only unknown paths (add a same-path row for t2); normUrl returns null on parse failure so null can match null (same tenant only); '/..' normalises to the home page's chips (same tenant only).
+
+- 2026-12-05 Task 27: e2e/features.spec.ts (chips differ between two pages of each demo site, es-ES Spanish interface, ar-SA RTL (ruling: Arabic replaces Hebrew since 24f), owner flow: uncovered question -> not-sure -> updateGaps + owner link via a loopback-only test hook in scripts/e2e-server.ts (E2E_HOOKS=1, 127.0.0.1:8788, Host + X-E2E-Hook required after VS-15) -> answer saved -> 'From <business>' source). Bug fixed: Chrome sends `Origin: null` on the owner page's own form POST (no-referrer policy), so saves got 403; the guard now accepts Origin null only with Sec-Fetch-Site same-origin (unit-tested; judged sound by the scan). CI fake-mode e2e (red on main since 9621c9b: gate misses became off-topic with no email form, and the lexical fake embedder never reaches the not-sure band) fixed in 139b1f0: fake mode seeds decoy chunks the demo fake LLM answers NOT_SURE (owner answers still win). Screenshots (real mode): owner-page, chips-page-a/b, widget-es, widget-ar; report/digest-sample.txt. vibe-security scan of 3f5ab21..HEAD: 0 Critical/High/Medium; VS-15 Low fixed (e2e hook), VS-16 (gap label = visitor wording shown as question of an owner answer) and VS-17 (digest repeats visitor URLs; fix with VS-10 in the Gate C email adapter) open Low. REPORT.md 'Round 1 features' section; handbook Rev 4 + PDF. 775 unit, fake e2e 21/21, real e2e 21/21. No AI calls except the real e2e/screenshot runs (< $0.05). Final whole-branch review not run as a separate pass (each task had its own spec+quality review; Idan's gate review is the broad review). Status AT_GATE.
 
 ## Scores log
 - 2026-12-05 Task 25: real ingest with suggestion generation, both demo tenants, $0.0033.
