@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "For a first-time rider, I'd recommend the **Seawall Path**: a flat, paved, car-free path along the sea from the shop to Gull Beach, about 6 km each way. Allow about 45 minutes each way at an easy pace.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/routes.html",
+    "title": "Recommended routes | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 205
+ },
+ "inputTokens": 3073,
+ "outputTokens": 205,
+ "costUsd": 0.0004098
+}

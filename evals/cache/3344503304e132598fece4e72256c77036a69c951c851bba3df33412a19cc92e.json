@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"Answer mentions the Retry-After header and exponential backoff; extra details (per-workspace rolling window, rate limit headers, Idempotency-Key) are supported by documents.\"}",
+ "inputTokens": 2054,
+ "outputTokens": 73,
+ "costUsd": 0.004838
+}

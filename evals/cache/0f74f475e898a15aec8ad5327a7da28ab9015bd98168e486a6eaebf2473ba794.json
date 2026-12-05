@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states the lock after 10 failed attempts for 15 minutes; extra details (1-hour reset links, SSO button) are supported by the documents.\"}",
+ "inputTokens": 2188,
+ "outputTokens": 64,
+ "costUsd": 0.005016
+}

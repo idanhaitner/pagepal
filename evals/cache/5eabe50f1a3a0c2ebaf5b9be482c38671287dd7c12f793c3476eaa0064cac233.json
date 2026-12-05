@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Pagestack has a free plan, and paid plans are priced per seat (Owner, Admin or Editor). Viewers and Commenters are free:\n\n- **Free:** $0, up to 5 members\n- **Team:** $8 per seat per month, or $80 per seat per year (3 to 100 seats)\n- **Business:** $16 per seat per month, or $160 per seat per year (10 seat minimum)\n- **Enterprise:** custom pricing, contact sales (100 seat minimum)\n\nAnnual plans save about 17% compared with paying monthly. Prices are in US dollars. Viewers and guests are free.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/seats.html",
+    "title": "Seats and members | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 208
+ },
+ "inputTokens": 2601,
+ "outputTokens": 208,
+ "costUsd": 0.0003641
+}
