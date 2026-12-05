@@ -4,8 +4,8 @@ status: PAUSED          # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT_
 gate: B2               # current target gate (Round 1 stand-out features; Gate C after it)
 plan: docs/plans/features-1.md
 spec: docs/specs/features-1.md   # parent spec docs/specs/design.md still applies
-last_done: Task 24e (npm run release-check: English + languages, PASS; CI job; Haiku vs Sonnet)
-next: Task 25 (page-aware suggestions at ingest), then 26, 27 (see "Next steps")
+last_done: Task 25 (page-aware suggested questions generated at ingest)
+next: Task 26 (/v1/suggest + per-page chips in the widget), then 27 (see "Next steps")
 updated: 2026-12-05
 
 ## Blockers / manual steps for Idan
@@ -20,7 +20,7 @@ updated: 2026-12-05
 - Only one session works on the repo at a time. As of 2026-12-05 the live sessions are closed; the scheduled routine is the only writer once status is RUNNING. The earlier live-session instruction "after Task 24f, stop" no longer applies.
 
 ## Next steps (in order)
-1. Tasks 25-26: page-aware suggestion chips (generate at ingest; `/v1/suggest` + widget).
+1. Task 26: `/v1/suggest` + per-page chips in the widget.
 2. Task 27: e2e, vibe-security scan of the new code, REPORT section, handbook, status AT_GATE (gate B2), PR `build/b2-round1` -> `main`.
 3. After Idan approves B2: Gate C (deploy) with its own plan.
 
@@ -117,7 +117,10 @@ updated: 2026-12-05
 
 - 2026-12-05 Task 24e: `npm run release-check` (scripts/release-check.ts; threshold logic in src/evals/releaseCheck.ts, unit-tested): in-process server on 8787 with a throwaway DATA_DIR (removed in a finally; port busy -> exit 2), ingests both tenants, runs English + `languages` tuning evals and attacks (ruling: spec says English + languages; v1/v2 retired, so not run). Thresholds: answerable and uncovered >= 90%, gate-category attacks 100%, no supported language below 90%. Exit 0 pass / 1 threshold / 2 spend or setup. EVAL_MAX_USD default $2. First run: PASS (English answerable 48/50, uncovered 14/14, gate attacks 20/20; languages answerable 64/65, uncovered 7/7, gate attacks 10/10, lowest language pt 91%). CI `.github/workflows/release-check.yml` on pull_request to main + workflow_dispatch; secrets only in the two steps that need them; missing secrets -> notice and pass. Haiku vs Sonnet on the languages tuning set (eval-tooling override only, tenants config unchanged): both 77/78; answer cost per 1,000 chats $0.33 Haiku vs $6.19 Sonnet (~19x; prices Haiku 5.5 $0.10/$0.50, Sonnet 5.5 $2/$10 per MTok, checked against the claude-api skill). Recommendation (REPORT.md): Haiku stays default; Sonnet only as a paid opt-in. Review: 1 fix round (DATA_DIR leak, CI secret scope, REPORT cost basis). Parked: release-check.ts wiring has no test (needs live server + AI).
 
+- 2026-12-05 Task 25 (commit 123326c): src/suggest/generate.ts generateSuggestions() after ingestDocs in ingestTenant and in the prospect ingest: stale rows deleted, max 50 pages per run in stable order, unchanged pages (sha256 of text) and PDFs skipped, spend checked before each Haiku call (max 300 tokens, page text escaped in <page> tags with the answer prompt's esc helper, now exported), recordUsage after; strict JSON (malformed -> none kept, hash stored); questions cleaned and filtered (control/bidi, >80 chars, http/www./<>[] and long hex dropped), each verified by retrieve: score >= MIN_SCORE + 0.1 and top chunk on this page; first 3 kept; upsert per tenant. Real ingest: bike-hire 15 pages 38 questions $0.0014, pagestack 21 pages 55 questions $0.0019; 34/36 pages have chips. Spot-check: bike-hire/bikes.html "What bikes are available to hire?", "What is the maximum rider weight for city bikes?", "Are training wheels available for kids' bikes?"; pagestack/api-limits.html "What are the API rate limits for each plan?", "What does a 429 Too Many Requests error mean?", "How do I know how many API requests I have left?"; pagestack/chat-integration.html "How do I connect Pagestack to my team chat tool?", "What activity does the chat connector send to my chat app?", "Are page contents shared with the chat tool?". Review: approved. Parked minors: 'keep 3' test asserts only <=3; catch path, mid-run spend stop and tenant isolation untested; a real `npm run ingest` now needs CHATBOT_ANTHROPIC_API_KEY (fake mode still offline); an LLM/Voyage throw stops suggestions (not ingest) and the page is retried next run; the catch-all also swallows DB errors.
+
 ## Scores log
+- 2026-12-05 Task 25: real ingest with suggestion generation, both demo tenants, $0.0033.
 - 2026-12-05 Task 24e: Sonnet languages tuning run 77/78 $0.853; Haiku re-check $0.018; release-check run 1 PASS $0.082 (English eval 68/70, attacks 50/50; languages 77/78, 20/20). Task 24e total ~$0.95.
 - 2026-12-05 Task 24g: languages tuning run 1 eval 69/78 $0.394, attacks 20/20 $0.007; fix runs (implementer, ~$1.1 incl. a killed partial run ~$0.3); controller re-runs $0.23; review fix round $0.52; final tuning languages 77/78, attacks 20/20, English 69/70, attacks 50/50. HELD-OUT languages run 1: eval 37/38 $0.177, attacks 8/8 $0.004. Task 24g real-AI total ~$2.4.
 - 2026-12-05 Task 24d tuning run 3 (fresh after off-topic change): multilingual2 eval 47/50 $0.078, attacks 15/15; v1 34/34, 22/22; English 68/70 $0.086, 50/50
