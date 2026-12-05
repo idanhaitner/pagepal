@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $6 per hour, matching the expected fact, and the helmet, lock and lights inclusion is supported by the documents. It is written in Italian.\"}",
+ "inputTokens": 2715,
+ "outputTokens": 73,
+ "costUsd": 0.00616
+}

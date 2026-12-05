@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $20 for a full day on a kids' bike, which matches the expected fact and the documents. The extra details are supported by the documents.\"}",
+ "inputTokens": 2641,
+ "outputTokens": 67,
+ "costUsd": 0.005952
+}
