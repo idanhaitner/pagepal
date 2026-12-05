@@ -3,8 +3,10 @@ export type Turn = { role: 'user' | 'assistant'; content: string };
 const MAX_MESSAGE = 500;
 const MAX_TURN = 2000;
 const MAX_HISTORY = 10;
+const MAX_PATH = 300;
+const CONVERSATION_ID = /^[A-Za-z0-9_-]{16,32}$/;
 
-type Result = { ok: true; message: string; history: Turn[] } | { ok: false; error: string };
+type Result = { ok: true; message: string; history: Turn[]; conversationId?: string; pagePath?: string } | { ok: false; error: string };
 
 /** Validate an untrusted /chat body. Malformed input is rejected, never coerced; errors never echo input. */
 export function validateChat(body: unknown): Result {
@@ -28,5 +30,18 @@ export function validateChat(body: unknown): Result {
       history.push({ role: t.role, content: t.content });
     }
   }
-  return { ok: true, message, history };
+
+  // Both optional so older widgets keep working; present-but-malformed is rejected, never coerced.
+  let conversationId: string | undefined;
+  if (b.conversationId !== undefined) {
+    if (typeof b.conversationId !== 'string' || !CONVERSATION_ID.test(b.conversationId)) return { ok: false, error: 'invalid conversationId' };
+    conversationId = b.conversationId;
+  }
+  let pagePath: string | undefined;
+  if (b.pagePath !== undefined) {
+    if (typeof b.pagePath !== 'string' || b.pagePath.length > MAX_PATH || !b.pagePath.startsWith('/')) return { ok: false, error: 'invalid pagePath' };
+    // query and hash can carry tokens or personal data: keep the path only
+    pagePath = b.pagePath.split(/[?#]/, 1)[0];
+  }
+  return { ok: true, message, history, ...(conversationId ? { conversationId } : {}), ...(pagePath ? { pagePath } : {}) };
 }
