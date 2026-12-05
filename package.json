@@ -12,6 +12,7 @@
     "ingest": "tsx scripts/ingest.ts",
     "digest": "tsx scripts/digest.ts",
     "purge": "tsx scripts/purge.ts",
+    "migrate": "tsx scripts/migrate.ts",
     "make:pdfs": "tsx scripts/make-pdfs.ts",
     "docs:handbook": "node docs/guide/render.mjs product-handbook",
     "dev": "tsx src/server/dev.ts",
@@ -26,6 +27,7 @@
   "devDependencies": {
     "@playwright/test": "^1.63.0",
     "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
     "esbuild": "^0.28.2",
     "happy-dom": "^21.0.4",
     "pdf-lib": "^1.17.1",
@@ -40,6 +42,7 @@
     "@hono/node-server": "^2.1.11",
     "cheerio": "^1.2.0",
     "hono": "^4.13.23",
+    "pg": "^8.23.1",
     "unpdf": "^2.2.3"
   }
 }
