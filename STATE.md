@@ -6,7 +6,8 @@ plan: docs/plans/gate-c.md   # approved by Idan 2026-12-06; Tasks 35-45
 spec: docs/specs/design.md   # Gate C section; features-1.md and owner-dashboard.md still apply
 last_done: Gate B3 merged (PR #8, ad9aaa9)
 next: Task 35 (Postgres adapter)
-updated: 2026-12-06
+updated: 2026-12-05
+run: routine/2026-12-05-task-35 in progress (started 2026-12-05 23:23 UTC)
 
 ## Blockers / manual steps for Idan
 - None open. Gate C prerequisites cleared by Idan on 2026-12-06 (plan approved, Anthropic credit topped up, Terraform domains allowed in the cloud environment, Cloudflare token created, site-design item moved to the premium-look round). Idan starts each run with "Run now" (claude.ai/code/routines/trig_01ERW4egrTuVJwukA6DBL52y); manual-only, up to 8 tasks per run. Task 43 stops for his deploy.
