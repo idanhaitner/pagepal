@@ -1,0 +1,168 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import { openDb, type Db } from '../src/db/client.js';
+import { parseRange } from '../src/insights/range.js';
+import { maskPersonal } from '../src/insights/mask.js';
+import { buildDashboardModel, sampleDashboardModel } from '../src/insights/stats.js';
+import type { Tenant } from '../src/tenants/types.js';
+
+const NOW = new Date('2026-12-05T12:00:00Z');
+const DAY = 86_400_000;
+const ago = (d: number, extraMs = 0) => new Date(NOW.getTime() - d * DAY - extraMs);
+const tenant = (id: string, over: Partial<Tenant> = {}): Tenant => ({
+  id, name: 'Shop ' + id, tier: 'local', allowedOrigins: [], allowedLinkDomains: [], sources: {},
+  rateLimit: { max: 10, windowSec: 60 }, dailySpendCapUsd: 1, handoff: {}, gapFixer: true, ...over,
+});
+
+let db: Db;
+beforeEach(async () => { db = await openDb(); });
+
+async function topic(t: string, label: string, createdAt: Date, wordings: string[] = [label]): Promise<number> {
+  const r = await db.query<{ id: number }>('insert into topics(tenant_id,label,wordings,created_at) values ($1,$2,$3::jsonb,$4) returning id', [t, label, JSON.stringify(wordings), createdAt]);
+  return r.rows[0]!.id;
+}
+async function msg(t: string, at: Date, o: { answered?: boolean; conv?: string | null; page?: string | null; lang?: string | null; topic?: number | null; q?: string } = {}) {
+  await db.query(
+    'insert into messages(tenant_id,created_at,question,answer,answered,conversation_id,page_path,reply_lang,topic_id) values ($1,$2,$3,$4,$5,$6,$7,$8,$9)',
+    [t, at, o.q ?? 'q', 'a', o.answered ?? true, o.conv ?? null, o.page ?? null, o.lang ?? null, o.topic ?? null],
+  );
+}
+
+describe('parseRange', () => {
+  it('parseRange clamps', () => {
+    expect(parseRange('7')).toBe(7);
+    expect(parseRange(30)).toBe(30);
+    expect(parseRange('90')).toBe(90);
+    for (const bad of ['365', 'abc', '-7', undefined, null, '', '30.5', '7abc', 0, NaN, ['7'], {}]) expect(parseRange(bad)).toBe(30);
+  });
+});
+
+describe('maskPersonal', () => {
+  it('masks emails', () => {
+    expect(maskPersonal('mail anna@example.com or bob.smith@mail.co.uk please')).toBe('mail a***@***.com or b***@***.uk please');
+  });
+  it('masks phone numbers', () => {
+    expect(maskPersonal('call +44 20 7946 0123 now')).toBe('call +•••••••••123 now');
+    expect(maskPersonal('(555) 123-4567')).toBe('•••••••567');
+  });
+  it('leaves dates, prices and short numbers alone', () => {
+    for (const s of ['2026-12-05', '$1,500', 'open 9-17', 'room 12345', 'order 2026-12-05 for $1,500.00']) expect(maskPersonal(s)).toBe(s);
+  });
+});
+
+describe('buildDashboardModel', () => {
+  it('empty tenant stats', async () => {
+    const m = await buildDashboardModel(db, tenant('t1'), 30, NOW);
+    expect(m.sample).toBe(false);
+    expect(m.tenantName).toBe('Shop t1');
+    expect(m.countingSince).toBeNull();
+    expect(m.usage).toEqual({ conversations: null, questions: 0, answeredPct: null, emailRequests: 0, topPages: [], languages: [] });
+    expect(m.topics).toEqual([]);
+    expect(m.missing).toEqual({ open: [], answered: [] });
+    expect(JSON.stringify(m)).not.toMatch(/NaN/);
+  });
+
+  it('range boundaries: exactly N days old is in, older is out', async () => {
+    await msg('t1', ago(30), { q: 'in' });
+    await msg('t1', ago(30, 1), { q: 'out' });
+    const m = await buildDashboardModel(db, tenant('t1'), 30, NOW);
+    expect(m.usage.questions).toBe(1);
+    expect((await buildDashboardModel(db, tenant('t1'), 7, NOW)).usage.questions).toBe(0);
+    expect((await buildDashboardModel(db, tenant('t1'), 90, NOW)).usage.questions).toBe(2);
+  });
+
+  it('never reads rows older than 90 days', async () => {
+    await msg('t1', ago(91), { conv: 'old', lang: 'en', page: '/old' });
+    const m = await buildDashboardModel(db, tenant('t1'), 90, NOW);
+    expect(m.usage.questions).toBe(0);
+    expect(m.countingSince).toBeNull();
+  });
+
+  it('usage: answeredPct rounds, conversations/pages/languages use new-field rows only', async () => {
+    await msg('t1', ago(1), { answered: true });  // legacy row, no new fields
+    await msg('t1', ago(2), { answered: true, conv: 'c1', page: '/prices', lang: 'en' });
+    await msg('t1', ago(3), { answered: false, conv: 'c1', page: '/prices', lang: 'en' });
+    await msg('t1', ago(4), { answered: true, conv: 'c2', page: '/hours', lang: 'es' });
+    await msg('t1', ago(5), { answered: true, conv: 'c3', page: '/bikes', lang: 'en' });
+    await msg('t1', ago(6), { answered: true, conv: 'c3', page: '/faq', lang: 'en' });
+    await db.query("insert into handoffs(tenant_id,email,question,created_at) values ('t1','a@b.co','q',$1),('t1','a@b.co','q',$2)", [ago(2), ago(40)]);
+    const m = await buildDashboardModel(db, tenant('t1'), 30, NOW);
+    expect(m.usage.questions).toBe(6);
+    expect(m.usage.answeredPct).toBe(83); // 5/6 = 83.33
+    expect(m.usage.conversations).toBe(3);
+    expect(m.usage.emailRequests).toBe(1);
+    expect(m.usage.topPages).toEqual(['/prices', '/bikes', '/faq']);
+    expect(m.usage.languages).toEqual([{ lang: 'en', pct: 80 }, { lang: 'es', pct: 20 }]);
+    expect(m.countingSince?.toISOString()).toBe(ago(6).toISOString());
+  });
+
+  it('topics: counts, previous period, isNew, top 10, label', async () => {
+    const a = await topic('t1', 'Opening hours?', ago(60), ['Opening hours?', 'when open <b>']);
+    const b = await topic('t1', 'Parking?', ago(5));
+    for (let i = 0; i < 3; i++) await msg('t1', ago(1 + i), { topic: a });
+    for (let i = 0; i < 2; i++) await msg('t1', ago(31 + i), { topic: a });   // previous window
+    await msg('t1', ago(2), { topic: b });
+    await msg('t1', ago(61), { topic: b });  // beyond previous window
+    const m = await buildDashboardModel(db, tenant('t1'), 30, NOW);
+    expect(m.topics.map((t) => [t.label, t.count, t.previous, t.isNew])).toEqual([['Opening hours?', 3, 2, false], ['Parking?', 1, 0, true]]);
+    expect(m.topics[0]!.wordings).toEqual(['Opening hours?', 'when open <b>']);
+
+    for (let i = 0; i < 12; i++) { const id = await topic('t1', 'extra ' + i, ago(3)); await msg('t1', ago(1), { topic: id }); }
+    expect((await buildDashboardModel(db, tenant('t1'), 30, NOW)).topics).toHaveLength(10);
+  });
+
+  it('wordings are masked', async () => {
+    const id = await topic('t1', 'write to anna@example.com', ago(1), ['call +44 20 7946 0123']);
+    await msg('t1', ago(1), { topic: id });
+    await db.query("insert into gaps(tenant_id,label,wordings,count,last_seen) values ('t1','mail bob@x.org',$1::jsonb,2,$2)", [JSON.stringify(['(555) 123-4567']), ago(1)]);
+    await db.query("insert into owner_answers(tenant_id,question,answer,updated_at) values ('t1','ask carl@y.com','ok',$1)", [ago(1)]);
+    const m = await buildDashboardModel(db, tenant('t1'), 30, NOW);
+    expect(m.topics[0]!.label).toBe('write to a***@***.com');
+    expect(m.topics[0]!.wordings).toEqual(['call +•••••••••123']);
+    expect(m.missing!.open[0]!.label).toBe('mail b***@***.org');
+    expect(m.missing!.open[0]!.wordings).toEqual(['•••••••567']);
+    expect(m.missing!.answered[0]!.question).toBe('ask c***@***.com');
+  });
+
+  it('missing: open and answered, null when gapFixer is off', async () => {
+    await db.query("insert into gaps(tenant_id,label,wordings,count,last_seen,status) values ('t1','Dogs?',$1::jsonb,7,$2,'open'),('t1','Old',$1::jsonb,3,$3,'open'),('t1','Done',$1::jsonb,9,$2,'answered'),('t1','No',$1::jsonb,9,$2,'dismissed')",
+      [JSON.stringify(['a', 'b', 'c', 'd']), ago(2), ago(40)]);
+    await db.query("insert into owner_answers(tenant_id,question,answer,updated_at) values ('t1','Done','Yes',$1),('t1','Ancient','x',$2)", [ago(3), ago(50)]);
+    const m = await buildDashboardModel(db, tenant('t1'), 30, NOW);
+    expect(m.missing!.open).toHaveLength(1);
+    expect(m.missing!.open[0]).toMatchObject({ label: 'Dogs?', count: 7, wordingCount: 4, wordings: ['a', 'b', 'c'] });
+    expect(m.missing!.open[0]!.lastSeen.toISOString()).toBe(ago(2).toISOString());
+    expect(m.missing!.answered.map((a) => [a.question, a.answer])).toEqual([['Done', 'Yes']]);
+    const off = await buildDashboardModel(db, tenant('t1', { gapFixer: false }), 30, NOW);
+    expect(off.missing).toBeNull();
+  });
+
+  it('tenant isolation for every field', async () => {
+    const tp = await topic('t2', 'Other topic', ago(1));
+    await msg('t2', ago(1), { conv: 'x', page: '/x', lang: 'de', topic: tp });
+    await db.query("insert into handoffs(tenant_id,email,question,created_at) values ('t2','a@b.co','q',$1)", [ago(1)]);
+    await db.query("insert into gaps(tenant_id,label,count,last_seen) values ('t2','G',1,$1)", [ago(1)]);
+    await db.query("insert into owner_answers(tenant_id,question,answer) values ('t2','Q','A')");
+    const m = await buildDashboardModel(db, tenant('t1'), 30, NOW);
+    expect(m.usage).toEqual({ conversations: null, questions: 0, answeredPct: null, emailRequests: 0, topPages: [], languages: [] });
+    expect(m.countingSince).toBeNull();
+    expect(m.topics).toEqual([]);
+    expect(m.missing).toEqual({ open: [], answered: [] });
+  });
+
+  it('a message pointing at another tenant topic does not leak it', async () => {
+    const tp = await topic('t2', 'Secret', ago(1));
+    await msg('t1', ago(1), { topic: tp });
+    expect((await buildDashboardModel(db, tenant('t1'), 30, NOW)).topics).toEqual([]);
+  });
+});
+
+describe('sampleDashboardModel', () => {
+  it('is flagged sample, needs no db, uses suggestions', () => {
+    const m = sampleDashboardModel(tenant('t1'), ['Is there parking?', 'Do you deliver?'], NOW);
+    expect(m.sample).toBe(true);
+    expect(m.range).toBe(30);
+    expect(m.topics.map((t) => t.label)).toEqual(['Is there parking?', 'Do you deliver?']);
+    expect(m.usage.questions).toBeGreaterThan(0);
+    expect(m.countingSince).toBeNull();
+  });
+});
