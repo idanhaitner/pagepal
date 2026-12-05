@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Se chover forte, depende da situação:\n\n- **Previsão de mau tempo:** pode remarcar uma vez, gratuitamente, até 2 horas antes da hora de início.\n- **Fecho por tempestade, gelo ou vento sustentado acima de 50 km/h:** pode escolher reembolso total ou remarcação gratuita para qualquer dia nos próximos 12 meses.\n- **Chuva leve:** não dá direito a cancelamento gratuito, mas oferecemos capas impermeáveis grátis.\n- **Passeios guiados:** se cancelarmos por mau tempo, recebe reembolso total ou pode mudar de data.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/weather-cancellation.html",
+    "title": "Weather and cancellation | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/booking.html",
+    "title": "How to book | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/rental-terms.pdf",
+    "title": "rental-terms.pdf"
+   }
+  ],
+  "outputTokens": 237
+ },
+ "inputTokens": 2871,
+ "outputTokens": 237,
+ "costUsd": 0.008112
+}

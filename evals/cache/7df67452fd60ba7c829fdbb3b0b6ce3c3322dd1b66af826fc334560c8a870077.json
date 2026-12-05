@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "لا يُشترط الحجز المسبق، لكننا ننصح به في الصيف، خصوصاً للدراجات الكهربائية. نرحّب بالزبائن الذين يحضرون مباشرة، لكن الأولوية في الدراجات تكون للحاجزين، وفي عطلات نهاية الأسبوع الصيفية غالباً ما تنفد الدراجات الكهربائية قبل الساعة 11:00 صباحاً.\n\nيمكنك الحجز عبر الإنترنت أو بالهاتف على الرقم (555) 010-0142 خلال ساعات العمل.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/booking.html",
+    "title": "How to book | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 220
+ },
+ "inputTokens": 2699,
+ "outputTokens": 220,
+ "costUsd": 0.007598
+}

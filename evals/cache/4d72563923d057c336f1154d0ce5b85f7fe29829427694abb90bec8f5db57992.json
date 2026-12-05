@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the 20% booking fee for online booking, and the extra details (balance at pick-up, 30% for groups) are supported by the documents. It is written in Italian.\"}",
+ "inputTokens": 2433,
+ "outputTokens": 77,
+ "costUsd": 0.005636
+}

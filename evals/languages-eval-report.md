@@ -5,8 +5,8 @@
 - Subset: all
 - Models: answer bike-hire `claude-haiku-5-5`, pagestack `claude-haiku-5-5`, judge `claude-sonnet-5-5`
 - MIN_SCORE: 0.35
-- API cost this run: $0.3167
-- Cached-equivalent cost (answers and verdicts served from cache): $0.0796
+- API cost this run: $0.0180
+- Cached-equivalent cost (answers and verdicts served from cache): $0.3781
 - Held-out runs only happen at milestones; the tuning set is used day to day.
 - Test sets were written by the builder before the bot; held-out sets were not used for tuning.
 

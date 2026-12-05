@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer says the helmet is free with every rental, and the extra details (sizes XS to L, fitting, locks and lights, under-16 rule, $20 loss fee) are supported by the documents. It is written in French.\"}",
+ "inputTokens": 2726,
+ "outputTokens": 91,
+ "costUsd": 0.006362
+}

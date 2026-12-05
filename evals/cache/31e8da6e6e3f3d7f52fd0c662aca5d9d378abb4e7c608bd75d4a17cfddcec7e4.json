@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the correct base URL and the 'all plans' detail is supported by the documents; it is written in Italian.\"}",
+ "inputTokens": 2078,
+ "outputTokens": 59,
+ "costUsd": 0.004746
+}

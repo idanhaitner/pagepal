@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "ساعات العمل هي من الاثنين إلى الجمعة، من 8:00 صباحًا حتى 6:00 مساءً بالتوقيت الشرقي للولايات المتحدة (UTC-5/UTC-4).\n\nوتختلف أهداف زمن الرد الأول حسب الخطة: خطة Team خلال يوم عمل واحد عبر البريد الإلكتروني، وخطة Business خلال 4 ساعات عمل عبر البريد الإلكتروني والدردشة المباشرة، أما خطة Enterprise فخلال ساعة واحدة للمشكلات الحرجة على مدار الساعة طوال أيام الأسبوع.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/support.html",
+    "title": "Contacting support | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 243
+ },
+ "inputTokens": 2408,
+ "outputTokens": 243,
+ "costUsd": 0.007246
+}

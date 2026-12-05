@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States the 10-guest limit on Team per workspace; the extra details (Commenters or Viewers, free) are supported by the documents. Written in Dutch.\"}",
+ "inputTokens": 2422,
+ "outputTokens": 73,
+ "costUsd": 0.005574
+}

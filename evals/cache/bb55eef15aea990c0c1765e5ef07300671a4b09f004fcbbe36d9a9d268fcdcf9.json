@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the $150 e-bike deposit; the extra details (card hold, no cash, release within 5 business days) are supported by the documents. It is written in Arabic.\"}",
+ "inputTokens": 2538,
+ "outputTokens": 77,
+ "costUsd": 0.005846
+}

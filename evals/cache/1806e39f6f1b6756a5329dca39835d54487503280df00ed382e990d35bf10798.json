@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "مرحبًا! نعم، الدخول الموحد (SSO) متاح في خطة Business عبر SAML 2.0 وOpenID Connect، ويمكن للمالكين (Owners) والمشرفين (Admins) فقط إعداده من الإعدادات ثم الأمان.\n\nأما SCIM (الإنشاء والإزالة التلقائية للمستخدمين) فهو متاح في خطة Enterprise فقط، أي أنه غير متاح في Business.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/sso.html",
+    "title": "Single sign-on and account security | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/faq.html",
+    "title": "Frequently asked questions | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 176
+ },
+ "inputTokens": 2595,
+ "outputTokens": 176,
+ "costUsd": 0.00695
+}

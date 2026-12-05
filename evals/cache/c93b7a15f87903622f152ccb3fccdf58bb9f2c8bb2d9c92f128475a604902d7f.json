@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Puedes reservar con hasta 90 días de antelación.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/booking.html",
+    "title": "How to book | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 24
+ },
+ "inputTokens": 2756,
+ "outputTokens": 24,
+ "costUsd": 0.005752
+}

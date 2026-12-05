@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Im Team-Tarif läuft der Support per E-Mail, und die Ziel-Erstantwortzeit beträgt 1 Werktag. Bitte schreibe von der E-Mail-Adresse, die in deinem Konto hinterlegt ist, an support@pagestack.example.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/support.html",
+    "title": "Contacting support | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 103
+ },
+ "inputTokens": 2351,
+ "outputTokens": 103,
+ "costUsd": 0.005732
+}

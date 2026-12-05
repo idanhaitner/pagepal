@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states $18 per hour and that cash deposits are not accepted; extra details ($100 deposit, cash for rental fee) are supported by documents. Written in Dutch.\"}",
+ "inputTokens": 2511,
+ "outputTokens": 80,
+ "costUsd": 0.005822
+}

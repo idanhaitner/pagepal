@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "¡Hola! Los precios son en dólares estadounidenses (USD) por puesto al mes:\n\n- **Team:** $8 por puesto al mes (o $80 por puesto al año).\n- **Business:** $16 por puesto al mes (o $160 por puesto al año).\n\nTen en cuenta que solo los Owners, Admins y Editors cuentan como puestos; los Viewers y Commenters son gratis. Team admite de 3 a 100 puestos y Business requiere un mínimo de 10.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/seats.html",
+    "title": "Seats and members | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 185
+ },
+ "inputTokens": 2739,
+ "outputTokens": 185,
+ "costUsd": 0.007328
+}
