@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Oi! A cadeirinha infantil (child seat) custa $5 por dia. Ela só pode ser instalada em bicicletas urbanas (city bikes), então não dá para usar em e-bikes nem em tandems. Temos 10 cadeirinhas, e é bom reservar na hora da reserva, porque elas esgotam nos fins de semana de verão.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/kids.html",
+    "title": "Kids and child seats | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/bikes.html",
+    "title": "Our bikes and fleet | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 135
+ },
+ "inputTokens": 3044,
+ "outputTokens": 135,
+ "costUsd": 0.007438
+}

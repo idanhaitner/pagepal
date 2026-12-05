@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States typical range of about 60 km in German; the extra Lighthouse Loop 24 km detail is supported by the documents.\"}",
+ "inputTokens": 2467,
+ "outputTokens": 62,
+ "costUsd": 0.005554
+}

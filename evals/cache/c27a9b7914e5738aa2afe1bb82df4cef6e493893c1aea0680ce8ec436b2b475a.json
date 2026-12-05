@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "¡Hola! La e-bike cuesta $58 por día completo (en dólares estadounidenses). Y sí, el casco va incluido sin coste adicional, junto con el candado y las luces.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 75
+ },
+ "inputTokens": 3041,
+ "outputTokens": 75,
+ "costUsd": 0.006832
+}

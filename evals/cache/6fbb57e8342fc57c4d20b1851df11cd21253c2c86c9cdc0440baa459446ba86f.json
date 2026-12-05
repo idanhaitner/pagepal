@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Par défaut, un jeton d'accès personnel expire au bout de 90 jours. Lors de la création, vous pouvez choisir une durée d'expiration comprise entre 1 jour et 365 jours.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/api-auth.html",
+    "title": "API authentication | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 74
+ },
+ "inputTokens": 2697,
+ "outputTokens": 74,
+ "costUsd": 0.006134
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer says child seats fit city bikes only, not e-bikes. Extra details (price, age, weight, reservation) are supported by the documents. Written in Dutch.\"}",
+ "inputTokens": 2631,
+ "outputTokens": 77,
+ "costUsd": 0.006032
+}

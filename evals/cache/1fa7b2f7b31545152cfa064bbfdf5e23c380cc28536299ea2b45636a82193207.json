@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Als je jaarlijks betaalt, bespaar je ongeveer 17% ten opzichte van maandelijks betalen. De jaarprijs is gelijk aan 10 maanden. Dat betekent:\n\n- **Team:** $80 per seat per jaar in plaats van $96 (12 × $8), dus $16 besparing per seat.\n- **Business:** $160 per seat per jaar in plaats van $192 (12 × $16), dus $32 besparing per seat.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 168
+ },
+ "inputTokens": 2646,
+ "outputTokens": 168,
+ "costUsd": 0.006972
+}

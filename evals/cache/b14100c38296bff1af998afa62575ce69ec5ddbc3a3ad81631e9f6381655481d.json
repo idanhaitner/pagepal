@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states 10% for 8-15 bikes and 15% for 16+; extra details (8+ bikes, max 30, 48 hours ahead) are supported by documents; written in German.\"}",
+ "inputTokens": 2526,
+ "outputTokens": 83,
+ "costUsd": 0.005882
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states 4 business hours (4 horas úteis) for Business, matching documents; extra details on channels and hours are supported.\"}",
+ "inputTokens": 2316,
+ "outputTokens": 64,
+ "costUsd": 0.005272
+}
