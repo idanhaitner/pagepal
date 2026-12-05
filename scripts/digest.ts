@@ -4,6 +4,7 @@ import { createFakeEmbedder, type Embedder } from '../src/ai/embedder.js';
 import { createBudgetedVoyageEmbedder } from '../src/ai/budgetedEmbedder.js';
 import { UpstreamError } from '../src/ai/errors.js';
 import { voyageBudgetUsd } from '../src/security/providerBudget.js';
+import { updateTopics } from '../src/insights/topics.js';
 import { updateGaps } from '../src/gaps/cluster.js';
 import { buildGapDigest } from '../src/gaps/digest.js';
 import { createOutboxNotifier } from '../src/notify/notifier.js';
@@ -43,6 +44,7 @@ async function main() {
     const since = new Date(Date.now() - days * 86_400_000);
     try {
       await updateGaps(db, embedder, tenant.id, since);
+      await updateTopics(db, embedder, tenant.id, new Date(Date.now() - 90 * 86_400_000));
     } catch (e) {
       if (e instanceof UpstreamError && e.status === 402) {
         console.error('Embedding budget for this month is used up, so the digest was not built. Raise VOYAGE_MONTHLY_BUDGET_USD or try again next month.');
