@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Single sign-on (SSO) is beschikbaar op de abonnementen Business en Enterprise. Het is ook te lezen in de veelgestelde vragen en in de plannenoverzicht.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/sso.html",
+    "title": "Single sign-on and account security | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/faq.html",
+    "title": "Frequently asked questions | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 76
+ },
+ "inputTokens": 2775,
+ "outputTokens": 76,
+ "costUsd": 0.0003155
+}

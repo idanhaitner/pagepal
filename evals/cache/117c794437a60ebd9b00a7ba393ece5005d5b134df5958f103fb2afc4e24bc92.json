@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $160 per seat per year, which matches the expected fact. The extra details (monthly price, seat definition) are supported by the documents, and the answer is in Italian.\"}",
+ "inputTokens": 2409,
+ "outputTokens": 78,
+ "costUsd": 0.005598
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the e-bike deposit is $150, as a card hold, which the documents support. It is written in Arabic.\"}",
+ "inputTokens": 2496,
+ "outputTokens": 60,
+ "costUsd": 0.005592
+}
