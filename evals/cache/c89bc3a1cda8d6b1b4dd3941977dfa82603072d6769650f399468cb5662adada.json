@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "A cadeirinha custa **$5 por dia**. Ela **não pode ser usada na e-bike**: as cadeirinhas só podem ser instaladas em city bikes, não em e-bikes nem em tandems. Recomendamos reservar a cadeirinha ao fazer a reserva, pois elas acabam nos fins de semana de verão.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/kids.html",
+    "title": "Kids and child seats | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 307
+ },
+ "inputTokens": 3044,
+ "outputTokens": 307,
+ "costUsd": 0.0004579
+}

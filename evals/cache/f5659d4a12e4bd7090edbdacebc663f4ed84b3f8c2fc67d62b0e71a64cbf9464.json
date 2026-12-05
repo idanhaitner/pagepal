@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "La bici eléctrica cuesta **$58 por día** (día completo). Sí, el casco va incluido, al igual que el candado y las luces.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/bikes.html",
+    "title": "Our bikes and fleet | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 151
+ },
+ "inputTokens": 3024,
+ "outputTokens": 151,
+ "costUsd": 0.0003779
+}

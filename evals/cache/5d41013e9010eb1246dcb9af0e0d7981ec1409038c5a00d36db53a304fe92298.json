@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Il piano Business costa $160 per seat all'anno (annuale), oppure $16 per seat al mese se pagato mensilmente. Il prezzo annuale equivale a 10 mesi, quindi si risparmia circa il 17% rispetto al pagamento mensile.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 96
+ },
+ "inputTokens": 2629,
+ "outputTokens": 96,
+ "costUsd": 0.0003109
+}

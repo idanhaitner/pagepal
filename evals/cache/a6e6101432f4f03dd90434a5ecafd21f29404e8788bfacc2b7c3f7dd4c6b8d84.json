@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Oi! Sim, as entregas de webhook que falham são repetidas **5 vezes**, com intervalo crescente (exponential backoff) ao longo de **24 horas**. Seu endpoint precisa responder com status 2xx em até 10 segundos.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/webhooks.html",
+    "title": "Webhooks | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 219
+ },
+ "inputTokens": 2339,
+ "outputTokens": 219,
+ "costUsd": 0.0003434
+}

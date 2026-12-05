@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states 25 km/h, matching the expected fact and the documents, and is written in Italian.\"}",
+ "inputTokens": 2701,
+ "outputTokens": 54,
+ "costUsd": 0.005942
+}

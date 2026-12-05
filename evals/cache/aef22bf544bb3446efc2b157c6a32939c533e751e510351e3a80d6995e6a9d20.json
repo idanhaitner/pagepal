@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states about 17% savings, matching the expected fact and documents, and is written in Dutch.\"}",
+ "inputTokens": 2403,
+ "outputTokens": 54,
+ "costUsd": 0.005346
+}

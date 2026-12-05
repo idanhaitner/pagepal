@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states release within 5 business days (Werktage), matching the expected fact and documents; written in German.\"}",
+ "inputTokens": 2539,
+ "outputTokens": 55,
+ "costUsd": 0.005628
+}

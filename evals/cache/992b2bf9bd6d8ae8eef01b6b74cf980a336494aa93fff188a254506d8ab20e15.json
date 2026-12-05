@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer says SSO is available on Business and Enterprise and SCIM on Enterprise only, which matches the documents. It is written in Arabic.\"}",
+ "inputTokens": 2426,
+ "outputTokens": 70,
+ "costUsd": 0.005552
+}

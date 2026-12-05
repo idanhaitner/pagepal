@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States $58 full-day e-bike price and helmet included at no extra cost, matching 'free with every rental'; lock and lights are supported by documents.\"}",
+ "inputTokens": 2772,
+ "outputTokens": 70,
+ "costUsd": 0.006244
+}

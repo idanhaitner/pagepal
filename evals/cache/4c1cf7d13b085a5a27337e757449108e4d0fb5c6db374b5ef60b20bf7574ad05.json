@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $25 per child for Harbour Highlights, supported by the documents, and is written in Arabic.\"}",
+ "inputTokens": 2682,
+ "outputTokens": 58,
+ "costUsd": 0.005944
+}

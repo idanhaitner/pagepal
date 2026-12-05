@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states net 30 days payment term, consistent with the document (Business annual plans paying by bank transfer), written in Dutch.\"}",
+ "inputTokens": 2455,
+ "outputTokens": 65,
+ "costUsd": 0.00556
+}

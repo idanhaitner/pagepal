@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer says walk-ins are welcome, and its extra details (booking recommended in summer, e-bikes sell out by 11am) are supported by the documents. It is written in Arabic.\"}",
+ "inputTokens": 2543,
+ "outputTokens": 82,
+ "costUsd": 0.005906
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer says walk-ins are welcome and booking is optional but recommended. Priority for booked customers and the e-bike sellout before 11:00 am match the documents.\"}",
+ "inputTokens": 2529,
+ "outputTokens": 76,
+ "costUsd": 0.005818
+}

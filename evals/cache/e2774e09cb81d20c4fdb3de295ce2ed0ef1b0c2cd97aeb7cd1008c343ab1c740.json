@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states a first response target of 4 business hours (4 horas úteis) for Business, matching the expected fact and documents, and is written in Portuguese.\"}",
+ "inputTokens": 2276,
+ "outputTokens": 72,
+ "costUsd": 0.005272
+}

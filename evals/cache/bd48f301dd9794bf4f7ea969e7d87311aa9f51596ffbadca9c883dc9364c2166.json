@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States minimum age 16 for e-bike; the extra 18 to sign the agreement is supported by documents. Written in French.\"}",
+ "inputTokens": 2620,
+ "outputTokens": 62,
+ "costUsd": 0.00586
+}
