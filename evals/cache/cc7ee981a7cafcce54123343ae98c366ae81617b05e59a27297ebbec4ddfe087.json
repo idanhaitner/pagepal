@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states 5 retries, matching the expected fact; extra details (24 hours backoff, 10s, 100 failures) are supported by the documents. Written in Portuguese.\"}",
+ "inputTokens": 2174,
+ "outputTokens": 80,
+ "costUsd": 0.005148
+}

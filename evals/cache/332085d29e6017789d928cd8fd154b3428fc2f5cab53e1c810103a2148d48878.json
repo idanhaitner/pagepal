@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States 5 MB for JSON request body, matching the expected fact; written in Portuguese (with a minor English phrase 'Maximum request body').\"}",
+ "inputTokens": 1971,
+ "outputTokens": 70,
+ "costUsd": 0.004642
+}
