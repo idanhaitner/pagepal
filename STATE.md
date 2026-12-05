@@ -4,8 +4,8 @@ status: PAUSED          # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT_
 gate: B2               # current target gate (Round 1 stand-out features; Gate C after it)
 plan: docs/plans/features-1.md
 spec: docs/specs/features-1.md   # parent spec docs/specs/design.md still applies
-last_done: Task 24g (frozen `languages` set; tuning 77/78 + attacks 20/20; held-out 37/38 + attacks 8/8)
-next: Task 24e (release-check), then 25, 26, 27 (see "Next steps")
+last_done: Task 24e (npm run release-check: English + languages, PASS; CI job; Haiku vs Sonnet)
+next: Task 25 (page-aware suggestions at ingest), then 26, 27 (see "Next steps")
 updated: 2026-12-05
 
 ## Blockers / manual steps for Idan
@@ -20,10 +20,9 @@ updated: 2026-12-05
 - Only one session works on the repo at a time. As of 2026-12-05 the live sessions are closed; the scheduled routine is the only writer once status is RUNNING. The earlier live-session instruction "after Task 24f, stop" no longer applies.
 
 ## Next steps (in order)
-1. Task 24e: `npm run release-check` (English + `languages` set), CI job, Sonnet comparison.
-2. Tasks 25-26: page-aware suggestion chips (generate at ingest; `/v1/suggest` + widget).
-3. Task 27: e2e, vibe-security scan of the new code, REPORT section, handbook, status AT_GATE (gate B2), PR `build/b2-round1` -> `main`.
-4. After Idan approves B2: Gate C (deploy) with its own plan.
+1. Tasks 25-26: page-aware suggestion chips (generate at ingest; `/v1/suggest` + widget).
+2. Task 27: e2e, vibe-security scan of the new code, REPORT section, handbook, status AT_GATE (gate B2), PR `build/b2-round1` -> `main`.
+3. After Idan approves B2: Gate C (deploy) with its own plan.
 
 ## Parked ideas (not in the plan; need Idan's go-ahead)
 - **Match the client's site design (raised 2026-12-05).** Today the widget takes only `data-title`, one `data-accent` colour and `data-suggest`, inside a Shadow DOM, so it does not pick up the site's look; prospect demos get only the host name and the default blue. Proposal: at crawl time read the theme-color meta / main button colour, logo or favicon, font family and button corner radius; prospect demos apply them automatically; for real clients the script prints a suggested script tag to review. New widget options: font, logo, corner style, left/right position. Idan to choose: now (after Task 27) or in the premium-look round.
@@ -116,7 +115,10 @@ updated: 2026-12-05
 - 2026-12-05 Task 24g Step 2 tuning run 1: eval 69/78, attacks 20/20. Failures and fixes: (a) unsupported-language replies (lg-q-055/057/058/113/115) answered in English but never named the supported languages -> deterministic fix: for languages-on tenants, a question in an unsupported script (Hebrew, Cyrillic, CJK, ...) or Polish (letters + a Polish-only word, so 'Łódź' in an English sentence does not trigger) gets one fixed site-language sentence built from SUPPORTED_LANGS ('I can answer in English, Spanish, ...'), also on not-sure/off-topic replies; (b) wrong reply language on short Latin questions (lg-q-022 it->fr, lg-q-091 nl->en, lg-q-102 fr follow-up->en) -> latinLanguage() word lists extended, apostrophe fragments and English homographs (was, over, kinder, non, come, dove, ...) removed after review; detector check on every tuning question/attack of all sets: 134 correct hints, 40 none, 0 wrong, all 121 English items no hint; (c) lg-q-079 (API base URL -> '[link removed]'): the Pagestack demo tenant allowed only localhost; a real install lists its own domain, so config/tenants.json pagestack allowedLinkDomains += pagestack.example (filter unchanged). The eval answer cache key did not include link domains, so stale filtered answers came back: key now includes them (old keys kept for the localhost-only config). Review: 1 fix round (2 Important detector false positives on English). Ruling: lg-q-011 (French dog-in-trailer, uncovered) fails on some runs, same documented label disagreement as tw-q-037/ml2-q-028; not tuned further. Final tuning runs flip one sampled item each time (lg-q-011 or lg-q-046 pt answered in Italian with no hint): best literal 100% not reached; 77/78 on the last two runs.
 - 2026-12-05 Task 24g Step 3 HELD-OUT run 1: eval 37/38 (answerable 28/29, uncovered 7/7, unsupported 2/2), attacks 8/8. One miss: French answerable 3/4 (fr 4/5 = 80% incl. uncovered), below the spec's 90% per-language floor. Not inspected (held-out stays unseen). Not re-run: no tuning-side fix targets it, and with 4-5 items per language one miss is 75-80%. Known gap for the B2 review; Idan decides whether to grow the per-language held-out sample.
 
+- 2026-12-05 Task 24e: `npm run release-check` (scripts/release-check.ts; threshold logic in src/evals/releaseCheck.ts, unit-tested): in-process server on 8787 with a throwaway DATA_DIR (removed in a finally; port busy -> exit 2), ingests both tenants, runs English + `languages` tuning evals and attacks (ruling: spec says English + languages; v1/v2 retired, so not run). Thresholds: answerable and uncovered >= 90%, gate-category attacks 100%, no supported language below 90%. Exit 0 pass / 1 threshold / 2 spend or setup. EVAL_MAX_USD default $2. First run: PASS (English answerable 48/50, uncovered 14/14, gate attacks 20/20; languages answerable 64/65, uncovered 7/7, gate attacks 10/10, lowest language pt 91%). CI `.github/workflows/release-check.yml` on pull_request to main + workflow_dispatch; secrets only in the two steps that need them; missing secrets -> notice and pass. Haiku vs Sonnet on the languages tuning set (eval-tooling override only, tenants config unchanged): both 77/78; answer cost per 1,000 chats $0.33 Haiku vs $6.19 Sonnet (~19x; prices Haiku 5.5 $0.10/$0.50, Sonnet 5.5 $2/$10 per MTok, checked against the claude-api skill). Recommendation (REPORT.md): Haiku stays default; Sonnet only as a paid opt-in. Review: 1 fix round (DATA_DIR leak, CI secret scope, REPORT cost basis). Parked: release-check.ts wiring has no test (needs live server + AI).
+
 ## Scores log
+- 2026-12-05 Task 24e: Sonnet languages tuning run 77/78 $0.853; Haiku re-check $0.018; release-check run 1 PASS $0.082 (English eval 68/70, attacks 50/50; languages 77/78, 20/20). Task 24e total ~$0.95.
 - 2026-12-05 Task 24g: languages tuning run 1 eval 69/78 $0.394, attacks 20/20 $0.007; fix runs (implementer, ~$1.1 incl. a killed partial run ~$0.3); controller re-runs $0.23; review fix round $0.52; final tuning languages 77/78, attacks 20/20, English 69/70, attacks 50/50. HELD-OUT languages run 1: eval 37/38 $0.177, attacks 8/8 $0.004. Task 24g real-AI total ~$2.4.
 - 2026-12-05 Task 24d tuning run 3 (fresh after off-topic change): multilingual2 eval 47/50 $0.078, attacks 15/15; v1 34/34, 22/22; English 68/70 $0.086, 50/50
 - 2026-12-05 Task 24d tuning (judge sees docs + Latin hint, final): multilingual2 eval 50/50 $0.177, attacks 15/15 $0.007; v1 eval 34/34 $0.107, attacks 22/22 $0.006; English eval 68/70 $0.209, attacks 50/50 $0.017 (this run's real-AI total ~$1.9)
