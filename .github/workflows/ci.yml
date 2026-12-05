@@ -6,6 +6,8 @@ on:
 
 permissions:
   contents: read
+  # gitleaks-action lists the PR's commits on pull_request events (403 without this).
+  pull-requests: read
 
 jobs:
   test:
