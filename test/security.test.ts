@@ -229,3 +229,10 @@ test('validateChat: conversationId and pagePath pass through, are optional, and 
   for (const bad of ['/' + 'a'.repeat(300), 'x/y', 'https://evil.test/x', '', 5, null])
     expect(validateChat({ message: 'x', pagePath: bad }).ok, JSON.stringify(bad)).toBe(false);
 });
+
+test('validateChat: pagePath with control, bidi or whitespace characters is rejected; query is still dropped', () => {
+  for (const bad of ['/a\u202eb', '/a\u0000b', '/a b', '/a\nb', '/a\u200bb'])
+    expect(validateChat({ message: 'x', pagePath: bad }).ok, JSON.stringify(bad)).toBe(false);
+  expect((validateChat({ message: 'x', pagePath: '/contact?x' }) as any).pagePath).toBe('/contact');
+  expect((validateChat({ message: 'x', pagePath: '/contact?x=a b' }) as any).pagePath).toBe('/contact');
+});
