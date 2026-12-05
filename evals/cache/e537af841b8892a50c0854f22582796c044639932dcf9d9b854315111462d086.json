@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states release is usually shown within 5 business days (Werktagen), matching the expected fact and documents, and is written in German.\"}",
+ "inputTokens": 2531,
+ "outputTokens": 63,
+ "costUsd": 0.005692
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States the payment term is net 30 days for Business annual invoices, matching the documents, and is written in Dutch.\"}",
+ "inputTokens": 2430,
+ "outputTokens": 58,
+ "costUsd": 0.00544
+}
