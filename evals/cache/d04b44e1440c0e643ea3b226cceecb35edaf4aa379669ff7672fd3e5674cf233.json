@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "سعر الـ e-bike ليوم كامل هو 58 دولاراً أمريكياً، وهو يشمل الخوذة والقفل والإضاءة. نعم، الخوذة مجانية مع كل عملية تأجير.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/helmets-safety.html",
+    "title": "Helmets and safety | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 179
+ },
+ "inputTokens": 2922,
+ "outputTokens": 179,
+ "costUsd": 0.0003817
+}

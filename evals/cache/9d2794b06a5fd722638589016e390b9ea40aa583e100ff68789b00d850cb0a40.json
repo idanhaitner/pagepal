@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Op het Team-abonnement kun je maximaal 10 gasten per workspace uitnodigen. Gasten kunnen Commenters of Viewers zijn en zijn gratis.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/workspaces-roles.html",
+    "title": "Workspaces and roles | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/seats.html",
+    "title": "Seats and members | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 73
+ },
+ "inputTokens": 2669,
+ "outputTokens": 73,
+ "costUsd": 0.006068
+}

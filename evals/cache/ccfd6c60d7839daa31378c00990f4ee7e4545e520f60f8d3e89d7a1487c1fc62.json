@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $16 per seat per month; the annual price and 10-seat minimum are supported by the documents. It is written in French.\"}",
+ "inputTokens": 2492,
+ "outputTokens": 63,
+ "costUsd": 0.005614
+}

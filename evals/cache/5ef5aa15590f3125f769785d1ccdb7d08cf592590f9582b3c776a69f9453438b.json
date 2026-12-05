@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Hello! A full-day e-bike rental at Port Alder Bike Hire costs $58. The price includes a helmet, lock and lights. You must be 16 or older to ride an e-bike.\n\nI can answer in English, Spanish, French, German, Portuguese, Italian, Dutch and Arabic.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/bikes.html",
+    "title": "Our bikes and fleet | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 239
+ },
+ "inputTokens": 3048,
+ "outputTokens": 239,
+ "costUsd": 0.0004243
+}

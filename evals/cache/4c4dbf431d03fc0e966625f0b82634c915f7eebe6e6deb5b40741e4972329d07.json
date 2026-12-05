@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states about 60 km per charge, matching the expected fact; the Lighthouse Loop detail is supported by the documents. It is written in German.\"}",
+ "inputTokens": 2450,
+ "outputTokens": 70,
+ "costUsd": 0.0056
+}

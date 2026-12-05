@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"L'answer afferma che gli access token OAuth durano 1 ora, in linea con il fatto atteso; il dato sui refresh token (30 giorni) è supportato dai documenti.\"}",
+ "inputTokens": 2383,
+ "outputTokens": 85,
+ "costUsd": 0.005616
+}

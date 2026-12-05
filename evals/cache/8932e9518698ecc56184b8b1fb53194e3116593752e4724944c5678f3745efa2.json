@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states free cancellation up to 24 hours before start time, matching the expected fact and documents; written in Portuguese.\"}",
+ "inputTokens": 2572,
+ "outputTokens": 62,
+ "costUsd": 0.005764
+}

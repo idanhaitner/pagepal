@@ -2,6 +2,8 @@ import { randomBytes } from 'node:crypto';
 import { isIP } from 'node:net';
 import type { Db } from '../db/client.js';
 import type { Embedder } from '../ai/embedder.js';
+import type { Llm } from '../ai/llm.js';
+import { generateSuggestions } from '../suggest/generate.js';
 import { crawlSite, MAX_PAGES_PROSPECT } from '../ingest/crawl.js';
 import { ingestDocs } from '../ingest/ingest.js';
 import { assertPublicUrl, defaultResolver, guardedFetch, type Resolver } from '../security/ssrf.js';
@@ -14,6 +16,8 @@ export const PROSPECT_BASE = 'http://localhost:8787';
 export type ProspectDeps = {
   db: Db;
   embedder: Embedder;
+  /** With an llm, page-aware suggested questions are generated after the ingest. */
+  llm?: Llm;
   fetchFn?: typeof fetch;
   resolver?: Resolver;
   now?: () => Date;
@@ -64,5 +68,6 @@ export async function createProspectDemo(rawUrl: string, deps: ProspectDeps): Pr
   };
   await seedTenants(deps.db, [tenant]);
   await ingestDocs(deps.db, deps.embedder, tenantId, docs);
+  if (deps.llm) await generateSuggestions({ db: deps.db, embedder: deps.embedder, llm: deps.llm }, tenant, docs);
   return { url: `${PROSPECT_BASE}/p/${tenantId}?t=${viewToken}`, tenantId, pages: docs.length };
 }

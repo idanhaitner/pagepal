@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "En el plan gratuito puedes tener hasta 5 miembros en total, de cualquier rol. Ten en cuenta que el plan Free no admite invitados.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/seats.html",
+    "title": "Seats and members | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/workspaces-roles.html",
+    "title": "Workspaces and roles | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 63
+ },
+ "inputTokens": 2611,
+ "outputTokens": 63,
+ "costUsd": 0.005852
+}

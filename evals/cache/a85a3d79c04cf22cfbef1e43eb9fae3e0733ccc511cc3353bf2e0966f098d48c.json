@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "In summer (1 May to 30 September) we're open every day from 8:30 am to 6:00 pm, so we close at 6:00 pm. All bikes must be back by closing time, and the last hourly rental starts 90 minutes before closing.\n\nI can answer in English, Spanish, French, German, Portuguese, Italian, Dutch or Arabic.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/hours-location.html",
+    "title": "Hours and location | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 119
+ },
+ "inputTokens": 2789,
+ "outputTokens": 119,
+ "costUsd": 0.006768
+}

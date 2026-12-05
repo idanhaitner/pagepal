@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Die Kaution wird als Kartenbelastung (Kartenvorautorisierung) gehalten und nach der Rückgabe des unbeschädigten Fahrrads freigegeben. Ihre Bank zeigt die Freigabe normalerweise innerhalb von 5 Werktagen an.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/deposits-id.html",
+    "title": "Deposits and ID | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 107
+ },
+ "inputTokens": 2780,
+ "outputTokens": 107,
+ "costUsd": 0.0003315
+}

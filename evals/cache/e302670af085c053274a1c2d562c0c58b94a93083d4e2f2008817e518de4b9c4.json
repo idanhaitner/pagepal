@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Op het Team-abonnement kunt u 10 gasten uitnodigen per werkruimte.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/workspaces-roles.html",
+    "title": "Workspaces and roles | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 39
+ },
+ "inputTokens": 2669,
+ "outputTokens": 39,
+ "costUsd": 0.0002864
+}

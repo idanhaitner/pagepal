@@ -44,6 +44,8 @@ export class BudgetExceededError extends Error {
 export class Meter {
   apiUsd = 0;
   cachedUsd = 0;
+  /** Answer-model cost only (hits and misses, judge excluded): what the answered items would cost live. */
+  answerUsd = 0;
   constructor(readonly maxUsd: number) {}
   add(costUsd: number, hit: boolean): void {
     if (hit) this.cachedUsd += costUsd;
@@ -112,6 +114,11 @@ export function createJudgeLlm(inner: Llm, db: Db, meter: Meter, cacheDir: strin
   };
 }
 
+/** Cache-key part for a tenant's link domains: empty for the original `['localhost']` config. */
+export function linkDomainsKeyPart(domains: readonly string[]): string[] {
+  return domains.length === 1 && domains[0] === 'localhost' ? [] : [`links:${JSON.stringify(domains)}`];
+}
+
 /**
  * Answer through the real pipeline, cached under sha256(question + system prompt + hash of each retrieved chunk
  * + model). Retrieval repeats inside answerQuestion on a miss. Below MIN_SCORE no model is called, so nothing is cached.
@@ -139,6 +146,9 @@ export async function pipelineAnswer(
       ...(lang ? [`lang:${lang}`] : []),
       // Earlier turns change the prompt, so they are part of the key; items without history keep their old keys.
       ...(history.length > 0 ? [`history:${JSON.stringify(history)}`] : []),
+      // The link filter runs before caching, so link domains change the stored text. Keys for the original
+      // ['localhost'] config stay unchanged.
+      ...linkDomainsKeyPart(tenant.allowedLinkDomains),
     ]),
   );
   const rec = recordingLlm(deps.llm);
@@ -151,6 +161,7 @@ export async function pipelineAnswer(
     deps.cacheDir ?? DEFAULT_CACHE_DIR,
   );
   meter.add(r.costUsd, r.hit);
+  meter.answerUsd += r.costUsd;
   // The retrieved chunks ride along for the judge (ambiguous questions); they are not part of the cached value.
   return { ...r.value, retrieved: chunks };
 }

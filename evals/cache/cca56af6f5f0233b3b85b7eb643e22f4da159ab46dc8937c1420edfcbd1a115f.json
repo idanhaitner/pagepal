@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "O aluguel de uma e-bike por uma semana (7 dias) custa $260 (em dólares americanos), incluindo capacete, cadeado e luzes.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 60
+ },
+ "inputTokens": 3048,
+ "outputTokens": 60,
+ "costUsd": 0.0003348
+}

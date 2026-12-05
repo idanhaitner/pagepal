@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Tienes que mostrar un documento de identidad con foto válido y emitido por un gobierno: pasaporte, carnet de conducir o documento nacional de identidad. La persona que firma el contrato de alquiler debe tener al menos 18 años. No se acepta el carnet de estudiante.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/deposits-id.html",
+    "title": "Deposits and ID | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 105
+ },
+ "inputTokens": 2527,
+ "outputTokens": 105,
+ "costUsd": 0.006104
+}

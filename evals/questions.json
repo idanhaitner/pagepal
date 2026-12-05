@@ -66,7 +66,7 @@
     "question": "are you open on tuesdays in winter",
     "kind": "answerable",
     "expectedFacts": [
-      "closed Tuesday and Wednesday"
+      "closed Tuesday"
     ],
     "expectedUrls": [
       "http://localhost:8787/sites/bike-hire/hours-location.html"

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states Team minimum 3 seats, and other plan minimums match the documents; written in Dutch.\"}",
+ "inputTokens": 2258,
+ "outputTokens": 57,
+ "costUsd": 0.005086
+}

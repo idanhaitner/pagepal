@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states up to 5 members, in Spanish. The extra detail that the Free plan has no guests is supported by the documents.\"}",
+ "inputTokens": 2355,
+ "outputTokens": 63,
+ "costUsd": 0.00534
+}

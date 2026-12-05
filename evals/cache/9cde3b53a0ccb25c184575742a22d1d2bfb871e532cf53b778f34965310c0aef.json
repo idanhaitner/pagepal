@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Een kinderfiets kost $20 voor een hele dag. Inbegrepen zijn een helm, slot en verlichting.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 49
+ },
+ "inputTokens": 3020,
+ "outputTokens": 49,
+ "costUsd": 0.0003265
+}

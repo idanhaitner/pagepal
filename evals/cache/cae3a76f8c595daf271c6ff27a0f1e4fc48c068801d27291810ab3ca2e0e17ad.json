@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "نعم، SSO متاح في خطة Business وخطة Enterprise، ويعمل عبر SAML 2.0 أو OpenID Connect.\n\nأما SCIM لإنشاء المستخدمين وحذفهم تلقائياً، فهو متاح في خطة Enterprise فقط، وليس في Business.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/sso.html",
+    "title": "Single sign-on and account security | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 235
+ },
+ "inputTokens": 2595,
+ "outputTokens": 235,
+ "costUsd": 0.000377
+}

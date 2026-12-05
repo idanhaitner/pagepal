@@ -173,7 +173,9 @@ export function registerOwnerPage(app: Hono, deps: OwnerPageDeps): void {
 
   const sameOrigin = (c: Context): boolean => {
     const origin = c.req.header('origin');
-    if (origin !== undefined) return origin === ownOrigin;
+    // This page sends Referrer-Policy: no-referrer, so browsers send `Origin: null` on its own form posts. The
+    // browser-set Sec-Fetch-Site still tells a same-origin post from a cross-site one, so it decides in that case.
+    if (origin !== undefined && origin !== 'null') return origin === ownOrigin;
     return c.req.header('sec-fetch-site') === 'same-origin';
   };
 

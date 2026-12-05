@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Debe mostrar un documento de identidad válido con fotografía emitido por el gobierno: pasaporte, carné de conducir o documento nacional de identidad. La tarjeta de estudiante no se acepta. La persona que firma el contrato debe tener al menos 18 años.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/deposits-id.html",
+    "title": "Deposits and ID | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 99
+ },
+ "inputTokens": 2527,
+ "outputTokens": 99,
+ "costUsd": 0.00030220000000000003
+}

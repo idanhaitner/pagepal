@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Een kinderfiets kost $20 voor een hele dag.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 27
+ },
+ "inputTokens": 3003,
+ "outputTokens": 27,
+ "costUsd": 0.00031380000000000004
+}

@@ -6,7 +6,8 @@ import { filterLinks } from '../security/links.js';
 import type { Turn } from '../security/input.js';
 import { checkSpend, recordUsage } from '../security/spend.js';
 import type { Tenant } from '../tenants/types.js';
-import { buildSystemPrompt, buildUserTurn, MIN_SCORE, languageName, replyLanguage } from './prompt.js';
+import { buildSystemPrompt, buildUserTurn, MIN_SCORE, languageName, replyLanguage, scriptLanguage, unsupportedLatin } from './prompt.js';
+import { localizedNames, supportedLanguagesSentence } from './languages.js';
 import { retrieve, type RetrievedChunk } from './retrieve.js';
 
 /** Output cap for one answer, thinking included. The eval runner mirrors it. */
@@ -115,7 +116,31 @@ export const tidy = (s: string): string =>
     .replace(/\n{3,}/g, '\n\n')
     .trim();
 
-export async function answerQuestion(
+/**
+ * Premium tenants with languages on: when the question is in a non-Latin script that is not supported (Hebrew, Cyrillic,
+ * CJK, Greek ...), the reply is in the site language; add one fixed sentence naming the supported languages (Task 24g).
+ * Built from constants only, so no visitor text can reach it. Skipped if the reply already names the languages.
+ */
+export function withLanguagesNote(text: string, tenant: Tenant, message: string): string {
+  if (tenant.languages !== true) return text;
+  const script = scriptLanguage(message);
+  const unsupported = script === null ? unsupportedLatin(message) : replyLanguage(message, tenant.language ?? 'en') !== script;
+  if (!unsupported) return text;
+  const site = tenant.language ?? 'en';
+  const names = localizedNames(site);
+  if (names.every((n) => text.toLowerCase().includes(n.toLowerCase()))) return text;
+  return `${text}\n\n${supportedLanguagesSentence(site)}`;
+}
+
+/** Adds the fixed supported-languages sentence to every reply kind (answered, not-sure, off-topic) when it applies. */
+export async function answerQuestion(deps: AnswerDeps, tenant: Tenant, message: string, history: Turn[]): Promise<Answer> {
+  const a = await answerQuestionInner(deps, tenant, message, history);
+  return a.status === 'not_sure' ? { ...a, text: withLanguagesNote(a.text, tenant, message) } : a;
+}
+
+type AnswerDeps = { db: Db; embedder: Embedder; llm: Llm; canary: string };
+
+async function answerQuestionInner(
   deps: { db: Db; embedder: Embedder; llm: Llm; canary: string },
   tenant: Tenant,
   message: string,
@@ -212,5 +237,5 @@ export async function answerQuestion(
   const text = filterLinks(stripped, tenant.allowedLinkDomains).text;
   if (text.trim() === '') return notSure(); // output was only citation markers
   if (leaksCanary(text, canary)) return notSure(); // transforms may have reassembled a split canary
-  return { status: 'answered', text, sources, ...(ownerIds.length ? { ownerIds } : {}) };
+  return { status: 'answered', text: withLanguagesNote(text, tenant, message), sources, ...(ownerIds.length ? { ownerIds } : {}) };
 }

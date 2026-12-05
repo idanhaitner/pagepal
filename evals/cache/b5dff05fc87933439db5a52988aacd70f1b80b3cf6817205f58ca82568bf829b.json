@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Depende do motivo:\n\n- **Se fecharmos por tempestade, gelo ou vento sustentado acima de 50 km/h**, pode escolher reembolso total ou remarcar gratuitamente para qualquer dia num prazo de 12 meses.\n- **Se cancelar por causa de previsão do tempo**, pode remarcar uma vez, sem custo, até 2 horas antes do início.\n- **Chuva leve não é motivo para cancelamento gratuito**, mas oferecemos capas impermeáveis sem custo.\n\nPara chuva forte sem fecho da loja, o cancelamento gratuito não está previsto nos documentos. Se quiser, pode entrar em contacto pelo telefone (555) 010-0142 durante o horário de funcionamento.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/weather-cancellation.html",
+    "title": "Weather and cancellation | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/booking.html",
+    "title": "How to book | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 700
+ },
+ "inputTokens": 2872,
+ "outputTokens": 700,
+ "costUsd": 0.0006372000000000001
+}

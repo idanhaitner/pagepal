@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states Markdown, HTML or PDF formats, and the extra details (Owners/Admins only, attachments included, 48-hour link) match the documents. It is written in Arabic.\"}",
+ "inputTokens": 2158,
+ "outputTokens": 83,
+ "costUsd": 0.005146
+}

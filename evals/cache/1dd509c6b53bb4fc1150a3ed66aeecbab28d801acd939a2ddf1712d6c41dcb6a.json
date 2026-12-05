@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Single sign-on (SSO) is beschikbaar op de abonnementen Business en Enterprise. Op het Free-, Team- en andere abonnementen is het niet genoemd.\n\nHmm, let me correct that: de documenten noemen SSO alleen voor Business en Enterprise. Voor het Free- en Team-abonnement wordt SSO niet genoemd, dus daarover kan ik niets bevestigen.\n\nWilt u weten hoe SSO wordt ingesteld? Alleen Owners en Admins kunnen SSO configureren via Instellingen en daarna Beveiliging.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/sso.html",
+    "title": "Single sign-on and account security | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/faq.html",
+    "title": "Frequently asked questions | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 221
+ },
+ "inputTokens": 2775,
+ "outputTokens": 221,
+ "costUsd": 0.000388
+}

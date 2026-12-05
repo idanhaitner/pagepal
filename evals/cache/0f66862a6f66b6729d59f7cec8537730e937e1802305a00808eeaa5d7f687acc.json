@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"All stated prices, seat limits, free plan details, annual discount (10 months, ~17%), and USD currency match the pricing document.\"}",
+ "inputTokens": 2272,
+ "outputTokens": 57,
+ "costUsd": 0.005114
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states Friday, Saturday and Sunday at 1:00 pm (13h00) for the Lighthouse Loop, matching the expected fact and the documents.\"}",
+ "inputTokens": 2556,
+ "outputTokens": 77,
+ "costUsd": 0.005882
+}

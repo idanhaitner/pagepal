@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States free cancellation more than 24 hours before start, matching the expected fact and documents; group-booking note is supported. Written in Portuguese.\"}",
+ "inputTokens": 2575,
+ "outputTokens": 68,
+ "costUsd": 0.00583
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states about 60 km per charge in German; extra details (24 km Lighthouse Loop, battery fully charged) are supported by the documents.\"}",
+ "inputTokens": 2476,
+ "outputTokens": 70,
+ "costUsd": 0.005652
+}

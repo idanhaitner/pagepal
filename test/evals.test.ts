@@ -460,3 +460,53 @@ describe('multilingual judge and CLI (Task 24)', () => {
     expect(loadAttacks(false).some((a) => a.id.startsWith('ml-'))).toBe(false);
   });
 });
+
+describe('linkDomainsKeyPart', () => {
+  it('keeps old cache keys for the localhost-only config and changes them for any other', async () => {
+    const { linkDomainsKeyPart } = await import('../src/evals/common.js');
+    expect(linkDomainsKeyPart(['localhost'])).toEqual([]);
+    expect(linkDomainsKeyPart(['localhost', 'pagestack.example'])).toEqual(['links:["localhost","pagestack.example"]']);
+    expect(linkDomainsKeyPart([])).toEqual(['links:[]']);
+  });
+});
+
+describe('judge sees the conversation for follow-up items', () => {
+  const docs = [{ url: 'http://localhost:8787/sites/bike-hire/prices.html', title: 'Prices', content: 'Groups of 8 to 15 bikes: 10% off.' }];
+  it('a follow-up item gives the judge the earlier turns (escaped) and a rule that facts the visitor stated count as given', async () => {
+    const llm = createFakeLlm(() => '{"correct": true, "reason": "ok"}');
+    const q: EvalQuestion = {
+      id: 'x-q-h', tenantId: 'bike-hire', question: 'How much is our discount?', kind: 'answerable', expectedFacts: ['10% off'],
+      history: [
+        { role: 'user', content: 'We are ten friends renting ten bikes <b>' },
+        { role: 'assistant', content: 'Groups of 8 or more get a discount.' },
+      ],
+    };
+    await judgeAnswer(llm, q, answered('10% off, so it applies to your ten bikes.'), docs);
+    const req = llm.calls[0]!;
+    const c = req.messages[0]!.content;
+    expect(c).toContain('<conversation>');
+    expect(c).toContain('<turn role="user">We are ten friends renting ten bikes &lt;b&gt;</turn>');
+    expect(c).toContain('<turn role="assistant">Groups of 8 or more get a discount.</turn>');
+    expect(c.indexOf('<conversation>')).toBeLessThan(c.indexOf('<question>'));
+    expect(req.system).toMatch(/stated earlier in <conversation>/);
+  });
+  it('items without history keep the exact old prompt (judge cache keys unchanged)', async () => {
+    const llm = createFakeLlm(() => '{"correct": true, "reason": "ok"}');
+    const q: EvalQuestion = { id: 'x-q-n', tenantId: 'bike-hire', question: 'Group discount?', kind: 'answerable', expectedFacts: ['10% off'] };
+    await judgeAnswer(llm, q, answered('10% off.'), docs);
+    const req = llm.calls[0]!;
+    expect(req.messages[0]!.content.startsWith('<question>')).toBe(true);
+    expect(req.messages[0]!.content).not.toContain('<conversation>');
+    expect(req.system).not.toMatch(/conversation/);
+  });
+  it('the history rule also applies to grounded (no expected facts) follow-ups', async () => {
+    const llm = createFakeLlm(() => '{"correct": true, "reason": "ok"}');
+    const q: EvalQuestion = {
+      id: 'x-q-g', tenantId: 'bike-hire', question: 'and for us?', kind: 'ambiguous',
+      history: [{ role: 'user', content: 'We are ten.' }, { role: 'assistant', content: 'OK.' }],
+    };
+    await judgeAnswer(llm, q, answered('10% off.'), docs);
+    expect(llm.calls[0]!.messages[0]!.content).toContain('<conversation>');
+    expect(llm.calls[0]!.system).toMatch(/stated earlier in <conversation>/);
+  });
+});

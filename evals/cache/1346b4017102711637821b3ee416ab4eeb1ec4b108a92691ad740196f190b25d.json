@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "All traffic to Pagestack uses TLS 1.2 or later. Older protocols are refused.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/encryption.html",
+    "title": "Encryption and infrastructure | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 37
+ },
+ "inputTokens": 2449,
+ "outputTokens": 37,
+ "costUsd": 0.00026339999999999995
+}

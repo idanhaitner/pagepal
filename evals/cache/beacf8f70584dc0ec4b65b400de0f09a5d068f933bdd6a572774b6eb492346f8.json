@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states 10 guests on Team (per workspace), matching the expected fact and documents, and is written in Dutch.\"}",
+ "inputTokens": 2393,
+ "outputTokens": 61,
+ "costUsd": 0.005396
+}

@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Un tandem coûte **64 $** pour une journée complète (en dollars américains, casque, antivol et éclairage inclus).",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 131
+ },
+ "inputTokens": 3008,
+ "outputTokens": 131,
+ "costUsd": 0.0003663
+}

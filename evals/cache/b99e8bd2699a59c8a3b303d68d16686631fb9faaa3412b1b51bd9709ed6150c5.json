@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Im Business-Tarif können Sie bis zu 50 Gäste einladen. Die Gästegrenze pro Workspace liegt bei Business bei 50.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/workspaces-roles.html",
+    "title": "Workspaces and roles | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 63
+ },
+ "inputTokens": 2564,
+ "outputTokens": 63,
+ "costUsd": 0.00028790000000000006
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states failed webhook deliveries are retried 5 times, matching the expected fact. The extra details (exponential backoff over 24 hours, 2xx within 10 seconds) are supported by the documents. It is written in Portuguese.\"}",
+ "inputTokens": 2129,
+ "outputTokens": 100,
+ "costUsd": 0.005258
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States winter opening Thursday to Monday (jueves a lunes), with dates and hours matching the document; written in Spanish.\"}",
+ "inputTokens": 2559,
+ "outputTokens": 63,
+ "costUsd": 0.005748
+}

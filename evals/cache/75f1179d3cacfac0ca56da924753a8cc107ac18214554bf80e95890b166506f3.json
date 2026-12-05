@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "El plan gratuito permite hasta 5 miembros en total, de cualquier rol.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/seats.html",
+    "title": "Seats and members | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 35
+ },
+ "inputTokens": 2594,
+ "outputTokens": 35,
+ "costUsd": 0.0002769
+}

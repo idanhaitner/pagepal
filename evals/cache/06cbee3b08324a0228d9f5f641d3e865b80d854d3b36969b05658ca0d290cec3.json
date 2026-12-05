@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Tak. Cały obszar roboczy można wyeksportować jako Markdown, HTML lub PDF. Eksport może wykonać tylko Właściciel lub Administrator. Link do pobrania przychodzi e-mailem i wygasa po 48 godzinach. Eksport zawiera załączniki, ale nie historię stron.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/import-export.html",
+    "title": "Importing and exporting | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 379
+ },
+ "inputTokens": 2265,
+ "outputTokens": 379,
+ "costUsd": 0.000416
+}

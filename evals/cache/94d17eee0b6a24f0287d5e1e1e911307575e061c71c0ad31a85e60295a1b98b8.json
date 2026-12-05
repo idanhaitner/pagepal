@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states about 17% savings, as the expected fact requires. The detail that the annual price equals 10 months is supported by the documents. The answer is in Dutch.\"}",
+ "inputTokens": 2400,
+ "outputTokens": 75,
+ "costUsd": 0.00555
+}

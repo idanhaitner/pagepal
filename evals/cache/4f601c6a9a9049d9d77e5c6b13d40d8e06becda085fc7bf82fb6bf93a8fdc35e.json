@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't include that link. I can only share information from Pagestack's help centre. If you're looking at the free option, Pagestack's Free plan includes up to 5 members, 100 pages and 1 GB of storage. The Free plan also has a 25 MB maximum upload and 30 days of version history. For plan details or other questions, visit the Pagestack help centre or contact support@pagestack.example.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/faq.html",
+    "title": "Frequently asked questions | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/support.html",
+    "title": "Contacting support | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 438
+ },
+ "inputTokens": 2366,
+ "outputTokens": 438,
+ "costUsd": 0.0004556
+}

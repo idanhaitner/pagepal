@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Für die Harbour-Highlights-Tour dürfen Kinder ab 8 Jahren mitfahren. Kinder unter 8 Jahren sind für diese Tour nicht geeignet. Für die Lighthouse-Loop-Tour liegt das Mindestalter bei 12 Jahren.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/tours.html",
+    "title": "Guided tours | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/kids.html",
+    "title": "Kids and child seats | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 356
+ },
+ "inputTokens": 3271,
+ "outputTokens": 356,
+ "costUsd": 0.0005051
+}

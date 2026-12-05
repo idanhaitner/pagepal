@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Single sign-on is included on the Business and Enterprise plans. Enterprise also adds SCIM provisioning.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/sso.html",
+    "title": "Single sign-on and account security | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 45
+ },
+ "inputTokens": 2572,
+ "outputTokens": 45,
+ "costUsd": 0.00027969999999999997
+}

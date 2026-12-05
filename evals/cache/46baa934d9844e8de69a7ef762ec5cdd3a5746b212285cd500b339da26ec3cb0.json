@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States $49 per person for Lighthouse Loop; extras (e-bike +$15, dates, min age) match the documents. The contact email and phone are not in the documents, but the core fact is correct.\", \"contact_unsupported\": true}\n\nWait, I must output only the required JSON.\n\n{\"correct\": false, \"languageOk\": true, \"reason\": \"States $49 correctly, but the email and phone number are not in the documents, so they are unsupported specifics.\"}",
+ "inputTokens": 2662,
+ "outputTokens": 166,
+ "costUsd": 0.006984
+}

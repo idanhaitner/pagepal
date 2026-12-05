@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Hoi! Een tandem kost $18 per uur (prijzen in US-dollars, inclusief helm, slot en lichten). De borg voor een tandem is $100 en moet als bankhold op een creditcard of pinpas op naam van de huurder; contante borg accepteren we niet. De huur zelf kun je wel contant betalen.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/deposits-id.html",
+    "title": "Deposits and ID | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 125
+ },
+ "inputTokens": 2727,
+ "outputTokens": 125,
+ "costUsd": 0.006704
+}

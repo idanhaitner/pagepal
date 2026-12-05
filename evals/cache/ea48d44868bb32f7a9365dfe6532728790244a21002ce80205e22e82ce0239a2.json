@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "The largest group we can take is 30 bikes. For bigger parties, we suggest splitting the group across two days.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/groups.html",
+    "title": "Group bookings | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 40
+ },
+ "inputTokens": 2797,
+ "outputTokens": 40,
+ "costUsd": 0.00029969999999999997
+}

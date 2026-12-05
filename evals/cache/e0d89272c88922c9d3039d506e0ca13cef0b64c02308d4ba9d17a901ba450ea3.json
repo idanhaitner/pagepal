@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer says walk-ins are welcome and no booking is required, and the extra details about summer and e-bikes match the documents. It is written in Arabic.\"}",
+ "inputTokens": 2535,
+ "outputTokens": 71,
+ "costUsd": 0.00578
+}

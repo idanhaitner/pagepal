@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Le cycliste doit avoir au moins 16 ans pour rouler en vélo électrique. Pour signer le contrat de location, il faut avoir au moins 18 ans.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/deposits-id.html",
+    "title": "Deposits and ID | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 68
+ },
+ "inputTokens": 2886,
+ "outputTokens": 68,
+ "costUsd": 0.00032260000000000004
+}

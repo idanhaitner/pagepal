@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States $58 full-day e-bike price and helmet included at no extra cost with every rental; $38 half-day is supported by documents. Written in Spanish.\"}",
+ "inputTokens": 2778,
+ "outputTokens": 72,
+ "costUsd": 0.006276
+}

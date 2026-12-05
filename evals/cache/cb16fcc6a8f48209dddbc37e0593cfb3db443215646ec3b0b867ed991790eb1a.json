@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States up to 5 members in total; extra details (100 pages, 1 GB) are supported by the documents; written in Spanish.\"}",
+ "inputTokens": 2356,
+ "outputTokens": 63,
+ "costUsd": 0.005342
+}

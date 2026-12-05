@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states Monday to Friday, 8:00 to 18:00, and the US Eastern time zone detail is supported by the documents. It is written in Arabic.\"}",
+ "inputTokens": 2187,
+ "outputTokens": 75,
+ "costUsd": 0.005124
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the 130 cm minimum for the rear rider on a tandem, matching the expected fact and documents, in Dutch.\"}",
+ "inputTokens": 2662,
+ "outputTokens": 65,
+ "costUsd": 0.005974
+}

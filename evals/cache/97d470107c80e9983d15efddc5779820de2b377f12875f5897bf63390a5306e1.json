@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $20 for a full day on a kids' bike, supported by the documents; the extra details (child seat $5/day, $50 deposit by card, ages 5-10) are also supported.\"}",
+ "inputTokens": 2668,
+ "outputTokens": 83,
+ "costUsd": 0.006166
+}

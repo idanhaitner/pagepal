@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Les contenus de pages, les pièces jointes et les sauvegardes sont chiffrés au repos avec AES-256. Les données circulent en TLS 1.2 ou version ultérieure, et les clés de chiffrement sont renouvelées tous les 12 mois.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/encryption.html",
+    "title": "Encryption and infrastructure | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 95
+ },
+ "inputTokens": 2614,
+ "outputTokens": 95,
+ "costUsd": 0.00030890000000000003
+}

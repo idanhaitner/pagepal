@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states all copies are gone within 65 days, matching the expected fact, and the extra details are supported by the documents.\"}",
+ "inputTokens": 1986,
+ "outputTokens": 52,
+ "costUsd": 0.004492
+}

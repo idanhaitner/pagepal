@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states release within 5 business days (Werktage), consistent with the documents; extra details about card hold and undamaged return are supported.\", \"languageOk\": true}",
+ "inputTokens": 2538,
+ "outputTokens": 65,
+ "costUsd": 0.005726
+}

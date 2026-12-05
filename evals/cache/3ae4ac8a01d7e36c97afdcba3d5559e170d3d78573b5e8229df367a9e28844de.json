@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Il faut avoir 16 ans ou plus pour conduire un vélo électrique.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/bikes.html",
+    "title": "Our bikes and fleet | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/kids.html",
+    "title": "Kids and child seats | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/deposits-id.html",
+    "title": "Deposits and ID | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 99
+ },
+ "inputTokens": 2903,
+ "outputTokens": 99,
+ "costUsd": 0.0003398
+}

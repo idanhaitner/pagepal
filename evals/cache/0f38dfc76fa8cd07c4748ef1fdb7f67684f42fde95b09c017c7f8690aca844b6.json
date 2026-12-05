@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states all copies are gone within 65 days, matching the expected fact, and extra details (30 days, 35-day backups, 14-day cancel) are supported by the documents.\"}",
+ "inputTokens": 1981,
+ "outputTokens": 71,
+ "costUsd": 0.004672
+}

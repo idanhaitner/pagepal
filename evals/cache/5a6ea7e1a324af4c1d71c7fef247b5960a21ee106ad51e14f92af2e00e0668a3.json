@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states 4 business hours (4 horas úteis) for Business, matching the expected fact and the document, and it is written in Portuguese.\"}",
+ "inputTokens": 2277,
+ "outputTokens": 68,
+ "costUsd": 0.005234
+}

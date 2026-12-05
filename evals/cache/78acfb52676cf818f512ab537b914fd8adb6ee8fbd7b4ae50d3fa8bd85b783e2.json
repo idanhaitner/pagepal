@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States $49 per person for Lighthouse Loop, supported by the price list; extra details (age 12, +$15 e-bike, season, 3 hours) match the documents.\"}",
+ "inputTokens": 2622,
+ "outputTokens": 77,
+ "costUsd": 0.006014
+}

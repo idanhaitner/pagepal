@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States free cancellation up to 24 hours before start time for individual bookings, matching the expected fact and documents; the group note is supported.\"}",
+ "inputTokens": 2577,
+ "outputTokens": 64,
+ "costUsd": 0.005794
+}

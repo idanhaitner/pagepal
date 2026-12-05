@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "SSO se puede usar con SAML 2.0 u OpenID Connect, disponible en los planes Business y Enterprise.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/sso.html",
+    "title": "Single sign-on and account security | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 47
+ },
+ "inputTokens": 2608,
+ "outputTokens": 47,
+ "costUsd": 0.0002843
+}

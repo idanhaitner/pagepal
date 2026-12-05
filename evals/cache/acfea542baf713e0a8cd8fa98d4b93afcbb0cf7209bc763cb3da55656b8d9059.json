@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states Team minimum is 3 seats, matching the expected fact; extra details on maximum, Business and Enterprise are supported by the documents.\"}",
+ "inputTokens": 2202,
+ "outputTokens": 71,
+ "costUsd": 0.005114
+}

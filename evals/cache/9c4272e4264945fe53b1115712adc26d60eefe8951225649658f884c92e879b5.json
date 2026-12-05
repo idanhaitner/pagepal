@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the 48-hour minimum, matching the expected fact. The email and phone details are supported by the documents, and the answer is in Italian.\"}",
+ "inputTokens": 2501,
+ "outputTokens": 69,
+ "costUsd": 0.005692
+}

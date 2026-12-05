@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Met een jaarabonnement bespaar je ongeveer 17% vergeleken met maandelijks betalen, omdat de jaarprijs gelijk is aan 10 maanden.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 221
+ },
+ "inputTokens": 2646,
+ "outputTokens": 221,
+ "costUsd": 0.0003751
+}

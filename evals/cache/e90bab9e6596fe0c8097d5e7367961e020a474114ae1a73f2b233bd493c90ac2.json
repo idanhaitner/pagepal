@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states 4 business hours (4 horas úteis) for Business plan, matching the docs, including email and live chat channels, in Portuguese.\"}",
+ "inputTokens": 2267,
+ "outputTokens": 70,
+ "costUsd": 0.005234
+}

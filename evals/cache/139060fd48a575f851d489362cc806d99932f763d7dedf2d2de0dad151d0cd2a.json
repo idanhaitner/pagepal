@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states valid government photo ID including driving licence or national ID card (plus passport), consistent with documents; extras are supported.\"}",
+ "inputTokens": 2281,
+ "outputTokens": 63,
+ "costUsd": 0.005192
+}

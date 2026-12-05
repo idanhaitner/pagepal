@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States $6 per hour, in Italian; extra details (helmet/lock/lights included, 1-hour minimum, $50 deposit) are supported by the documents.\"}",
+ "inputTokens": 2765,
+ "outputTokens": 75,
+ "costUsd": 0.00628
+}

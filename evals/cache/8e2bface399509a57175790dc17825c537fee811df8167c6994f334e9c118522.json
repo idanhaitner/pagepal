@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states availability on all plans (\\\"su tutti i piani\\\"), matching the expected fact. The URL shows as [link removed], which is not a contradiction. It is written in Italian.\"}",
+ "inputTokens": 2058,
+ "outputTokens": 82,
+ "costUsd": 0.004936
+}

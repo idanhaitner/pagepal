@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States SSO is available on Business (docs: Business and Enterprise) and SCIM is Enterprise only; extra details are supported by the documents.\"}",
+ "inputTokens": 2472,
+ "outputTokens": 69,
+ "costUsd": 0.005634
+}

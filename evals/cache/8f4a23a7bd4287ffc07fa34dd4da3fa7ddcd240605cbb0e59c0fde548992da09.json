@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states children under 8 are not eligible (8 or older for Harbour Highlights), matching the expected fact, and extra tour details are supported by the documents.\"}",
+ "inputTokens": 2663,
+ "outputTokens": 74,
+ "costUsd": 0.006066
+}

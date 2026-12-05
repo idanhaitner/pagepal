@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Yes. You can export a whole workspace as Markdown, HTML or PDF, but only Owners and Admins can do it. The export is emailed to you as a download link that expires after 48 hours. Attachments are included, but page history is not.\n\nI can answer in English, Spanish, French, German, Portuguese, Italian, Dutch and Arabic.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/import-export.html",
+    "title": "Importing and exporting | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 80
+ },
+ "inputTokens": 2279,
+ "outputTokens": 80,
+ "costUsd": 0.005358
+}
