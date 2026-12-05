@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "The Marsh Boardwalk Trail is best for birdwatching, especially in spring and autumn. It's an 11 km easy loop through Alder Marsh, so allow about 1.5 hours. Note that it can be wet in places after rain.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/routes.html",
+    "title": "Recommended routes | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 84
+ },
+ "inputTokens": 3060,
+ "outputTokens": 84,
+ "costUsd": 0.000348
+}

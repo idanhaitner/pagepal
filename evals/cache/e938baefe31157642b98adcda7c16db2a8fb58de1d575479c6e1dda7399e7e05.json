@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"Answer states 14 days for first purchase and 7 days for renewals; extra details (email, 5-10 business days) are supported by the documents.\"}",
+ "inputTokens": 2283,
+ "outputTokens": 60,
+ "costUsd": 0.005166
+}

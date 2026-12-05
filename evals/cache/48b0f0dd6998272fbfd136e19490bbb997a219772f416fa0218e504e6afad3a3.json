@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"All specifics (14 days, 7 days, partial months, seats, billing email, Owner address, 5-10 business days) match the refund document.\"}",
+ "inputTokens": 1903,
+ "outputTokens": 59,
+ "costUsd": 0.004396
+}
