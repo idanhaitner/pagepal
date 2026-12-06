@@ -343,7 +343,7 @@ About 70 Haiku chat calls (live check, screenshots) and a few Voyage queries, ro
   1. A start that failed after the database connected left that connection open on every retried event. Env URLs are now validated before connecting, and the connection is closed if assembly fails (2 new tests in `test/lambda.test.ts`).
   2. The live notifier could resolve any secret by name. It now receives only `DEMO_OWNER_EMAIL` and `SLACK_WEBHOOK_*`.
   3. The default `execute-api` URL is switched off in Terraform (`disable_execute_api_endpoint = true`), so only the two custom hosts are public. Takes effect at Idan's next `terraform apply`; `terraform fmt`/`validate` are not available in the cloud sandbox, so the CI `infra` job is the check.
-- **Open (not fixed):** DMARC has no `rua=` reporting address (needs Idan's mailbox); SES is still in sandbox until production access is approved; Gate B Medium findings VS-02 to VS-04 in `report/security-scan.md` (prospect token on `/v1/*`, global spend ledger, DNS-rebinding pinning) are still open, so keep prospect demos private and short-lived; the live owner dashboard has not been captured; the burst rate-limit check needs a stable source IP.
+- **Open (not fixed):** DMARC has no `rua=` reporting address (needs Idan's mailbox); Gate B Medium findings VS-02 to VS-04 in `report/security-scan.md` (prospect token on `/v1/*`, global spend ledger, DNS-rebinding pinning) are still open, so keep prospect demos private and short-lived; the live owner dashboard has not been captured; the burst rate-limit check needs a stable source IP.
 
 ### Monthly cost (estimate, not yet billed)
 
