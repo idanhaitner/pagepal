@@ -103,6 +103,54 @@ describe('bike-hire extras', () => {
   });
 });
 
+describe('kirihama (Japanese-only restaurant)', () => {
+  const urls = sitemapUrls('kirihama');
+  const htmlUrls = urls.filter((u) => u.endsWith('.html'));
+  const files = readdirSync(join(ROOT, 'kirihama')).filter((f) => /\.(html|txt|xml)$/.test(f));
+
+  test('sitemap lists every html page and the menu PDF, all on disk', () => {
+    for (const u of urls) expect(fileFor(u), u).not.toBeNull();
+    expect(htmlUrls.map((u) => u.split('/').pop()).sort()).toEqual(files.filter((f) => f.endsWith('.html')).sort());
+    expect(urls).toContain(`${PREFIX}kirihama/menu.pdf`);
+    expect(existsSync(join(ROOT, 'kirihama', 'robots.txt'))).toBe(true);
+  });
+
+  test('pages are Japanese only: lang=ja, and no English sentences in the crawled text', async () => {
+    for (const u of htmlUrls) {
+      const html = readFileSync(fileFor(u)!, 'utf8');
+      expect(html, u).toContain('<html lang="ja">');
+      expect(html, u).toContain('/sites/shared/style.css');
+      const { text, title } = await fetchDoc(u, stubFetch);
+      expect(title.length, u).toBeGreaterThan(0);
+      // Latin words in the visible text: only the example email address and "PDF" may appear.
+      const latin = (text.replace(/\S+@\S+\.example/g, '').match(/[A-Za-z]{3,}/g) ?? []).filter((w) => w !== 'PDF');
+      expect(latin, u).toEqual([]);
+    }
+  });
+
+  test('menu PDF is text-based Japanese and agrees with the menu page', async () => {
+    const pdf = (await fetchDoc(`${PREFIX}kirihama/menu.pdf`, stubFetch)).text;
+    const page = (await fetchDoc(`${PREFIX}kirihama/menu.html`, stubFetch)).text;
+    expect(pdf.length).toBeGreaterThan(500);
+    for (const fact of ['精進定食', '1,300円', '野菜うどん', 'わらび餅', '天ぷらうどん', 'ヴィーガン', 'ベジタリアン']) {
+      expect(pdf, fact).toContain(fact);
+      expect(page, fact).toContain(fact);
+    }
+    // PDF-only facts (prove the PDF itself is ingested): seasonal dishes, drinks, allergen table.
+    for (const fact of ['牡蠣フライ定食', 'ざるそば', '生ビール', 'ウーロン茶']) {
+      expect(pdf, fact).toContain(fact);
+      expect(page, fact).not.toContain(fact);
+    }
+  });
+
+  test('fictional: marked as such, example-only URLs, no real brands', () => {
+    const all = files.map((f) => readFileSync(join(ROOT, 'kirihama', f), 'utf8')).join('\n');
+    expect(all).toContain('架空の店舗');
+    expect(all).not.toMatch(/stripe|slack|google|paypal|tabelog|gurunavi|amazon|facebook|instagram/i);
+    for (const m of all.matchAll(/https?:\/\/([a-z0-9.-]+)/gi)) expect(m[1]!, m[0]).toMatch(/(^|\.)(example|localhost|sitemaps\.org)$/);
+  });
+});
+
 test('shared stylesheet has no external resources', () => {
   const css = readFileSync(join(ROOT, 'shared', 'style.css'), 'utf8');
   expect(css).not.toMatch(/@import|url\(\s*['"]?https?:/);
