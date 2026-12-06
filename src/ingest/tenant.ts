@@ -50,6 +50,7 @@ export async function ingestTenant(
     }
   }
   let images: ImageIngestStats | undefined;
+  let imageFailed = false;
   if (imageLlm) {
     try {
       const out = await extractImageDocs({ db, llm: imageLlm }, tenant, media);
@@ -59,9 +60,11 @@ export async function ingestTenant(
     } catch (err) {
       // Never fail the page ingest for the image step; name only, as above.
       console.error(`skip images: ${err instanceof Error ? err.name : 'error'}`);
+      imageFailed = true;
     }
   }
-  const r = await ingestDocs(db, embedder, tenant.id, docs);
+  // A failed image step returns no image docs; keep stale chunks this run (stale pages too) so paid-for image text survives. The next clean run prunes.
+  const r = await ingestDocs(db, embedder, tenant.id, docs, { keepStale: imageFailed });
   const suggestions = llm ? await generateSuggestions({ db, embedder, llm }, tenant, docs) : undefined;
   return { tenantId: tenant.id, ...r, ...(suggestions ? { suggestions } : {}), ...(images ? { images } : {}) };
 }

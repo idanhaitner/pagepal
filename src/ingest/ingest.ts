@@ -12,9 +12,16 @@ const sha256 = (s: string) => createHash('sha256').update(s).digest('hex');
 
 /**
  * Sync a tenant's chunks to `docs` (the full current doc set). Only new hashes are embedded;
- * every stored chunk whose hash is not in the new set (changed or no-longer-discovered) is deleted.
+ * every stored chunk whose hash is not in the new set (changed or no-longer-discovered) is deleted,
+ * unless `keepStale` is set (new chunks are still inserted, nothing is deleted, `removed` is 0).
  */
-export async function ingestDocs(db: Db, embedder: Embedder, tenantId: string, docs: Doc[]): Promise<IngestResult> {
+export async function ingestDocs(
+  db: Db,
+  embedder: Embedder,
+  tenantId: string,
+  docs: Doc[],
+  opts: { keepStale?: boolean } = {},
+): Promise<IngestResult> {
   const wanted = new Map<string, { url: string; title: string; content: string }>();
   for (const doc of docs) {
     for (const content of chunkText(doc.text)) {
@@ -43,11 +50,13 @@ export async function ingestDocs(db: Db, embedder: Embedder, tenantId: string, d
         [tenantId, c.url, c.title, c.content, hash, toVector(vectors[i]!)],
       );
     }
-    const del = await db.query<{ id: number }>(
-      'delete from chunks where tenant_id = $1 and not (content_hash = any($2::text[])) returning id',
-      [tenantId, [...wanted.keys()]],
-    );
-    removed = del.rows.length;
+    if (!opts.keepStale) {
+      const del = await db.query<{ id: number }>(
+        'delete from chunks where tenant_id = $1 and not (content_hash = any($2::text[])) returning id',
+        [tenantId, [...wanted.keys()]],
+      );
+      removed = del.rows.length;
+    }
     await db.exec('commit');
   } catch (err) {
     await db.exec('rollback');

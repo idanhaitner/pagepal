@@ -9,12 +9,14 @@ import { ingestTenant } from '../src/ingest/tenant.js';
 import { retrieve } from '../src/rag/retrieve.js';
 import type { Tenant } from '../src/tenants/types.js';
 
-/** A 30 KB JPEG (enough to pass the size filter). */
-const JPEG = (() => {
+/** A 30 KB JPEG (enough to pass the size filter); `jpegSeed` changes its bytes and so its hash. */
+let jpegSeed = 0;
+const jpeg = () => {
   const b = new Uint8Array(30_000).fill(7);
   b.set([0xff, 0xd8, 0xff]);
+  b[100] = jpegSeed;
   return b;
-})();
+};
 
 const PAGE_HTML = `<html><head><title>Fictional Bistro Menu</title></head>
 <body><p>Welcome to Fictional Bistro, a cosy place in a made-up town.</p><img src="/menu.jpg" alt="Our menu"></body></html>`;
@@ -25,7 +27,7 @@ beforeAll(async () => {
   server = createServer((req, res) => {
     if (req.url === '/menu.jpg') {
       res.writeHead(200, { 'content-type': 'image/jpeg' });
-      res.end(Buffer.from(JPEG));
+      res.end(Buffer.from(jpeg()));
     } else if (req.url === '/') {
       res.writeHead(200, { 'content-type': 'text/html' });
       res.end(PAGE_HTML);
@@ -56,6 +58,7 @@ const chunkUrls = async (db: Db) =>
 let db: Db;
 beforeEach(async () => {
   db = await openDb();
+  jpegSeed = 0;
 });
 afterEach(() => vi.restoreAllMocks());
 
@@ -127,5 +130,21 @@ describe('ingestTenant image ingest', () => {
     expect(r.images).toMatchObject({ cached: 1 });
     expect(r.removed).toBe(0);
     expect((await chunkUrls(db)).some((c) => c.url === `${site}/menu.jpg` && c.content.includes('Saffron risotto'))).toBe(true);
+  });
+
+  it('a failed image step keeps earlier image chunks and still ingests the pages', async () => {
+    await seedTenants(db, [tenant(true)]);
+    const embedder = createFakeEmbedder();
+    await ingestTenant(db, embedder, 't1', llmReading());
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    jpegSeed = 1; // new bytes: not cached, so the vision call runs and throws
+    const r = await ingestTenant(db, embedder, 't1', llmReading(() => {
+      throw new Error('boom');
+    }));
+    expect('images' in r).toBe(false);
+    expect(r.removed).toBe(0);
+    const rows = await chunkUrls(db);
+    expect(rows.some((c) => c.url === `${site}/menu.jpg` && c.content.includes('Saffron risotto'))).toBe(true);
+    expect(rows.some((c) => c.url === `${site}/`)).toBe(true);
   });
 });
