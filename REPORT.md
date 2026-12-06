@@ -370,3 +370,7 @@ Total: under $3 a month at demo traffic (the plan's target), far under the CLAUD
 - **VS-04 fixed:** the crawler's `guardedFetch` connects only to the addresses it just vetted, so DNS rebinding between check and connect no longer works (`undici` is now a direct dependency).
 - **DMARC reporting:** Terraform variable `dmarc_rua_email` (empty by default) adds `rua=mailto:<address>` to the DMARC record. Set it in `terraform.tfvars` to an address on `idanhaitner.dev`, then apply.
 - The live check's "burst" 429 test and the new 60-a-minute limit do not interfere: the check sends 21 chats from one visitor.
+
+### Email design (2026-12-06)
+
+Handoff and digest emails now carry an HTML part next to the plain text (`src/notify/emailTemplate.ts`): branded header with the business name, quote block, numbered question cards, one call-to-action button. Visitor-derived text is escaped and defanged so mail clients cannot linkify it; the only links are the owner's private link and a mailto to a validated visitor address (tests in `test/notify-live.test.ts`). VS-17 is closed for the HTML part; the plain-text part still repeats visitor links. Previews: `report/email-preview/`.
