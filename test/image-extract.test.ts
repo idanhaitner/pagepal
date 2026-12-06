@@ -83,6 +83,14 @@ describe('extractImageDocs', () => {
     expect(await usage(db)).toBe(spent);
   });
 
+  it('a NONE reply with trailing commentary is still NONE', async () => {
+    const llm = createFakeLlm(() => 'NONE - this is a food photo.');
+    const { fn } = stubFetch();
+    const r = await extractImageDocs({ db, llm, fetchFn: fn }, tenant, { candidates: [cand(1)], scannedPdfs: [] });
+    expect(r.docs).toEqual([]);
+    expect(r.stats.none).toBe(1);
+  });
+
   it('a cached text hit still produces the doc without a call', async () => {
     const llm = createFakeLlm(() => 'Open 9-5');
     const { fn } = stubFetch();

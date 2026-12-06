@@ -69,10 +69,11 @@ describe('purge', () => {
       await db.query(`insert into rate_limits(tenant_id,visitor_key,window_start,count) values ($1,'v',$2,1)`, [t, new Date(+now - 1000).toISOString()]);
       await db.query(`insert into handoffs(tenant_id,email,question,delete_after) values ($1,'a@b.co','q',$2)`, [t, new Date(+now + DAY).toISOString()]);
       await db.query(`insert into outbox(channel,tenant_id) values ('email',$1)`, [t]);
+      await db.query(`insert into image_cache(tenant_id,sha256,text) values ($1,'s','menu')`, [t]);
     }
     const r = await purgeExpired(db, now);
     expect(r.tenants).toBe(1);
-    for (const tbl of ['chunks', 'messages', 'usage', 'rate_limits', 'handoffs', 'outbox']) {
+    for (const tbl of ['chunks', 'image_cache', 'messages', 'usage', 'rate_limits', 'handoffs', 'outbox']) {
       const { rows } = await db.query<{ tenant_id: string }>(`select tenant_id from ${tbl}`);
       expect(rows.map((x) => x.tenant_id), tbl).toEqual(['live']);
     }
