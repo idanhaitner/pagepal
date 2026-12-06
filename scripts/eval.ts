@@ -4,9 +4,9 @@ import { loadQuestions } from '../src/evals/schema.js';
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
-  const s = await setup(args);
+  const all = loadQuestions(args.heldOut, args.set);
+  const s = await setup(args, [...new Set(all.map((q) => q.tenantId))]);
   try {
-    const all = loadQuestions(args.heldOut, args.set);
     const questions = selectSubset(all, args.subset, s.tenants.map((t) => t.id), (q) => q.kind);
     const run = await runEval({ db: s.db, embedder: s.embedder, llm: s.llm, tenants: s.tenants, questions, maxUsd: s.maxUsd });
     const file = writeReport(reportName(args.set, 'eval-report', args.answerModel), args, renderEvalReport(run, meta(args, s.fake, 'kind'), all));

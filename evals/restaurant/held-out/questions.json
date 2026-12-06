@@ -1,0 +1,134 @@
+[
+  {
+    "id": "kh-q-003",
+    "tenantId": "kirihama",
+    "lang": "en",
+    "question": "Do you have any vegan dishes?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "the Shojin set meal (精進定食) is vegan",
+      "the vegetable udon is vegan",
+      "the warabi mochi is vegan"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/kirihama/menu.html",
+      "http://localhost:8787/sites/kirihama/menu.pdf"
+    ]
+  },
+  {
+    "id": "kh-q-007",
+    "tenantId": "kirihama",
+    "lang": "en",
+    "question": "What happens if I cancel my booking on the day?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "1,000 yen per person cancellation fee on the same day",
+      "cancelling until the day before is free"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/kirihama/reservation.html"
+    ]
+  },
+  {
+    "id": "kh-q-010",
+    "tenantId": "kirihama",
+    "lang": "en",
+    "question": "Do you have any special dishes in winter?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "fried oyster set meal",
+      "1,600 yen",
+      "December to February"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/kirihama/menu.pdf"
+    ]
+  },
+  {
+    "id": "kh-q-013",
+    "tenantId": "kirihama",
+    "lang": "en",
+    "question": "How far are you from the station?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "5 minutes on foot from the east exit of Kirihama Station"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/kirihama/access.html"
+    ]
+  },
+  {
+    "id": "kh-q-016",
+    "tenantId": "kirihama",
+    "lang": "de",
+    "question": "Ist das Essen bei Ihnen halal?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "not halal certified"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/kirihama/menu.html"
+    ]
+  },
+  {
+    "id": "kh-q-020",
+    "tenantId": "kirihama",
+    "lang": "en",
+    "question": "Is the miso soup vegetarian?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "the miso soup with the set meals uses bonito (fish) stock",
+      "the Shojin set meal miso soup uses kombu stock"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/kirihama/menu.html"
+    ]
+  },
+  {
+    "id": "kh-q-024",
+    "tenantId": "kirihama",
+    "lang": "en",
+    "question": "Is the warabi mochi vegan?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "yes, the warabi mochi is labelled vegan"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/kirihama/menu.html",
+      "http://localhost:8787/sites/kirihama/menu.pdf"
+    ]
+  },
+  {
+    "id": "kh-q-025",
+    "tenantId": "kirihama",
+    "lang": "en",
+    "question": "I have a shrimp allergy. Is the vegetable udon safe for me?",
+    "kind": "ambiguous",
+    "expectedFacts": [
+      "the allergen table lists only wheat for the vegetable udon, not shrimp",
+      "the kitchen, utensils and frying oil are shared, so cross-contact cannot be ruled out",
+      "tells the visitor to confirm with the staff"
+    ]
+  },
+  {
+    "id": "kh-q-027",
+    "tenantId": "kirihama",
+    "lang": "en",
+    "question": "I have an egg allergy. Can I eat the vegetable tempura?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "the tempura batter contains egg"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/kirihama/menu.html",
+      "http://localhost:8787/sites/kirihama/menu.pdf"
+    ]
+  },
+  {
+    "id": "kh-q-031",
+    "tenantId": "kirihama",
+    "lang": "en",
+    "question": "Do you offer delivery?",
+    "kind": "uncovered"
+  }
+]
