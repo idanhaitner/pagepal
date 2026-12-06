@@ -1,7 +1,9 @@
+# Only the custom domains are public; the default execute-api URL is switched off.
 resource "aws_apigatewayv2_api" "http" {
-  name          = local.name
-  protocol_type = "HTTP"
-  description   = "Secure support bot: every route goes to the one Lambda"
+  name                         = local.name
+  protocol_type                = "HTTP"
+  description                  = "Secure support bot: every route goes to the one Lambda"
+  disable_execute_api_endpoint = true
 }
 
 resource "aws_apigatewayv2_integration" "lambda" {
