@@ -219,7 +219,7 @@ export function createApp(deps: AppDeps): Hono {
         v.pagePath ?? null,
         visitorLang(v.message, tenant),
       ]);
-      return c.json({ status: a.status, text: a.text, sources: a.sources, ...(a.offTopic ? { handoff: false } : {}) });
+      return c.json({ status: a.status, text: a.text, sources: a.sources, ...(a.offTopic ? { handoff: false } : a.handoff ? { handoff: true } : {}) });
     } catch (e) {
       if (e instanceof UpstreamError) return c.json(UNAVAILABLE, 503);
       console.error(`chat failed: ${e instanceof Error ? e.name : 'non-error'} tenant=${tenant.id}`);

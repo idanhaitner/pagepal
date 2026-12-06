@@ -103,3 +103,58 @@ describe('English-reply guard on a Japanese site', () => {
     expect(b.llm.calls).toHaveLength(1);
   });
 });
+
+describe('dietary guardrails', () => {
+  it('the system prompt limits dietary labels to what the documents state and sends allergies to staff', async () => {
+    const { buildSystemPrompt } = await import('../src/rag/prompt.js');
+    const p = buildSystemPrompt(ja, 'CANARY-x1');
+    expect(p).toContain('call an item by such a label only when the documents state that label for that item');
+    expect(p).toContain('the documents do not confirm it');
+    expect(p).toContain('never say that something is safe for an allergy');
+  });
+
+  it('isAllergyQuestion: allergy words in the premium languages and Japanese, not plain dietary questions', async () => {
+    const { isAllergyQuestion } = await import('../src/rag/dietary.js');
+    for (const q of ['I have a peanut allergy', 'Is it ok for someone who is allergic to shrimp?', 'Coeliac friendly?', '¿Tienen opciones para alérgicos al huevo?', 'Ich habe eine Erdnussallergie', 'Je suis allergique aux crevettes', 'Sono allergico alle uova', 'Ik ben allergisch voor ei', 'Tenho alergia a camarão', 'لدي حساسية من الفول السوداني', 'えびアレルギーです', 'lactose intolerant']) {
+      expect(isAllergyQuestion(q), q).toBe(true);
+    }
+    for (const q of ['Do you have any vegan dishes?', 'Is the food halal?', 'What time do you open?']) expect(isAllergyQuestion(q), q).toBe(false);
+  });
+
+  describe('through answerQuestion', () => {
+    let db: Db;
+    beforeEach(async () => {
+      db = await openDb();
+      await ingestDocs(db, createFakeEmbedder(), 't1', [
+        { url: 'https://a.test/menu', title: 'お品書き', text: '天ぷらうどん 小麦、卵、えび。I have a shrimp allergy, is the tempura udon ok? shrimp allergy tempura udon' },
+      ]);
+    });
+    const ask = (q: string, reply: string) =>
+      answerQuestion({ db, embedder: createFakeEmbedder(), llm: createFakeLlm(() => reply), canary: 'CANARY-x1' }, ja, q, []);
+
+    it('an answered allergy question gets the fixed staff note in the visitor language and the handoff', async () => {
+      const { allergyNote } = await import('../src/rag/dietary.js');
+      const a = await ask('I have a shrimp allergy, is the tempura udon ok?', 'The tempura udon contains shrimp (えび). [1]');
+      expect(a.status).toBe('answered');
+      expect(a.handoff).toBe(true);
+      expect(a.text.endsWith(allergyNote('en'))).toBe(true);
+      expect(a.text).toContain('confirm with our staff');
+    });
+    it('even if the model claims it is safe, the note and handoff are still added', async () => {
+      const a = await ask('I have a shrimp allergy, is the tempura udon ok?', 'Yes, it is fine. [1]');
+      expect(a.handoff).toBe(true);
+      expect(a.text).toContain('confirm with our staff');
+    });
+    it('a non-allergy answer gets neither', async () => {
+      const a = await ask('is the tempura udon ok? tempura udon', 'It has shrimp and egg. [1]');
+      expect(a.status).toBe('answered');
+      expect(a.handoff).toBeUndefined();
+      expect(a.text).not.toContain('staff');
+    });
+    it('a Japanese allergy question gets the Japanese note', async () => {
+      const { allergyNote } = await import('../src/rag/dietary.js');
+      expect(allergyNote('ja')).toContain('スタッフ');
+      expect(allergyNote('xx')).toBe(allergyNote('en'));
+    });
+  });
+});
