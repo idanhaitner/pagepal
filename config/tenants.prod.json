@@ -74,6 +74,7 @@
     "gapFixer": true,
     "language": "ja",
     "premium": true,
+    "imageIngest": true,
     "languages": true,
     "handoff": {
       "emailEnv": "DEMO_OWNER_EMAIL"
