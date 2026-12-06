@@ -46,6 +46,25 @@ describe('collectImageCandidates', () => {
     expect(urls.filter((u) => u.endsWith('/m.jpg'))).toHaveLength(1);
   });
 
+  it('keeps images whose declared size is not in pixels', () => {
+    const got = collectImageCandidates('<img src="/r1.jpg" width="100%"><img src="/r2.jpg" height="20em"><img src="/r3.jpg" width="120px">', PAGE);
+    expect(got.map((c) => c.url)).toEqual(['https://example.test/r1.jpg', 'https://example.test/r2.jpg']);
+  });
+
+  it('keeps commas inside srcset URLs', () => {
+    const html = '<img srcset="https://cdn.test/w_800,c_fill/x.jpg 800w, https://cdn.test/w_400,c_fill/x.jpg 400w">';
+    expect(collectImageCandidates(html, PAGE).map((c) => c.url)).toEqual(['https://cdn.test/w_800,c_fill/x.jpg']);
+  });
+
+  it('resolves protocol-relative srcset URLs', () => {
+    expect(collectImageCandidates('<img srcset="//cdn.test/a.jpg 300w">', PAGE).map((c) => c.url)).toEqual(['https://cdn.test/a.jpg']);
+  });
+
+  it('ignores empty or malformed srcset entries', () => {
+    const html = '<img src="/fallback.jpg" srcset=" , , big.jpg 900w, ,"><img src="/only.jpg" srcset=" , ">';
+    expect(collectImageCandidates(html, PAGE).map((c) => c.url)).toEqual(['https://example.test/menu/big.jpg', 'https://example.test/only.jpg']);
+  });
+
   it('returns [] for html without images', () => {
     expect(collectImageCandidates('<p>hi</p>', PAGE)).toEqual([]);
   });

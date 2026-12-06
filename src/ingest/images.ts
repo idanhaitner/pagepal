@@ -7,12 +7,14 @@ const SKIP_EXT = /\.(svg|ico|gif)$/i;
 const DECORATION = /logo|icon|avatar|sprite|favicon/i;
 const LINKED_IMAGE = /\.(jpe?g|png|webp)$/i;
 const MIN_DECLARED_PX = 300;
+const PIXELS = /^\s*\d+(\.\d+)?(px)?\s*$/;
 
 /** The srcset entry with the largest width (`900w`) or density (`2x`) descriptor. */
 function largestSrcset(srcset: string): string | undefined {
   let best: string | undefined;
   let bestSize = -1;
-  for (const part of srcset.split(',')) {
+  // Candidates are separated by a comma plus whitespace; a bare comma can be part of a URL (CDN transforms).
+  for (const part of srcset.split(/,\s+/)) {
     const [url, desc = '1x'] = part.trim().split(/\s+/);
     const size = parseFloat(desc) || 0;
     if (url && size > bestSize) [best, bestSize] = [url, size];
@@ -54,7 +56,8 @@ export function collectImageCandidates(html: string, pageUrl: string): ImageCand
     if (!u || seen.has(u.href)) continue;
     const file = u.pathname.split('/').pop() ?? '';
     if (SKIP_EXT.test(file) || DECORATION.test(file) || DECORATION.test(alt)) continue;
-    if ([width, height].some((d) => d !== undefined && parseInt(d, 10) < MIN_DECLARED_PX)) continue;
+    // Only plain pixel sizes count; "100%", "20em" or "50vw" say nothing about the real size.
+    if ([width, height].some((d) => d !== undefined && PIXELS.test(d) && parseFloat(d) < MIN_DECLARED_PX)) continue;
     seen.add(u.href);
     out.push({ url: u.href, alt });
   }
