@@ -12,6 +12,7 @@
     "ingest": "tsx scripts/ingest.ts",
     "digest": "tsx scripts/digest.ts",
     "purge": "tsx scripts/purge.ts",
+    "migrate": "tsx scripts/migrate.ts",
     "make:pdfs": "tsx scripts/make-pdfs.ts",
     "docs:handbook": "node docs/guide/render.mjs product-handbook",
     "dev": "tsx src/server/dev.ts",
@@ -19,13 +20,16 @@
     "release-check": "tsx scripts/release-check.ts",
     "attack": "tsx scripts/attack.ts",
     "build:widget": "tsx scripts/build-widget.ts",
+    "build:lambda": "tsx scripts/build-lambda.ts",
     "demo": "tsx scripts/demo.ts",
     "prospect": "tsx scripts/prospect-demo.ts",
     "e2e": "playwright test --trace off"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",
+    "@types/aws-lambda": "^8.10.164",
     "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
     "esbuild": "^0.28.2",
     "happy-dom": "^21.0.4",
     "pdf-lib": "^1.17.1",
@@ -35,11 +39,14 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.16.0",
+    "@aws-sdk/client-sesv2": "^3.1185.0",
+    "@aws-sdk/client-ssm": "^3.1185.0",
     "@electric-sql/pglite": "^0.6.1",
     "@electric-sql/pglite-pgvector": "^0.1.1",
     "@hono/node-server": "^2.1.11",
     "cheerio": "^1.2.0",
     "hono": "^4.13.23",
+    "pg": "^8.23.1",
     "unpdf": "^2.2.3"
   }
 }

@@ -33,7 +33,8 @@ export async function ingestTenant(
     try {
       docs.push(await fetchDoc(url));
     } catch (err) {
-      console.error(`skip ${url}: ${err instanceof Error ? err.message : String(err)}`);
+      // Name only, like crawlSite: messages can carry URLs, and this also runs in the Lambda jobs (names and counts only).
+      console.error(`skip page: ${err instanceof Error ? err.name : 'error'}`);
     }
   }
   const r = await ingestDocs(db, embedder, tenant.id, docs);

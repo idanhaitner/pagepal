@@ -14,3 +14,9 @@ playwright-report/
 *.tfvars
 !*.tfvars.example
 .neon
+dist-lambda/
+# Terraform (infra/terraform): local state, plans and tfvars never get committed
+infra/terraform/.terraform/
+infra/terraform/terraform.tfvars
+*.tfplan
+tf.plan
