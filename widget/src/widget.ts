@@ -9,6 +9,8 @@ export interface WidgetConfig {
   api: string;
   origin: string;
   theme?: Theme;
+  /** Private prospect demos only: sent as X-Demo-Token so the API can tell the demo page from a guesser. */
+  token?: string;
 }
 export interface WidgetHandles {
   host: HTMLElement;
@@ -313,7 +315,7 @@ export function mountWidget(cfg: WidgetConfig): WidgetHandles | null {
     fetch(api + path, {
       method: 'POST',
       credentials: 'omit',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...(cfg.token ? { 'X-Demo-Token': cfg.token } : {}) },
       body: JSON.stringify(body),
     });
 
@@ -405,7 +407,8 @@ function autoMount(): void {
   const tenant = s.getAttribute('data-tenant') ?? '';
   const api = s.getAttribute('data-api') ?? '';
   const theme = parseConfig((n) => s.getAttribute(n));
-  const go = () => void mountWidget({ tenant, api, origin: location.origin, theme });
+  const token = s.getAttribute('data-token') ?? '';
+  const go = () => void mountWidget({ tenant, api, origin: location.origin, theme, ...(/^[a-f0-9]{32}$/.test(token) ? { token } : {}) });
   if (document.body) go();
   else document.addEventListener('DOMContentLoaded', go);
 }
