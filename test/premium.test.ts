@@ -127,7 +127,7 @@ describe('premium defaults for demos', () => {
       if (u.pathname === '/robots.txt') return new Response('', { status: 404 });
       return new Response('<html><head><title>Home</title></head><body><main><p>We sell fictional bikes and offer rentals every day of the week.</p></main></body></html>', { status: 200, headers: { 'content-type': 'text/html' } });
     }) as typeof fetch;
-    const out = await createProspectDemo('https://example.test/', { db, embedder: createFakeEmbedder(), fetchFn, resolver: async () => ['93.184.216.34'] });
+    const out = await createProspectDemo('https://example.test/', { db, embedder: createFakeEmbedder(), fetchFn, resolver: async () => ['93.184.216.34'], publicBaseUrl: 'http://localhost:8787' });
     expect((await getTenant(db, out.tenantId))?.languages).toBe(true);
   });
 });

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "bike-hire",
+    "name": "Port Alder Bike Hire",
+    "tier": "local",
+    "allowedOrigins": [
+      "https://demo.idanhaitner.dev"
+    ],
+    "allowedLinkDomains": [
+      "demo.idanhaitner.dev"
+    ],
+    "sources": {
+      "sitemapUrl": "https://demo.idanhaitner.dev/sites/bike-hire/sitemap.xml"
+    },
+    "rateLimit": {
+      "max": 20,
+      "windowSec": 600
+    },
+    "dailySpendCapUsd": 1.0,
+    "gapFixer": true,
+    "language": "en",
+    "premium": true,
+    "languages": true,
+    "handoff": {
+      "emailEnv": "DEMO_OWNER_EMAIL"
+    }
+  },
+  {
+    "id": "pagestack",
+    "name": "Pagestack",
+    "tier": "saas",
+    "allowedOrigins": [
+      "https://demo.idanhaitner.dev"
+    ],
+    "allowedLinkDomains": [
+      "demo.idanhaitner.dev",
+      "pagestack.example"
+    ],
+    "sources": {
+      "sitemapUrl": "https://demo.idanhaitner.dev/sites/pagestack/sitemap.xml"
+    },
+    "rateLimit": {
+      "max": 20,
+      "windowSec": 600
+    },
+    "dailySpendCapUsd": 1.0,
+    "gapFixer": true,
+    "language": "en",
+    "premium": true,
+    "languages": true,
+    "handoff": {
+      "emailEnv": "DEMO_OWNER_EMAIL",
+      "slackWebhookEnv": "SLACK_WEBHOOK_PAGESTACK"
+    }
+  }
+]
