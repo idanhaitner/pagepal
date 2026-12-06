@@ -184,6 +184,8 @@ updated: 2026-12-06
 
 - 2026-12-06 Idan asked to fix VS-02..VS-04 and DMARC (PR from branch claude/vs-fixes-dmarc): VS-02 token required on /v1/* for prospect tenants (widget data-token -> X-Demo-Token; uniform 404; probe throttle 300/10min), VS-03 global Anthropic ledger (default $4/month via provider_usage, env ANTHROPIC_MONTHLY_BUDGET_USD) + IPv6 /64 keying + 60/min all-visitor limit per tenant, VS-04 pinned undici lookup in guardedFetch (undici added as direct dependency), DMARC `dmarc_rua_email` variable. Needs a redeploy. Terraform not validated locally (no binary); CI infra job decides.
 
+- 2026-12-06 Idan (live): emails looked ugly -> redesigned. src/notify/emailTemplate.ts renders a branded HTML part (table layout, inline styles, no images/scripts); live.ts sends text + HTML (SES Simple content; Raw still unused); digest payload now carries structured `gaps`. Visitor text escaped and defanged (no linkify); only links are the owner link (http/https only) and a mailto to a validated address. Plain-text part unchanged, so VS-17 stays open for text. Preview: scripts/email-preview.ts -> report/email-preview/*.png. Needs a redeploy.
+
 ## Scores log
 - 2026-12-05 B3: no eval runs; real-AI only the e2e run above (~$0.02-0.04)
 - 2026-12-05 HELD-OUT languages run 2 (after approved lg-q-008 label fix): eval 37/38 $0.159; English tuning re-run 68/70 $0.178.
