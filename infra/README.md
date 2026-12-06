@@ -2,7 +2,7 @@
 
 Terraform for the live (Gate C) deployment: one Lambda behind an API Gateway HTTP API,
 EventBridge Scheduler jobs, CloudWatch logs, least-privilege IAM, the custom domains
-`chat.idanhaitner.dev` and `demo.idanhaitner.dev` with one ACM certificate, the SES sending
+`chatbot-api.idanhaitner.dev` and `chatbot-demo.idanhaitner.dev` with one ACM certificate, the SES sending
 domain, and (optionally) the DNS records in Cloudflare. Region `eu-north-1`.
 
 Terraform holds **no secret values**. Secrets live in SSM SecureString parameters under
@@ -16,7 +16,7 @@ Terraform holds **no secret values**. Secrets live in SSM SecureString parameter
 | `iam.tf` | Role `ssb-lambda` (own log streams, `ssm:GetParametersByPath` on `/ssb` and `/ssb/*`, `kms:Decrypt` on the `aws/ssm` key via SSM only, `ses:SendEmail` on the domain identity from `ses_from` only); role `ssb-scheduler` (`lambda:InvokeFunction` on `ssb` only) |
 | `api.tf` | HTTP API `ssb`, `$default` route to the Lambda, `$default` stage with throttling rate 10 / burst 20, access log group `/aws/apigateway/ssb` (14 days; no IP, user agent or query string) |
 | `schedules.tf` | `ssb-purge` daily 03:00 UTC, `ssb-digest` Mondays 07:00 UTC, `ssb-resync` Sundays 04:00 UTC, each sending `{"job":"<name>"}` |
-| `domains.tf` (Task 41) | ACM certificate for `chat.<domain>` + SAN `demo.<domain>` (DNS validation, regional), `aws_acm_certificate_validation` (only with Cloudflare), two regional API Gateway domain names (`TLS_1_2` policy) mapped to the `$default` stage |
+| `domains.tf` (Task 41) | ACM certificate for `chatbot-api.<domain>` + SAN `chatbot-demo.<domain>` (DNS validation, regional), `aws_acm_certificate_validation` (only with Cloudflare), two regional API Gateway domain names (`TLS_1_2` policy) mapped to the `$default` stage |
 | `ses.tf` (Task 41) | SES v2 domain identity for `<domain>` with Easy DKIM (2048-bit), custom MAIL FROM `mail.<domain>` (falls back to amazonses.com if its MX is missing). `iam.tf` scopes `ses:SendEmail` to this identity's ARN |
 | `dns.tf` (Task 41) | All DNS records as data (`dns_records` output); written to Cloudflare only when `cloudflare_zone_id` is set, every record `proxied = false` |
 | `outputs.tf` | `api_endpoint`, `function_name`, `log_group`, `dns_records`, `dns_records_bootstrap`, `certificate_status` |
@@ -48,8 +48,8 @@ The output `dns_records` lists every record (`name`, `type`, `value`), names as 
 
 | Record | Type | Value |
 | --- | --- | --- |
-| ACM validation, one per host (`_<hash>.chat.<domain>`, `_<hash>.demo.<domain>`) | CNAME | `_<hash>.acm-validations.aws` |
-| `chat.<domain>`, `demo.<domain>` | CNAME | the API Gateway domain target (`d-xxxx.execute-api.eu-north-1.amazonaws.com`) |
+| ACM validation, one per host (`_<hash>.chatbot-api.<domain>`, `_<hash>.chatbot-demo.<domain>`) | CNAME | `_<hash>.acm-validations.aws` |
+| `chatbot-api.<domain>`, `chatbot-demo.<domain>` | CNAME | the API Gateway domain target (`d-xxxx.execute-api.eu-north-1.amazonaws.com`) |
 | `<token>._domainkey.<domain>` (3) | CNAME | `<token>.dkim.amazonses.com` |
 | `_dmarc.<domain>` | TXT | `v=DMARC1; p=quarantine` |
 | `mail.<domain>` | TXT | `v=spf1 include:amazonses.com ~all` |

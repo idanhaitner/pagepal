@@ -210,7 +210,7 @@
   <tr><td>Page-aware suggestion chips</td><td><code>POST /v1/suggest</code> (30 per 10 minutes per business, no AI call) + per-page chips; the widget asks once, when first opened, and keeps the owner's chips if there is no match.</td><td><span class="pill done">Built</span></td></tr>
   <tr><td>Release check</td><td><code>npm run release-check</code> (real-AI regression gate) + GitHub Actions job on PRs to main (skips with a notice if the repo secrets are missing). First run: PASS.</td><td><span class="pill done">Built</span></td></tr>
   <tr><td>Prospect demo</td><td>URL in, private 7-day demo out: sitemap if one is found, else follows links from the start page; SSRF-guarded crawl, token-protected page.</td><td><span class="pill done">Built</span> (local)</td></tr>
-  <tr><td>Hosting on AWS</td><td>Lambda + API Gateway (Stockholm), Neon Postgres (Frankfurt), SES, SSM, Terraform; <code>chat.idanhaitner.dev</code>, <code>demo.idanhaitner.dev</code>.</td><td><span class="pill plan">Gate C</span></td></tr>
+  <tr><td>Hosting on AWS</td><td>Lambda + API Gateway (Stockholm), Neon Postgres (Frankfurt), SES, SSM, Terraform; <code>chatbot-api.idanhaitner.dev</code>, <code>chatbot-demo.idanhaitner.dev</code>.</td><td><span class="pill plan">Gate C</span></td></tr>
   <tr><td>Scheduled re-sync</td><td>Re-crawl on a schedule so the bot follows site changes (today: run <code>npm run ingest</code> by hand).</td><td><span class="pill plan">Gate C</span></td></tr>
   <tr><td>Not planned now</td><td>Customer accounts and passwords, CRM handoff, bot actions (bookings, orders), OCR of scanned PDFs, sites that render content with JavaScript only, customers bringing their own AI key into the shared deployment.</td><td>—</td></tr>
 </table>
@@ -274,7 +274,7 @@
   </div>
   <div class="zone">
     <h3>Bot service (AWS, Gate C)</h3>
-    <div class="box"><b>API Gateway (HTTPS)</b><code>chat.idanhaitner.dev</code></div>
+    <div class="box"><b>API Gateway (HTTPS)</b><code>chatbot-api.idanhaitner.dev</code></div>
     <div class="box"><b>Chat API on Lambda (Hono, Node)</b>Origin check, rate limit, spend cap, input limits, retrieval, answer pipeline, link filter. Endpoints: <code>/v1/chat</code>, <code>/v1/handoff</code>, <code>/v1/suggest</code>, <code>/o/:tenant</code> owner page, <code>/p/:id</code> prospect page, <code>/widget.js</code>.</div>
     <div class="box"><b>Jobs</b>Ingest / re-sync, weekly digest + gap grouping, purge.</div>
     <div class="box"><b>SSM Parameter Store</b>API keys and secrets, read at start-up.</div>
@@ -394,9 +394,9 @@
 <h2>7. Integrating with a customer</h2>
 
 <h3>7.1 The install snippet</h3>
-<pre>&lt;script src="https://chat.idanhaitner.dev/widget.js"
+<pre>&lt;script src="https://chatbot-api.idanhaitner.dev/widget.js"
         data-tenant="port-alder"
-        data-api="https://chat.idanhaitner.dev"
+        data-api="https://chatbot-api.idanhaitner.dev"
         data-title="Port Alder Bike Hire"
         data-accent="#0f766e"
         data-suggest="Opening hours?|How much is a day hire?|Do you have kids' bikes?"
@@ -405,7 +405,7 @@
 <table>
   <tr><th style="width:20%">Attribute</th><th>Meaning</th></tr>
   <tr><td><code>data-tenant</code></td><td>Required. The business id from the tenant config.</td></tr>
-  <tr><td><code>data-api</code></td><td>The bot API base URL (Gate C: <code>https://chat.idanhaitner.dev</code>; today <code>http://localhost:8787</code>).</td></tr>
+  <tr><td><code>data-api</code></td><td>The bot API base URL (Gate C: <code>https://chatbot-api.idanhaitner.dev</code>; today <code>http://localhost:8787</code>).</td></tr>
   <tr><td><code>data-title</code>, <code>data-accent</code></td><td>Header name and brand colour.</td></tr>
   <tr><td><code>data-suggest</code></td><td>Up to 3 starter questions (fallback when page chips are off or missing).</td></tr>
   <tr><td><code>data-lang</code></td><td>Interface language. If unset: the browser language, else English. Set it to the site language when <code>languages</code> is off.</td></tr>

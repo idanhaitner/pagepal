@@ -42,7 +42,7 @@ brew tap hashicorp/tap && brew install hashicorp/tap/terraform
 aws configure sso          # start URL = the portal URL; region = your region; profile name: ssb
 aws sts get-caller-identity --profile ssb   # should print your account id
 ```
-Later logins: `aws sso login --profile ssb` (short-lived credentials, nothing stored for long).
+Later logins: `aws login --profile ssb` (short-lived credentials, nothing stored for long).
 
 ## 3. Neon database (~10 min)
 
@@ -54,7 +54,7 @@ Later logins: `aws sso login --profile ssb` (short-lived credentials, nothing st
 
 ## 4. Domain (~10 min, ~$10-12/year)
 
-1. Done: **idanhaitner.dev** (Cloudflare). Planned hosts: `chat.idanhaitner.dev` (API), `demo.idanhaitner.dev`
+1. Done: **idanhaitner.dev** (Cloudflare). Planned hosts: `chatbot-api.idanhaitner.dev` (API), `chatbot-demo.idanhaitner.dev`
    (demo sites). Recommended now: enable DNSSEC, keep the transfer lock and auto-renew on.
 2. Leave DNS at Cloudflare (free). Do not add records yet. The Gate C plan will give you the exact records:
    certificate validation, `chat.` for the API, `demo.` for the demo sites, and the SES DKIM/SPF/DMARC records.
@@ -74,7 +74,7 @@ under `/ssb/` in eu-north-1. Values never go on a command line or into a log: ea
 private temporary file (mode 600, deleted on exit). Run it **before the first `terraform apply`** (the
 `aws/ssm` KMS key Terraform looks up only exists after the first SecureString is written).
 ```sh
-aws sso login --profile ssb
+aws login --profile ssb
 ./scripts/put-secrets.sh --profile ssb
 ```
 It asks for, in order:

@@ -1,8 +1,8 @@
 locals {
   # Host label => FQDN. chat serves the API, widget and owner pages; demo serves the demo sites.
   hosts = {
-    chat = "chat.${var.domain}"
-    demo = "demo.${var.domain}"
+    chat = "chatbot-api.${var.domain}"
+    demo = "chatbot-demo.${var.domain}"
   }
 }
 
