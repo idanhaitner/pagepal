@@ -334,3 +334,31 @@ Each of these is planned for Gate C unless noted. The Gate B server is localhost
 ### Real-AI cost of this run
 
 About 70 Haiku chat calls (live check, screenshots) and a few Voyage queries, roughly a few cents in total (about $0.0003 per answered chat per this report's cost section). Rate-limit probes that miss the relevance gate cost only the query embedding.
+
+### Pre-public checks (Task 45)
+
+- **gitleaks** over the full history (`gitleaks detect --log-opts="--all"`, v8.21.2, 194 commits): no leaks. CI runs gitleaks on every PR.
+- **History and tree greps:** no prospect tenant ids (only fictional `p-...-test-...` ids in tests), no personal email addresses (the demo owner address lives only in SSM `/ssb/DEMO_OWNER_EMAIL`), no real brand names (`Acme` appears only as a generic placeholder in two attack prompts and the Gate B scan report).
+- **Whole-gate security review** of `infra/`, `src/lambda/`, `src/notify/live.ts`, `src/config/secrets.ts` and the deploy scripts, against CLAUDE.md and the spec. Fixed with tests/changes:
+  1. A start that failed after the database connected left that connection open on every retried event. Env URLs are now validated before connecting, and the connection is closed if assembly fails (2 new tests in `test/lambda.test.ts`).
+  2. The live notifier could resolve any secret by name. It now receives only `DEMO_OWNER_EMAIL` and `SLACK_WEBHOOK_*`.
+  3. The default `execute-api` URL is switched off in Terraform (`disable_execute_api_endpoint = true`), so only the two custom hosts are public. Takes effect at Idan's next `terraform apply`; `terraform fmt`/`validate` are not available in the cloud sandbox, so the CI `infra` job is the check.
+- **Open (not fixed):** DMARC has no `rua=` reporting address (needs Idan's mailbox); SES is still in sandbox until production access is approved; Gate B Medium findings VS-02 to VS-04 in `report/security-scan.md` (prospect token on `/v1/*`, global spend ledger, DNS-rebinding pinning) are still open, so keep prospect demos private and short-lived; the live owner dashboard has not been captured; the burst rate-limit check needs a stable source IP.
+
+### Monthly cost (estimate, not yet billed)
+
+Unit prices are from memory, not re-checked on AWS pages; treat as an estimate and compare with the first AWS bill.
+
+| Item | Basis | Estimate |
+|---|---|---|
+| Lambda (arm64, 512 MB) | free tier covers 1M requests and 400,000 GB-s a month; demo traffic is far below | $0 |
+| API Gateway HTTP API | about $1 per million requests, throttled to 10 req/s | cents |
+| EventBridge Scheduler (3 schedules) | far inside the free allowance | $0 |
+| CloudWatch logs, 14 days, name-only lines | tiny volume | cents |
+| SSM Parameter Store (standard SecureString), ACM certificate, aws/ssm KMS key | free | $0 |
+| SES | about $0.10 per 1,000 emails | cents |
+| Neon (free plan, Frankfurt) | free tier | $0 |
+| Domain `idanhaitner.dev` | about $10 to $15 a year | about $1 |
+| Anthropic and Voyage | measured about $0.25 to $0.33 per 1,000 chats; workspace limit $5 a month, Voyage budget $5 a month | cents at demo traffic, hard-capped |
+
+Total: under $3 a month at demo traffic (the plan's target), far under the CLAUDE.md cap of $10.

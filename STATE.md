@@ -1,15 +1,15 @@
 # Build state: AI support chatbot
 
-status: RUNNING  # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT_GATE | DONE
-gate: C                # deploy (B3 merged in PR #8)
+status: AT_GATE  # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT_GATE | DONE
+gate: C                # live (deployed 2026-12-06); at gate for Idan's review
 plan: docs/plans/gate-c.md   # approved by Idan 2026-12-06; Tasks 35-45
 spec: docs/specs/design.md   # Gate C section; features-1.md and owner-dashboard.md still apply
-last_done: Task 44 proof assets (cloud run 2026-12-06); Gate C deploy by Idan, live check 9/9 (report/live-check.md)
-next: Task 45 (pre-public checks and gate)
+last_done: Tasks 44-45 (cloud run 2026-12-06); Gate C deploy by Idan, live check 9/9 (report/live-check.md)
+next: Idan reviews the Gate C PR; to go public he flips repo visibility himself (see Blockers)
 updated: 2026-12-06
-run: claude/festive-noether-7f7iw9 in progress (started 2026-12-06T09:56Z)
 
 ## Blockers / manual steps for Idan
+- **Gate C review (2026-12-06, Tasks 44-45 done).** 1) Review the PR. 2) Run `./scripts/deploy.sh --profile ssb` again to apply the Task 45 fixes (execute-api default endpoint off, connection-leak and notifier-secrets fixes in the Lambda bundle). 3) Optional: request SES production access (docs/gate-c-setup.md step 7); add a DMARC `rua=` address; run the digest job and capture the live owner dashboard for the proof assets. 4) When happy, flip the repo to public yourself. Open Gate B Mediums VS-02..VS-04 stay open (see REPORT 'Gate C: live').
 - **Gate C deploy (Task 43 stop, 2026-12-06).** Do these on your Mac, in order:
   1. `aws login --profile ssb`
   2. `./scripts/put-secrets.sh --profile ssb` (prompts for the Anthropic key, Voyage key, Neon pooled URL, demo owner email, optional Slack webhook; nothing is echoed).
@@ -177,6 +177,8 @@ run: claude/festive-noether-7f7iw9 in progress (started 2026-12-06T09:56Z)
 - 2026-12-06 GitHub Actions alert (Idan, live): 1,812 of 2,000 included minutes used, 26 days before the reset. Cause: every branch push ran CI twice (push + pull_request, ~12 billable min each; `npm test` is ~8 min in CI), plus superseded runs kept going. ci.yml now runs `push` only on main and has a concurrency group per PR that cancels superseded runs (this also removes the gitleaks 'Invalid revision range' reds on old heads); release-check.yml got the same concurrency group. A pushed commit costs about 13 billable minutes now instead of ~25.
 
 - 2026-12-06 Task 44 (cloud session): live-check re-run from the sandbox 8/9 (report/live-check-cloud.md): the burst rate-limit check cannot fill a bucket because the sandbox egress proxy changes source IP per connection; confirmed the live limiter over one keep-alive connection (17 answers then 429, gate-miss questions, no AI). Idan's 9/9 stays in report/live-check.md. scripts/live-screenshots.ts: 10 live captures (bike-hire + pagestack answer / not-sure+email form, desktop+phone; Spanish bike-hire). Live owner dashboard NOT captured (needs an AWS job for an owner link; forbidden in cloud runs): Idan can add it after running the digest job. Public README top section, docs/writeup.md, docs/video-script.md, report/cover.html+png, REPORT 'Gate C: live', handbook Rev 7 + PDF, technical guide section 18a + PDF. Plan said chat./demo. hosts; the real hosts are chatbot-api./chatbot-demo. (used everywhere). Real-AI spend: about 70 Haiku chats, a few cents.
+
+- 2026-12-06 Task 45 (cloud session): gitleaks 8.21.2 over all 194 commits clean; greps for prospect ids, personal emails, brand names clean. Whole-gate review fixes: DB connection closed on a failed start + URLs validated before connecting (2 tests), notifier gets only DEMO_OWNER_EMAIL and SLACK_WEBHOOK_*, API Gateway default execute-api endpoint disabled in Terraform (not validated locally: no terraform in the sandbox; CI infra job decides). REPORT 'Pre-public checks' + monthly cost estimate (prices from memory). Status AT_GATE.
 
 ## Scores log
 - 2026-12-05 B3: no eval runs; real-AI only the e2e run above (~$0.02-0.04)
