@@ -1,4 +1,8 @@
+import { createHash } from 'node:crypto';
 import * as cheerio from 'cheerio';
+import { defaultResolver, guardedFetch, type Resolver } from '../security/ssrf.js';
+// Circular with crawl.ts (which imports collectImageCandidates); safe because both are only used at call time.
+import { safeGet } from './crawl.js';
 
 export type ImageCandidate = { url: string; alt: string };
 
@@ -62,6 +66,41 @@ export function collectImageCandidates(html: string, pageUrl: string): ImageCand
     out.push({ url: u.href, alt });
   }
   return out;
+}
+
+export type FetchedImage = { bytes: Uint8Array; mime: 'image/jpeg' | 'image/png' | 'image/webp'; sha256: string };
+
+const MIN_IMAGE_BYTES = 20 * 1024;
+const MAX_IMAGE_REDIRECTS = 3;
+
+/**
+ * Fetch an image URL found in untrusted HTML. Same-origin images use the plain `fetchFn` (the site itself, which may
+ * be a local demo server) with same-origin redirects only. Cross-origin images must be https and go through the SSRF
+ * guard, every redirect hop re-vetted. Returns null on every refusal or failure; never logs the URL.
+ */
+export async function fetchImage(
+  url: string,
+  opts: { siteOrigin: string; fetchFn?: typeof fetch; resolver?: Resolver },
+): Promise<FetchedImage | null> {
+  const { fetchFn = fetch, resolver = defaultResolver } = opts;
+  try {
+    const u = new URL(url);
+    if (u.protocol !== 'http:' && u.protocol !== 'https:') return null;
+    const sameOrigin = u.origin === new URL(opts.siteOrigin).origin;
+    if (!sameOrigin && u.protocol !== 'https:') return null;
+    const { body } = sameOrigin
+      ? await safeGet(u.href, fetchFn, { maxRedirects: MAX_IMAGE_REDIRECTS })
+      : await safeGet(u.href, guardedFetch(fetchFn, resolver), {
+          maxRedirects: MAX_IMAGE_REDIRECTS,
+          allowHop: (next) => next.protocol === 'https:',
+        });
+    if (body.byteLength < MIN_IMAGE_BYTES) return null;
+    const mime = sniffImageType(body);
+    if (!mime) return null;
+    return { bytes: body, mime, sha256: createHash('sha256').update(body).digest('hex') };
+  } catch {
+    return null;
+  }
 }
 
 /** The real image type by magic number; never trust a Content-Type header or file extension. */
