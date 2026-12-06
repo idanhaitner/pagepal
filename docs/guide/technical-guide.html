@@ -787,6 +787,31 @@ DEMO_FAKE_AI=1 npm run dev
 </table>
 </section>
 
+<!-- ============ 18a. DEPLOYMENT ============ -->
+<section>
+<h2>18a. Deployment on AWS (Gate C)</h2>
+<p>The live demo is one Lambda function (<code>nodejs24.x</code>, arm64, 512 MB, 300 s timeout) behind an API Gateway HTTP API in <code>eu-north-1</code>. The same Hono app that runs locally handles HTTP; a small job router in the same function runs <code>migrate</code>, <code>ingest</code>, <code>resync</code>, <code>digest</code>, <code>purge</code> and <code>prospect</code> (<code>src/lambda/handler.ts</code>, <code>jobs.ts</code>). There is no VPC and no NAT gateway.</p>
+<table>
+  <tr><th>Piece</th><th>Where</th><th>Notes</th></tr>
+  <tr><td>Hosts</td><td><code>chatbot-api.idanhaitner.dev</code>, <code>chatbot-demo.idanhaitner.dev</code></td><td>One ACM certificate, two API domain names, Cloudflare DNS records created by Terraform, all DNS-only (not proxied) so the gateway sees the visitor's IP</td></tr>
+  <tr><td>Database</td><td>Neon Postgres + pgvector, Frankfurt</td><td>Pooled URL over TLS; one <code>pg.Client</code> per Lambda container (<code>src/db/pg.ts</code>); schema applied only by the <code>migrate</code> job</td></tr>
+  <tr><td>Secrets</td><td>SSM Parameter Store, <code>/ssb/*</code> SecureString</td><td>Loaded once per container (<code>src/config/secrets.ts</code>); a missing parameter makes <code>/v1/*</code> answer the "unavailable" JSON and retry on the next request</td></tr>
+  <tr><td>Email / Slack</td><td>SES (domain identity, DKIM, MAIL FROM), optional Slack webhook</td><td><code>src/notify/live.ts</code>; a failed send is logged in <code>outbox</code>, the visitor still gets success</td></tr>
+  <tr><td>Schedules</td><td>EventBridge Scheduler</td><td>purge daily 03:00, digest Mondays 07:00, resync Sundays 04:00 (UTC)</td></tr>
+  <tr><td>Limits</td><td>API Gateway throttle 10 req/s (burst 20), app rate limits per tenant</td><td>Reserved concurrency is off: the account Lambda limit is 10</td></tr>
+  <tr><td>Logs</td><td>CloudWatch, 14 days</td><td>Error names and counts only; the access log omits IPs, user agents and query strings (owner tokens travel in <code>?t=</code>)</td></tr>
+</table>
+<h3>How a deploy runs</h3>
+<ol>
+  <li><code>./scripts/put-secrets.sh --profile ssb</code> stores keys in SSM (prompts, nothing echoed).</li>
+  <li><code>./scripts/deploy.sh --profile ssb</code> runs tests, builds the widget and <code>dist-lambda/lambda.zip</code>, shows <code>terraform plan</code>, applies after a <code>y</code>, then invokes <code>migrate</code> and <code>ingest</code> for each demo tenant.</li>
+  <li><code>npm run live-check</code> checks the live hosts and writes <code>report/live-check.md</code>.</li>
+</ol>
+<p>Cloud build sessions never run <code>terraform apply</code>, change AWS or create accounts. Terraform state is local and gitignored (single operator).</p>
+<h3>The live check</h3>
+<p>Nine checks: widget served with <code>nosniff</code>, a demo page, foreign origin refused (403), a cited answer, prompt-leak and foreign-link attacks refused, 429 after the tenant's burst, owner-page CSP, HSTS, and no key, canary or database-URL pattern in any response body. The burst check needs one stable source IP: behind a proxy that changes IP per connection it cannot fill the bucket (seen in the cloud build session; see <code>report/live-check-cloud.md</code>).</p>
+</section>
+
 <!-- ============ 19. GLOSSARY ============ -->
 <section>
 <h2>19. Glossary</h2>
