@@ -14,6 +14,7 @@ import { visitorLang } from '../rag/prompt.js';
 import { isAllowedOrigin } from '../security/origin.js';
 import { validateChat, validateHandoff } from '../security/input.js';
 import { checkRateLimit } from '../security/rateLimit.js';
+import { anthropicBudgetUsd, checkProviderBudget } from '../security/providerBudget.js';
 import { checkSpend } from '../security/spend.js';
 import { visitorKey } from '../security/visitor.js';
 import { getTenant, parseTenant } from '../tenants/store.js';
@@ -95,6 +96,9 @@ async function serveFile(base: string, rawRel: string): Promise<{ body: Buffer; 
   }
 }
 
+/** Chat and handoff requests per tenant per minute across all visitors. */
+const ALL_VISITORS_LIMIT = { max: 60, windowSec: 60 };
+
 export function createApp(deps: AppDeps): Hono {
   const { db } = deps;
   const app = new Hono();
@@ -138,7 +142,7 @@ export function createApp(deps: AppDeps): Hono {
     if (ok && origin) {
       h['Access-Control-Allow-Origin'] = origin;
       h['Access-Control-Allow-Methods'] = 'POST, OPTIONS';
-      h['Access-Control-Allow-Headers'] = 'Content-Type';
+      h['Access-Control-Allow-Headers'] = 'Content-Type, X-Demo-Token';
       h['Access-Control-Max-Age'] = '600';
     }
     return c.body(null, 204, h);
@@ -157,9 +161,21 @@ export function createApp(deps: AppDeps): Hono {
     if (typeof body !== 'object' || body === null || Array.isArray(body)) return err(c, 400, 'invalid request');
     const b = body as Record<string, unknown>;
     if (typeof b.tenantId !== 'string') return err(c, 400, 'invalid request');
+    // Throttle tenant-id probing before any lookup (VS-02), per visitor, under a pseudo-tenant key.
+    const probe = await checkRateLimit(db, 'tenant-probe', visitorKey(deps.clientIp(c), 'tenant-probe', deps.visitorSecret), { max: 300, windowSec: 600 });
+    if (!probe.allowed) {
+      c.header('Retry-After', String(Math.max(1, Math.ceil(probe.retryAfterSec))));
+      return err(c, 429, 'too many requests');
+    }
     const tenant = await getTenant(db, b.tenantId);
     if (!tenant) return err(c, 404, 'not found');
     const origin = c.req.header('origin');
+    if (tenant.viewToken) {
+      // Private prospect demo: the token from its private page is required, and every failure looks exactly like an unknown tenant.
+      const given = Buffer.from(c.req.header('x-demo-token') ?? '');
+      const want = Buffer.from(tenant.viewToken);
+      if (!origin || !isAllowedOrigin(tenant, origin) || given.length !== want.length || !timingSafeEqual(given, want)) return err(c, 404, 'not found');
+    }
     if (!isAllowedOrigin(tenant, origin) || !origin) return err(c, 403, 'forbidden');
     c.header('Access-Control-Allow-Origin', origin);
     c.header('Vary', 'Origin');
@@ -168,7 +184,10 @@ export function createApp(deps: AppDeps): Hono {
 
   async function limited(c: Context, tenant: Tenant): Promise<Response | null> {
     const key = visitorKey(deps.clientIp(c), tenant.id, deps.visitorSecret);
-    const rl = await checkRateLimit(db, tenant.id, key, tenant.rateLimit);
+    let rl = await checkRateLimit(db, tenant.id, key, tenant.rateLimit);
+    // All visitors together (VS-03): many addresses cannot burn a tenant's daily cap faster than this. Checked only
+    // for visitors under their own limit, so a throttled abuser does not consume it.
+    if (rl.allowed) rl = await checkRateLimit(db, tenant.id, 'all-visitors', ALL_VISITORS_LIMIT);
     if (rl.allowed) return null;
     c.header('Retry-After', String(Math.max(1, Math.ceil(rl.retryAfterSec))));
     return err(c, 429, 'too many requests');
@@ -182,7 +201,7 @@ export function createApp(deps: AppDeps): Hono {
     if (!v.ok) return err(c, 400, 'invalid request');
     const rl = await limited(c, tenant);
     if (rl) return rl;
-    if (!(await checkSpend(db, tenant)).allowed) return c.json(UNAVAILABLE, 503);
+    if (!(await checkSpend(db, tenant)).allowed || !(await checkProviderBudget(db, 'anthropic', anthropicBudgetUsd())).allowed) return c.json(UNAVAILABLE, 503);
     try {
       const a = await answerQuestion(
         { db, embedder: deps.embedder, llm: deps.llm, canary: deps.canary },
@@ -391,7 +410,7 @@ li{margin:6px 0}
 <p>Curious what you would see as the owner? <a href="/p/${esc(encodeURIComponent(tenantId))}/dashboard?t=${esc(encodeURIComponent(viewToken))}">See a sample owner dashboard</a> (made-up numbers).</p>
 <p class="note">This demo is private and expires automatically.</p>
 </main>
-<script src="/widget.js" data-tenant="${esc(tenantId)}" data-api="${esc(apiBase)}" data-title="${esc(host.slice(0, 60))}" data-suggest="${esc(PROSPECT_SUGGESTIONS)}" defer></script>
+<script src="/widget.js" data-tenant="${esc(tenantId)}" data-token="${esc(viewToken)}" data-api="${esc(apiBase)}" data-title="${esc(host.slice(0, 60))}" data-suggest="${esc(PROSPECT_SUGGESTIONS)}" defer></script>
 </body>
 </html>`;
 }

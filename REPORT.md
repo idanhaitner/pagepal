@@ -343,7 +343,7 @@ About 70 Haiku chat calls (live check, screenshots) and a few Voyage queries, ro
   1. A start that failed after the database connected left that connection open on every retried event. Env URLs are now validated before connecting, and the connection is closed if assembly fails (2 new tests in `test/lambda.test.ts`).
   2. The live notifier could resolve any secret by name. It now receives only `DEMO_OWNER_EMAIL` and `SLACK_WEBHOOK_*`.
   3. The default `execute-api` URL is switched off in Terraform (`disable_execute_api_endpoint = true`), so only the two custom hosts are public. Takes effect at Idan's next `terraform apply`; `terraform fmt`/`validate` are not available in the cloud sandbox, so the CI `infra` job is the check.
-- **Open (not fixed):** DMARC has no `rua=` reporting address (needs Idan's mailbox); Gate B Medium findings VS-02 to VS-04 in `report/security-scan.md` (prospect token on `/v1/*`, global spend ledger, DNS-rebinding pinning) are still open, so keep prospect demos private and short-lived; the live owner dashboard has not been captured; the burst rate-limit check needs a stable source IP.
+- **Open (not fixed):** DMARC has no `rua=` reporting address (needs Idan's mailbox); the live owner dashboard has not been captured; the burst rate-limit check needs a stable source IP.
 
 ### Monthly cost (estimate, not yet billed)
 
@@ -362,3 +362,11 @@ Unit prices are from memory, not re-checked on AWS pages; treat as an estimate a
 | Anthropic and Voyage | measured about $0.25 to $0.33 per 1,000 chats; workspace limit $5 a month, Voyage budget $5 a month | cents at demo traffic, hard-capped |
 
 Total: under $3 a month at demo traffic (the plan's target), far under the CLAUDE.md cap of $10.
+
+### Follow-up fixes (2026-12-06)
+
+- **VS-02 fixed:** `/v1/*` for a prospect tenant requires the demo token (`X-Demo-Token`, sent by the widget on the private demo page). Wrong token, wrong origin and unknown tenant all give the same 404 bytes. Tenant-id probing is throttled (300 per 10 minutes per visitor) before any lookup.
+- **VS-03 fixed:** a global monthly Anthropic ledger (`provider_usage`, default $4 of the $5 workspace limit, env `ANTHROPIC_MONTHLY_BUDGET_USD`) stops answers with the friendly "unavailable" reply before any AI call; IPv6 visitors share one rate-limit bucket per /64; each tenant accepts at most 60 chats and handoffs a minute across all visitors.
+- **VS-04 fixed:** the crawler's `guardedFetch` connects only to the addresses it just vetted, so DNS rebinding between check and connect no longer works (`undici` is now a direct dependency).
+- **DMARC reporting:** Terraform variable `dmarc_rua_email` (empty by default) adds `rua=mailto:<address>` to the DMARC record. Set it in `terraform.tfvars` to an address on `idanhaitner.dev`, then apply.
+- The live check's "burst" 429 test and the new 60-a-minute limit do not interfere: the check sends 21 chats from one visitor.

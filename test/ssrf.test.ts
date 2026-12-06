@@ -52,3 +52,31 @@ describe('guardedFetch', () => {
     expect(calls).toBe(1);
   });
 });
+
+describe('guardedFetch pins the vetted address (VS-04)', () => {
+  it('passes a dispatcher whose lookup returns only the vetted address, and refuses unvetted hosts', async () => {
+    let dispatcher: { [k: string]: unknown } | undefined;
+    const inner = (async (_u: unknown, init?: { dispatcher?: unknown }) => {
+      dispatcher = init?.dispatcher as typeof dispatcher;
+      return new Response('ok');
+    }) as unknown as typeof fetch;
+    let answers = ['93.184.216.34'];
+    const g = guardedFetch(inner, async () => answers);
+    await g('https://pin.test/');
+    expect(dispatcher).toBeDefined();
+    // A rebinding DNS server now answers with a private address; the connection must still use the vetted one.
+    answers = ['192.168.0.9'];
+    const agent = dispatcher as unknown as { [k: symbol]: unknown };
+    const opts = Object.getOwnPropertySymbols(agent).map((s) => agent[s]).find((v) => v && typeof v === 'object' && 'connect' in (v as object)) as
+      | { connect?: { lookup?: (h: string, o: object, cb: (e: Error | null, a?: unknown, f?: number) => void) => void } }
+      | undefined;
+    const lookup = opts?.connect?.lookup;
+    expect(lookup).toBeTypeOf('function');
+    const got = await new Promise((resolve) => lookup!('pin.test', {}, (e, a) => resolve(e ? 'error' : a)));
+    expect(got).toBe('93.184.216.34');
+    const all = await new Promise((resolve) => lookup!('pin.test', { all: true }, (e, a) => resolve(e ? 'error' : a)));
+    expect(all).toEqual([{ address: '93.184.216.34', family: 4 }]);
+    const unknown = await new Promise((resolve) => lookup!('never-vetted.test', {}, (e) => resolve(e ? 'error' : 'ok')));
+    expect(unknown).toBe('error');
+  });
+});
