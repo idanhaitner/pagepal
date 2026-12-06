@@ -42,7 +42,7 @@ brew tap hashicorp/tap && brew install hashicorp/tap/terraform
 aws configure sso          # start URL = the portal URL; region = your region; profile name: ssb
 aws sts get-caller-identity --profile ssb   # should print your account id
 ```
-Later logins: `aws sso login --profile ssb` (short-lived credentials, nothing stored for long).
+Later logins: `aws login --profile ssb` (short-lived credentials, nothing stored for long).
 
 ## 3. Neon database (~10 min)
 
@@ -74,7 +74,7 @@ under `/ssb/` in eu-north-1. Values never go on a command line or into a log: ea
 private temporary file (mode 600, deleted on exit). Run it **before the first `terraform apply`** (the
 `aws/ssm` KMS key Terraform looks up only exists after the first SecureString is written).
 ```sh
-aws sso login --profile ssb
+aws login --profile ssb
 ./scripts/put-secrets.sh --profile ssb
 ```
 It asks for, in order:

@@ -1,16 +1,16 @@
 # Build state: AI support chatbot
 
-status: BLOCKED_MANUAL  # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT_GATE | DONE
+status: RUNNING  # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT_GATE | DONE
 gate: C                # deploy (B3 merged in PR #8)
 plan: docs/plans/gate-c.md   # approved by Idan 2026-12-06; Tasks 35-45
 spec: docs/specs/design.md   # Gate C section; features-1.md and owner-dashboard.md still apply
-last_done: Task 43 (live check script, 2916662)
-next: Idan's deploy (steps below), then Task 44 (proof assets on the live site)
+last_done: Gate C deploy (Idan, 2026-12-06); live check passed 9/9 (report/live-check.md)
+next: Task 44 (proof assets on the live site)
 updated: 2026-12-06
 
 ## Blockers / manual steps for Idan
 - **Gate C deploy (Task 43 stop, 2026-12-06).** Do these on your Mac, in order:
-  1. `aws sso login --profile ssb`
+  1. `aws login --profile ssb`
   2. `./scripts/put-secrets.sh --profile ssb` (prompts for the Anthropic key, Voyage key, Neon pooled URL, demo owner email, optional Slack webhook; nothing is echoed).
   3. With `CLOUDFLARE_API_TOKEN` exported: `./scripts/deploy.sh --profile ssb` (answer `y` at the apply prompt). If you deploy without the token: add the printed `dns_records` in Cloudflare, wait for the certificate, then re-run `deploy.sh`.
   4. Request SES production access (docs/gate-c-setup.md step 7).
@@ -40,6 +40,7 @@ updated: 2026-12-06
 - **Foreign-language restaurant demo (raised 2026-12-06; Idan: build after Gate C).** A fictional restaurant whose site and menu (web page and PDF) are only in the local language, with no English version. A tourist asks in English or Hebrew about the menu or the restaurant ("any vegan dishes?") and gets an answer in their own language. Pick a non-Latin-script site language (Japanese, Thai, Korean) so the win is obvious. Work: add that language and `he` to `SUPPORTED_LANGS` (`src/rag/languages.ts`) with evals; dietary guardrails (say "vegan" only when the menu says so, flag inferences, send allergy questions to staff) with eval cases; OCR or Claude vision for image-only menus, counted toward the spend cap. Order: demo tenant with a text menu PDF, then language support, then guardrails, then OCR.
 
 ## Decisions log
+- 2026-12-06 deployed: Terraform applied in eu-north-1, chat.idanhaitner.dev and demo.idanhaitner.dev live, migrate applied for bike-hire and pagestack, live check 9/9. Account Lambda limit is 10 (new account), so `reserved_concurrency` defaults to null; set it to 5 in terraform.tfvars once Idan's Service Quotas increase lands. The `ssb` profile uses `aws login`, not SSO. Still open for Idan: SES production access, routine allowed domains.
 - 2026-12-01 Gate A passed: design and Gate B plan approved by Idan. Cloud routine every 4h on branch build/chatbot.
 - 2026-12-01 Moved to dedicated repo secure-support-bot; one Anthropic workspace capped at $10/month.
 - 2026-12-01 Task 1: sandbox has Node 22, so engines ">=22". pgvector for PGlite 0.6 is the separate package @electric-sql/pglite-pgvector; in-memory db uses "memory://". TODO at Task 11: move pglite packages to dependencies.
