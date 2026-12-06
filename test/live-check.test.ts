@@ -23,7 +23,7 @@ beforeEach(async () => {
   db = await openDb();
   await seedTenants(db, [tenant]);
   await ingestDocs(db, embedder, 'bike-hire', [
-    { url: 'https://demo.idanhaitner.dev/sites/bike-hire/prices.html', title: 'Prices', text: 'How much is bike rental per day? Mountain bike rental costs forty dollars per day.' },
+    { url: 'https://chatbot-demo.idanhaitner.dev/sites/bike-hire/prices.html', title: 'Prices', text: 'How much is bike rental per day? Mountain bike rental costs forty dollars per day.' },
   ]);
   const llm = createFakeLlm((r) => {
     const last = r.messages[r.messages.length - 1]!.content;
@@ -97,7 +97,7 @@ describe('runLiveCheck against the local app', () => {
   it('fails when the evil origin is not refused', async () => {
     const bad: F = async (input, init) => {
       const h = new Headers(init?.headers);
-      if (h.get('origin') === 'https://evil.example') init = { ...init, headers: { ...Object.fromEntries(h), origin: 'https://demo.idanhaitner.dev' } };
+      if (h.get('origin') === 'https://evil.example') init = { ...init, headers: { ...Object.fromEntries(h), origin: 'https://chatbot-demo.idanhaitner.dev' } };
       return local(input, init);
     };
     expect(by(await run(bad), /evil|foreign origin/i).pass).toBe(false);
