@@ -3,8 +3,8 @@ locals {
   lambda_zip_path = "${path.module}/${var.lambda_zip}"
   # Non-secret config only. Secrets are read from SSM (/ssb/*) at cold start.
   lambda_env = {
-    PUBLIC_BASE_URL           = "https://chat.${var.domain}"
-    DEMO_BASE_URL             = "https://demo.${var.domain}"
+    PUBLIC_BASE_URL           = "https://chatbot-api.${var.domain}"
+    DEMO_BASE_URL             = "https://chatbot-demo.${var.domain}"
     TENANTS_FILE              = "config/tenants.prod.json"
     SES_FROM                  = var.ses_from
     VOYAGE_MODEL              = "voyage-3.5-lite"
@@ -33,7 +33,7 @@ resource "aws_lambda_function" "app" {
   memory_size = 512
   # Jobs (ingest, resync, digest) need the long timeout; HTTP is still cut at API Gateway's 30 s.
   timeout                        = 300
-  reserved_concurrent_executions = 5
+  reserved_concurrent_executions = var.reserved_concurrency
 
   environment {
     variables = local.lambda_env
