@@ -82,10 +82,12 @@ test('parseTenant rejects missing and invalid fields', () => {
   for (const o of bad) expect(() => parseTenant({ ...base(), ...o }), JSON.stringify(o)).toThrow();
 });
 
-test('config/tenants.json parses and has bike-hire (local) and pagestack (saas)', () => {
+test('config/tenants.json parses and has bike-hire (local), pagestack (saas) and kirihama (local, Japanese site)', () => {
   const raw = JSON.parse(readFileSync(new URL('../config/tenants.json', import.meta.url), 'utf8'));
   const ts = (raw as unknown[]).map(parseTenant);
-  expect(ts.map((t) => [t.id, t.tier])).toEqual([['bike-hire', 'local'], ['pagestack', 'saas']]);
+  expect(ts.map((t) => [t.id, t.tier])).toEqual([['bike-hire', 'local'], ['pagestack', 'saas'], ['kirihama', 'local']]);
+  const k = ts.find((t) => t.id === 'kirihama')!;
+  expect([k.language, k.languages, k.premium]).toEqual(['ja', true, true]);
 });
 
 test('local tier has digest', () => {

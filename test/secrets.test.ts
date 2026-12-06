@@ -96,8 +96,8 @@ describe('config/tenants.prod.json', () => {
   const raw = JSON.parse(readFileSync('config/tenants.prod.json', 'utf8')) as unknown[];
   const tenants = raw.map(parseTenant);
 
-  it('parses and holds bike-hire and pagestack', () => {
-    expect(tenants.map((t) => t.id)).toEqual(['bike-hire', 'pagestack']);
+  it('parses and holds bike-hire, pagestack and kirihama', () => {
+    expect(tenants.map((t) => t.id)).toEqual(['bike-hire', 'pagestack', 'kirihama']);
     expect(loadTenantsFile('config/tenants.prod.json')).toEqual(tenants);
   });
 
@@ -133,9 +133,9 @@ describe('loadTenantsFile', () => {
     const prev = process.env.TENANTS_FILE;
     try {
       delete process.env.TENANTS_FILE;
-      expect(loadTenantsFile().map((t) => t.allowedOrigins[0])).toEqual(['http://localhost:8787', 'http://localhost:8787']);
+      expect(loadTenantsFile().map((t) => t.allowedOrigins[0])).toEqual(['http://localhost:8787', 'http://localhost:8787', 'http://localhost:8787']);
       process.env.TENANTS_FILE = 'config/tenants.prod.json';
-      expect(loadTenantsFile().map((t) => t.allowedOrigins[0])).toEqual(['https://chatbot-demo.idanhaitner.dev', 'https://chatbot-demo.idanhaitner.dev']);
+      expect(loadTenantsFile().map((t) => t.allowedOrigins[0])).toEqual(['https://chatbot-demo.idanhaitner.dev', 'https://chatbot-demo.idanhaitner.dev', 'https://chatbot-demo.idanhaitner.dev']);
     } finally {
       if (prev === undefined) delete process.env.TENANTS_FILE;
       else process.env.TENANTS_FILE = prev;
