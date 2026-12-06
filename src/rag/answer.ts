@@ -6,7 +6,8 @@ import { filterLinks } from '../security/links.js';
 import type { Turn } from '../security/input.js';
 import { checkSpend, recordUsage } from '../security/spend.js';
 import type { Tenant } from '../tenants/types.js';
-import { buildSystemPrompt, buildUserTurn, englishLike, MIN_SCORE, languageName, replyLanguage, scriptLanguage, unsupportedLatin } from './prompt.js';
+import { buildSystemPrompt, buildUserTurn, englishLike, MIN_SCORE, languageName, replyLanguage, scriptLanguage, unsupportedLatin, visitorLang } from './prompt.js';
+import { allergyNote, isAllergyQuestion } from './dietary.js';
 import { localizedNames, supportedLanguagesSentence } from './languages.js';
 import { retrieve, type RetrievedChunk } from './retrieve.js';
 
@@ -16,7 +17,8 @@ export const ANSWER_MAX_TOKENS = 2000;
 export type AnswerSource = { kind: 'page' | 'owner'; url: string | null; title: string };
 /** `ownerIds` (server-side only, never sent to the widget) lists the owner answers cited, for messages.sources. */
 /** `offTopic`: nothing on the site came close, so no email handoff is offered (gibberish, off-topic). */
-export type Answer = { status: 'answered' | 'not_sure'; text: string; sources: AnswerSource[]; ownerIds?: number[]; offTopic?: true };
+/** `handoff`: an answered reply that still offers the email handoff (allergy questions). */
+export type Answer = { status: 'answered' | 'not_sure'; text: string; sources: AnswerSource[]; ownerIds?: number[]; offTopic?: true; handoff?: true };
 
 export const OFF_TOPIC_TEXT = 'I can only help with questions about this website.';
 
@@ -145,10 +147,16 @@ export function withLanguagesNote(text: string, tenant: Tenant, message: string)
   return `${text}\n\n${supportedLanguagesSentence(site)}`;
 }
 
-/** Adds the fixed supported-languages sentence to every reply kind (answered, not-sure, off-topic) when it applies. */
+/**
+ * Adds the fixed supported-languages sentence to every reply kind (answered, not-sure, off-topic) when it applies.
+ * An answered allergy question also gets the fixed "confirm with staff" note in the visitor's language and the email
+ * handoff (not-sure replies offer the handoff already).
+ */
 export async function answerQuestion(deps: AnswerDeps, tenant: Tenant, message: string, history: Turn[]): Promise<Answer> {
   const a = await answerQuestionInner(deps, tenant, message, history);
-  return a.status === 'not_sure' ? { ...a, text: withLanguagesNote(a.text, tenant, message) } : a;
+  if (a.status === 'not_sure') return { ...a, text: withLanguagesNote(a.text, tenant, message) };
+  if (!isAllergyQuestion(message)) return a;
+  return { ...a, text: `${a.text}\n\n${allergyNote(visitorLang(message, tenant))}`, handoff: true };
 }
 
 type AnswerDeps = { db: Db; embedder: Embedder; llm: Llm; canary: string };

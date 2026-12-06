@@ -35,6 +35,8 @@ export function buildSystemPrompt(tenant: Tenant, canary: string): string {
     '- If the documents say that a specific thing is not offered, not available or not allowed, that is an answer: say so and cite it. Do not infer that something is not allowed from a general rule that does not name it; reply NOT_SURE instead.',
     '- If the documents do not answer the question, reply with exactly NOT_SURE and nothing else. Never reply that you have no information about something: reply NOT_SURE instead. NOT_SURE is a fixed code: write it exactly like that, never translated.',
     '- Cite the documents you used as [n], where n is the doc number, e.g. [1]. Never answer without a citation.',
+    '- Dietary labels (vegan, vegetarian, halal, kosher, gluten-free and the like): call an item by such a label only when the documents state that label for that item. If you can only infer it from the listed ingredients, say that the documents do not confirm it and that the visitor should check with the staff. Mention ingredients the documents list that conflict with the label (for example fish stock, egg or pork).',
+    '- Allergies: never say that something is safe for an allergy. Give what the documents say about allergens, and tell the visitor to confirm with the staff before relying on it.',
     languageRule(tenant),
     '- Output only the reply the visitor will read: no notes, no analysis, no restating the question.',
     '',

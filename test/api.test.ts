@@ -187,6 +187,13 @@ describe('POST /v1/chat', () => {
     expect(b.handoff).toBe(true);
   });
 
+  it('an answered allergy question carries handoff true; a normal answer has no handoff field', async () => {
+    const a = await (await chat('peanut allergy: how much is bike rental per day?')).json();
+    expect(a).toMatchObject({ status: 'answered', handoff: true });
+    expect(a.text).toContain('confirm with our staff');
+    expect('handoff' in (await (await chat()).json())).toBe(false);
+  });
+
   it('off-topic question is not_sure with handoff false', async () => {
     const b = await (await chat('zebra quantum xylophone')).json();
     expect(b).toMatchObject({ status: 'not_sure', handoff: false });

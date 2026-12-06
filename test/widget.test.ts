@@ -507,6 +507,17 @@ describe('mounted widget', () => {
     expect(JSON.parse(init.body)).toEqual({ tenantId: 'bike-hire', email: 'a@b.example', question: 'weird question' });
   });
 
+  it('answered reply with handoff true (allergy) shows the answer and the email form; plain answers do not', async () => {
+    fetchMock.mockImplementationOnce(() => json(200, { status: 'answered', text: 'The menu lists egg. Please confirm with staff.', sources: [], handoff: true }));
+    const h = mount()!;
+    await ask(h, 'I have an egg allergy, is the tempura ok?');
+    expect(h.messages.textContent).toContain('The menu lists egg.');
+    expect(h.messages.querySelector('input[type=email]')).not.toBeNull();
+    fetchMock.mockImplementationOnce(() => json(200, { status: 'answered', text: 'We open at 11:30.', sources: [] }));
+    await ask(h, 'When do you open?');
+    expect(h.messages.querySelectorAll('input[type=email]')).toHaveLength(1);
+  });
+
   it('off-topic not_sure (handoff false) says website-only and shows no email form', async () => {
     fetchMock.mockImplementationOnce(() => json(200, { status: 'not_sure', text: 'x', sources: [], handoff: false }));
     const h = mount()!;
