@@ -3,8 +3,8 @@ locals {
   lambda_zip_path = "${path.module}/${var.lambda_zip}"
   # Non-secret config only. Secrets are read from SSM (/ssb/*) at cold start.
   lambda_env = {
-    PUBLIC_BASE_URL           = "https://chat.${var.domain}"
-    DEMO_BASE_URL             = "https://demo.${var.domain}"
+    PUBLIC_BASE_URL           = "https://chatbot-api.${var.domain}"
+    DEMO_BASE_URL             = "https://chatbot-demo.${var.domain}"
     TENANTS_FILE              = "config/tenants.prod.json"
     SES_FROM                  = var.ses_from
     VOYAGE_MODEL              = "voyage-3.5-lite"

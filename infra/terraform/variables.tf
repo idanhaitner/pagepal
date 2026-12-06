@@ -5,7 +5,7 @@ variable "region" {
 }
 
 variable "domain" {
-  description = "Apex domain. The API lives at chat.<domain>, demo sites at demo.<domain>."
+  description = "Apex domain. The API lives at chatbot-api.<domain>, demo sites at chatbot-demo.<domain>."
   type        = string
   default     = "idanhaitner.dev"
 }

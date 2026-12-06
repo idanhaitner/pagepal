@@ -54,7 +54,7 @@ Later logins: `aws login --profile ssb` (short-lived credentials, nothing stored
 
 ## 4. Domain (~10 min, ~$10-12/year)
 
-1. Done: **idanhaitner.dev** (Cloudflare). Planned hosts: `chat.idanhaitner.dev` (API), `demo.idanhaitner.dev`
+1. Done: **idanhaitner.dev** (Cloudflare). Planned hosts: `chatbot-api.idanhaitner.dev` (API), `chatbot-demo.idanhaitner.dev`
    (demo sites). Recommended now: enable DNSSEC, keep the transfer lock and auto-renew on.
 2. Leave DNS at Cloudflare (free). Do not add records yet. The Gate C plan will give you the exact records:
    certificate validation, `chat.` for the API, `demo.` for the demo sites, and the SES DKIM/SPF/DMARC records.
