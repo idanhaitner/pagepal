@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { openDb } from '../src/db/client.js';
 import { createFakeEmbedder, type Embedder } from '../src/ai/embedder.js';
 import { createBudgetedVoyageEmbedder } from '../src/ai/budgetedEmbedder.js';
@@ -8,7 +8,7 @@ import { updateTopics, TOPIC_BATCH } from '../src/insights/topics.js';
 import { updateGaps } from '../src/gaps/cluster.js';
 import { buildGapDigest } from '../src/gaps/digest.js';
 import { createOutboxNotifier } from '../src/notify/notifier.js';
-import { getTenant, parseTenant, seedTenants } from '../src/tenants/store.js';
+import { getTenant, loadTenantsFile, seedTenants } from '../src/tenants/store.js';
 
 function die(msg: string): never {
   console.error(msg);
@@ -39,8 +39,7 @@ async function main() {
     embedder = createBudgetedVoyageEmbedder({ db, apiKey: apiKey!, model: process.env.VOYAGE_MODEL ?? 'voyage-3.5-lite', dim, budgetUsd: voyageBudgetUsd() });
   }
   try {
-    const raw = JSON.parse(readFileSync(new URL('../config/tenants.json', import.meta.url), 'utf8')) as unknown;
-    await seedTenants(db, (Array.isArray(raw) ? raw : (raw as { tenants: unknown[] }).tenants).map(parseTenant));
+    await seedTenants(db, loadTenantsFile());
     const tenant = await getTenant(db, tenantId);
     if (!tenant) die(`Unknown or expired tenant: ${tenantId}`);
     const since = new Date(Date.now() - days * 86_400_000);

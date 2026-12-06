@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { openDb, type Db } from '../src/db/client.js';
 import { createFakeEmbedder, type Embedder } from '../src/ai/embedder.js';
 import { createAnthropicLlm, type Llm } from '../src/ai/llm.js';
@@ -6,7 +6,7 @@ import { createDemoFakeLlm } from '../src/ai/demoLlm.js';
 import { createBudgetedVoyageEmbedder } from '../src/ai/budgetedEmbedder.js';
 import { voyageBudgetUsd, voyageUsageLine } from '../src/security/providerBudget.js';
 import { ingestTenant } from '../src/ingest/tenant.js';
-import { parseTenant, seedTenants } from '../src/tenants/store.js';
+import { loadTenantsFile, seedTenants } from '../src/tenants/store.js';
 
 async function spentUsd(db: Db, tenantId: string): Promise<number> {
   const r = await db.query<{ c: string | number | null }>('select sum(cost_usd) as c from usage where tenant_id = $1', [tenantId]);
@@ -41,8 +41,7 @@ async function main() {
   }
 
   try {
-    const raw = JSON.parse(readFileSync(new URL('../config/tenants.json', import.meta.url), 'utf8')) as unknown;
-    await seedTenants(db, (Array.isArray(raw) ? raw : (raw as { tenants: unknown[] }).tenants).map(parseTenant));
+    await seedTenants(db, loadTenantsFile());
     const spentBefore = await spentUsd(db, tenantId);
     const r = await ingestTenant(db, embedder, tenantId, llm);
     console.log(`ingest ${r.tenantId}: added ${r.added}, unchanged ${r.unchanged}, removed ${r.removed}`);
