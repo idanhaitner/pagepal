@@ -26,7 +26,7 @@ locals {
       dmarc = {
         name  = "_dmarc.${var.domain}"
         type  = "TXT"
-        value = "v=DMARC1; p=quarantine"
+        value = var.dmarc_rua_email == "" ? "v=DMARC1; p=quarantine" : "v=DMARC1; p=quarantine; rua=mailto:${var.dmarc_rua_email}"
       }
       mail-from-spf = {
         name  = local.mail_from_domain

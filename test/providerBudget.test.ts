@@ -210,3 +210,48 @@ describe('voyageBudgetUsd', () => {
     expect(warn).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('VS-03: global Anthropic ledger and all-visitor limit', () => {
+  const ORIGIN = 'https://a.test';
+  const tenant: Tenant = {
+    id: 't1', name: 'Fictional Bikes', tier: 'local', allowedOrigins: [ORIGIN], allowedLinkDomains: ['a.test'],
+    sources: {}, rateLimit: { max: 1000, windowSec: 600 }, dailySpendCapUsd: 1, handoff: {},
+  };
+  const mk = (ip: () => string) => {
+    let llmCalls = 0;
+    const app = createApp({
+      db, embedder: { embed: async (t: string[]) => t.map(() => [1, 0]) } as never,
+      llm: createFakeLlm(() => { llmCalls++; return 'x'; }), notifier: { send: async () => {} },
+      canary: 'CANARY-x', visitorSecret: 's', clientIp: ip,
+    });
+    const chat = () =>
+      app.request('/v1/chat', { method: 'POST', headers: { 'content-type': 'application/json', origin: ORIGIN }, body: JSON.stringify({ tenantId: 't1', message: 'how much is bike rental?' }) });
+    return { chat, calls: () => llmCalls };
+  };
+
+  it('recordUsage adds to the global anthropic ledger', async () => {
+    const { recordUsage } = await import('../src/security/spend.js');
+    await recordUsage(db, 't1', 'claude-haiku-5-5', 1_000_000, 0);
+    expect((await checkProviderBudget(db, 'anthropic', 100)).spentUsd).toBeCloseTo(0.1);
+  });
+
+  it('chat gives the friendly 503 once the global monthly Anthropic budget is spent, before any AI call', async () => {
+    await seedTenants(db, [tenant]);
+    await recordProviderUsage(db, 'anthropic', 1, 100);
+    const { chat, calls } = mk(() => '203.0.113.7');
+    const res = await chat();
+    expect(res.status).toBe(503);
+    expect((await res.json() as { status: string }).status).toBe('unavailable');
+    expect(calls()).toBe(0);
+  });
+
+  it('many different visitors cannot exceed 60 chats a minute for one tenant', async () => {
+    await seedTenants(db, [tenant]);
+    let n = 0;
+    const { chat } = mk(() => `203.0.113.${(n++ % 250) + 1}`);
+    const statuses: number[] = [];
+    for (let i = 0; i < 62; i++) statuses.push((await chat()).status);
+    expect(statuses.slice(0, 60).every((s) => s !== 429)).toBe(true);
+    expect(statuses.slice(60)).toEqual([429, 429]);
+  });
+});

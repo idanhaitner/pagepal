@@ -1,5 +1,6 @@
 import { lookup } from 'node:dns/promises';
 import { isIP } from 'node:net';
+import { Agent } from 'undici';
 
 /** Resolves a hostname to all of its addresses. Injectable so tests never touch DNS. */
 export type Resolver = (host: string) => Promise<string[]>;
@@ -68,12 +69,11 @@ export function isBlockedAddress(addr: string): boolean {
 }
 
 /**
- * Throws unless `raw` is an http(s) URL whose host is a public address (every resolved address must be public).
- * Known residual risk, accepted for Gate B: DNS rebinding. We resolve here and the HTTP client resolves again
- * when it connects, so a hostile DNS server could answer differently the second time. Closing that needs
- * connecting to the vetted IP directly (custom agent/lookup).
+ * Vets `raw` and returns the addresses it was vetted against: an http(s) URL whose host is public (every resolved
+ * address must be public). `guardedFetch` connects to exactly these addresses, so a hostile DNS server cannot answer
+ * differently between the check and the connection (DNS rebinding, VS-04).
  */
-export async function assertPublicUrl(raw: string, resolve: Resolver = defaultResolver): Promise<void> {
+async function vetUrl(raw: string, resolve: Resolver): Promise<{ host: string; addrs: string[] }> {
   let u: URL;
   try {
     u = new URL(raw);
@@ -85,7 +85,7 @@ export async function assertPublicUrl(raw: string, resolve: Resolver = defaultRe
   if (host === 'localhost' || host.endsWith('.localhost')) throw new Error('Blocked: non-public host');
   if (isIP(host)) {
     if (isBlockedAddress(host)) throw new Error('Blocked: non-public address');
-    return;
+    return { host, addrs: [host] };
   }
   let addrs: string[];
   try {
@@ -95,13 +95,42 @@ export async function assertPublicUrl(raw: string, resolve: Resolver = defaultRe
   }
   if (addrs.length === 0) throw new Error('Blocked: host did not resolve');
   if (addrs.some(isBlockedAddress)) throw new Error('Blocked: host resolves to a non-public address');
+  return { host, addrs };
 }
 
-/** Wrap a fetch so every request (including each redirect hop the crawler makes) is vetted first. */
+/** Throws unless `raw` is an http(s) URL whose host is a public address. */
+export async function assertPublicUrl(raw: string, resolve: Resolver = defaultResolver): Promise<void> {
+  await vetUrl(raw, resolve);
+}
+
+/** Hosts vetted just before a request, with the addresses the connection may use. Unknown host: the connect fails. */
+const vetted = new Map<string, string[]>();
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type LookupCb = (err: Error | null, address: any, family?: number) => void;
+
+/** Shared undici agent whose DNS lookup returns only the addresses `vetUrl` approved (Host header and TLS SNI stay the hostname). */
+const pinnedAgent = new Agent({
+  connect: {
+    lookup: (hostname: string, options: { all?: boolean }, cb: LookupCb) => {
+      const addrs = vetted.get(hostname.replace(/\.$/, '').toLowerCase());
+      if (!addrs || addrs.length === 0) return cb(new Error('Blocked: host was not vetted'), '');
+      if (options?.all) return cb(null, addrs.map((address) => ({ address, family: isIP(address) })));
+      cb(null, addrs[0]!, isIP(addrs[0]!));
+    },
+  },
+});
+
+/**
+ * Wrap a fetch so every request (including each redirect hop the crawler makes) is vetted first, and the connection
+ * is pinned to the vetted addresses (closes DNS rebinding). `inner` must be undici-compatible for the pin to apply;
+ * a test double just ignores the `dispatcher` option.
+ */
 export function guardedFetch(inner: typeof fetch = fetch, resolve: Resolver = defaultResolver): typeof fetch {
   return (async (input: string | URL | Request, init?: RequestInit) => {
     const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
-    await assertPublicUrl(url, resolve);
-    return inner(input as never, init);
+    const { host, addrs } = await vetUrl(url, resolve);
+    vetted.set(host, addrs);
+    return inner(input as never, { ...init, dispatcher: pinnedAgent } as never);
   }) as typeof fetch;
 }

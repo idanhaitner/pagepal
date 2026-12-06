@@ -1,8 +1,8 @@
 import { expect, test } from 'vitest';
 import { openDb } from '../src/db/client.js';
 import { isAllowedOrigin } from '../src/security/origin.js';
+import { visitorKey, visitorSubject } from '../src/security/visitor.js';
 import { checkRateLimit } from '../src/security/rateLimit.js';
-import { visitorKey } from '../src/security/visitor.js';
 import { validateChat, validateHandoff } from '../src/security/input.js';
 import { filterLinks } from '../src/security/links.js';
 import { parseTenant } from '../src/tenants/store.js';
@@ -244,4 +244,14 @@ test('validateChat / validateHandoff: reject NUL (U+0000), which Postgres cannot
   expect(validateHandoff({ email: 'a\u0000@b.co', question: 'x' }).ok).toBe(false);
   expect(validateHandoff({ email: 'a@b.co', question: '  call me  ' })).toEqual({ ok: true, email: 'a@b.co', question: 'call me' });
   for (const b of [null, [], 'x', { email: 'a@b.co' }, { question: 'q' }]) expect(validateHandoff(b).ok, JSON.stringify(b)).toBe(false);
+});
+
+test('VS-03: IPv6 visitors are keyed by /64; IPv4 and mapped IPv4 are unchanged', () => {
+  const a = visitorKey('2001:db8:1:2:aaaa:bbbb:cccc:dddd', 't', 's');
+  expect(visitorKey('2001:db8:1:2::1', 't', 's')).toBe(a);
+  expect(visitorKey('2001:0db8:0001:0002:ffff:ffff:ffff:ffff', 't', 's')).toBe(a);
+  expect(visitorKey('2001:db8:1:3::1', 't', 's')).not.toBe(a);
+  expect(visitorSubject('203.0.113.7')).toBe('203.0.113.7');
+  expect(visitorSubject('::ffff:203.0.113.7')).toBe('203.0.113.7');
+  expect(visitorSubject('2001:db8::1')).toBe('2001:db8:0:0::/64');
 });
