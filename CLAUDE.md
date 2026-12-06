@@ -11,7 +11,7 @@ Start every session by reading `STATE.md`, then `docs/specs/design.md` and the p
 ## Layout
 
 - `STATE.md`: build state and resume file (status, next task, blockers, decisions)
-- `ROUTINE.md`: the prompt the scheduled cloud routine runs
+- `ROUTINE.md`: the prompt a cloud build session runs (started on request, no schedule)
 - `docs/specs/`: design; `docs/plans/`: implementation plans
 
 ## Rules

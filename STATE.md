@@ -15,17 +15,17 @@ updated: 2026-12-06
   3. With `CLOUDFLARE_API_TOKEN` exported: `./scripts/deploy.sh --profile ssb` (answer `y` at the apply prompt). If you deploy without the token: add the printed `dns_records` in Cloudflare, wait for the certificate, then re-run `deploy.sh`.
   4. Request SES production access (docs/gate-c-setup.md step 7).
   5. `npm run live-check` (writes `report/live-check.md`; about 21 Haiku calls, roughly a cent). It uses the bike-hire tenant's 20-per-10-minutes bucket, so wait 10 minutes before a rerun. Add `--tenant pagestack` for the saas tenant (after another 10 minutes, or from another network). Commit `report/live-check.md`.
-  6. Add `chatbot-api.idanhaitner.dev` and `chatbot-demo.idanhaitner.dev` to the routine cloud environment's allowed domains.
-  7. In STATE.md, record "deployed <date>" under the Decisions log, set `status: RUNNING`, and start a routine run ("Run now"). Task 44 starts only after that.
-- Idan starts each run with "Run now" (claude.ai/code/routines/trig_01ERW4egrTuVJwukA6DBL52y); manual-only, up to 8 tasks per run.
-- 2026-12-06 Idan moved to the Max plan. Routine revised (ROUTINE.md): manual trigger only (stays disabled, no schedule; Idan starts runs himself), up to 8 tasks per run, Opus implementers for security-sensitive tasks, whole-gate security review before AT_GATE, stops while 3 routine PRs wait for review. Weekly 95% rule unchanged.
+  6. Add `chatbot-api.idanhaitner.dev` and `chatbot-demo.idanhaitner.dev` to the cloud environment's allowed domains (the environment cloud sessions use).
+  7. In STATE.md, record "deployed <date>" under the Decisions log, set `status: RUNNING`, and ask Claude to start a cloud session with the ROUTINE.md prompt. Task 44 starts only after that.
+- Runs are cloud sessions that Claude starts from the Claude app when Idan asks (2026-12-06; no claude.ai routine, no schedule), using the prompt in ROUTINE.md; up to 8 tasks per run.
+- 2026-12-06 Idan moved to the Max plan. Run prompt revised (ROUTINE.md): runs start only when Idan asks, as cloud sessions (no schedule), up to 8 tasks per run, Opus implementers for security-sensitive tasks, whole-gate security review before AT_GATE, stops while 3 routine PRs wait for review. Weekly 95% rule unchanged.
 - Optional, for Task 24e: add GitHub repo secrets CHATBOT_ANTHROPIC_API_KEY and VOYAGE_API_KEY (Settings > Secrets and variables > Actions) so the real-AI release check runs on PRs to main. Without them it prints a notice and passes.
 - Gate C: prerequisites done by Idan on 2026-12-04 (domain idanhaitner.dev on Cloudflare DNS, AWS CLI profile `ssb` in eu-north-1, Neon project in Frankfurt with vector, Anthropic `ssb-demo` workspace at $5/month, second Voyage key; checklist docs/gate-c-setup.md). Cloudflare DNS token exists (Idan, 2026-12-06): it stays on his Mac as `CLOUDFLARE_API_TOKEN`, so Terraform creates the DNS records itself (`cloudflare_zone_id` set in his local `terraform.tfvars`). The remaining Gate C manual steps come at Task 43: `put-secrets.sh`, `deploy.sh` (`terraform apply`), SES production access, live check.
 
 ## Where things live
 - 2026-12-05 live session (Idan: "work on a brand new branch"): Round 1 work continues on branch `build/b2-round1` (from `main` d1934ec), not `build/chatbot`. Status stays PAUSED so the routine does not start a parallel run.
 - `main` is the single source of truth. Each routine run works on its own `routine/<date>-<task>` branch from `main` (or from the newest open routine PR) and ends with a PR to `main` that Idan merges (ROUTINE.md).
-- Only one session works on the repo at a time. Live sessions are closed; the manually triggered routine is the only writer while status is RUNNING.
+- Only one session works on the repo at a time. Live sessions are closed; the cloud session Idan starts is the only writer while status is RUNNING.
 
 ## Next steps (in order)
 1. Tasks 35-42 merged (PR #11); Task 43 built in routine run PR #13 (2026-12-06).
@@ -40,6 +40,7 @@ updated: 2026-12-06
 - **Foreign-language restaurant demo (raised 2026-12-06; Idan: build after Gate C).** A fictional restaurant whose site and menu (web page and PDF) are only in the local language, with no English version. A tourist asks in English or Hebrew about the menu or the restaurant ("any vegan dishes?") and gets an answer in their own language. Pick a non-Latin-script site language (Japanese, Thai, Korean) so the win is obvious. Work: add that language and `he` to `SUPPORTED_LANGS` (`src/rag/languages.ts`) with evals; dietary guardrails (say "vegan" only when the menu says so, flag inferences, send allergy questions to staff) with eval cases; OCR or Claude vision for image-only menus, counted toward the spend cap. Order: demo tenant with a text menu PDF, then language support, then guardrails, then OCR.
 
 ## Decisions log
+- 2026-12-06 Idan dropped the claude.ai routine: runs are cloud sessions started from the Claude app on request, with the ROUTINE.md prompt. The old routine (trig_01ERW4egrTuVJwukA6DBL52y) is unused; Idan can delete it on claude.ai.
 - 2026-12-06 deployed: Terraform applied in eu-north-1, chat.idanhaitner.dev and demo.idanhaitner.dev live, migrate applied for bike-hire and pagestack, live check 9/9. Account Lambda limit is 10 (new account), so `reserved_concurrency` defaults to null; set it to 5 in terraform.tfvars once Idan's Service Quotas increase lands. The `ssb` profile uses `aws login`, not SSO. Still open for Idan: SES production access, routine allowed domains.
 - 2026-12-01 Gate A passed: design and Gate B plan approved by Idan. Cloud routine every 4h on branch build/chatbot.
 - 2026-12-01 Moved to dedicated repo secure-support-bot; one Anthropic workspace capped at $10/month.
