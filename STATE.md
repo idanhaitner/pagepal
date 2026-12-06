@@ -7,6 +7,7 @@ spec: docs/specs/design.md   # Gate C section; features-1.md and owner-dashboard
 last_done: Gate C deploy (Idan, 2026-12-06); live check passed 9/9 (report/live-check.md)
 next: Task 44 (proof assets on the live site)
 updated: 2026-12-06
+run: claude/festive-noether-7f7iw9 in progress (started 2026-12-06T09:56Z)
 
 ## Blockers / manual steps for Idan
 - **Gate C deploy (Task 43 stop, 2026-12-06).** Do these on your Mac, in order:
