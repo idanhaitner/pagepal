@@ -9,6 +9,10 @@ terraform {
       source  = "hashicorp/aws"
       version = "~> 6.0"
     }
+    cloudflare = {
+      source  = "cloudflare/cloudflare"
+      version = "~> 5.0"
+    }
   }
 }
 
@@ -22,3 +26,8 @@ provider "aws" {
     }
   }
 }
+
+# Token comes from CLOUDFLARE_API_TOKEN in the environment (Zone DNS Edit on the one zone).
+# With cloudflare_zone_id = "" no Cloudflare resource exists and no token is needed:
+# validate and plan both work without it.
+provider "cloudflare" {}
