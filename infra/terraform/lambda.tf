@@ -33,7 +33,7 @@ resource "aws_lambda_function" "app" {
   memory_size = 512
   # Jobs (ingest, resync, digest) need the long timeout; HTTP is still cut at API Gateway's 30 s.
   timeout                        = 300
-  reserved_concurrent_executions = 5
+  reserved_concurrent_executions = var.reserved_concurrency
 
   environment {
     variables = local.lambda_env

@@ -37,3 +37,9 @@ variable "lambda_zip" {
   type        = string
   default     = "../../dist-lambda/lambda.zip"
 }
+
+variable "reserved_concurrency" {
+  description = "Reserved Lambda concurrency (cost and abuse cap). null = no reservation. A new AWS account has a total limit of 10 and AWS keeps 10 unreserved, so keep null until the quota is raised, then set 5."
+  type        = number
+  default     = null
+}
