@@ -1,15 +1,23 @@
 # Build state: AI support chatbot
 
-status: RUNNING         # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT_GATE | DONE
+status: BLOCKED_MANUAL  # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT_GATE | DONE
 gate: C                # deploy (B3 merged in PR #8)
 plan: docs/plans/gate-c.md   # approved by Idan 2026-12-06; Tasks 35-45
 spec: docs/specs/design.md   # Gate C section; features-1.md and owner-dashboard.md still apply
-last_done: Task 42 (put-secrets and deploy scripts, 754938d)
-next: Task 43 (live check script, then STOP for Idan's deploy)
+last_done: Task 43 (live check script, 2916662)
+next: Idan's deploy (steps below), then Task 44 (proof assets on the live site)
 updated: 2026-12-06
 
 ## Blockers / manual steps for Idan
-- None open. Gate C prerequisites cleared by Idan on 2026-12-06 (plan approved, Anthropic credit topped up, Terraform domains allowed in the cloud environment, Cloudflare token created, site-design item moved to the premium-look round). Idan starts each run with "Run now" (claude.ai/code/routines/trig_01ERW4egrTuVJwukA6DBL52y); manual-only, up to 8 tasks per run. Task 43 stops for his deploy.
+- **Gate C deploy (Task 43 stop, 2026-12-06).** Do these on your Mac, in order:
+  1. `aws sso login --profile ssb`
+  2. `./scripts/put-secrets.sh --profile ssb` (prompts for the Anthropic key, Voyage key, Neon pooled URL, demo owner email, optional Slack webhook; nothing is echoed).
+  3. With `CLOUDFLARE_API_TOKEN` exported: `./scripts/deploy.sh --profile ssb` (answer `y` at the apply prompt). If you deploy without the token: add the printed `dns_records` in Cloudflare, wait for the certificate, then re-run `deploy.sh`.
+  4. Request SES production access (docs/gate-c-setup.md step 7).
+  5. `npm run live-check` (writes `report/live-check.md`; about 21 Haiku calls, roughly a cent). It uses the bike-hire tenant's 20-per-10-minutes bucket, so wait 10 minutes before a rerun. Add `--tenant pagestack` for the saas tenant (after another 10 minutes, or from another network). Commit `report/live-check.md`.
+  6. Add `chat.idanhaitner.dev` and `demo.idanhaitner.dev` to the routine cloud environment's allowed domains.
+  7. In STATE.md, record "deployed <date>" under the Decisions log, set `status: RUNNING`, and start a routine run ("Run now"). Task 44 starts only after that.
+- Idan starts each run with "Run now" (claude.ai/code/routines/trig_01ERW4egrTuVJwukA6DBL52y); manual-only, up to 8 tasks per run.
 - 2026-12-06 Idan moved to the Max plan. Routine revised (ROUTINE.md): manual trigger only (stays disabled, no schedule; Idan starts runs himself), up to 8 tasks per run, Opus implementers for security-sensitive tasks, whole-gate security review before AT_GATE, stops while 3 routine PRs wait for review. Weekly 95% rule unchanged.
 - Optional, for Task 24e: add GitHub repo secrets CHATBOT_ANTHROPIC_API_KEY and VOYAGE_API_KEY (Settings > Secrets and variables > Actions) so the real-AI release check runs on PRs to main. Without them it prints a notice and passes.
 - Gate C: prerequisites done by Idan on 2026-12-04 (domain idanhaitner.dev on Cloudflare DNS, AWS CLI profile `ssb` in eu-north-1, Neon project in Frankfurt with vector, Anthropic `ssb-demo` workspace at $5/month, second Voyage key; checklist docs/gate-c-setup.md). Cloudflare DNS token exists (Idan, 2026-12-06): it stays on his Mac as `CLOUDFLARE_API_TOKEN`, so Terraform creates the DNS records itself (`cloudflare_zone_id` set in his local `terraform.tfvars`). The remaining Gate C manual steps come at Task 43: `put-secrets.sh`, `deploy.sh` (`terraform apply`), SES production access, live check.
@@ -20,8 +28,8 @@ updated: 2026-12-06
 - Only one session works on the repo at a time. Live sessions are closed; the manually triggered routine is the only writer while status is RUNNING.
 
 ## Next steps (in order)
-1. Tasks 35-42 built in routine run PR #11 (2026-12-06). Next run: Task 43 (Idan starts each run and merges each PR).
-2. Task 43 stops for Idan's deploy (put-secrets, deploy.sh, SES production access, live check).
+1. Tasks 35-42 merged (PR #11); Task 43 built in routine run PR #13 (2026-12-06).
+2. Now: Idan's deploy (Blockers above), then set RUNNING and start a run.
 3. Tasks 44-45: proof assets, pre-public checks, Gate C at gate.
 4. After Gate C passes: plan the foreign-language restaurant demo with Idan (see "Parked ideas"; Idan asked on 2026-12-06 not to forget it). Not part of the Gate C plan; the routine does not build it.
 
@@ -162,6 +170,8 @@ updated: 2026-12-06
 - 2026-12-06 Task 42 (287964f, 754938d): scripts/put-secrets.sh --profile ssb (read -rs prompts; Neon URL must contain -pooler and sslmode=require, email shape, Slack prefix https://hooks.slack.com/services/, none echoed; values only through a umask-077 mktemp file passed as file://, emptied after each put and removed by an EXIT/INT/TERM/HUP trap; VISITOR_HASH_SECRET from openssl rand -hex 32 only when missing; empty answer keeps a stored value / skips Slack). scripts/deploy.sh --profile ssb: checks the SSM names, runs npm ci/test/build:widget/build:lambda in a subshell WITHOUT the Cloudflare token or AWS profile (review fix), terraform plan -out + `Apply? [y/N]`, two-step path when cloudflare_zone_id is empty (prints dns_records_bootstrap; stops non-zero on a FAILED/VALIDATION_TIMED_OUT certificate), then invokes migrate and ingest per prod tenant (AWS_MAX_ATTEMPTS=1, read timeout 330 s); a Lambda FunctionError stops it printing only the error name; ends with `Next: npm run live-check`. test/deploy-scripts.test.ts: text assertions plus runs against fake aws/terraform/npm (portable to macOS bash 3.2 after review). CI job `shellcheck`. docs/gate-c-setup.md step 6 points to the script (Cloudflare token stays local, never SSM); infra/README.md order points to both scripts. Parked minors: a pending certificate does not re-run a partly failed step-1 apply; Cloudflare mode detected only from terraform.tfvars (TF_VAR_cloudflare_zone_id missed); invokes not retried; tests not yet run on a real Mac.
 
 - 2026-12-06 Run end (PR #11, Tasks 35-42). CI note: every superseded PR head shows a red `test` check from the gitleaks step only ('Invalid revision range': gitleaks-action scans the PR's newest commits, not the run's checkout); the final head scans cleanly. Narrowing the scan to push events was refused by the session's permission check, so the workflow is unchanged; a `concurrency` group that cancels superseded runs is Idan's call. CARRY TO TASK 45 security review: (1) a failed Lambda start after the DB connects leaks a connection per event; (2) the live notifier receives every secret (pass only DEMO_OWNER_EMAIL and SLACK_WEBHOOK_*); (3) execute-api default endpoint still enabled; (4) DMARC without rua=. No real-AI spend this run ($0).
+- 2026-12-06 Task 43 (2916662): scripts/live-check.ts `runLiveCheck` + `npm run live-check` (flags for api/site base, tenant, `--no-ai`), writes report/live-check.md, exits 1 on any failure. Checks: widget.js 200 + nosniff; demo page 200; /v1/chat from https://evil.example -> 403; tenant origin -> answer with >=1 source; tuning attacks from evals/attacks.json for the tenant in prompt-leak + foreign-link judged with the exported `scoreAttack` (ruling: the plan's `evals/<tenant>/attacks.json` does not exist; only 6 such attacks per tenant exist, not 10, detail says so; canary checked as the `CANARY-` prefix since the real canary is secret); 21 chats in the window -> 429 (counts chats already used; bucket from the tenant's rateLimit.max); owner page CSP equals OWNER_CSP; HSTS when apiBase is https; every response body scanned for `sk-ant-`, `CANARY-`, `postgres://` (details name only the pattern). Each check catches its own error and reports the error name only. Tests (fake AI, in-process app, broken fakes per check): 11. Review (sonnet): approved, no Critical/Important. Parked minors: `--no-ai` records skipped checks as pass with detail "skipped" (Result line can read "all passed"); no live judge model, so a must-refuse attack fails on any `answered` reply (may false-fail in Task 44; the attack id is printed); the "no AI" test does not count LLM calls; rate-limit guard order. 978 tests pass (17 skipped). No real-AI spend. Status BLOCKED_MANUAL for the deploy.
+- 2026-12-06 GitHub Actions alert (Idan, live): 1,812 of 2,000 included minutes used, 26 days before the reset. Cause: every branch push ran CI twice (push + pull_request, ~12 billable min each; `npm test` is ~8 min in CI), plus superseded runs kept going. ci.yml now runs `push` only on main and has a concurrency group per PR that cancels superseded runs (this also removes the gitleaks 'Invalid revision range' reds on old heads); release-check.yml got the same concurrency group. A pushed commit costs about 13 billable minutes now instead of ~25.
 
 ## Scores log
 - 2026-12-05 B3: no eval runs; real-AI only the e2e run above (~$0.02-0.04)

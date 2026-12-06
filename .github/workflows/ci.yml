@@ -1,8 +1,16 @@
 name: CI
 
 on:
+  # Branch pushes are covered by their pull_request run; push runs only on main
+  # (each push used to run the whole suite twice, ~25 Actions minutes).
   push:
+    branches: [main]
   pull_request:
+
+# A newer push to the same PR cancels the run still going for the old head.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
