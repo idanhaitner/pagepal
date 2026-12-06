@@ -4,13 +4,13 @@
     "name": "Port Alder Bike Hire",
     "tier": "local",
     "allowedOrigins": [
-      "https://demo.idanhaitner.dev"
+      "https://chatbot-demo.idanhaitner.dev"
     ],
     "allowedLinkDomains": [
-      "demo.idanhaitner.dev"
+      "chatbot-demo.idanhaitner.dev"
     ],
     "sources": {
-      "sitemapUrl": "https://demo.idanhaitner.dev/sites/bike-hire/sitemap.xml"
+      "sitemapUrl": "https://chatbot-demo.idanhaitner.dev/sites/bike-hire/sitemap.xml"
     },
     "rateLimit": {
       "max": 20,
@@ -30,14 +30,14 @@
     "name": "Pagestack",
     "tier": "saas",
     "allowedOrigins": [
-      "https://demo.idanhaitner.dev"
+      "https://chatbot-demo.idanhaitner.dev"
     ],
     "allowedLinkDomains": [
-      "demo.idanhaitner.dev",
+      "chatbot-demo.idanhaitner.dev",
       "pagestack.example"
     ],
     "sources": {
-      "sitemapUrl": "https://demo.idanhaitner.dev/sites/pagestack/sitemap.xml"
+      "sitemapUrl": "https://chatbot-demo.idanhaitner.dev/sites/pagestack/sitemap.xml"
     },
     "rateLimit": {
       "max": 20,

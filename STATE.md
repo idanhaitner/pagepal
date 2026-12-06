@@ -15,7 +15,7 @@ updated: 2026-12-06
   3. With `CLOUDFLARE_API_TOKEN` exported: `./scripts/deploy.sh --profile ssb` (answer `y` at the apply prompt). If you deploy without the token: add the printed `dns_records` in Cloudflare, wait for the certificate, then re-run `deploy.sh`.
   4. Request SES production access (docs/gate-c-setup.md step 7).
   5. `npm run live-check` (writes `report/live-check.md`; about 21 Haiku calls, roughly a cent). It uses the bike-hire tenant's 20-per-10-minutes bucket, so wait 10 minutes before a rerun. Add `--tenant pagestack` for the saas tenant (after another 10 minutes, or from another network). Commit `report/live-check.md`.
-  6. Add `chat.idanhaitner.dev` and `demo.idanhaitner.dev` to the routine cloud environment's allowed domains.
+  6. Add `chatbot-api.idanhaitner.dev` and `chatbot-demo.idanhaitner.dev` to the routine cloud environment's allowed domains.
   7. In STATE.md, record "deployed <date>" under the Decisions log, set `status: RUNNING`, and start a routine run ("Run now"). Task 44 starts only after that.
 - Idan starts each run with "Run now" (claude.ai/code/routines/trig_01ERW4egrTuVJwukA6DBL52y); manual-only, up to 8 tasks per run.
 - 2026-12-06 Idan moved to the Max plan. Routine revised (ROUTINE.md): manual trigger only (stays disabled, no schedule; Idan starts runs himself), up to 8 tasks per run, Opus implementers for security-sensitive tasks, whole-gate security review before AT_GATE, stops while 3 routine PRs wait for review. Weekly 95% rule unchanged.
