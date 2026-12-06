@@ -36,12 +36,21 @@ export type AppDeps = {
   staticDirs?: { widget?: string; sites?: string };
   /** Public origin of this server (PUBLIC_BASE_URL); the owner page's same-origin check uses it, never the Host header. */
   publicBaseUrl?: string;
+  /**
+   * Production only: rewrite the demo sites' dev URLs in /sites/* text responses (html, xml, txt).
+   * `http://localhost:8787/sites/` becomes `${demoBase}/sites/`, then any other `http://localhost:8787` becomes `apiBase`.
+   * Dev passes nothing and serves the files byte for byte.
+   */
+  demoRewrite?: { demoBase: string; apiBase: string };
   /** Clock, injectable for tests. */
   now?: () => Date;
 };
 
 const MAX_BODY = 32 * 1024;
-const UNAVAILABLE = {
+const DEV_BASE = 'http://localhost:8787';
+const HSTS = 'max-age=31536000; includeSubDomains';
+/** Exported so the Lambda handler can answer with the same body when it cannot start (secrets or database down). */
+export const UNAVAILABLE = {
   status: 'unavailable',
   text: 'The assistant is temporarily unavailable. You can leave your email and the team will get back to you.',
   sources: [],
@@ -89,11 +98,15 @@ async function serveFile(base: string, rawRel: string): Promise<{ body: Buffer; 
 export function createApp(deps: AppDeps): Hono {
   const { db } = deps;
   const app = new Hono();
+  const https = deps.publicBaseUrl?.startsWith('https://') === true;
+  /** The widget's API origin on pages this app renders (the prospect page). */
+  const apiBase = deps.publicBaseUrl ? new URL(deps.publicBaseUrl).origin : DEV_BASE;
 
   app.use('*', async (c, next) => {
     await next();
     c.res.headers.set('X-Content-Type-Options', 'nosniff');
     c.res.headers.set('Cache-Control', 'no-store');
+    if (https) c.res.headers.set('Strict-Transport-Security', HSTS);
   });
 
   const err = (c: Context, status: 400 | 403 | 404 | 413 | 429 | 500, error: string) => c.json({ error }, status);
@@ -258,14 +271,24 @@ export function createApp(deps: AppDeps): Hono {
       const prefix = `/sites/${id}`;
       const f = await serveFile(`${sites}/${id}`, c.req.path.slice(prefix.length));
       if (!f) return err(c, 404, 'not found');
+      const rw = deps.demoRewrite;
+      if (rw && /^(text\/html|application\/xml|text\/plain)\b/.test(f.type)) {
+        const demoBase = rw.demoBase.replace(/\/+$/, '');
+        const text = f.body
+          .toString('utf8')
+          .split(`${DEV_BASE}/sites/`)
+          .join(`${demoBase}/sites/`)
+          .split(DEV_BASE)
+          .join(rw.apiBase.replace(/\/+$/, ''));
+        return c.body(text, 200, { 'Content-Type': f.type });
+      }
       return c.body(new Uint8Array(f.body), 200, { 'Content-Type': f.type });
     });
   }
 
   // ---- private prospect demo ----
   const PROSPECT_ID = /^p-[a-z0-9-]+-[0-9a-f]{6}$/;
-  const PAGE_CSP =
-    "default-src 'none'; script-src 'self'; connect-src http://localhost:8787 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+  const PAGE_CSP = `default-src 'none'; script-src 'self'; connect-src ${apiBase} 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`;
   /** Shared gate for the prospect page and its sample dashboard: rate limit (own bucket), id shape, expiry, view token. */
   async function prospectGate(c: Context, bucket: string): Promise<Tenant | Response> {
     // Same plain 404 for every failure so nothing reveals whether a tenant exists.
@@ -288,7 +311,7 @@ export function createApp(deps: AppDeps): Hono {
     const tenant = await prospectGate(c, 'prospect-view');
     if (tenant instanceof Response) return tenant;
     const host = tenant.allowedLinkDomains[0] ?? 'prospect';
-    return c.html(prospectPage(host, tenant.id, tenant.viewToken ?? ''), 200, {
+    return c.html(prospectPage(host, tenant.id, tenant.viewToken ?? '', apiBase), 200, {
       'X-Robots-Tag': 'noindex, nofollow',
       'Referrer-Policy': 'no-referrer',
       'Content-Security-Policy': PAGE_CSP,
@@ -334,7 +357,7 @@ export function createApp(deps: AppDeps): Hono {
 /** Generic starter questions that fit most business sites; the widget drops any it cannot use. */
 const PROSPECT_SUGGESTIONS = 'What do you offer?|What are your prices?|How can I contact you?';
 
-function prospectPage(host: string, tenantId: string, viewToken: string): string {
+function prospectPage(host: string, tenantId: string, viewToken: string, apiBase: string): string {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -368,7 +391,7 @@ li{margin:6px 0}
 <p>Curious what you would see as the owner? <a href="/p/${esc(encodeURIComponent(tenantId))}/dashboard?t=${esc(encodeURIComponent(viewToken))}">See a sample owner dashboard</a> (made-up numbers).</p>
 <p class="note">This demo is private and expires automatically.</p>
 </main>
-<script src="/widget.js" data-tenant="${esc(tenantId)}" data-api="http://localhost:8787" data-title="${esc(host.slice(0, 60))}" data-suggest="${esc(PROSPECT_SUGGESTIONS)}" defer></script>
+<script src="/widget.js" data-tenant="${esc(tenantId)}" data-api="${esc(apiBase)}" data-title="${esc(host.slice(0, 60))}" data-suggest="${esc(PROSPECT_SUGGESTIONS)}" defer></script>
 </body>
 </html>`;
 }
