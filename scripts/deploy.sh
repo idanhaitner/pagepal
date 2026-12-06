@@ -53,15 +53,12 @@ done
 [ -f "$TF_DIR/terraform.tfvars" ] ||
   die "missing infra/terraform/terraform.tfvars; copy terraform.tfvars.example and adjust it"
 
-# Terraform's AWS provider and the AWS CLI both use this profile and region.
-export AWS_PROFILE="$PROFILE"
-export AWS_REGION="$REGION"
 AWS=(aws --profile "$PROFILE" --region "$REGION")
 
 WORK="$(mktemp -d)"
 cleanup() { rm -rf "$WORK" "$TF_DIR/tf.plan"; }
 trap cleanup EXIT
-trap 'exit 130' INT TERM
+trap 'exit 130' INT TERM HUP
 
 "${AWS[@]}" sts get-caller-identity --query Account --output text >/dev/null ||
   die "AWS login failed; run: aws sso login --profile $PROFILE"
@@ -85,10 +82,19 @@ fi
 
 echo "== build and test"
 cd "$ROOT"
-npm ci
-npm test
-npm run build:widget
-npm run build:lambda
+# npm runs dependency install scripts and the test suite: keep the Cloudflare token and the
+# AWS profile out of their environment.
+(
+  unset CLOUDFLARE_API_TOKEN AWS_PROFILE AWS_DEFAULT_PROFILE AWS_REGION AWS_DEFAULT_REGION
+  npm ci
+  npm test
+  npm run build:widget
+  npm run build:lambda
+)
+
+# From here on, Terraform's AWS provider and the AWS CLI both use this profile and region.
+export AWS_PROFILE="$PROFILE"
+export AWS_REGION="$REGION"
 
 echo "== terraform"
 cd "$TF_DIR"
@@ -123,9 +129,14 @@ if [ "$CLOUDFLARE" = 0 ]; then
   STATE_LIST=" $(terraform state list 2>/dev/null | tr '\n' ' ' || true) "
   if [[ "$STATE_LIST" == *" aws_acm_certificate.api "* ]]; then
     terraform apply -refresh-only -auto-approve -input=false -target=aws_acm_certificate.api >/dev/null
-    CERT_STATUS="$(terraform state show -no-color aws_acm_certificate.api |
-      sed -n 's/^[[:space:]]*status[[:space:]]*=[[:space:]]*"\([A-Z_]*\)"$/\1/p')"
+    CERT_STATUS="$(terraform output -raw certificate_status 2>/dev/null || true)"
   fi
+  case "$CERT_STATUS" in
+    "" | ISSUED | PENDING_VALIDATION) ;;
+    *)
+      die "certificate status is $CERT_STATUS: check the ACM validation records in the console (infra/README.md, DNS), fix or recreate the certificate, then re-run"
+      ;;
+  esac
   if [ "$CERT_STATUS" != "ISSUED" ]; then
     if [ -z "$CERT_STATUS" ]; then
       echo "No Cloudflare: step 1 of 2 (infra/README.md, DNS): certificate and SES MAIL FROM only."
@@ -170,7 +181,7 @@ run_job() {
     "$out")"
   if [ -n "$function_error" ] && [ "$function_error" != "None" ]; then
     local name
-    name="$(node -e 'try{const e=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));const n=String(e.errorType||"");console.log(/^[A-Za-z]{1,40}$/.test(n)?n:"Error")}catch{console.log("Error")}' "$out")"
+    name="$(node -e 'try{const e=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));const n=String(e.errorType||"");console.log(/^[A-Za-z.]{1,60}$/.test(n)?n:"Error")}catch{console.log("Error")}' "$out")"
     die "job $label failed: $name"
   fi
   echo "$label:"

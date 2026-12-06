@@ -58,9 +58,10 @@ describe('put-secrets.sh (text)', () => {
 
 describe('deploy.sh (text)', () => {
   it('builds and tests before Terraform, in order', () => {
-    const order = ['npm ci', 'npm test', 'npm run build:widget', 'npm run build:lambda', 'terraform init'].map((s) => deploy.indexOf(`\n${s}`));
+    const order = ['npm ci', 'npm test', 'npm run build:widget', 'npm run build:lambda', 'terraform init'].map((s) => deploy.search(new RegExp(`\\n *${s}`)));
     for (const i of order) expect(i).toBeGreaterThan(0);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
+    expect(deploy.indexOf('export AWS_PROFILE')).toBeGreaterThan(order[3]);
   });
 
   it('plans to a file and asks before apply', () => {
@@ -96,14 +97,14 @@ case "$*" in
     done
     f="\${value#file://}"
     [ "$f" != "$value" ] || { echo "value not via file" >&2; exit 9; }
-    stat -c %a "$f" >"$FAKE_STORE/$(basename "$name").mode"
+    node -e 'console.log((require("fs").statSync(process.argv[1]).mode & 0o777).toString(8))' "$f" >"$FAKE_STORE/$(basename "$name").mode"
     cp "$f" "$FAKE_STORE/$(basename "$name")"
     ;;
   *"lambda invoke"*)
-    out="\${!#}"; payload=""
-    while [ $# -gt 0 ]; do case "$1" in --payload) payload="$2"; shift 2 ;; *) shift ;; esac; done
+    out=""; payload=""
+    while [ $# -gt 0 ]; do case "$1" in --payload) payload="$2"; shift 2 ;; *) out="$1"; shift ;; esac; done
     if [ -n "\${FAKE_FAIL_JOB:-}" ] && [[ "$payload" == *"\${FAKE_FAIL_JOB}"* ]]; then
-      echo '{"errorType":"JobError","errorMessage":"postgres://user:pw@host/db"}' >"$out"
+      printf '{"errorType":"%s","errorMessage":"postgres://user:pw@host/db"}\\n' "\${FAKE_ERROR_TYPE:-JobError}" >"$out"
       echo Unhandled
     else
       printf '{"payload":%s,"added":3}\\n' "$payload" >"$out"
@@ -119,7 +120,7 @@ set -euo pipefail
 printf '%s\\n' "terraform $*" >>"$FAKE_LOG"
 case "$*" in
   "state list") printf '%s\\n' "\${FAKE_TF_STATE:-}" ;;
-  "state show -no-color aws_acm_certificate.api") printf '    arn    = "x"\\n    status = "%s"\\n' "\${FAKE_CERT:-}" ;;
+  "output -raw certificate_status") printf '%s' "\${FAKE_CERT:-}" ;;
   "output -raw function_name") printf 'ssb' ;;
   "output -json dns_records_bootstrap") [ -n "\${FAKE_NO_BOOTSTRAP:-}" ] && exit 1; echo '[{"name":"_dmarc.example.dev","type":"TXT","value":"v=DMARC1; p=quarantine"}]' ;;
   "output -json dns_records") echo '[{"name":"chat.example.dev","type":"CNAME","value":"d-1.execute-api.eu-north-1.amazonaws.com"}]' ;;
@@ -129,7 +130,7 @@ esac
 `;
 
 const FAKE_NPM = `#!/usr/bin/env bash
-printf '%s\\n' "npm $*" >>"$FAKE_LOG"
+printf '%s\\n' "npm $* [cf=\${CLOUDFLARE_API_TOKEN:-} profile=\${AWS_PROFILE:-}]" >>"$FAKE_LOG"
 `;
 
 let dir = '';
@@ -294,6 +295,31 @@ describe('deploy.sh (fake aws, terraform, npm)', () => {
     expect(r.out).toContain('job migrate failed: JobError');
     expect(r.out).not.toContain('postgres://');
     expect(r.log).not.toContain('"tenantId"');
+  });
+
+  it('keeps the Cloudflare token and the AWS profile out of npm', () => {
+    tfvars('zone123');
+    const r = run(script(), 'y\n', { CLOUDFLARE_API_TOKEN: 'cf-token-SECRET', AWS_PROFILE: 'other' });
+    expect(r.status, r.out).toBe(0);
+    const npm = r.log.split('\n').filter((l) => l.startsWith('npm '));
+    expect(npm).toHaveLength(4);
+    for (const l of npm) expect(l).toMatch(/\[cf= profile=\]$/);
+  });
+
+  it('prints dotted Lambda error names such as Sandbox.Timedout', () => {
+    tfvars('zone123');
+    const r = run(script(), 'y\n', { CLOUDFLARE_API_TOKEN: 'x', FAKE_FAIL_JOB: 'bike-hire', FAKE_ERROR_TYPE: 'Sandbox.Timedout' });
+    expect(r.status).not.toBe(0);
+    expect(r.out).toContain('job ingest-bike-hire failed: Sandbox.Timedout');
+    expect(r.out).not.toContain('postgres://');
+  });
+
+  it.each(['FAILED', 'VALIDATION_TIMED_OUT'])('without Cloudflare, certificate %s: exits non-zero with a clear message', (status) => {
+    tfvars('');
+    const r = run(script(), 'y\n', { FAKE_TF_STATE: 'aws_acm_certificate.api', FAKE_CERT: status });
+    expect(r.status).not.toBe(0);
+    expect(r.out).toContain(`certificate status is ${status}`);
+    expect(r.log).not.toContain('terraform plan');
   });
 
   it('needs CLOUDFLARE_API_TOKEN when a zone id is set, before building', () => {
