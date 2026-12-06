@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
+import { PDFDocument } from 'pdf-lib';
 import { openDb, type Db } from '../src/db/client.js';
 import { createFakeLlm, type ContentBlock, type Llm, type LlmRequest } from '../src/ai/llm.js';
 import { UpstreamError } from '../src/ai/errors.js';
@@ -39,6 +40,14 @@ const usage = async (db: Db) => {
   const { rows } = await db.query<{ cost_usd: string }>('select cost_usd from usage where tenant_id = $1', ['t1']);
   return rows[0] ? Number(rows[0].cost_usd) : 0;
 };
+/** A blank PDF with `pages` pages. */
+async function pdf(pages: number): Promise<Uint8Array> {
+  const d = await PDFDocument.create();
+  for (let i = 0; i < pages; i++) d.addPage();
+  return d.save();
+}
+const overCap = (db: Db) =>
+  db.query("insert into usage (tenant_id, day, input_tokens, output_tokens, cost_usd) values ('t1', $1, 1, 1, 5) on conflict (tenant_id, day) do update set cost_usd = 5", [new Date().toISOString().slice(0, 10)]);
 const blocks = (r: LlmRequest) => r.messages[0]!.content as ContentBlock[];
 
 let db: Db;
@@ -105,9 +114,7 @@ describe('extractImageDocs', () => {
   });
 
   it('a tenant over its daily spend cap makes no calls and skips every candidate', async () => {
-    await db.query("insert into usage (tenant_id, day, input_tokens, output_tokens, cost_usd) values ('t1', $1, 1, 1, 5)", [
-      new Date().toISOString().slice(0, 10),
-    ]);
+    await overCap(db);
     const llm = createFakeLlm(() => 'x');
     const { fn } = stubFetch();
     const { docs, stats } = await extractImageDocs({ db, llm, fetchFn: fn }, tenant, { candidates: [cand(1), cand(2), cand(3)], scannedPdfs: [] });
@@ -141,11 +148,59 @@ describe('extractImageDocs', () => {
     expect(stats.skippedCap).toBe(2);
   });
 
-  it('a lowered maxUsd limit stops after the first call', async () => {
+  it('a lowered maxUsd limit stops once spend plus the next estimate passes it', async () => {
+    // One image call costs ~$0.001 here; its pre-call estimate (1,600 in + 2,000 out on Haiku) is ~$0.00116.
     const llm = createFakeLlm(() => 'Menu');
     const { fn } = stubFetch();
-    await extractImageDocs({ db, llm, fetchFn: fn, limits: { maxUsd: 0.000001 } }, tenant, { candidates: [cand(1), cand(2)], scannedPdfs: [] });
+    await extractImageDocs({ db, llm, fetchFn: fn, limits: { maxUsd: 0.0015 } }, tenant, { candidates: [cand(1), cand(2)], scannedPdfs: [] });
     expect(llm.calls).toHaveLength(1);
+  });
+
+  it('a PDF whose worst-case estimate would pass maxUsd is skipped, while an image that fits proceeds', async () => {
+    // 20 pages x 3,000 tokens + 2,000 out on Haiku is ~$0.007, above the $0.005 limit; the image (~$0.00116) fits.
+    const llm = createFakeLlm(() => 'Menu');
+    const { fn } = stubFetch();
+    const { docs, stats } = await extractImageDocs({ db, llm, fetchFn: fn, limits: { maxUsd: 0.005 } }, tenant, {
+      candidates: [cand(1)],
+      scannedPdfs: [{ url: `${SITE}/big.pdf`, title: 'Big', bytes: await pdf(20) }],
+    });
+    expect(llm.calls).toHaveLength(1);
+    expect(blocks(llm.calls[0]!)[0]!.type).toBe('image');
+    expect(docs.map((d) => d.url)).toEqual([`${SITE}/img1.jpg`]);
+    expect(stats.skippedCap).toBe(1);
+  });
+
+  it('a PDF alone that does not fit maxUsd makes zero calls', async () => {
+    const llm = createFakeLlm(() => 'Menu');
+    const { stats } = await extractImageDocs({ db, llm, limits: { maxUsd: 0.005 } }, tenant, {
+      candidates: [],
+      scannedPdfs: [{ url: `${SITE}/big.pdf`, title: 'Big', bytes: await pdf(20) }],
+    });
+    expect(llm.calls).toHaveLength(0);
+    expect(stats.skippedCap).toBe(1);
+  });
+
+  it('after the daily cap is hit, an already-cached image still yields its doc with zero calls', async () => {
+    const { fn } = stubFetch();
+    await extractImageDocs({ db, llm: createFakeLlm(() => 'Open 9-5'), fetchFn: fn }, tenant, { candidates: [cand(1)], scannedPdfs: [] });
+    await overCap(db);
+    const llm = createFakeLlm(() => 'x');
+    const { docs, stats } = await extractImageDocs({ db, llm, fetchFn: fn }, tenant, { candidates: [cand(1), cand(2)], scannedPdfs: [] });
+    expect(llm.calls).toHaveLength(0);
+    expect(docs).toEqual([{ url: `${SITE}/img1.jpg`, title: 'Menu', text: 'Open 9-5' }]);
+    expect(stats).toMatchObject({ cached: 1, skippedCap: 1 });
+  });
+
+  it('fetch attempts are bounded at 3 x maxImages', async () => {
+    const llm = createFakeLlm(() => 'Menu');
+    const { fn, calls } = stubFetch();
+    const { stats } = await extractImageDocs({ db, llm, fetchFn: fn, limits: { maxImages: 2 } }, tenant, {
+      candidates: Array.from({ length: 10 }, (_, i) => cand(i + 1)),
+      scannedPdfs: [],
+    });
+    expect(calls).toHaveLength(6);
+    expect(llm.calls).toHaveLength(2);
+    expect(stats.skippedCap).toBe(8);
   });
 
   it('a retryable upstream error skips only that image', async () => {
@@ -160,21 +215,25 @@ describe('extractImageDocs', () => {
     expect(docs).toEqual([{ url: `${SITE}/img2.jpg`, title: 'Menu', text: 'Prices' }]);
   });
 
-  it('a billing error (402) stops the loop and keeps docs gathered so far', async () => {
+  it('a billing error (402) stops all further calls but keeps earlier docs and later cache hits', async () => {
+    const { fn } = stubFetch();
+    await extractImageDocs({ db, llm: createFakeLlm(() => 'Cached hours'), fetchFn: fn }, tenant, { candidates: [cand(4)], scannedPdfs: [] });
     let n = 0;
     const llm = createFakeLlm(() => {
       if (n++ === 1) throw new UpstreamError('billing', 402, false);
       return 'Prices';
     });
-    const { fn } = stubFetch();
-    const { docs } = await extractImageDocs({ db, llm, fetchFn: fn }, tenant, { candidates: [cand(1), cand(2), cand(3)], scannedPdfs: [] });
+    const { docs } = await extractImageDocs({ db, llm, fetchFn: fn }, tenant, { candidates: [cand(1), cand(2), cand(3), cand(4)], scannedPdfs: [] });
     expect(llm.calls).toHaveLength(2);
-    expect(docs).toHaveLength(1);
+    expect(docs).toEqual([
+      { url: `${SITE}/img1.jpg`, title: 'Menu', text: 'Prices' },
+      { url: `${SITE}/img4.jpg`, title: 'Menu', text: 'Cached hours' },
+    ]);
   });
 
   it('a scanned PDF goes to the LLM as a document block and yields a doc', async () => {
     const llm = createFakeLlm(() => 'Returns within 30 days');
-    const bytes = new TextEncoder().encode('%PDF-1.4 scanned');
+    const bytes = await pdf(1);
     const { docs } = await extractImageDocs({ db, llm }, tenant, {
       candidates: [],
       scannedPdfs: [{ url: `${SITE}/policy.pdf`, title: 'Policy', bytes }],
