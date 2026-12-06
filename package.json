@@ -17,6 +17,7 @@
     "docs:handbook": "node docs/guide/render.mjs product-handbook",
     "dev": "tsx src/server/dev.ts",
     "eval": "tsx scripts/eval.ts",
+    "live-check": "tsx scripts/live-check.ts",
     "release-check": "tsx scripts/release-check.ts",
     "attack": "tsx scripts/attack.ts",
     "build:widget": "tsx scripts/build-widget.ts",
