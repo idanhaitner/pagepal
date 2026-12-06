@@ -16,7 +16,7 @@
 .kh-nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
 .kh-nav a { text-decoration: none; }
 .kh-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .3em; }
-.kh-page h1 { font-size: 1.7rem; letter-spacing: .1em; border-left: 6px solid var(--accent); padding-left: .6rem; }
+.kh-page h1 { font-size: 1.7rem; letter-spacing: .1em; border-bottom: 2px solid var(--accent); padding-bottom: .3rem; }
 .kh-page h2 { font-size: 1.2rem; margin-top: 2rem; border-bottom: 1px solid var(--line); }
 .kh-menu { list-style: none; padding: 0; }
 .kh-menu li { padding: .55rem 0; border-bottom: 1px dotted var(--line); }
