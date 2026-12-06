@@ -4,3 +4,5 @@ region             = "eu-north-1"
 domain             = "idanhaitner.dev"
 ses_from           = "bot@idanhaitner.dev"
 cloudflare_zone_id = ""
+# Optional: mailbox for DMARC aggregate reports (an address on your own domain).
+# dmarc_rua_email = "dmarc@idanhaitner.dev"

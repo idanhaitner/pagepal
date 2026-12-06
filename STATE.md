@@ -9,7 +9,7 @@ next: Idan reviews the Gate C PR; to go public he flips repo visibility himself 
 updated: 2026-12-06
 
 ## Blockers / manual steps for Idan
-- **Gate C review (2026-12-06, Tasks 44-45 done).** 1) Review the PR. 2) Run `./scripts/deploy.sh --profile ssb` again to apply the Task 45 fixes (execute-api default endpoint off, connection-leak and notifier-secrets fixes in the Lambda bundle). 3) Optional: add a DMARC `rua=` address; run the digest job and capture the live owner dashboard for the proof assets. 4) When happy, flip the repo to public yourself. Open Gate B Mediums VS-02..VS-04 stay open (see REPORT 'Gate C: live').
+- **Gate C review (2026-12-06, Tasks 44-45 done).** 1) Review the PR. 2) Run `./scripts/deploy.sh --profile ssb` again to apply the Task 45 fixes (execute-api default endpoint off, connection-leak and notifier-secrets fixes in the Lambda bundle). 3) Optional: set `dmarc_rua_email` in terraform.tfvars (address on your domain) and apply; run the digest job and capture the live owner dashboard for the proof assets. 4) When happy, flip the repo to public yourself.
 - **Gate C deploy (Task 43 stop, 2026-12-06).** Do these on your Mac, in order:
   1. `aws login --profile ssb`
   2. `./scripts/put-secrets.sh --profile ssb` (prompts for the Anthropic key, Voyage key, Neon pooled URL, demo owner email, optional Slack webhook; nothing is echoed).
@@ -181,6 +181,8 @@ updated: 2026-12-06
 - 2026-12-06 Task 45 (cloud session): gitleaks 8.21.2 over all 194 commits clean; greps for prospect ids, personal emails, brand names clean. Whole-gate review fixes: DB connection closed on a failed start + URLs validated before connecting (2 tests), notifier gets only DEMO_OWNER_EMAIL and SLACK_WEBHOOK_*, API Gateway default execute-api endpoint disabled in Terraform (not validated locally: no terraform in the sandbox; CI infra job decides). REPORT 'Pre-public checks' + monthly cost estimate (prices from memory). Status AT_GATE.
 
 - 2026-12-06 Idan: SES production access requested and approved by AWS; email to any recipient is no longer sandbox-limited.
+
+- 2026-12-06 Idan asked to fix VS-02..VS-04 and DMARC (PR from branch claude/vs-fixes-dmarc): VS-02 token required on /v1/* for prospect tenants (widget data-token -> X-Demo-Token; uniform 404; probe throttle 300/10min), VS-03 global Anthropic ledger (default $4/month via provider_usage, env ANTHROPIC_MONTHLY_BUDGET_USD) + IPv6 /64 keying + 60/min all-visitor limit per tenant, VS-04 pinned undici lookup in guardedFetch (undici added as direct dependency), DMARC `dmarc_rua_email` variable. Needs a redeploy. Terraform not validated locally (no binary); CI infra job decides.
 
 ## Scores log
 - 2026-12-05 B3: no eval runs; real-AI only the e2e run above (~$0.02-0.04)

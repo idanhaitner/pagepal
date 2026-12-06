@@ -1,5 +1,6 @@
 import type { Db } from '../db/client.js';
 import type { Tenant } from '../tenants/types.js';
+import { recordProviderUsage } from './providerBudget.js';
 import { EMBED_PRICES_PER_MTOK, PRICES_PER_MTOK } from '../config/models.js';
 
 export function costUsd(model: string, inputTokens: number, outputTokens: number): number {
@@ -35,4 +36,6 @@ export async function recordUsage(db: Db, tenantId: string, model: string, input
        cost_usd = usage.cost_usd + excluded.cost_usd`,
     [tenantId, utcDay(now), inputTokens, outputTokens, cost],
   );
+  // Global monthly ledger across tenants (VS-03).
+  await recordProviderUsage(db, 'anthropic', inputTokens + outputTokens, cost, now);
 }
