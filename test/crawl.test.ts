@@ -1,7 +1,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { crawlSite, discoverUrls, fetchDoc, MAX_PAGES_PROSPECT, MAX_PAGES_TENANT } from '../src/ingest/crawl.js';
+import { cleanPdfText, crawlSite, discoverUrls, fetchDoc, MAX_PAGES_PROSPECT, MAX_PAGES_TENANT } from '../src/ingest/crawl.js';
 
 const ROOT = join(import.meta.dirname, 'fixtures', 'site');
 const ORIGIN = 'https://example.test';
@@ -189,5 +189,14 @@ describe('crawlSite', () => {
   it('returns no docs when robots.txt disallows the start page', async () => {
     const f = siteFetch({ '/robots.txt': 'User-agent: *\nDisallow: /', '/': page('Home', '<a href="/a.html">a</a>') });
     expect((await crawlSite(`${ORIGIN}/`, { maxPages: 20, fetchFn: f })).docs).toEqual([]);
+  });
+});
+
+describe('cleanPdfText (Japanese PDFs)', () => {
+  it('maps radical look-alikes back to kanji and drops control characters', () => {
+    expect(cleanPdfText('精進定⾷ ⼩⻨\u0001')).toBe('精進定食 小麦 ');
+  });
+  it('leaves ordinary text, full-width punctuation and Latin ligature-free text unchanged', () => {
+    expect(cleanPdfText('City bike: $9 per hour（税込）1,300円')).toBe('City bike: $9 per hour（税込）1,300円');
   });
 });

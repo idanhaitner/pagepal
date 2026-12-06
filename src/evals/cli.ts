@@ -36,7 +36,7 @@ export function parseArgs(argv: string[]): CliArgs {
       a.subset = n;
     } else if (f === '--set') {
       const v = argv[++i];
-      if (v !== 'multilingual' && v !== 'multilingual2' && v !== 'languages') die('--set needs a set name (multilingual, multilingual2 or languages)');
+      if (v !== 'multilingual' && v !== 'multilingual2' && v !== 'languages' && v !== 'restaurant') die('--set needs a set name (multilingual, multilingual2, languages or restaurant)');
       a.set = v;
     } else if (f === '--answer-model') {
       const v = argv[++i];
@@ -67,8 +67,11 @@ export function retryOn429(inner: Embedder, waitMs = 21_000, tries = 8): Embedde
 
 export type Setup = { db: Db; embedder: Embedder; llm: Llm; tenants: Tenant[]; fake: boolean; maxUsd: number; voyageLine: () => Promise<string> };
 
-/** Open the dev db, seed tenants, build embedder + llm, and refuse to run against tenants that were never ingested. */
-export async function setup(args: CliArgs): Promise<Setup> {
+/**
+ * Open the dev db, seed tenants, build embedder + llm, and refuse to run against tenants that were never ingested.
+ * `setTenants`: the tenant ids the set uses; other tenants need not be ingested (e.g. kirihama for the English set).
+ */
+export async function setup(args: CliArgs, setTenants?: string[]): Promise<Setup> {
   const fake = process.env.DEMO_FAKE_AI === '1';
   const dim = Number(process.env.EMBED_DIM ?? 1024);
   const dir = process.env.DATA_DIR ?? './data/pg';
@@ -94,7 +97,7 @@ export async function setup(args: CliArgs): Promise<Setup> {
   if (!(maxUsd > 0)) die('EVAL_MAX_USD must be a positive number');
   const all = loadTenantsFile();
   await seedTenants(db, all);
-  const picked = args.tenant ? all.filter((t) => t.id === args.tenant) : all;
+  const picked = args.tenant ? all.filter((t) => t.id === args.tenant) : setTenants ? all.filter((t) => setTenants.includes(t.id)) : all;
   // Eval-only override, applied after seeding so the stored tenants (and config/tenants.json) are untouched.
   const override = args.answerModel;
   const tenants = override ? picked.map((t) => ({ ...t, answerModel: override })) : picked;

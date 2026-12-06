@@ -368,7 +368,8 @@ export function mountWidget(cfg: WidgetConfig): WidgetHandles | null {
           saved.items.push({ q, a: { status: a.status, text: a.text, sources: a.sources, handoff: a.handoff } });
           saved.items.splice(0, Math.max(0, saved.items.length - 10));
           save();
-          if (a.status === 'not_sure' && a.handoff !== false) handoffForm(m);
+          // Answered allergy questions also offer the email handoff (server sets handoff: true).
+          if ((a.status === 'not_sure' && a.handoff !== false) || a.handoff === true) handoffForm(m);
         }
       } else addMsg('bot', t.generic);
     } finally {

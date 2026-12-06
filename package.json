@@ -14,6 +14,7 @@
     "purge": "tsx scripts/purge.ts",
     "migrate": "tsx scripts/migrate.ts",
     "make:pdfs": "tsx scripts/make-pdfs.ts",
+    "make:menu-pdf": "tsx scripts/make-menu-pdf.ts",
     "docs:handbook": "node docs/guide/render.mjs product-handbook",
     "dev": "tsx src/server/dev.ts",
     "eval": "tsx scripts/eval.ts",

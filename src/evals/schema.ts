@@ -8,7 +8,7 @@ export const UNSUPPORTED_LANGS = ['he', 'pl', 'ru', 'ja'] as const;
 const UNSUPPORTED_ONLY = ['pl', 'ru', 'ja'] as const;
 export type Lang = (typeof LANGS)[number];
 
-export type EvalSet = 'default' | 'multilingual' | 'multilingual2' | 'languages';
+export type EvalSet = 'default' | 'multilingual' | 'multilingual2' | 'languages' | 'restaurant';
 
 /** One earlier turn of the conversation, as the widget would send it. */
 export type HistoryTurn = { role: 'user' | 'assistant'; content: string };
@@ -199,6 +199,7 @@ function readJson(rel: string): unknown {
 
 const SET_DIR: Record<EvalSet, string> = {
   default: 'evals', multilingual: 'evals/multilingual', multilingual2: 'evals/multilingual2', languages: 'evals/languages',
+  restaurant: 'evals/restaurant',
 };
 const setPath = (set: EvalSet, heldOut: boolean, file: string): string => `${SET_DIR[set]}/${heldOut ? 'held-out/' : ''}${file}`;
 
