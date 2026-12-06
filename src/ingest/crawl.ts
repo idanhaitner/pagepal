@@ -12,15 +12,23 @@ const TIMEOUT_MS = 20_000;
 const MAX_REDIRECTS = 5;
 const MAX_CHILD_SITEMAPS = 20;
 
-/** Fetch with timeout, size guard and same-origin-only redirects. Never executes content. */
-async function safeGet(url: string, fetchFn: typeof fetch): Promise<{ res: Response; body: Uint8Array; finalUrl: string }> {
+/**
+ * Fetch with timeout, size guard and manual redirects (same-origin only unless `allowHop` says otherwise).
+ * Never executes content.
+ */
+export async function safeGet(
+  url: string,
+  fetchFn: typeof fetch,
+  opts: { maxRedirects?: number; allowHop?: (next: URL) => boolean } = {},
+): Promise<{ res: Response; body: Uint8Array; finalUrl: string }> {
   const origin = new URL(url).origin;
+  const { maxRedirects = MAX_REDIRECTS, allowHop = (next: URL) => next.origin === origin } = opts;
   let current = url;
-  for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+  for (let hop = 0; hop <= maxRedirects; hop++) {
     const res = await fetchFn(current, { redirect: 'manual', signal: AbortSignal.timeout(TIMEOUT_MS) });
     if (res.status >= 300 && res.status < 400 && res.headers.get('location')) {
       const next = new URL(res.headers.get('location')!, current);
-      if (next.origin !== origin) throw new Error(`Refusing cross-origin redirect (${res.status}) from ${current}`);
+      if (!allowHop(next)) throw new Error(`Refusing redirect (${res.status}) from ${current}`);
       current = next.href;
       continue;
     }
