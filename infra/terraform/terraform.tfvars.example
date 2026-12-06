@@ -1,0 +1,6 @@
+# Copy to terraform.tfvars (gitignored) and adjust. No secrets go here:
+# secrets live in SSM under /ssb/ (scripts/put-secrets.sh).
+region             = "eu-north-1"
+domain             = "idanhaitner.dev"
+ses_from           = "bot@idanhaitner.dev"
+cloudflare_zone_id = ""
