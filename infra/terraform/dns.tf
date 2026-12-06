@@ -1,7 +1,7 @@
 locals {
   cloudflare_dns = var.cloudflare_zone_id != ""
 
-  # Every record the deployment needs. Keys are static so for_each works before the
+  # The DNS records, in groups by what they wait for. Keys are static so for_each works before the
   # certificate, domain names and identity exist. Names are FQDNs without the trailing dot.
   acm_records = {
     for k, host in local.hosts : "acm-${k}" => {
@@ -11,16 +11,9 @@ locals {
     }
   }
 
-  # Everything else. Kept apart from acm_records: the host CNAMEs need the domain names,
-  # which wait for validation, which needs the ACM records (one resource would be a cycle).
-  app_records = merge(
-    {
-      for k, host in local.hosts : "host-${k}" => {
-        name  = host
-        type  = "CNAME"
-        value = aws_apigatewayv2_domain_name.host[k].domain_name_configuration[0].target_domain_name
-      }
-    },
+  # SES records: depend only on the SES identity, so they are known after the bootstrap
+  # step of the no-Cloudflare path (README "DNS").
+  mail_records = merge(
     {
       # Easy DKIM always issues three tokens.
       for i in range(3) : "dkim-${i}" => {
@@ -48,6 +41,22 @@ locals {
       }
     },
   )
+
+  # chat/demo CNAMEs: need the API domain names, which need an ISSUED certificate.
+  host_records = {
+    for k, host in local.hosts : "host-${k}" => {
+      name  = host
+      type  = "CNAME"
+      value = aws_apigatewayv2_domain_name.host[k].domain_name_configuration[0].target_domain_name
+    }
+  }
+
+  # acm_records stay in their own Cloudflare resource: host CNAMEs -> domain names ->
+  # validation -> ACM records, so one resource for all would be a cycle.
+  app_records = merge(local.mail_records, local.host_records)
+
+  # Everything that can exist before the custom domains (certificate + SES only).
+  dns_records_bootstrap = merge(local.acm_records, local.mail_records)
 
   dns_records = merge(local.acm_records, local.app_records)
 }

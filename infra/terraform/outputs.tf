@@ -18,6 +18,11 @@ output "dns_records" {
   value       = [for k in sort(keys(local.dns_records)) : local.dns_records[k]]
 }
 
+output "dns_records_bootstrap" {
+  description = "The records that depend only on the certificate and the SES identity (ACM validation, DKIM, DMARC, MAIL FROM SPF and MX). Step 1 of the no-Cloudflare path in infra/README.md."
+  value       = [for k in sort(keys(local.dns_records_bootstrap)) : local.dns_records_bootstrap[k]]
+}
+
 output "certificate_status" {
   description = "ACM certificate status; must be ISSUED before the custom domains can be created."
   value       = aws_acm_certificate.api.status
