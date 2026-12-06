@@ -62,6 +62,9 @@ export function scriptLanguage(question: string): string | null {
   const letters = (question.match(/\p{L}/gu) ?? []).length;
   if (letters === 0) return null;
   // 0.3, not 0.5: questions often hold Latin product names ("האם Pagestack תומך ב-SSO?").
+  // Japanese mixes kana with kanji; a kanji-heavy question ("営業時間は？") has little kana but is not Chinese.
+  const kana = (question.match(/[\u3040-\u30ff]/gu) ?? []).length;
+  if (kana > 0 && (kana + (question.match(/[\u4e00-\u9fff]/gu) ?? []).length) / letters >= 0.3) return 'Japanese';
   for (const [re, name] of SCRIPTS) if ((question.match(re) ?? []).length / letters >= 0.3) return name;
   return null;
 }
@@ -138,6 +141,20 @@ const UNIQUE: Set<string> = (() => {
   return new Set([...seen].filter(([, n]) => n === 1).map(([w]) => w));
 })();
 
+/** English function words no other listed language uses. */
+const ENGLISH_ONLY = new Set(STOPWORDS[0][1].filter((w) => UNIQUE.has(w) && w.length > 1 && !HOMOGRAPHS.has(w)));
+
+/**
+ * True for a Latin-script question that reads as English: at least one English-only function word ("any vegan
+ * dishes?"), no other language detected, no letters or marks of another language. Used on non-English sites, where
+ * the documents' language would otherwise pull the reply away from English (a Japanese menu, an English question).
+ */
+export function englishLike(question: string): boolean {
+  if (scriptLanguage(question) !== null || unsupportedLatin(question) || latinLanguage(question) !== null) return false;
+  if (/[ãõñ¿¡ßàâçéèêëîïôûùüœæ]/i.test(question)) return false;
+  return (question.toLowerCase().match(/\p{L}+/gu) ?? []).some((w) => ENGLISH_ONLY.has(w));
+}
+
 export function buildUserTurn(question: string, chunks: RetrievedChunk[], languages: boolean, siteLanguage = 'en'): string {
   const docs = chunks
     .map((c, i) => {
@@ -147,7 +164,9 @@ export function buildUserTurn(question: string, chunks: RetrievedChunk[], langua
     .join('\n');
   // Non-Latin scripts: named if supported, else the site language. Latin scripts: function-word detection (all supported).
   const lang = languages
-    ? (replyLanguage(question, siteLanguage) ?? (unsupportedLatin(question) ? languageName(siteLanguage) : latinLanguage(question)))
+    ? (replyLanguage(question, siteLanguage) ??
+      (unsupportedLatin(question) ? languageName(siteLanguage) : latinLanguage(question)) ??
+      (siteLanguage !== 'en' && englishLike(question) ? 'English' : null))
     : null;
   const hint = lang ? `\n<reply_language>${lang}</reply_language>` : '';
   return `<documents>\n${docs}\n</documents>\n<question>${esc(question)}</question>${hint}`;
@@ -166,5 +185,6 @@ export function visitorLang(question: string, tenant: Tenant): string {
   if (script !== null) return CODE_BY_NAME[script] ?? tenant.language ?? 'en';
   if (unsupportedLatin(question)) return tenant.language ?? 'en';
   const latin = latinLanguage(question);
+  if (!latin && (tenant.language ?? 'en') !== 'en' && englishLike(question)) return 'en';
   return (latin && CODE_BY_NAME[latin]) || tenant.language || 'en';
 }
