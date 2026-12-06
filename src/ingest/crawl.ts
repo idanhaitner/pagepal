@@ -153,6 +153,21 @@ const BLOCKS =
 
 const collapse = (s: string) => s.replace(/\s+/g, ' ').trim();
 
+/** CJK Radicals Supplement look-alikes some Japanese fonts map to (Kangxi radicals are handled by NFKC). */
+const RADICAL_SUPPLEMENT: Record<string, string> = {
+  '⻨': '麦', '⻑': '長', '⻘': '青', '⻝': '食', '⻩': '黄', '⻤': '鬼', '⻄': '西', '⻆': '角',
+};
+
+/**
+ * PDF text from Japanese fonts often maps kanji to look-alike radical code points (食 as U+2FB7, 麦 as U+2EE8),
+ * so "定食" would never match the page text or a visitor's search. Map them back; drop stray control characters.
+ */
+export const cleanPdfText = (text: string): string =>
+  text
+    .replace(/[⼀-⿟]/g, (c) => c.normalize('NFKC'))
+    .replace(/[⺀-⻿]/g, (c) => RADICAL_SUPPLEMENT[c] ?? c)
+    .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, ' ');
+
 export async function fetchDoc(url: string, fetchFn: typeof fetch = fetch): Promise<Doc> {
   return (await fetchPage(url, fetchFn)).doc;
 }
@@ -167,7 +182,7 @@ async function fetchPage(url: string, fetchFn: typeof fetch): Promise<{ doc: Doc
     const pdf = await getDocumentProxy(new Uint8Array(body));
     const { text } = await extractText(pdf, { mergePages: true });
     const name = decodeURIComponent(new URL(url).pathname.split('/').pop() || url);
-    return { doc: { url, title: name, text: collapse(text) }, links: [] };
+    return { doc: { url, title: name, text: collapse(cleanPdfText(text)) }, links: [] };
   }
 
   const $ = cheerio.load(Buffer.from(body).toString('utf8'));

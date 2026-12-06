@@ -52,5 +52,31 @@
       "email": "support@pagestack.example",
       "slackWebhookEnv": "SAAS_SLACK_WEBHOOK_URL"
     }
+  },
+  {
+    "id": "kirihama",
+    "name": "霧浜亭 (Kirihama-tei)",
+    "tier": "local",
+    "allowedOrigins": [
+      "http://localhost:8787"
+    ],
+    "allowedLinkDomains": [
+      "localhost"
+    ],
+    "sources": {
+      "sitemapUrl": "http://localhost:8787/sites/kirihama/sitemap.xml"
+    },
+    "rateLimit": {
+      "max": 20,
+      "windowSec": 600
+    },
+    "dailySpendCapUsd": 1.0,
+    "gapFixer": true,
+    "language": "ja",
+    "premium": true,
+    "languages": true,
+    "handoff": {
+      "email": "owner@kirihama-tei.example"
+    }
   }
 ]
