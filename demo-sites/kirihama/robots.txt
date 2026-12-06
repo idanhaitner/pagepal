@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /admin/
+
+Sitemap: http://localhost:8787/sites/kirihama/sitemap.xml

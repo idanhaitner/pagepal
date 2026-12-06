@@ -270,6 +270,7 @@ describe('deploy.sh (fake aws, terraform, npm)', () => {
       '{"job":"migrate"}',
       '{"job":"ingest","tenantId":"bike-hire"}',
       '{"job":"ingest","tenantId":"pagestack"}',
+      '{"job":"ingest","tenantId":"kirihama"}',
     ]);
     for (const x of invokes) expect(x).toMatch(/--profile ssb --region eu-north-1 lambda invoke --function-name ssb /);
     expect(r.stdout).toContain('"added": 3');
