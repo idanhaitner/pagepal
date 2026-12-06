@@ -52,5 +52,31 @@
       "emailEnv": "DEMO_OWNER_EMAIL",
       "slackWebhookEnv": "SLACK_WEBHOOK_PAGESTACK"
     }
+  },
+  {
+    "id": "kirihama",
+    "name": "霧浜亭 (Kirihama-tei)",
+    "tier": "local",
+    "allowedOrigins": [
+      "https://chatbot-demo.idanhaitner.dev"
+    ],
+    "allowedLinkDomains": [
+      "chatbot-demo.idanhaitner.dev"
+    ],
+    "sources": {
+      "sitemapUrl": "https://chatbot-demo.idanhaitner.dev/sites/kirihama/sitemap.xml"
+    },
+    "rateLimit": {
+      "max": 20,
+      "windowSec": 600
+    },
+    "dailySpendCapUsd": 1.0,
+    "gapFixer": true,
+    "language": "ja",
+    "premium": true,
+    "languages": true,
+    "handoff": {
+      "emailEnv": "DEMO_OWNER_EMAIL"
+    }
   }
 ]

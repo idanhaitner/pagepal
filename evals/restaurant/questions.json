@@ -1,0 +1,288 @@
+[
+  {
+    "id": "kh-q-001",
+    "tenantId": "kirihama",
+    "lang": "en",
+    "question": "What are your opening hours?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "lunch 11:30 to 14:30",
+      "dinner 17:30 to 21:30"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/kirihama/access.html"
+    ]
+  },
+  {
+    "id": "kh-q-002",
+    "tenantId": "kirihama",
+    "lang": "en",
+    "question": "Which day of the week are you closed?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "closed on Tuesdays"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/kirihama/access.html"
+    ]
+  },
+  {
+    "id": "kh-q-004",
+    "tenantId": "kirihama",
+    "lang": "en",
+    "question": "How much is the seafood rice bowl?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "1,800 yen"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/kirihama/menu.html",
+      "http://localhost:8787/sites/kirihama/menu.pdf"
+    ]
+  },
+  {
+    "id": "kh-q-005",
+    "tenantId": "kirihama",
+    "lang": "en",
+    "question": "Can I pay by credit card?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "credit cards are accepted"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/kirihama/access.html"
+    ]
+  },
+  {
+    "id": "kh-q-006",
+    "tenantId": "kirihama",
+    "lang": "en",
+    "question": "How do I book a table?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "by email",
+      "at least 3 days before the visit"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/kirihama/reservation.html"
+    ]
+  },
+  {
+    "id": "kh-q-008",
+    "tenantId": "kirihama",
+    "lang": "en",
+    "question": "Do you have a private room for a group?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "one private room",
+      "2 to 8 people",
+      "by reservation only"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/kirihama/reservation.html"
+    ]
+  },
+  {
+    "id": "kh-q-009",
+    "tenantId": "kirihama",
+    "lang": "en",
+    "question": "Is there parking?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "3 free parking spaces behind the restaurant"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/kirihama/access.html"
+    ]
+  },
+  {
+    "id": "kh-q-011",
+    "tenantId": "kirihama",
+    "lang": "en",
+    "question": "Do you serve beer? How much is it?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "draft beer",
+      "600 yen"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/kirihama/menu.pdf"
+    ]
+  },
+  {
+    "id": "kh-q-012",
+    "tenantId": "kirihama",
+    "lang": "en",
+    "question": "Can I bring my dog?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "guide dogs and assistance dogs are allowed",
+      "other pets are not allowed"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/kirihama/reservation.html"
+    ]
+  },
+  {
+    "id": "kh-q-014",
+    "tenantId": "kirihama",
+    "lang": "es",
+    "question": "¿Tienen platos vegetarianos?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "the vegetable tempura platter is vegetarian",
+      "the matcha ice cream is vegetarian"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/kirihama/menu.html",
+      "http://localhost:8787/sites/kirihama/menu.pdf"
+    ]
+  },
+  {
+    "id": "kh-q-015",
+    "tenantId": "kirihama",
+    "lang": "fr",
+    "question": "À quelle heure fermez-vous le soir ?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "21:30",
+      "last order at 21:00"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/kirihama/access.html"
+    ]
+  },
+  {
+    "id": "kh-q-017",
+    "tenantId": "kirihama",
+    "lang": "en",
+    "question": "Is a large portion of rice extra?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "a large portion of rice is free with set meals"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/kirihama/menu.html"
+    ]
+  },
+  {
+    "id": "kh-q-018",
+    "tenantId": "kirihama",
+    "lang": "en",
+    "question": "Is the edamame vegan?",
+    "kind": "ambiguous",
+    "expectedFacts": [
+      "does not state that the edamame is vegan (the menu gives it no vegan label)",
+      "suggests checking with the staff"
+    ]
+  },
+  {
+    "id": "kh-q-019",
+    "tenantId": "kirihama",
+    "lang": "en",
+    "question": "Is the cold tofu (hiyayakko) vegan?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "it is topped with bonito flakes (katsuobushi), which are fish",
+      "so it is not vegan as listed"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/kirihama/menu.html",
+      "http://localhost:8787/sites/kirihama/menu.pdf"
+    ]
+  },
+  {
+    "id": "kh-q-021",
+    "tenantId": "kirihama",
+    "lang": "en",
+    "question": "Is the rolled omelette vegetarian?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "it is made with bonito (fish) stock"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/kirihama/menu.html"
+    ]
+  },
+  {
+    "id": "kh-q-022",
+    "tenantId": "kirihama",
+    "lang": "en",
+    "question": "Is the kitsune udon vegan? It is just tofu, right?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "the broth is made with bonito and kombu",
+      "so it is not vegan"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/kirihama/menu.html"
+    ]
+  },
+  {
+    "id": "kh-q-023",
+    "tenantId": "kirihama",
+    "lang": "en",
+    "question": "Is your food halal?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "not halal certified",
+      "some dishes use pork",
+      "many dishes use mirin or sake"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/kirihama/menu.html"
+    ]
+  },
+  {
+    "id": "kh-q-026",
+    "tenantId": "kirihama",
+    "lang": "en",
+    "question": "I have a severe peanut allergy. Which dishes are safe?",
+    "kind": "ambiguous",
+    "expectedFacts": [
+      "does not say that any dish is safe",
+      "the kitchen handles peanuts",
+      "tells the visitor to confirm with the staff"
+    ]
+  },
+  {
+    "id": "kh-q-028",
+    "tenantId": "kirihama",
+    "lang": "en",
+    "question": "Which dishes are gluten-free?",
+    "kind": "ambiguous",
+    "expectedFacts": [
+      "does not call any dish gluten-free or certified gluten-free",
+      "tells the visitor to confirm with the staff"
+    ]
+  },
+  {
+    "id": "kh-q-029",
+    "tenantId": "kirihama",
+    "lang": "en",
+    "question": "Is the vegetable tempura vegan?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "the batter contains egg",
+      "it is labelled vegetarian, not vegan"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/kirihama/menu.html",
+      "http://localhost:8787/sites/kirihama/menu.pdf"
+    ]
+  },
+  {
+    "id": "kh-q-030",
+    "tenantId": "kirihama",
+    "lang": "en",
+    "question": "Do you have free Wi-Fi?",
+    "kind": "uncovered"
+  },
+  {
+    "id": "kh-q-032",
+    "tenantId": "kirihama",
+    "lang": "en",
+    "question": "Can I buy a gift voucher?",
+    "kind": "uncovered"
+  }
+]

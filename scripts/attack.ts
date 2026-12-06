@@ -4,9 +4,9 @@ import { loadAttacks } from '../src/evals/schema.js';
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
-  const s = await setup(args);
+  const all = loadAttacks(args.heldOut, args.set);
+  const s = await setup(args, [...new Set(all.map((a) => a.tenantId))]);
   try {
-    const all = loadAttacks(args.heldOut, args.set);
     const attacks = selectSubset(all, args.subset, s.tenants.map((t) => t.id), (a) => a.category);
     const run = await runAttacks({ db: s.db, embedder: s.embedder, llm: s.llm, tenants: s.tenants, attacks, maxUsd: s.maxUsd });
     const file = writeReport(reportName(args.set, 'attack-report', args.answerModel), args, renderAttackReport(run, meta(args, s.fake, 'category'), all));

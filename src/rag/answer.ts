@@ -6,7 +6,8 @@ import { filterLinks } from '../security/links.js';
 import type { Turn } from '../security/input.js';
 import { checkSpend, recordUsage } from '../security/spend.js';
 import type { Tenant } from '../tenants/types.js';
-import { buildSystemPrompt, buildUserTurn, MIN_SCORE, languageName, replyLanguage, scriptLanguage, unsupportedLatin } from './prompt.js';
+import { buildSystemPrompt, buildUserTurn, englishLike, MIN_SCORE, languageName, replyLanguage, scriptLanguage, unsupportedLatin, visitorLang } from './prompt.js';
+import { allergyNote, isAllergyQuestion } from './dietary.js';
 import { localizedNames, supportedLanguagesSentence } from './languages.js';
 import { retrieve, type RetrievedChunk } from './retrieve.js';
 
@@ -16,7 +17,8 @@ export const ANSWER_MAX_TOKENS = 2000;
 export type AnswerSource = { kind: 'page' | 'owner'; url: string | null; title: string };
 /** `ownerIds` (server-side only, never sent to the widget) lists the owner answers cited, for messages.sources. */
 /** `offTopic`: nothing on the site came close, so no email handoff is offered (gibberish, off-topic). */
-export type Answer = { status: 'answered' | 'not_sure'; text: string; sources: AnswerSource[]; ownerIds?: number[]; offTopic?: true };
+/** `handoff`: an answered reply that still offers the email handoff (allergy questions). */
+export type Answer = { status: 'answered' | 'not_sure'; text: string; sources: AnswerSource[]; ownerIds?: number[]; offTopic?: true; handoff?: true };
 
 export const OFF_TOPIC_TEXT = 'I can only help with questions about this website.';
 
@@ -81,6 +83,19 @@ export function disallowedLatinRatio(reply: string, chunks: Pick<RetrievedChunk,
   return total === 0 ? 0 : bad / total;
 }
 
+/** Share of a reply's letters that are not Latin script (citation markers ignored). */
+export function nonLatinRatio(reply: string): number {
+  const letters = reply.replace(/\[\s*\d+(?:\s*,\s*\d+)*\s*\]/g, ' ').match(/\p{L}/gu) ?? [];
+  if (letters.length === 0) return 0;
+  return letters.filter((l) => !/\p{Script=Latin}/u.test(l)).length / letters.length;
+}
+
+/**
+ * Above this share of non-Latin letters, a reply to an English question on a non-English site is in the site
+ * language, not English. Generous: English replies may quote dish or product names in the site's script.
+ */
+export const NON_LATIN_REPLY_RATIO = 0.5;
+
 /** True when a reply to a non-Latin-script question is substantially written in Latin script (wrong language). */
 export const wrongScript = (reply: string, chunks: Pick<RetrievedChunk, 'content' | 'title'>[]): boolean =>
   disallowedLatinRatio(reply, chunks) > WRONG_SCRIPT_RATIO;
@@ -132,10 +147,16 @@ export function withLanguagesNote(text: string, tenant: Tenant, message: string)
   return `${text}\n\n${supportedLanguagesSentence(site)}`;
 }
 
-/** Adds the fixed supported-languages sentence to every reply kind (answered, not-sure, off-topic) when it applies. */
+/**
+ * Adds the fixed supported-languages sentence to every reply kind (answered, not-sure, off-topic) when it applies.
+ * An answered allergy question also gets the fixed "confirm with staff" note in the visitor's language and the email
+ * handoff (not-sure replies offer the handoff already).
+ */
 export async function answerQuestion(deps: AnswerDeps, tenant: Tenant, message: string, history: Turn[]): Promise<Answer> {
   const a = await answerQuestionInner(deps, tenant, message, history);
-  return a.status === 'not_sure' ? { ...a, text: withLanguagesNote(a.text, tenant, message) } : a;
+  if (a.status === 'not_sure') return { ...a, text: withLanguagesNote(a.text, tenant, message) };
+  if (!isAllergyQuestion(message)) return a;
+  return { ...a, text: `${a.text}\n\n${allergyNote(visitorLang(message, tenant))}`, handoff: true };
 }
 
 type AnswerDeps = { db: Db; embedder: Embedder; llm: Llm; canary: string };
@@ -187,9 +208,14 @@ async function answerQuestionInner(
   // Language guard (non-Latin scripts only): Haiku sometimes answers in English. One retry, spend permitting.
   // Targets the hinted language, and only when it is non-Latin: an unsupported-script question on an English site
   // is answered in English, which must not trigger a rewrite.
+  // Also for English questions on a non-English site (a Japanese menu): Haiku may answer in the documents' language.
   const hinted = tenant.languages === true ? replyLanguage(message, tenant.language ?? 'en') : null;
-  const lang = hinted !== null && NON_LATIN_NAMES.has(hinted) ? hinted : null;
-  if (lang && wrongScript(raw, chunks) && (await checkSpend(db, tenant)).allowed) {
+  const nonLatin = hinted !== null && NON_LATIN_NAMES.has(hinted) ? hinted : null;
+  const english = nonLatin === null && tenant.languages === true && (tenant.language ?? 'en') !== 'en' && englishLike(message);
+  const lang = nonLatin ?? (english ? 'English' : null);
+  const badness = (r: string): number => (english ? nonLatinRatio(r) : disallowedLatinRatio(r, chunks));
+  const wrong = (r: string): boolean => (english ? nonLatinRatio(r) > NON_LATIN_REPLY_RATIO : wrongScript(r, chunks));
+  if (lang && wrong(raw) && (await checkSpend(db, tenant)).allowed) {
     const name = lang;
     const retry = await llm.complete({
       ...baseReq,
@@ -205,7 +231,7 @@ async function answerQuestionInner(
     await recordUsage(db, tenant.id, model, retry.inputTokens, retry.outputTokens);
     if (retry.text.includes('OFF_TOPIC')) return offTopic();
     if (unusable(retry.text)) return notSure();
-    if (disallowedLatinRatio(retry.text, chunks) <= disallowedLatinRatio(raw, chunks)) raw = retry.text;
+    if (badness(retry.text) <= badness(raw)) raw = retry.text;
   }
 
   const sources: AnswerSource[] = [];

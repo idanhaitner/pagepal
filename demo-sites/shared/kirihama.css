@@ -1,0 +1,29 @@
+/* Kirihama-tei (fictional Japanese restaurant demo). Japanese system fonts only: no font files. */
+.kh {
+  --bg: #f7f1e6;
+  --fg: #2a2320;
+  --accent: #9b2f22;
+  --muted: #6b5f57;
+  --line: #d9ccb8;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  line-height: 1.8;
+}
+.kh a { color: var(--accent); }
+.kh-header { border-bottom: 3px double var(--line); background: #fffaf2; }
+.kh-header__inner, .kh-page, .kh-footer__inner { max-width: 52rem; margin: 0 auto; padding: 1rem 1.25rem; }
+.kh-brand { font-size: 1.6rem; font-weight: 700; letter-spacing: .2em; text-decoration: none; color: var(--fg) !important; }
+.kh-tagline { margin: .2rem 0 .6rem; color: var(--muted); font-size: .9rem; }
+.kh-nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+.kh-nav a { text-decoration: none; }
+.kh-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .3em; }
+.kh-page h1 { font-size: 1.7rem; letter-spacing: .1em; border-bottom: 2px solid var(--accent); padding-bottom: .3rem; }
+.kh-page h2 { font-size: 1.2rem; margin-top: 2rem; border-bottom: 1px solid var(--line); }
+.kh-menu { list-style: none; padding: 0; }
+.kh-menu li { padding: .55rem 0; border-bottom: 1px dotted var(--line); }
+.kh-menu .price { float: right; font-weight: 700; }
+.kh-menu .desc { display: block; color: var(--muted); font-size: .92rem; }
+.kh-tag { display: inline-block; font-size: .75rem; padding: 0 .4em; margin-left: .3em; border: 1px solid var(--accent); color: var(--accent); border-radius: 3px; }
+.kh-note { background: #fff; border: 1px solid var(--line); padding: .8rem 1rem; border-radius: 6px; }
+.kh-footer { margin-top: 3rem; border-top: 3px double var(--line); background: #fffaf2; font-size: .85rem; color: var(--muted); }
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { left: 1rem; top: 1rem; background: #fff; padding: .4rem; }
