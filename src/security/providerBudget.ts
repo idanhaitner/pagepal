@@ -5,7 +5,7 @@ import type { Db } from '../db/client.js';
  * other databases is not counted. The default budget ($4 of the owner's $5 Voyage limit) leaves
  * headroom for that.
  */
-export type Provider = 'voyage';
+export type Provider = 'voyage' | 'anthropic';
 
 const DEFAULT_VOYAGE_BUDGET_USD = 4;
 const utcMonth = (now: Date) => now.toISOString().slice(0, 7);
@@ -56,4 +56,15 @@ export function voyageLedgerNote(dataDir: string | undefined): string | null {
 export async function voyageUsageLine(db: Db, budgetUsd: number): Promise<string> {
   const u = await getProviderUsage(db, 'voyage');
   return `Voyage this month: $${u.spentUsd.toFixed(4)} of $${budgetUsd.toFixed(2)} budget (tokens: ${u.tokens})`;
+}
+
+const DEFAULT_ANTHROPIC_BUDGET_USD = 4;
+
+/**
+ * Global monthly Anthropic budget in USD across every tenant (VS-03): env ANTHROPIC_MONTHLY_BUDGET_USD, default 4.00
+ * (80% of the $5 `ssb-demo` workspace limit). Per-tenant daily caps alone add up to more than the workspace limit.
+ */
+export function anthropicBudgetUsd(): number {
+  const n = Number(process.env.ANTHROPIC_MONTHLY_BUDGET_USD);
+  return process.env.ANTHROPIC_MONTHLY_BUDGET_USD?.trim() && Number.isFinite(n) && n > 0 ? n : DEFAULT_ANTHROPIC_BUDGET_USD;
 }

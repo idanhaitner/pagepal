@@ -10,6 +10,17 @@ variable "domain" {
   default     = "idanhaitner.dev"
 }
 
+variable "dmarc_rua_email" {
+  description = "Mailbox that receives DMARC aggregate reports (rua). Empty = no reporting. Use an address on var.domain: reports to another domain need that domain to publish an authorisation record."
+  type        = string
+  default     = ""
+
+  validation {
+    condition     = var.dmarc_rua_email == "" || can(regex("^[^@\\s,;]+@[^@\\s,;]+$", var.dmarc_rua_email))
+    error_message = "dmarc_rua_email must be empty or a single email address."
+  }
+}
+
 variable "ses_from" {
   description = "Verified SES sender address (must be on var.domain)."
   type        = string

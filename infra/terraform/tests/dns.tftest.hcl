@@ -129,3 +129,27 @@ run "ses_from_must_be_on_domain" {
 
   expect_failures = [var.ses_from]
 }
+
+run "dmarc_reports_address_is_added_to_the_record" {
+  command = plan
+
+  variables {
+    cloudflare_zone_id = "zone123"
+    dmarc_rua_email    = "dmarc@idanhaitner.dev"
+  }
+
+  assert {
+    condition     = cloudflare_dns_record.app["dmarc"].content == "\"v=DMARC1; p=quarantine; rua=mailto:dmarc@idanhaitner.dev\""
+    error_message = "DMARC record must carry rua=mailto:<address> when dmarc_rua_email is set."
+  }
+}
+
+run "dmarc_rua_must_be_one_address" {
+  command = plan
+
+  variables {
+    dmarc_rua_email = "a@x.com,b@y.com"
+  }
+
+  expect_failures = [var.dmarc_rua_email]
+}
