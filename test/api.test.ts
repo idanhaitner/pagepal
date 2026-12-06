@@ -120,7 +120,18 @@ describe('POST /v1/chat', () => {
     expect(rows[0].sources).toEqual([`owner:${ins.rows[0]!.id}`]);
   });
 
-  it('malformed JSON -> 400, no message row', async () => {
+  it('NUL (U+0000) in message or history -> 400, LLM not called, nothing stored', async () => {
+    let called = 0;
+    llmScript = () => (called++, 'x');
+    for (const b of [
+      { message: 'hi\u0000there' },
+      { message: Q, history: [{ role: 'user', content: 'a\u0000b' }] },
+      { message: Q, history: [{ role: 'assistant', content: '\u0000' }] },
+    ]) expect((await post('/v1/chat', { tenantId: 't1', ...b })).status, JSON.stringify(b)).toBe(400);
+    expect(called).toBe(0);
+    expect((await db.query('select 1 from messages')).rows.length).toBe(0);
+  });
+    it('malformed JSON -> 400, no message row', async () => {
     const res = await post('/v1/chat', '{nope', ORIGIN, true);
     expect(res.status).toBe(400);
     expect((await db.query('select 1 from messages')).rows.length).toBe(0);
@@ -347,6 +358,16 @@ describe('POST /v1/handoff', () => {
     ])
       expect((await ho(b as any)).status).toBe(400);
     expect(notifier.calls.length).toBe(0);
+  });
+  it('NUL (U+0000) in question or email -> 400, nothing stored, notifier not called', async () => {
+    for (const b of [
+      { email: 'a@b.co', question: 'call\u0000me' },
+      { email: 'a@b.co', question: '\u0000' },
+      { email: 'a\u0000@b.co', question: 'q' },
+    ]) expect((await ho(b)).status, JSON.stringify(b)).toBe(400);
+    expect(notifier.calls.length).toBe(0);
+    expect((await db.query('select 1 from handoffs')).rows.length).toBe(0);
+    expect((await db.query('select 1 from outbox')).rows.length).toBe(0);
   });
   it('404 unknown tenant, 403 bad origin, 400 bad JSON', async () => {
     expect((await post('/v1/handoff', { tenantId: 'nope', email: 'a@b.co', question: 'q' })).status).toBe(404);

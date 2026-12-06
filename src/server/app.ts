@@ -12,7 +12,7 @@ import type { Notifier } from '../notify/notifier.js';
 import { answerQuestion } from '../rag/answer.js';
 import { visitorLang } from '../rag/prompt.js';
 import { isAllowedOrigin } from '../security/origin.js';
-import { validateChat } from '../security/input.js';
+import { validateChat, validateHandoff } from '../security/input.js';
 import { checkRateLimit } from '../security/rateLimit.js';
 import { checkSpend } from '../security/spend.js';
 import { visitorKey } from '../security/visitor.js';
@@ -47,7 +47,6 @@ const UNAVAILABLE = {
   sources: [],
   handoff: true,
 } as const;
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -200,13 +199,12 @@ export function createApp(deps: AppDeps): Hono {
     const f = await front(c);
     if (f instanceof Response) return f;
     const { tenant, body } = f;
-    const { email, question } = body;
-    if (typeof email !== 'string' || email.length > 254 || !EMAIL_RE.test(email)) return err(c, 400, 'invalid request');
-    if (typeof question !== 'string' || question.trim() === '' || question.length > 500) return err(c, 400, 'invalid request');
+    const v = validateHandoff(body);
+    if (!v.ok) return err(c, 400, 'invalid request');
     const rl = await limited(c, tenant);
     if (rl) return rl;
     try {
-      await handleHandoff({ db: deps.db, notifier: deps.notifier }, tenant, email, question.trim());
+      await handleHandoff({ db: deps.db, notifier: deps.notifier }, tenant, v.email, v.question);
     } catch (e) {
       console.error(`handoff failed: ${e instanceof Error ? e.name : 'non-error'} tenant=${tenant.id}`);
       return err(c, 500, 'internal error');

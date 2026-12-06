@@ -29,18 +29,21 @@ const plain = (s: string) => s.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u
 /** Slack mrkdwn: escape the three control characters so visitor text cannot form <!channel>, <@user> or <url|link>. */
 const slackEsc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+/** buildGapDigest's text opens with `Subject: <its own subject>` and a blank line; the email has its real subject, so drop them. */
+const dropSubjectLine = (t: string) => t.replace(/^Subject: [^\n]*\n\n?/, '');
+
 const str = (x: unknown) => (typeof x === 'string' ? x : '');
 const errName = (e: unknown) => (e instanceof Error && e.name ? e.name : 'UnknownError');
 
 class NotifyError extends Error {
-  constructor(name: string) {
-    super(name);
+  constructor(name: string, message: string = name) {
+    super(message);
     this.name = name;
   }
 }
 
 function emailFor(kind: string, name: string, p: Record<string, unknown>): { subject: string; text: string } {
-  if (kind === 'digest') return { subject: `Weekly unanswered questions: ${name}`, text: plain(str(p.text)) };
+  if (kind === 'digest') return { subject: `Weekly unanswered questions: ${name}`, text: dropSubjectLine(plain(str(p.text))) };
   return {
     subject: `New question for ${name}`,
     text: [
@@ -87,7 +90,7 @@ export function createLiveNotifier(deps: LiveNotifierDeps): Notifier {
           if (!to) throw new NotifyError('NoRecipient');
           await deps.sendEmail({ to, ...emailFor(kind, name, payload) });
         } else {
-          const url = typeof payload.webhookEnv === 'string' ? deps.env[payload.webhookEnv] : undefined;
+          const url = fromEnv(payload.webhookEnv);
           if (!url || !SLACK_WEBHOOK.test(url)) throw new NotifyError('BadWebhookUrl');
           await deps.postSlack(url, slackFor(kind, name, payload));
         }
@@ -129,9 +132,7 @@ export function slackPoster(fetchFn: typeof fetch = fetch): PostSlack {
     });
     if (!res.ok) {
       await res.body?.cancel().catch(() => {});
-      const e = new NotifyError('SlackHttpError');
-      e.message = `slack webhook returned ${res.status}`;
-      throw e;
+      throw new NotifyError('SlackHttpError', `slack webhook returned ${res.status}`);
     }
   };
 }

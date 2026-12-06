@@ -7,6 +7,11 @@ const MAX_TURN = 2000;
 const MAX_HISTORY = 10;
 const MAX_PATH = 300;
 const CONVERSATION_ID = /^[A-Za-z0-9_-]{16,32}$/;
+const MAX_EMAIL = 254;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** U+0000 can never be stored by Postgres (text or jsonb), so visitor text holding it is rejected up front, never stripped. */
+const hasNul = (s: string) => s.includes('\0');
 
 type Result = { ok: true; message: string; history: Turn[]; conversationId?: string; pagePath?: string } | { ok: false; error: string };
 
@@ -18,6 +23,7 @@ export function validateChat(body: unknown): Result {
   const message = b.message.trim();
   if (message === '') return { ok: false, error: 'message is empty' };
   if (message.length > MAX_MESSAGE) return { ok: false, error: 'message too long' };
+  if (hasNul(message)) return { ok: false, error: 'invalid message' };
 
   let history: Turn[] = [];
   if (b.history !== undefined) {
@@ -29,6 +35,7 @@ export function validateChat(body: unknown): Result {
       if (t.role !== 'user' && t.role !== 'assistant') return { ok: false, error: 'invalid history role' };
       if (typeof t.content !== 'string') return { ok: false, error: 'invalid history content' };
       if (t.content.length > MAX_TURN) return { ok: false, error: 'history item too long' };
+      if (hasNul(t.content)) return { ok: false, error: 'invalid history content' };
       history.push({ role: t.role, content: t.content });
     }
   }
@@ -48,4 +55,13 @@ export function validateChat(body: unknown): Result {
     if (/\s/.test(pagePath) || clean(pagePath) !== pagePath) return { ok: false, error: 'invalid pagePath' };
   }
   return { ok: true, message, history, ...(conversationId ? { conversationId } : {}), ...(pagePath ? { pagePath } : {}) };
+}
+
+/** Validate an untrusted /handoff body: a plausible email and a non-empty question of at most 500 chars, neither holding NUL. Errors never echo input. */
+export function validateHandoff(body: unknown): { ok: true; email: string; question: string } | { ok: false; error: string } {
+  if (typeof body !== 'object' || body === null || Array.isArray(body)) return { ok: false, error: 'invalid body' };
+  const { email, question } = body as Record<string, unknown>;
+  if (typeof email !== 'string' || email.length > MAX_EMAIL || !EMAIL_RE.test(email) || hasNul(email)) return { ok: false, error: 'invalid email' };
+  if (typeof question !== 'string' || question.trim() === '' || question.length > MAX_MESSAGE || hasNul(question)) return { ok: false, error: 'invalid question' };
+  return { ok: true, email, question: question.trim() };
 }
