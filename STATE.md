@@ -23,11 +23,13 @@ updated: 2026-12-05
 1. Tasks 35-42 built in routine run PR #11 (2026-12-06). Next run: Task 43 (Idan starts each run and merges each PR).
 2. Task 43 stops for Idan's deploy (put-secrets, deploy.sh, SES production access, live check).
 3. Tasks 44-45: proof assets, pre-public checks, Gate C at gate.
+4. After Gate C passes: plan the foreign-language restaurant demo with Idan (see "Parked ideas"; Idan asked on 2026-12-06 not to forget it). Not part of the Gate C plan; the routine does not build it.
 
 ## Parked ideas (not in the plan; need Idan's go-ahead)
 - **Match the client's site design (raised 2026-12-05).** Today the widget takes only `data-title`, one `data-accent` colour and `data-suggest`, inside a Shadow DOM, so it does not pick up the site's look; prospect demos get only the host name and the default blue. Proposal: at crawl time read the theme-color meta / main button colour, logo or favicon, font family and button corner radius; prospect demos apply them automatically; for real clients the script prints a suggested script tag to review. New widget options: font, logo, corner style, left/right position. Decided by Idan 2026-12-06: in the premium-look round, not before Gate C.
 - **Premium visual redesign round** (Idan, 2026-12-04): later, with mockups he reacts to.
 - **Trust badge** ("security-tested" footer linking to the attack report): dropped by Idan 2026-12-04; possible sales asset on the prospect page only.
+- **Foreign-language restaurant demo (raised 2026-12-06; Idan: build after Gate C).** A fictional restaurant whose site and menu (web page and PDF) are only in the local language, with no English version. A tourist asks in English or Hebrew about the menu or the restaurant ("any vegan dishes?") and gets an answer in their own language. Pick a non-Latin-script site language (Japanese, Thai, Korean) so the win is obvious. Work: add that language and `he` to `SUPPORTED_LANGS` (`src/rag/languages.ts`) with evals; dietary guardrails (say "vegan" only when the menu says so, flag inferences, send allergy questions to staff) with eval cases; OCR or Claude vision for image-only menus, counted toward the spend cap. Order: demo tenant with a text menu PDF, then language support, then guardrails, then OCR.
 
 ## Decisions log
 - 2026-12-01 Gate A passed: design and Gate B plan approved by Idan. Cloud routine every 4h on branch build/chatbot.
