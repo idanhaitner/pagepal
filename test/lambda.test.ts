@@ -244,6 +244,32 @@ describe('Lambda HTTP', () => {
     expectClean(allLogs());
   });
 
+  it('a failed start after the database connects closes that connection (no leak per event)', async () => {
+    let opened = 0;
+    let closed = 0;
+    const h = mkHandler({
+      openDb: async () => {
+        opened++;
+        return { ...db, close: async () => { closed++; } } as Db;
+      },
+      makeAi: () => {
+        throw new Error('boom');
+      },
+    });
+    await call(h, chatEvent());
+    await call(h, chatEvent());
+    expect(opened).toBe(2);
+    expect(closed).toBe(2);
+  });
+
+  it('a bad base URL is rejected before any database connection is opened', async () => {
+    let opened = 0;
+    const h = mkHandler({ env: { ...ENV, PUBLIC_BASE_URL: 'not a url' }, openDb: async () => { opened++; return db; } });
+    const res = await call(h, chatEvent());
+    expect(res.statusCode).toBe(503);
+    expect(opened).toBe(0);
+  });
+
   it('a job during a secrets failure rejects with the error name only, and the next job retries', async () => {
     ssmFail = true;
     const h = mkHandler();

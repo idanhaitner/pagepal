@@ -96,17 +96,29 @@ export function createHandler(opts: HandlerOptions = {}) {
     const missingEnv = REQUIRED_ENV.filter((n) => !env[n]);
     if (missingEnv.length > 0) throw new ConfigError(`Missing env: ${missingEnv.join(', ')}`);
     const secrets = await loadSecrets({ ssm: opts.ssm ?? new SSMClient({}), prefix: env.SSM_PREFIX ?? '/ssb/', required: REQUIRED_SECRETS });
+    // Validate the URLs before a connection exists: a bad value must not leave an open connection behind.
+    const publicBaseUrl = new URL(env.PUBLIC_BASE_URL!).origin;
+    const demoBase = env.DEMO_BASE_URL ? new URL(env.DEMO_BASE_URL).origin : undefined;
     const db = await (opts.openDb ?? openPgDb)(secrets.DATABASE_URL!);
+    try {
+      return assemble(db, secrets, publicBaseUrl, demoBase);
+    } catch (e) {
+      await db.close().catch(() => {});
+      throw e;
+    }
+  }
+
+  function assemble(db: Db, secrets: Record<string, string>, publicBaseUrl: string, demoBase: string | undefined): Runtime {
     const { embedder, llm } = (opts.makeAi ?? defaultAi)(db, secrets, env);
     const from = env.SES_FROM!;
     const notifier = createLiveNotifier({
       db,
       sendEmail: sesSender(opts.ses ?? new SESv2Client({}), from),
       postSlack: opts.postSlack ?? slackPoster(),
-      env: secrets,
+      // Only the recipients the notifier may resolve by name: never the API keys or the database URL.
+      env: Object.fromEntries(Object.entries(secrets).filter(([k]) => k === 'DEMO_OWNER_EMAIL' || k.startsWith('SLACK_WEBHOOK_'))),
       from,
     });
-    const publicBaseUrl = new URL(env.PUBLIC_BASE_URL!).origin;
     const app = createApp({
       db,
       embedder,
@@ -117,7 +129,7 @@ export function createHandler(opts: HandlerOptions = {}) {
       clientIp: sourceIp,
       staticDirs: { widget: resolve(root, 'dist'), sites: resolve(root, 'demo-sites') },
       publicBaseUrl,
-      ...(env.DEMO_BASE_URL ? { demoRewrite: { demoBase: new URL(env.DEMO_BASE_URL).origin, apiBase: publicBaseUrl } } : {}),
+      ...(demoBase ? { demoRewrite: { demoBase, apiBase: publicBaseUrl } } : {}),
       ...(opts.now ? { now: opts.now } : {}),
     });
     const jobDeps: JobDeps = {
