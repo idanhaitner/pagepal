@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
 import { fetchDoc } from '../src/ingest/crawl.js';
+import { collectImageCandidates, fetchImage } from '../src/ingest/images.js';
 
 const ROOT = new URL('../demo-sites/', import.meta.url).pathname;
 const PREFIX = 'http://localhost:8787/sites/';
@@ -19,7 +20,7 @@ const stubFetch = (async (input: string | URL | Request) => {
   const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
   const p = fileFor(url);
   if (!p) return new Response('not found', { status: 404 });
-  const type = p.endsWith('.pdf') ? 'application/pdf' : p.endsWith('.xml') ? 'application/xml' : 'text/html';
+  const type = p.endsWith('.pdf') ? 'application/pdf' : p.endsWith('.xml') ? 'application/xml' : p.endsWith('.png') ? 'image/png' : 'text/html';
   return new Response(readFileSync(p), { status: 200, headers: { 'content-type': type } });
 }) as typeof fetch;
 
@@ -140,6 +141,31 @@ describe('kirihama (Japanese-only restaurant)', () => {
     for (const fact of ['牡蠣フライ定食', 'ざるそば', '生ビール', 'ウーロン茶']) {
       expect(pdf, fact).toContain(fact);
       expect(page, fact).not.toContain(fact);
+    }
+  });
+
+  test('photo menu: an image linked from a sitemap page that passes the image pre-filter', async () => {
+    const page = `${PREFIX}kirihama/photo-menu.html`;
+    const img = `${PREFIX}kirihama/seasonal-board.png`;
+    expect(urls).toContain(page);
+    expect(urls).not.toContain(img); // found through the page, not the sitemap
+    expect(collectImageCandidates(readFileSync(fileFor(page)!, 'utf8'), page).map((c) => c.url)).toContain(img);
+    const bytes = readFileSync(fileFor(img)!);
+    expect(bytes.byteLength).toBeGreaterThanOrEqual(20 * 1024);
+    expect(bytes.readUInt32BE(16), 'width').toBeGreaterThanOrEqual(300); // PNG IHDR
+    expect(bytes.readUInt32BE(20), 'height').toBeGreaterThanOrEqual(300);
+    expect((await fetchImage(img, { siteOrigin: 'http://localhost:8787', fetchFn: stubFetch }))?.mime).toBe('image/png');
+  });
+
+  test('image-only facts: on the board (per its generator) and nowhere else on the site', async () => {
+    const script = readFileSync(new URL('../scripts/make-menu-image.ts', import.meta.url), 'utf8');
+    const site = [
+      ...files.map((f) => readFileSync(join(ROOT, 'kirihama', f), 'utf8')),
+      (await fetchDoc(`${PREFIX}kirihama/menu.pdf`, stubFetch)).text,
+    ].join('\n');
+    for (const fact of ['ぶり大根定食', '1,450円', '柚子みそ田楽', '680円', '甘酒', '380円']) {
+      expect(script, fact).toContain(fact);
+      expect(site, fact).not.toContain(fact);
     }
   });
 
