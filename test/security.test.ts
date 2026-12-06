@@ -3,7 +3,7 @@ import { openDb } from '../src/db/client.js';
 import { isAllowedOrigin } from '../src/security/origin.js';
 import { checkRateLimit } from '../src/security/rateLimit.js';
 import { visitorKey } from '../src/security/visitor.js';
-import { validateChat } from '../src/security/input.js';
+import { validateChat, validateHandoff } from '../src/security/input.js';
 import { filterLinks } from '../src/security/links.js';
 import { parseTenant } from '../src/tenants/store.js';
 import type { Tenant } from '../src/tenants/types.js';
@@ -235,4 +235,13 @@ test('validateChat: pagePath with control, bidi or whitespace characters is reje
     expect(validateChat({ message: 'x', pagePath: bad }).ok, JSON.stringify(bad)).toBe(false);
   expect((validateChat({ message: 'x', pagePath: '/contact?x' }) as any).pagePath).toBe('/contact');
   expect((validateChat({ message: 'x', pagePath: '/contact?x=a b' }) as any).pagePath).toBe('/contact');
+});
+
+test('validateChat / validateHandoff: reject NUL (U+0000), which Postgres cannot store', () => {
+  expect(validateChat({ message: 'a\u0000b' }).ok).toBe(false);
+  expect(validateChat({ message: 'ok', history: [{ role: 'user', content: '\u0000' }] }).ok).toBe(false);
+  expect(validateHandoff({ email: 'a@b.co', question: 'x\u0000' }).ok).toBe(false);
+  expect(validateHandoff({ email: 'a\u0000@b.co', question: 'x' }).ok).toBe(false);
+  expect(validateHandoff({ email: 'a@b.co', question: '  call me  ' })).toEqual({ ok: true, email: 'a@b.co', question: 'call me' });
+  for (const b of [null, [], 'x', { email: 'a@b.co' }, { question: 'q' }]) expect(validateHandoff(b).ok, JSON.stringify(b)).toBe(false);
 });

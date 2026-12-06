@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { SendEmailCommand } from '@aws-sdk/client-sesv2';
 import { openDb, type Db } from '../src/db/client.js';
 import { parseTenant, seedTenants } from '../src/tenants/store.js';
@@ -59,7 +60,6 @@ describe('live notifier: email', () => {
       kind: 'handoff', to: 'owner@a.test', visitorEmail: 'v@x.co', question: 'hi\r\nBcc: evil@x.co\u0000\u001b[31m\u2028end',
     });
     const t = mails[0]!.text;
-    // eslint-disable-next-line no-control-regex
     const line = t.split('\n').find((l) => l.includes('hi'))!;
     expect(line).toContain('hi Bcc: evil@x.co');
     expect(line).toContain('end');
@@ -67,8 +67,8 @@ describe('live notifier: email', () => {
     expect(t).not.toMatch(/[\u0000-\u0009\u000b-\u001f\u007f-\u009f\u2028\u2029]/);
     expect(t.split('\n').some((l) => l.startsWith('Bcc:'))).toBe(false);
   });
-  it('digest email: subject "Weekly unanswered questions: <name>", body is the digest text', async () => {
-    await live().send('email', 'loc', { kind: 'digest', to: 'owner@a.test', subject: 'x', text: '1. where?\n', markdown: '1. where?', link: null });
+  it('digest email: subject "Weekly unanswered questions: <name>", body is the digest text without its stale Subject: line', async () => {
+    await live().send('email', 'loc', { kind: 'digest', to: 'owner@a.test', subject: 'x', text: 'Subject: x\n\n1. where?\n', markdown: '1. where?', link: null });
     expect(mails).toEqual([{ to: 'owner@a.test', subject: 'Weekly unanswered questions: Fictional Bikes', text: '1. where?\n' }]);
   });
   it('successful send writes an outbox audit row with the payload', async () => {
@@ -126,6 +126,12 @@ describe('live notifier: slack', () => {
     const rows = await outbox();
     expect(rows.map((r) => [r.channel, r.payload.error])).toEqual([['slack', 'BadWebhookUrl']]);
     if (url) expect(JSON.stringify(rows)).not.toContain(url);
+  });
+  it('webhookEnv that is not an env-var name is never looked up -> BadWebhookUrl', async () => {
+    env = { sa_slack: HOOK };
+    await live().send('slack', 'sa', { kind: 'handoff', webhookEnv: 'sa_slack', question: 'q' });
+    expect(posts).toEqual([]);
+    expect((await outbox()).map((r) => r.payload.error)).toEqual(['BadWebhookUrl']);
   });
   it('postSlack rejecting -> no throw, outbox row with error name', async () => {
     postSlack = async () => {
@@ -194,6 +200,22 @@ describe('parseTenant handoff.emailEnv', () => {
   });
   it('absent stays absent', () => {
     expect(parseTenant(base).handoff.emailEnv).toBeUndefined();
+  });
+});
+
+describe('parseTenant handoff.slackWebhookEnv', () => {
+  const raw = (slackWebhookEnv: unknown) => ({ ...base, tier: 'saas', handoff: { slackWebhookEnv } });
+  it.each(['SAAS_SLACK_WEBHOOK_URL', 'SLACK_WEBHOOK_PAGESTACK'])('accepts %s', (v) => {
+    expect(parseTenant(raw(v)).handoff.slackWebhookEnv).toBe(v);
+  });
+  it.each(['https://hooks.slack.com/services/x', 'slack', 'AB', '_X_Y', 'A B C', '', 7])('rejects %j', (v) => {
+    expect(() => parseTenant(raw(v))).toThrow(/handoff\.slackWebhookEnv/);
+  });
+  it('config/tenants.json still parses', () => {
+    const raw = JSON.parse(readFileSync('config/tenants.json', 'utf8')) as unknown;
+    const list = Array.isArray(raw) ? raw : (raw as { tenants: unknown[] }).tenants;
+    expect(list.length).toBeGreaterThan(0);
+    for (const t of list) expect(() => parseTenant(t)).not.toThrow();
   });
 });
 
