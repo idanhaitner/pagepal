@@ -29,6 +29,10 @@ $0.10 per 1,000 emails, and Cloudflare DNS is on the free plan.
 
 ## Order of operations (Idan, on the Mac)
 
+In short: `./scripts/put-secrets.sh --profile ssb`, then `./scripts/deploy.sh --profile ssb`
+(build, tests, `terraform plan`/`apply` with a confirmation, the two-step DNS path below when
+there is no Cloudflare, then the `migrate` and `ingest` jobs). The manual equivalent:
+
 1. `scripts/put-secrets.sh` first: the `aws/ssm` KMS key that Terraform looks up only exists
    after the first SecureString parameter is written.
 2. `npm run build:lambda` (writes `dist-lambda/lambda.zip`, which `lambda.tf` reads).

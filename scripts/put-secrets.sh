@@ -52,7 +52,7 @@ TMP_FILE="$(mktemp)"
 chmod 600 "$TMP_FILE"
 cleanup() { rm -f "$TMP_FILE"; }
 trap cleanup EXIT
-trap 'exit 130' INT TERM
+trap 'exit 130' INT TERM HUP
 
 "${AWS[@]}" sts get-caller-identity --query Account --output text >/dev/null ||
   die "AWS login failed; run: aws sso login --profile $PROFILE"
