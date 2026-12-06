@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import * as cheerio from 'cheerio';
 import { defaultResolver, guardedFetch, type Resolver } from '../security/ssrf.js';
 // Circular with crawl.ts (which imports collectImageCandidates); safe because both are only used at call time.
+import { getDocumentProxy } from 'unpdf';
 import { safeGet, type Doc } from './crawl.js';
 import type { Db } from '../db/client.js';
 import type { ContentBlock, Llm } from '../ai/llm.js';
@@ -144,12 +145,20 @@ const EXTRACT_SYSTEM = [
 const isNone = (reply: string) => /^none\.?$/i.test(reply.trim());
 const b64 = (bytes: Uint8Array) => Buffer.from(bytes).toString('base64');
 
-type Loaded = { sha256: string; block: ContentBlock };
+type Loaded = { sha256: string; block: ContentBlock; estInputTokens: number };
+
+const MAX_OUTPUT_TOKENS = 2000;
+// Worst-case input estimates for the pre-call spend check (image tokens are capped by Claude's resize).
+const EST_IMAGE_INPUT_TOKENS = 1600;
+const EST_PDF_PAGE_INPUT_TOKENS = 3000;
+const FETCHES_PER_IMAGE_CAP = 3;
 
 /**
  * Read images and scanned PDFs with Claude vision into Docs. Sequential on purpose (the SSRF guard's state is
  * module-wide). Each item: dedupe by URL, fetch, cache lookup by bytes hash, spend checks, one call, usage, cache.
- * Stops calling at the tenant's daily cap, the per-ingest ceilings, or a provider billing error; never throws for those.
+ * A call is skipped when its worst-case cost would pass the tenant's daily cap or the per-ingest ceilings, and all calls
+ * stop after a provider billing error; cache hits are still served (ingestDocs would delete chunks missing from the set).
+ * Image fetches are bounded at 3 x maxImages. Never throws for any of these.
  */
 export async function extractImageDocs(
   deps: { db: Db; llm: Llm; fetchFn?: typeof fetch; resolver?: Resolver; limits?: { maxImages?: number; maxUsd?: number } },
@@ -166,16 +175,23 @@ export async function extractImageDocs(
   const docs: Doc[] = [];
 
   // An image shown on several pages is fetched and read once, titled by the first page.
-  const items = new Map<string, { title: string; load: () => Promise<Loaded | null> }>();
+  const items = new Map<string, { title: string; remote: boolean; load: () => Promise<Loaded | null> }>();
   for (const c of input.candidates) {
     if (items.has(c.image.url)) continue;
     // The crawled page's own origin, never one read from its HTML.
     const siteOrigin = new URL(c.pageUrl).origin;
     items.set(c.image.url, {
       title: c.pageTitle,
+      remote: true,
       load: async () => {
         const img = await fetchImage(c.image.url, { siteOrigin, fetchFn, resolver });
-        return img && { sha256: img.sha256, block: { type: 'image', source: { type: 'base64', media_type: img.mime, data: b64(img.bytes) } } };
+        return (
+          img && {
+            sha256: img.sha256,
+            block: { type: 'image', source: { type: 'base64', media_type: img.mime, data: b64(img.bytes) } },
+            estInputTokens: EST_IMAGE_INPUT_TOKENS,
+          }
+        );
       },
     });
   }
@@ -183,17 +199,35 @@ export async function extractImageDocs(
     if (items.has(p.url)) continue;
     items.set(p.url, {
       title: p.title,
-      load: async () => ({
-        sha256: createHash('sha256').update(p.bytes).digest('hex'),
-        block: { type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: b64(p.bytes) } },
-      }),
+      remote: false,
+      load: async () => {
+        let pages: number;
+        try {
+          // A copy: pdf.js may take ownership of the buffer it is given.
+          pages = (await getDocumentProxy(new Uint8Array(p.bytes))).numPages;
+        } catch {
+          return null; // unreadable PDF: no page count, so no safe cost estimate
+        }
+        return {
+          sha256: createHash('sha256').update(p.bytes).digest('hex'),
+          block: { type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: b64(p.bytes) } },
+          estInputTokens: pages * EST_PDF_PAGE_INPUT_TOKENS,
+        };
+      },
     });
   }
   stats.found = items.size;
 
   let calls = 0;
+  let fetches = 0;
   let spentUsd = 0;
-  for (const [url, { title, load }] of items) {
+  let billingStopped = false;
+  for (const [url, { title, remote, load }] of items) {
+    if (remote && fetches >= FETCHES_PER_IMAGE_CAP * maxImages) {
+      stats.skippedCap++;
+      continue;
+    }
+    if (remote) fetches++;
     const got = await load();
     if (!got) {
       stats.filtered++;
@@ -208,7 +242,13 @@ export async function extractImageDocs(
       continue;
     }
 
-    if (!(await checkSpend(db, tenant)).allowed || calls >= maxImages || spentUsd >= maxUsd) {
+    if (billingStopped || calls >= maxImages) {
+      stats.skippedCap++;
+      continue;
+    }
+    const estUsd = costUsd(MODELS.answer, got.estInputTokens, MAX_OUTPUT_TOKENS);
+    const daily = await checkSpend(db, tenant);
+    if (!daily.allowed || daily.spentUsd + estUsd > tenant.dailySpendCapUsd || spentUsd + estUsd > maxUsd) {
       stats.skippedCap++;
       continue;
     }
@@ -220,13 +260,13 @@ export async function extractImageDocs(
         model: MODELS.answer,
         system: EXTRACT_SYSTEM,
         messages: [{ role: 'user', content: [got.block, { type: 'text', text: 'Transcribe the text in this file, or reply NONE.' }] }],
-        maxTokens: 2000,
+        maxTokens: MAX_OUTPUT_TOKENS,
         effort: 'low',
       });
     } catch (err) {
       if (!(err instanceof UpstreamError)) throw err;
       stats.failed++;
-      if (err.status === 402) break; // billing: every further call would fail too
+      if (err.status === 402) billingStopped = true; // billing: every further call would fail too; keep serving cache hits
       continue;
     }
     await recordUsage(db, tenant.id, MODELS.answer, res.inputTokens, res.outputTokens);
