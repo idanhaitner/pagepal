@@ -125,6 +125,7 @@ export async function digestTenant(
     text: d.text,
     markdown: d.markdown,
     link: d.link,
+    gaps: d.gaps.slice(0, 50).map((g) => ({ label: g.label, count: g.count, wordings: g.wordings })),
   });
   return { tenantId: tenant.id, status: 'queued', gaps: d.gaps.length, topicsPartial, ...(topicsError ? { topicsError } : {}), link: d.link };
 }
