@@ -138,7 +138,7 @@ describe('createProspectDemo', () => {
   });
 
   it('builds the url and allowedOrigins from the given publicBaseUrl', async () => {
-    const prod = 'https://chat.idanhaitner.dev';
+    const prod = 'https://chatbot-api.idanhaitner.dev';
     const r = await createProspectDemo(`${ORIGIN}/`, { ...deps(), publicBaseUrl: prod });
     expect(r.url.startsWith(`${prod}/p/${r.tenantId}?t=`)).toBe(true);
     expect((await getTenant(db, r.tenantId, now))!.allowedOrigins).toEqual([prod]);

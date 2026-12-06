@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds, tests and deploys the live (Gate C) stack, then runs the first jobs.
 #
-#   aws sso login --profile ssb
+#   aws login --profile ssb
 #   ./scripts/put-secrets.sh --profile ssb      # first, once (see infra/README.md)
 #   export CLOUDFLARE_API_TOKEN=...             # only if cloudflare_zone_id is set
 #   ./scripts/deploy.sh --profile ssb
@@ -61,7 +61,7 @@ trap cleanup EXIT
 trap 'exit 130' INT TERM HUP
 
 "${AWS[@]}" sts get-caller-identity --query Account --output text >/dev/null ||
-  die "AWS login failed; run: aws sso login --profile $PROFILE"
+  die "AWS login failed; run: aws login --profile $PROFILE"
 
 # Every required secret must exist before Terraform runs (names only, nothing decrypted).
 MISSING="$("${AWS[@]}" ssm get-parameters \

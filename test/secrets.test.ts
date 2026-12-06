@@ -103,10 +103,10 @@ describe('config/tenants.prod.json', () => {
 
   it('points every tenant at the prod demo host', () => {
     for (const t of tenants) {
-      expect(t.allowedOrigins).toEqual(['https://demo.idanhaitner.dev']);
-      expect(t.allowedLinkDomains).toContain('demo.idanhaitner.dev');
+      expect(t.allowedOrigins).toEqual(['https://chatbot-demo.idanhaitner.dev']);
+      expect(t.allowedLinkDomains).toContain('chatbot-demo.idanhaitner.dev');
       expect(t.allowedLinkDomains).not.toContain('localhost');
-      expect(t.sources.sitemapUrl).toBe(`https://demo.idanhaitner.dev/sites/${t.id}/sitemap.xml`);
+      expect(t.sources.sitemapUrl).toBe(`https://chatbot-demo.idanhaitner.dev/sites/${t.id}/sitemap.xml`);
       expect(t.handoff.emailEnv).toBe('DEMO_OWNER_EMAIL');
       expect(t.handoff.email).toBeUndefined();
     }
@@ -135,7 +135,7 @@ describe('loadTenantsFile', () => {
       delete process.env.TENANTS_FILE;
       expect(loadTenantsFile().map((t) => t.allowedOrigins[0])).toEqual(['http://localhost:8787', 'http://localhost:8787']);
       process.env.TENANTS_FILE = 'config/tenants.prod.json';
-      expect(loadTenantsFile().map((t) => t.allowedOrigins[0])).toEqual(['https://demo.idanhaitner.dev', 'https://demo.idanhaitner.dev']);
+      expect(loadTenantsFile().map((t) => t.allowedOrigins[0])).toEqual(['https://chatbot-demo.idanhaitner.dev', 'https://chatbot-demo.idanhaitner.dev']);
     } finally {
       if (prev === undefined) delete process.env.TENANTS_FILE;
       else process.env.TENANTS_FILE = prev;

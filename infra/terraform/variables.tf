@@ -5,7 +5,7 @@ variable "region" {
 }
 
 variable "domain" {
-  description = "Apex domain. The API lives at chat.<domain>, demo sites at demo.<domain>."
+  description = "Apex domain. The API lives at chatbot-api.<domain>, demo sites at chatbot-demo.<domain>."
   type        = string
   default     = "idanhaitner.dev"
 }
@@ -36,4 +36,10 @@ variable "lambda_zip" {
   description = "Path to the bundle built by `npm run build:lambda`, relative to this module."
   type        = string
   default     = "../../dist-lambda/lambda.zip"
+}
+
+variable "reserved_concurrency" {
+  description = "Reserved Lambda concurrency (cost and abuse cap). null = no reservation. A new AWS account has a total limit of 10 and AWS keeps 10 unreserved, so keep null until the quota is raised, then set 5."
+  type        = number
+  default     = null
 }

@@ -4,7 +4,7 @@
 # `terraform apply` (the aws/ssm KMS key Terraform looks up exists only after the first
 # SecureString is written). See docs/gate-c-setup.md step 6 and infra/README.md.
 #
-#   aws sso login --profile ssb
+#   aws login --profile ssb
 #   ./scripts/put-secrets.sh --profile ssb
 #
 # Prompts never echo what you type, values never appear on a command line, in output or in a
@@ -55,7 +55,7 @@ trap cleanup EXIT
 trap 'exit 130' INT TERM HUP
 
 "${AWS[@]}" sts get-caller-identity --query Account --output text >/dev/null ||
-  die "AWS login failed; run: aws sso login --profile $PROFILE"
+  die "AWS login failed; run: aws login --profile $PROFILE"
 
 # Names only (no --with-decryption): which parameters already exist.
 EXISTING=" $("${AWS[@]}" ssm get-parameters \
