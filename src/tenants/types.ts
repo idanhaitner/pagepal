@@ -9,7 +9,8 @@ export type Tenant = {
   sources: { sitemapUrl?: string; urls?: string[]; pdfs?: string[] };
   rateLimit: { max: number; windowSec: number };
   dailySpendCapUsd: number;
-  handoff: { email?: string; slackWebhookEnv?: string };
+  /** `emailEnv` / `slackWebhookEnv` name env vars (SSM in prod) holding the address / webhook URL, so neither lives in the repo. */
+  handoff: { email?: string; emailEnv?: string; slackWebhookEnv?: string };
   expiresAt?: string;
   /** Prospect demos only: secret required (as ?t=) to view the private demo page. */
   viewToken?: string;

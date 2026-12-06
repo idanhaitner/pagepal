@@ -29,7 +29,7 @@ async function main() {
 
   const t0 = Date.now();
   try {
-    const r = await createProspectDemo(target, { db: srv.db, embedder: srv.embedder, llm: srv.llm });
+    const r = await createProspectDemo(target, { db: srv.db, embedder: srv.embedder, llm: srv.llm, publicBaseUrl: srv.publicBaseUrl });
     console.log(`\nPrivate demo${srv.fakeAi ? ' (fake AI)' : ''} ready in ${((Date.now() - t0) / 1000).toFixed(1)}s (${r.pages} pages, expires in 7 days):`);
     console.log(`  ${r.url}`);
     console.log('Serving until Ctrl-C.');

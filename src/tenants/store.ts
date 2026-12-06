@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import type { Db } from '../db/client.js';
 import type { Tenant } from './types.js';
 
@@ -52,6 +53,15 @@ function domainList(x: unknown, path: string): string[] {
   return list;
 }
 
+/** Env var name: uppercase letter first, then 2-63 uppercase letters, digits or underscores. */
+const ENV_NAME = /^[A-Z][A-Z0-9_]{2,63}$/;
+
+function optEnvName(x: unknown, path: string, example: string): string | undefined {
+  if (x === undefined) return undefined;
+  if (typeof x !== 'string' || !ENV_NAME.test(x)) fail(path, `must be an env var name like ${example}`);
+  return x;
+}
+
 function positive(x: unknown, path: string): number {
   if (typeof x !== 'number' || !Number.isFinite(x) || x <= 0) fail(path, 'must be a positive number');
   return x;
@@ -76,8 +86,10 @@ export function parseTenant(x: unknown): Tenant {
 
   const handoff: Tenant['handoff'] = {};
   const email = optStr(ho.email, 'handoff.email');
-  const slackWebhookEnv = optStr(ho.slackWebhookEnv, 'handoff.slackWebhookEnv');
   if (email !== undefined) handoff.email = email;
+  const emailEnv = optEnvName(ho.emailEnv, 'handoff.emailEnv', 'DEMO_OWNER_EMAIL');
+  const slackWebhookEnv = optEnvName(ho.slackWebhookEnv, 'handoff.slackWebhookEnv', 'SLACK_WEBHOOK_URL');
+  if (emailEnv !== undefined) handoff.emailEnv = emailEnv;
   if (slackWebhookEnv !== undefined) handoff.slackWebhookEnv = slackWebhookEnv;
 
   const tenant: Tenant = {
@@ -131,6 +143,16 @@ export function parseTenant(x: unknown): Tenant {
     if (tenant.answerModel === 'sonnet') fail('answerModel', "'sonnet' requires premium: true");
   }
   return tenant;
+}
+
+/**
+ * Read and validate a tenants file: `path`, else the `TENANTS_FILE` env var (both relative to the cwd),
+ * else the repo's `config/tenants.json`. Accepts an array or `{ tenants: [...] }`.
+ */
+export function loadTenantsFile(path?: string): Tenant[] {
+  const file = path ?? process.env.TENANTS_FILE ?? new URL('../../config/tenants.json', import.meta.url);
+  const raw = JSON.parse(readFileSync(file, 'utf8')) as unknown;
+  return (Array.isArray(raw) ? raw : (obj(raw, 'tenants file').tenants as unknown[] | undefined) ?? fail('tenants', 'must be an array')).map(parseTenant);
 }
 
 /** Upsert tenants. Config is stored as jsonb; expiresAt is also mirrored to the expires_at column. */

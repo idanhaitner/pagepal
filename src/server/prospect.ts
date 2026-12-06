@@ -11,7 +11,6 @@ import { seedTenants } from '../tenants/store.js';
 import type { Tenant } from '../tenants/types.js';
 
 export const PROSPECT_TTL_MS = 7 * 24 * 60 * 60 * 1000;
-export const PROSPECT_BASE = 'http://localhost:8787';
 
 export type ProspectDeps = {
   db: Db;
@@ -21,6 +20,8 @@ export type ProspectDeps = {
   fetchFn?: typeof fetch;
   resolver?: Resolver;
   now?: () => Date;
+  /** The API's public origin (PUBLIC_BASE_URL): the private link and the tenant's only allowed origin. */
+  publicBaseUrl: string;
 };
 
 const slug = (host: string) => host.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/, '') || 'site';
@@ -44,6 +45,7 @@ export async function createProspectDemo(rawUrl: string, deps: ProspectDeps): Pr
   const host = start.hostname.toLowerCase().replace(/\.$/, '');
   const fetchFn = guardedFetch(deps.fetchFn ?? fetch, resolver);
   const now = (deps.now ?? (() => new Date()))();
+  const base = new URL(deps.publicBaseUrl).origin;
 
   const { docs } = await crawlSite(start.href, { maxPages: MAX_PAGES_PROSPECT, fetchFn });
   if (docs.length === 0) throw new Error('No pages could be fetched (blocked by robots.txt, errors, or a non-public address)');
@@ -54,7 +56,7 @@ export async function createProspectDemo(rawUrl: string, deps: ProspectDeps): Pr
     id: tenantId,
     name: `Prospect demo for ${host}`,
     tier: 'local',
-    allowedOrigins: [PROSPECT_BASE],
+    allowedOrigins: [base],
     allowedLinkDomains: [host],
     sources: { urls: [start.href] },
     rateLimit: { max: 20, windowSec: 600 },
@@ -69,5 +71,5 @@ export async function createProspectDemo(rawUrl: string, deps: ProspectDeps): Pr
   await seedTenants(deps.db, [tenant]);
   await ingestDocs(deps.db, deps.embedder, tenantId, docs);
   if (deps.llm) await generateSuggestions({ db: deps.db, embedder: deps.embedder, llm: deps.llm }, tenant, docs);
-  return { url: `${PROSPECT_BASE}/p/${tenantId}?t=${viewToken}`, tenantId, pages: docs.length };
+  return { url: `${base}/p/${tenantId}?t=${viewToken}`, tenantId, pages: docs.length };
 }
