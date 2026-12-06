@@ -2,8 +2,10 @@ import { SendEmailCommand, type SESv2Client } from '@aws-sdk/client-sesv2';
 import type { Db } from '../db/client.js';
 import { getTenant } from '../tenants/store.js';
 import type { Notifier } from './notifier.js';
+import { renderEmailHtml, isPlainEmail, safeHref, type Card } from './emailTemplate.js';
+import { OWNER_LINK_DAYS } from '../gaps/ownerLinks.js';
 
-export type EmailMessage = { to: string; subject: string; text: string };
+export type EmailMessage = { to: string; subject: string; text: string; html?: string };
 export type SendEmail = (m: EmailMessage) => Promise<void>;
 export type PostSlack = (url: string, text: string) => Promise<void>;
 
@@ -42,19 +44,72 @@ class NotifyError extends Error {
   }
 }
 
-function emailFor(kind: string, name: string, p: Record<string, unknown>): { subject: string; text: string } {
-  if (kind === 'digest') return { subject: `Weekly unanswered questions: ${name}`, text: dropSubjectLine(plain(str(p.text))) };
+const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
+
+/** Structured gaps from the digest payload, defensively re-read: anything malformed is skipped. */
+function gapCards(p: Record<string, unknown>): Card[] {
+  if (!Array.isArray(p.gaps)) return [];
+  const cards: Card[] = [];
+  for (const g of p.gaps.slice(0, 50) as unknown[]) {
+    if (typeof g !== 'object' || g === null) continue;
+    const o = g as Record<string, unknown>;
+    const label = flat(str(o.label)).slice(0, 200);
+    if (!label) continue;
+    const count = Number.isFinite(Number(o.count)) ? Math.max(1, Math.floor(Number(o.count))) : 1;
+    const wordings = Array.isArray(o.wordings) ? (o.wordings as unknown[]).map((w) => flat(str(w)).slice(0, 200)).filter((w) => w && w !== label).slice(0, 4) : [];
+    cards.push({
+      title: label,
+      meta: `Asked ${plural(count, 'time')}`,
+      ...(wordings.length ? { note: `Also asked as: ${wordings.map((w) => `"${w}"`).join(' · ')}` } : {}),
+    });
+  }
+  return cards;
+}
+
+function emailFor(kind: string, name: string, p: Record<string, unknown>): { subject: string; text: string; html: string } {
+  if (kind === 'digest') {
+    const text = dropSubjectLine(plain(str(p.text)));
+    const link = safeHref(str(p.link));
+    const cards = gapCards(p);
+    const n = cards.length;
+    const html = renderEmailHtml({
+      brand: name,
+      preheader: n ? `${plural(n, 'question')} your bot could not answer this week.` : 'Your bot answered everything this week.',
+      heading: n ? `${plural(n, 'question')} your bot couldn't answer` : 'Your bot answered everything this week',
+      intro: n
+        ? 'These are the questions visitors asked that your site does not answer yet. Write the answer once and your bot uses it straight away.'
+        : 'Nothing came up that your bot could not answer. Nice work.',
+      cards,
+      ...(link && n ? { button: { label: 'Answer these questions', href: link }, fallbackLink: link } : {}),
+      ...(link && n ? { note: `Your answers are shown to visitors as "From ${name}". The link is private and valid for ${OWNER_LINK_DAYS} days.` } : {}),
+    });
+    return { subject: `Weekly unanswered questions: ${name}`, text, html };
+  }
+  const visitor = flat(str(p.visitorEmail));
+  const question = flat(str(p.question));
+  const mailto = isPlainEmail(visitor) ? `mailto:${visitor}?subject=${encodeURIComponent(`Re: your question to ${name}`.slice(0, 120))}` : null;
+  const html = renderEmailHtml({
+    brand: name,
+    preheader: `A visitor asked: ${question.slice(0, 90)}`,
+    heading: 'A visitor needs a human',
+    intro: `Your bot could not answer this one, so it passed it on to you.`,
+    quote: { label: 'Their question', text: question },
+    rows: [{ label: 'Reply to', value: visitor, ...(mailto ? { href: mailto } : {}) }],
+    ...(mailto ? { button: { label: 'Reply to the visitor', href: mailto } } : {}),
+    note: 'Reply by email: the bot never writes to visitors itself.',
+  });
   return {
     subject: `New question for ${name}`,
     text: [
       `A visitor to ${name} asked a question your bot passed on to you.`,
       '',
-      `Visitor email: ${flat(str(p.visitorEmail))}`,
-      `Question: ${flat(str(p.question))}`,
+      `Visitor email: ${visitor}`,
+      `Question: ${question}`,
       '',
       'Reply to the visitor directly at the address above.',
       '',
     ].join('\n'),
+    html,
   };
 }
 
@@ -102,9 +157,9 @@ export function createLiveNotifier(deps: LiveNotifierDeps): Notifier {
   };
 }
 
-/** SES v2 adapter: plain-text Simple email only (no HTML, no raw MIME, so no header injection surface). */
+/** SES v2 adapter: Simple content only (text plus an optional HTML part built by emailTemplate; no raw MIME, so no header injection surface). */
 export function sesSender(client: Pick<SESv2Client, 'send'>, from: string): SendEmail {
-  return async ({ to, subject, text }) => {
+  return async ({ to, subject, text, html }) => {
     await client.send(
       new SendEmailCommand({
         FromEmailAddress: from,
@@ -112,7 +167,7 @@ export function sesSender(client: Pick<SESv2Client, 'send'>, from: string): Send
         Content: {
           Simple: {
             Subject: { Data: subject, Charset: 'UTF-8' },
-            Body: { Text: { Data: text, Charset: 'UTF-8' } },
+            Body: { Text: { Data: text, Charset: 'UTF-8' }, ...(html ? { Html: { Data: html, Charset: 'UTF-8' } } : {}) },
           },
         },
       }),
