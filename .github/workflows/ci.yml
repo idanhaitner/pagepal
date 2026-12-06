@@ -66,6 +66,15 @@ jobs:
         run: psql "$TEST_DATABASE_URL" -v ON_ERROR_STOP=1 -c 'create extension if not exists vector'
       - run: npx vitest run test/pg.test.ts test/db.test.ts
 
+  shellcheck:
+    # put-secrets.sh and deploy.sh handle secrets: lint them (shellcheck is preinstalled on ubuntu runners).
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - run: shellcheck --version
+      - run: shellcheck scripts/*.sh
+
   infra:
     # Static checks only: no AWS credentials, no plan, no apply (Idan runs apply from his Mac).
     runs-on: ubuntu-latest
