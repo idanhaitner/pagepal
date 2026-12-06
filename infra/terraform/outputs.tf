@@ -1,5 +1,5 @@
 output "api_endpoint" {
-  description = "Default execute-api URL of the HTTP API (custom domains come in Task 41)."
+  description = "Default execute-api URL of the HTTP API (the public URLs are https://chat.<domain> and https://demo.<domain>)."
   value       = aws_apigatewayv2_api.http.api_endpoint
 }
 
@@ -11,4 +11,14 @@ output "function_name" {
 output "log_group" {
   description = "CloudWatch log group of the Lambda."
   value       = aws_cloudwatch_log_group.lambda.name
+}
+
+output "dns_records" {
+  description = "Every DNS record the deployment needs (ACM validation, chat/demo CNAMEs, SES DKIM, DMARC, MAIL FROM SPF and MX). Add them by hand when cloudflare_zone_id is empty. MX value is \"<priority> <host>\"."
+  value       = [for k in sort(keys(local.dns_records)) : local.dns_records[k]]
+}
+
+output "certificate_status" {
+  description = "ACM certificate status; must be ISSUED before the custom domains can be created."
+  value       = aws_acm_certificate.api.status
 }

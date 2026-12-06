@@ -60,7 +60,7 @@ data "aws_iam_policy_document" "lambda" {
   statement {
     sid       = "SendMailFromDomain"
     actions   = ["ses:SendEmail"]
-    resources = ["arn:${local.partition}:ses:${var.region}:${local.account_id}:identity/${var.domain}"]
+    resources = [aws_sesv2_email_identity.domain.arn]
     condition {
       test     = "StringEquals"
       variable = "ses:FromAddress"
