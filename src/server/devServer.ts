@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
 import { createServer } from 'node:net';
 import { serve } from '@hono/node-server';
@@ -9,7 +9,7 @@ import { createBudgetedVoyageEmbedder } from '../ai/budgetedEmbedder.js';
 import { createDemoFakeLlm } from '../ai/demoLlm.js';
 import { voyageBudgetUsd, voyageLedgerNote } from '../security/providerBudget.js';
 import { createAnthropicLlm, type Llm } from '../ai/llm.js';
-import { parseTenant, seedTenants } from '../tenants/store.js';
+import { loadTenantsFile, seedTenants } from '../tenants/store.js';
 import { createOutboxNotifier } from '../notify/notifier.js';
 import { missingAiEnv, missingEnvMessage } from './demoEnv.js';
 import { createApp } from './app.js';
@@ -41,7 +41,7 @@ async function assertPortFree(port: number): Promise<void> {
   });
 }
 
-export type DevServer = { db: Db; embedder: Embedder; llm: Llm; port: number; address: string; fakeAi: boolean; close(): Promise<void> };
+export type DevServer = { db: Db; embedder: Embedder; llm: Llm; port: number; address: string; fakeAi: boolean; publicBaseUrl: string; close(): Promise<void> };
 
 /**
  * Opens the database, seeds tenants and serves the app + demo sites. Reads DATA_DIR, PORT, EMBED_DIM,
@@ -81,9 +81,9 @@ export async function startDevServer(opts: { env?: NodeJS.ProcessEnv; log?: (m: 
       log('VISITOR_HASH_SECRET not set: using a random secret for this process only (dev).');
     }
 
-    const raw = JSON.parse(readFileSync(new URL('../../config/tenants.json', import.meta.url), 'utf8')) as unknown;
-    await seedTenants(db, (Array.isArray(raw) ? raw : (raw as { tenants: unknown[] }).tenants).map(parseTenant));
+    await seedTenants(db, loadTenantsFile(env.TENANTS_FILE));
 
+    const publicBaseUrl = env.PUBLIC_BASE_URL || 'http://localhost:8787';
     const app = createApp({
       db,
       embedder,
@@ -94,7 +94,7 @@ export async function startDevServer(opts: { env?: NodeJS.ProcessEnv; log?: (m: 
       // The socket address only: X-Forwarded-For is client-controlled and not trusted.
       clientIp: (c) => getConnInfo(c).remote.address ?? 'unknown',
       staticDirs: { widget: 'dist', sites: 'demo-sites' },
-      publicBaseUrl: env.PUBLIC_BASE_URL || 'http://localhost:8787',
+      publicBaseUrl,
     });
     const server = await new Promise<ReturnType<typeof serve>>((resolve, reject) => {
       // Loopback only (security scan VS-01): the Gate B server holds real keys and must not be reachable from the LAN.
@@ -112,6 +112,7 @@ export async function startDevServer(opts: { env?: NodeJS.ProcessEnv; log?: (m: 
       port,
       address: typeof bound === 'object' && bound ? bound.address : '',
       fakeAi,
+      publicBaseUrl,
       async close() {
         await new Promise<void>((r) => {
           server.close(() => r());

@@ -45,7 +45,8 @@ beforeEach(async () => {
   now = new Date('2030-01-01T00:00:00Z');
 });
 
-const deps = (fetchFn = stubFetch(), resolver = publicResolver) => ({ db, embedder, fetchFn, resolver, now: () => now });
+const BASE = 'http://localhost:8787';
+const deps = (fetchFn = stubFetch(), resolver = publicResolver) => ({ db, embedder, fetchFn, resolver, now: () => now, publicBaseUrl: BASE });
 
 describe('createProspectDemo', () => {
   it('creates a local tenant with the brief values and a working private url', async () => {
@@ -134,6 +135,13 @@ describe('createProspectDemo', () => {
   it('rejects IP-literal targets', async () => {
     await expect(createProspectDemo('https://93.184.216.34/', deps())).rejects.toThrow(/hostname/);
     await expect(createProspectDemo('https://[2606:4700::1111]/', deps())).rejects.toThrow(/hostname/);
+  });
+
+  it('builds the url and allowedOrigins from the given publicBaseUrl', async () => {
+    const prod = 'https://chat.idanhaitner.dev';
+    const r = await createProspectDemo(`${ORIGIN}/`, { ...deps(), publicBaseUrl: prod });
+    expect(r.url.startsWith(`${prod}/p/${r.tenantId}?t=`)).toBe(true);
+    expect((await getTenant(db, r.tenantId, now))!.allowedOrigins).toEqual([prod]);
   });
 
   it('rejects an invalid or non-http url', async () => {

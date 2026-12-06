@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import type { Db } from '../db/client.js';
 import type { Tenant } from './types.js';
 
@@ -142,6 +143,16 @@ export function parseTenant(x: unknown): Tenant {
     if (tenant.answerModel === 'sonnet') fail('answerModel', "'sonnet' requires premium: true");
   }
   return tenant;
+}
+
+/**
+ * Read and validate a tenants file: `path`, else the `TENANTS_FILE` env var (both relative to the cwd),
+ * else the repo's `config/tenants.json`. Accepts an array or `{ tenants: [...] }`.
+ */
+export function loadTenantsFile(path?: string): Tenant[] {
+  const file = path ?? process.env.TENANTS_FILE ?? new URL('../../config/tenants.json', import.meta.url);
+  const raw = JSON.parse(readFileSync(file, 'utf8')) as unknown;
+  return (Array.isArray(raw) ? raw : (obj(raw, 'tenants file').tenants as unknown[] | undefined) ?? fail('tenants', 'must be an array')).map(parseTenant);
 }
 
 /** Upsert tenants. Config is stored as jsonb; expiresAt is also mirrored to the expires_at column. */

@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { createFakeEmbedder, type Embedder } from '../ai/embedder.js';
 import { createBudgetedVoyageEmbedder } from '../ai/budgetedEmbedder.js';
 import { voyageBudgetUsd, voyageLedgerNote, voyageUsageLine } from '../security/providerBudget.js';
@@ -6,7 +6,7 @@ import { UpstreamError } from '../ai/errors.js';
 import { createAnthropicLlm, createFakeLlm, type Llm } from '../ai/llm.js';
 import { MODELS } from '../config/models.js';
 import { openDb, type Db } from '../db/client.js';
-import { parseTenant, seedTenants } from '../tenants/store.js';
+import { loadTenantsFile, seedTenants } from '../tenants/store.js';
 import type { Tenant } from '../tenants/types.js';
 import { BudgetExceededError, selectSubset, type ReportMeta } from './common.js';
 import type { EvalSet } from './schema.js';
@@ -92,8 +92,7 @@ export async function setup(args: CliArgs): Promise<Setup> {
   }
   const maxUsd = Number(process.env.EVAL_MAX_USD ?? 2);
   if (!(maxUsd > 0)) die('EVAL_MAX_USD must be a positive number');
-  const raw = JSON.parse(readFileSync(new URL('../../config/tenants.json', import.meta.url), 'utf8')) as unknown;
-  const all = (Array.isArray(raw) ? raw : (raw as { tenants: unknown[] }).tenants).map(parseTenant);
+  const all = loadTenantsFile();
   await seedTenants(db, all);
   const picked = args.tenant ? all.filter((t) => t.id === args.tenant) : all;
   // Eval-only override, applied after seeding so the stored tenants (and config/tenants.json) are untouched.

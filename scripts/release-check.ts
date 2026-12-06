@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { createAnthropicLlm } from '../src/ai/llm.js';
 import { countUpstreamErrors, retryOn429 } from '../src/evals/cli.js';
 import { runAttacks } from '../src/evals/runAttacks.js';
@@ -9,7 +8,7 @@ import { exitCodeFor, formatSummary, judgeRelease, type ReleaseRun } from '../sr
 import { countChunks, ingestTenant } from '../src/ingest/tenant.js';
 import { loadDotEnv, missingAiEnv, missingEnvMessage } from '../src/server/demoEnv.js';
 import { MissingEnvError, PortInUseError, startDevServer, type DevServer } from '../src/server/devServer.js';
-import { parseTenant } from '../src/tenants/store.js';
+import { loadTenantsFile } from '../src/tenants/store.js';
 
 /**
  * `npm run release-check`: the real-AI regression gate. Starts its own server on 8787 (demo sites) with a throwaway
@@ -62,8 +61,7 @@ async function runAll(dataDir: string, totalUsd: number): Promise<number> {
   try {
     const embedder = retryOn429(srv.embedder);
     const llm = createAnthropicLlm(process.env.CHATBOT_ANTHROPIC_API_KEY!);
-    const raw = JSON.parse(readFileSync(new URL('../config/tenants.json', import.meta.url), 'utf8')) as unknown;
-    const tenants = (Array.isArray(raw) ? raw : (raw as { tenants: unknown[] }).tenants).map(parseTenant).filter((t) => TENANTS.includes(t.id));
+    const tenants = loadTenantsFile().filter((t) => TENANTS.includes(t.id));
     for (const t of tenants) {
       if ((await countChunks(srv.db, t.id)) === 0) {
         const r = await ingestTenant(srv.db, embedder, t.id); // the crawler reads the sites from this server
