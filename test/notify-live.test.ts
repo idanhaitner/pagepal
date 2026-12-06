@@ -18,7 +18,7 @@ const base: Tenant = {
 };
 const saas: Tenant = { ...base, id: 'sa', name: 'Fictional Docs', tier: 'saas', handoff: { emailEnv: 'DEMO_OWNER_EMAIL', slackWebhookEnv: 'SA_SLACK' } };
 
-type Mail = { to: string; subject: string; text: string };
+type Mail = { to: string; subject: string; text: string; html?: string };
 let db: Db;
 let mails: Mail[];
 let posts: { url: string; text: string }[];
@@ -69,7 +69,9 @@ describe('live notifier: email', () => {
   });
   it('digest email: subject "Weekly unanswered questions: <name>", body is the digest text without its stale Subject: line', async () => {
     await live().send('email', 'loc', { kind: 'digest', to: 'owner@a.test', subject: 'x', text: 'Subject: x\n\n1. where?\n', markdown: '1. where?', link: null });
-    expect(mails).toEqual([{ to: 'owner@a.test', subject: 'Weekly unanswered questions: Fictional Bikes', text: '1. where?\n' }]);
+    expect(mails).toHaveLength(1);
+    expect(mails[0]).toMatchObject({ to: 'owner@a.test', subject: 'Weekly unanswered questions: Fictional Bikes', text: '1. where?\n' });
+    expect(mails[0]!.html).toContain('Fictional Bikes');
   });
   it('successful send writes an outbox audit row with the payload', async () => {
     const p = { kind: 'handoff', to: 'owner@a.test', visitorEmail: 'v@x.co', question: 'q' };
@@ -143,6 +145,15 @@ describe('live notifier: slack', () => {
 });
 
 describe('sesSender', () => {
+  it('sends text plus an HTML part when the message has one', async () => {
+    const send = vi.fn(async (_c: unknown) => ({}));
+    await sesSender({ send } as never, FROM)({ to: 'owner@a.test', subject: 'S', text: 'body', html: '<p>hi</p>' });
+    const cmd = send.mock.calls[0]![0] as SendEmailCommand;
+    expect(cmd.input.Content!.Simple!.Body!.Text!.Data).toBe('body');
+    expect(cmd.input.Content!.Simple!.Body!.Html!.Data).toBe('<p>hi</p>');
+    expect(cmd.input.Content!.Raw).toBeUndefined();
+  });
+
   it('builds a Simple, text-only SendEmailCommand', async () => {
     const send = vi.fn(async (_c: unknown) => ({}));
     await sesSender({ send } as never, FROM)({ to: 'owner@a.test', subject: 'S', text: 'body' });
@@ -264,5 +275,53 @@ describe('handleHandoff payload with emailEnv', () => {
       delete process.env.DEMO_OWNER_EMAIL;
     }
     expect(calls).toEqual([['email', 'loc', { kind: 'handoff', to: null, toEnv: 'DEMO_OWNER_EMAIL', visitorEmail: 'v@x.co', question: 'q' }]]);
+  });
+});
+
+
+describe('HTML email design', () => {
+  const mk = () => createLiveNotifier({ db, sendEmail: (m) => sendEmail(m), postSlack: (u, t) => postSlack(u, t), env, from: FROM });
+  const html = () => mails[mails.length - 1]!.html!;
+
+  it('handoff: branded header, quote block, reply button; visitor text is escaped and never linkified', async () => {
+    await mk().send('email', 'loc', { kind: 'handoff', to: 'owner@a.test', visitorEmail: 'v@x.co', question: '<script>alert(1)</script> see https://evil.test/x and www.evil.test, mail a@b.co' });
+    const h = html();
+    expect(h).toContain('Fictional Bikes');
+    expect(h).toContain('A visitor needs a human');
+    expect(h).toContain('href="mailto:v@x.co?subject=');
+    expect(h).not.toContain('<script');
+    expect(h).toContain('&lt;script&gt;');
+    expect(h).not.toContain('https://evil.test');
+    expect(h).not.toContain('www.evil.test');
+    expect(h).not.toMatch(/href="https?:/);
+    expect(h).not.toMatch(/<(img|iframe|form|link|style|script)\b/i);
+  });
+
+  it('handoff: an address that is not a plain single address gets no mailto link', async () => {
+    await mk().send('email', 'loc', { kind: 'handoff', to: 'owner@a.test', visitorEmail: 'a@b.co?cc=evil@x.co', question: 'q' });
+    expect(html()).not.toContain('mailto:');
+  });
+
+  it('digest: numbered cards from the structured gaps, one button to the private link, nothing from visitors becomes a link', async () => {
+    await mk().send('email', 'loc', {
+      kind: 'digest', to: 'owner@a.test', subject: 'x', text: 'Subject: x\n\n1. a\n', markdown: '', link: 'https://chat.example/o/loc?t=abc',
+      gaps: [{ label: 'Do you ship to <b>Mars</b>?', count: 4, wordings: ['Do you ship to <b>Mars</b>?', 'mars delivery http://evil.test'] }, { label: 'Can I buy you?', count: 1, wordings: [] }],
+    });
+    const h = html();
+    expect(h).toContain('2 questions your bot couldn&#39;t answer');
+    expect(h).toContain('Asked 4 times');
+    expect(h).toContain('&lt;b&gt;Mars&lt;/b&gt;');
+    expect(h).not.toContain('<b>Mars');
+    expect(h).not.toContain('http://evil.test');
+    expect(h.match(/href="https?:[^"]*"/g)).toEqual(['href="https://chat.example/o/loc?t=abc"']);
+    expect(h).toContain('Answer these questions');
+  });
+
+  it('digest: a non-http link is dropped, and an empty week has no button', async () => {
+    await mk().send('email', 'loc', { kind: 'digest', to: 'owner@a.test', subject: 'x', text: 'x', markdown: '', link: 'javascript:alert(1)', gaps: [{ label: 'q', count: 1, wordings: [] }] });
+    expect(html()).not.toContain('javascript:');
+    await mk().send('email', 'loc', { kind: 'digest', to: 'owner@a.test', subject: 'x', text: 'x', markdown: '', link: null, gaps: [] });
+    expect(html()).toContain('answered everything');
+    expect(html()).not.toMatch(/href=/);
   });
 });
