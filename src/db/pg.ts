@@ -2,8 +2,20 @@ import { readFileSync } from 'node:fs';
 import pg from 'pg';
 import type { Db } from './client.js';
 
+const INT8_OID = 20;
+
+/**
+ * Per-client type parsers: int8 (bigint, count(*)) becomes a JS number, as PGlite returns it, so code
+ * behaves the same on both. numeric stays a string on both. Pass as `types` to every `pg.Client`;
+ * the global `pg.types` is never changed.
+ */
+export const pgTypes: pg.CustomTypesConfig = {
+  getTypeParser: ((oid: number, format?: 'text' | 'binary') =>
+    oid === INT8_OID && format !== 'binary' ? (v: string) => Number(v) : pg.types.getTypeParser(oid, format as 'text')) as pg.CustomTypesConfig['getTypeParser'],
+};
+
 export type PgDbOptions = {
-  /** Factory for a fresh, unconnected client. Default: `new pg.Client({ connectionString: url })`. */
+  /** Factory for a fresh, unconnected client (give it `types: pgTypes`). Default: `new pg.Client({ connectionString: url, types: pgTypes })`. */
   connect?: () => pg.Client;
 };
 
@@ -86,7 +98,7 @@ function txChange(sql: string): 'open' | 'close' | null {
  */
 export async function openPgDb(url: string, opts: PgDbOptions = {}): Promise<Db> {
   const secrets = secretsOf(url);
-  const make = opts.connect ?? (() => new pg.Client({ connectionString: url }));
+  const make = opts.connect ?? (() => new pg.Client({ connectionString: url, types: pgTypes }));
   let client: pg.Client | null = null;
   let connecting: Promise<pg.Client> | null = null;
   let broken = false;

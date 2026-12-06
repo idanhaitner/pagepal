@@ -54,6 +54,24 @@ describe.skipIf(!URL_)('Postgres adapter (TEST_DATABASE_URL)', () => {
     expect(Number(rows[0].n)).toBe(14);
   });
 
+  test('int8 and count(*) come back as numbers (PGlite parity); numeric stays a string', async () => {
+    await applySchema(db);
+    await db.query(`insert into provider_usage(provider, month, tokens, cost_usd) values ('voyage', '2026-01', 1234, 0.5)`);
+    const { rows } = await db.query<{ n: unknown; tokens: unknown; cost: unknown; big: unknown }>(
+      `select count(*) as n, max(tokens) as tokens, max(cost_usd) as cost, 9007199254740991::int8 as big from provider_usage`,
+    );
+    expect(rows[0]).toEqual({ n: 1, tokens: 1234, cost: expect.any(String), big: 9007199254740991 });
+    // The default client factory parses int8 the same way, and the global pg.types is left alone.
+    const plain = await openPgDb(URL_);
+    try {
+      const r = await plain.query<{ n: unknown }>('select count(*) as n from pg_namespace');
+      expect(typeof r.rows[0].n).toBe('number');
+    } finally {
+      await plain.close();
+    }
+    expect(pg.types.getTypeParser(20, 'text')('5')).toBe('5');
+  });
+
   test('a 1024-dim vector round-trips', async () => {
     await applySchema(db);
     const vec = v(0.5);
