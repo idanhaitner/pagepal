@@ -1,0 +1,72 @@
+import * as cheerio from 'cheerio';
+
+export type ImageCandidate = { url: string; alt: string };
+
+// Free pre-filter: formats Claude vision cannot read or that never hold content, and decoration by name.
+const SKIP_EXT = /\.(svg|ico|gif)$/i;
+const DECORATION = /logo|icon|avatar|sprite|favicon/i;
+const LINKED_IMAGE = /\.(jpe?g|png|webp)$/i;
+const MIN_DECLARED_PX = 300;
+
+/** The srcset entry with the largest width (`900w`) or density (`2x`) descriptor. */
+function largestSrcset(srcset: string): string | undefined {
+  let best: string | undefined;
+  let bestSize = -1;
+  for (const part of srcset.split(',')) {
+    const [url, desc = '1x'] = part.trim().split(/\s+/);
+    const size = parseFloat(desc) || 0;
+    if (url && size > bestSize) [best, bestSize] = [url, size];
+  }
+  return best;
+}
+
+function resolve(raw: string, base: string): URL | null {
+  try {
+    const u = new URL(raw.trim(), base);
+    if (u.protocol !== 'http:' && u.protocol !== 'https:') return null;
+    u.hash = '';
+    return u;
+  } catch {
+    return null;
+  }
+}
+
+/** Image URLs on a page worth sending to vision, after the URL-level pre-filter. De-duplicated, page order. */
+export function collectImageCandidates(html: string, pageUrl: string): ImageCandidate[] {
+  const $ = cheerio.load(html);
+  const raw: { src: string | undefined; alt: string; width?: string; height?: string }[] = [];
+  $('img, a[href]').each((_, el) => {
+    const $el = $(el);
+    if (el.tagName === 'a') {
+      const href = $el.attr('href') ?? '';
+      if (LINKED_IMAGE.test(href.split(/[?#]/)[0]!)) raw.push({ src: href, alt: $el.text().replace(/\s+/g, ' ').trim() });
+      return;
+    }
+    // Lazy-loaders keep the real image in data-* and a placeholder in src.
+    const src = largestSrcset($el.attr('srcset') ?? '') ?? $el.attr('data-src') ?? $el.attr('data-lazy-src') ?? $el.attr('src');
+    raw.push({ src, alt: ($el.attr('alt') ?? '').trim(), width: $el.attr('width'), height: $el.attr('height') });
+  });
+
+  const seen = new Set<string>();
+  const out: ImageCandidate[] = [];
+  for (const { src, alt, width, height } of raw) {
+    const u = src ? resolve(src, pageUrl) : null;
+    if (!u || seen.has(u.href)) continue;
+    const file = u.pathname.split('/').pop() ?? '';
+    if (SKIP_EXT.test(file) || DECORATION.test(file) || DECORATION.test(alt)) continue;
+    if ([width, height].some((d) => d !== undefined && parseInt(d, 10) < MIN_DECLARED_PX)) continue;
+    seen.add(u.href);
+    out.push({ url: u.href, alt });
+  }
+  return out;
+}
+
+/** The real image type by magic number; never trust a Content-Type header or file extension. */
+export function sniffImageType(bytes: Uint8Array): 'image/jpeg' | 'image/png' | 'image/webp' | null {
+  const b = bytes;
+  if (b.length >= 3 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return 'image/jpeg';
+  if (b.length >= 4 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return 'image/png';
+  const ascii = (from: number, to: number) => String.fromCharCode(...b.subarray(from, to));
+  if (b.length >= 12 && ascii(0, 4) === 'RIFF' && ascii(8, 12) === 'WEBP') return 'image/webp';
+  return null;
+}

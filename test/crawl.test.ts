@@ -1,7 +1,8 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { cleanPdfText, crawlSite, discoverUrls, fetchDoc, MAX_PAGES_PROSPECT, MAX_PAGES_TENANT } from '../src/ingest/crawl.js';
+import { PDFDocument } from 'pdf-lib';
+import { cleanPdfText, crawlSite, discoverUrls, fetchDoc, fetchDocWithMedia, MAX_PAGES_PROSPECT, MAX_PAGES_TENANT } from '../src/ingest/crawl.js';
 
 const ROOT = join(import.meta.dirname, 'fixtures', 'site');
 const ORIGIN = 'https://example.test';
@@ -108,6 +109,44 @@ describe('fetchDoc', () => {
       [`${ORIGIN}/r.html`]: () => new Response(null, { status: 301, headers: { location: '/about.html' } }),
     });
     expect((await fetchDoc(`${ORIGIN}/r.html`, f)).title).toBe('Acme Fixture about');
+  });
+});
+
+describe('fetchDocWithMedia', () => {
+  it('returns image candidates from an HTML page, including ones inside header/nav, and the same doc as fetchDoc', async () => {
+    const html = '<html><head><title>Menu</title></head><body><header><img src="/hero.jpg" alt="Hero"></header><p>Our menu</p><img src="menu-1.png"><img src="/logo.png"></body></html>';
+    const f = stubFetch({ [`${ORIGIN}/m/menu.html`]: () => new Response(html, { status: 200, headers: { 'content-type': 'text/html' } }) });
+    const got = await fetchDocWithMedia(`${ORIGIN}/m/menu.html`, f);
+    expect(got.images).toEqual([
+      { url: `${ORIGIN}/hero.jpg`, alt: 'Hero' },
+      { url: `${ORIGIN}/m/menu-1.png`, alt: '' },
+    ]);
+    expect(got.scannedPdf).toBeUndefined();
+    expect(got.doc).toEqual(await fetchDoc(`${ORIGIN}/m/menu.html`, f));
+  });
+
+  it('keeps fetchDoc output unchanged for existing fixtures', async () => {
+    for (const p of ['/about.html', '/guide.pdf']) {
+      expect((await fetchDocWithMedia(`${ORIGIN}${p}`, stubFetch())).doc).toEqual(await fetchDoc(`${ORIGIN}${p}`, stubFetch()));
+    }
+  });
+
+  it('does not flag a PDF with text as scanned', async () => {
+    const got = await fetchDocWithMedia(`${ORIGIN}/guide.pdf`, stubFetch());
+    expect(got.scannedPdf).toBeUndefined();
+    expect(got.images).toEqual([]);
+  });
+
+  it('returns the bytes of a PDF with no text as scannedPdf', async () => {
+    const pdf = await PDFDocument.create();
+    pdf.addPage();
+    pdf.addPage();
+    const bytes = await pdf.save();
+    const f = stubFetch({ [`${ORIGIN}/scan.pdf`]: () => new Response(Buffer.from(bytes), { status: 200, headers: { 'content-type': 'application/pdf' } }) });
+    const got = await fetchDocWithMedia(`${ORIGIN}/scan.pdf`, f);
+    expect(got.doc.text).toBe('');
+    expect(got.scannedPdf).toBeInstanceOf(Uint8Array);
+    expect(Buffer.from(got.scannedPdf!).equals(Buffer.from(bytes))).toBe(true);
   });
 });
 
