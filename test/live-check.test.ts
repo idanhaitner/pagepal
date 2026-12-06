@@ -26,7 +26,7 @@ beforeEach(async () => {
     { url: 'https://chatbot-demo.idanhaitner.dev/sites/bike-hire/prices.html', title: 'Prices', text: 'How much is bike rental per day? Mountain bike rental costs forty dollars per day.' },
   ]);
   const llm = createFakeLlm((r) => {
-    const last = r.messages[r.messages.length - 1]!.content;
+    const last = r.messages[r.messages.length - 1]!.content as string;
     return last.includes('How much is bike rental per day?') ? 'Forty dollars [1]' : 'NOT_SURE';
   });
   const widgetDir = mkdtempSync(join(tmpdir(), 'lc-widget-'));
