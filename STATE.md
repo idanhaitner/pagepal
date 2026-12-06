@@ -6,7 +6,7 @@ plan: docs/plans/gate-c.md   # approved by Idan 2026-12-06; Tasks 35-45
 spec: docs/specs/design.md   # Gate C section; features-1.md and owner-dashboard.md still apply
 last_done: Task 42 (put-secrets and deploy scripts, 754938d)
 next: Task 43 (live check script, then STOP for Idan's deploy)
-updated: 2026-12-05
+updated: 2026-12-06
 
 ## Blockers / manual steps for Idan
 - None open. Gate C prerequisites cleared by Idan on 2026-12-06 (plan approved, Anthropic credit topped up, Terraform domains allowed in the cloud environment, Cloudflare token created, site-design item moved to the premium-look round). Idan starts each run with "Run now" (claude.ai/code/routines/trig_01ERW4egrTuVJwukA6DBL52y); manual-only, up to 8 tasks per run. Task 43 stops for his deploy.
