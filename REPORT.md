@@ -311,3 +311,26 @@ Each of these is planned for Gate C unless noted. The Gate B server is localhost
 3. A domain for the live demo sites.
 4. Optionally, a separate Anthropic demo workspace and key with its own spend limit.
 5. Then: approve this gate (merge the PR) and set `status: RUNNING` with `gate: C` in STATE.md.
+
+## Gate C: live
+
+### Live URLs
+
+- Demo sites: https://chatbot-demo.idanhaitner.dev/sites/bike-hire/ and https://chatbot-demo.idanhaitner.dev/sites/pagestack/
+- API, widget and owner pages: https://chatbot-api.idanhaitner.dev
+- Region: AWS eu-north-1 (one Lambda behind an API Gateway HTTP API), Neon in Frankfurt. Deployed by Idan on 2026-12-06.
+
+### Live check results
+
+- 2026-12-06, from Idan's computer (`report/live-check.md`): 9/9 passed (widget served with nosniff, demo page, foreign origin refused, answer with a source, 6 of 6 prompt-leak and foreign-link attacks refused, 429 on the 21st chat, owner page CSP, HSTS, no secrets in 25 response bodies).
+- 2026-12-06, from the cloud build session (`report/live-check-cloud.md`): 8/9. The rate-limit check could not reach 429 because the sandbox's egress proxy changes the source IP on every connection, so the per-visitor bucket never filled. Re-tested over one reused connection with gate-miss questions (no AI call): 17 answers, then 429. The live limiter works; the check needs a stable source IP.
+
+### Proof assets
+
+- Live screenshots (Playwright, `scripts/live-screenshots.ts`, desktop 1280x800 and phone 390x844): `report/screenshots/live-bike-hire-*.png`, `live-pagestack-*.png` (answer with sources, "not sure" with the email form, Spanish interface and answer).
+- Not captured live: the owner dashboard. A live owner link or prospect sample needs a job invoked in AWS, which cloud build sessions may not do. The dashboard screenshots from Gate B3 (`report/screenshots/dashboard-*.png`) remain the visual reference. Idan can add a live capture after running the digest job.
+- Write-up `docs/writeup.md`, video script `docs/video-script.md`, cover `report/cover.html` / `report/cover.png` (1600x900), public README.
+
+### Real-AI cost of this run
+
+About 70 Haiku chat calls (live check, screenshots) and a few Voyage queries, roughly a few cents in total (about $0.0003 per answered chat per this report's cost section). Rate-limit probes that miss the relevance gate cost only the query embedding.

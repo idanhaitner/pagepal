@@ -1,8 +1,75 @@
 # Secure Support Bot
 
-An AI support chat widget that answers website visitors from a business's own pages and documents, and is protected against abuse: prompt injection, runaway AI bills, key leaks and spam.
+An AI support chat widget that answers website visitors from a business's own pages and documents, and is protected against abuse: prompt injection, runaway AI bills, key leaks and spam. One script tag adds it to a site.
 
-Status: in development. See `STATE.md` for progress and `docs/specs/design.md` for the design.
+**Live demo** (fictional businesses, nothing real):
+- Port Alder Bike Hire (small-business tier): https://chatbot-demo.idanhaitner.dev/sites/bike-hire/
+- Pagestack help centre (startup tier, docs + Slack handoff + weekly digest): https://chatbot-demo.idanhaitner.dev/sites/pagestack/
+- API and widget host: https://chatbot-api.idanhaitner.dev
+
+Status: Gate C (live) is deployed and waiting for review. `STATE.md` has the build state, `docs/specs/design.md` the design, `docs/writeup.md` a short write-up.
+
+## What it does
+
+- Answers only from the customer's own site and PDFs, cites the page it used, and says "not sure" (and offers an email handoff) instead of guessing.
+- Replies in the visitor's language (premium tier: en, es, fr, de, pt, it, nl, ar; Arabic is right-to-left).
+- Owners get a weekly digest with a private link to a dashboard: usage, what visitors ask, and a one-box form to answer questions the bot could not (the bot then uses that answer and labels it as from the business).
+
+## Architecture (live)
+
+```mermaid
+flowchart LR
+  V[Visitor browser<br/>widget.js] -->|HTTPS| CF[Cloudflare DNS<br/>DNS only]
+  CF --> APIGW[API Gateway HTTP API<br/>throttle 10 rps]
+  APIGW --> L[One Lambda<br/>Hono app + job router]
+  S[EventBridge Scheduler<br/>purge, digest, resync] --> L
+  L -->|TLS, pooled| N[(Neon Postgres + pgvector<br/>Frankfurt)]
+  L --> SSM[SSM Parameter Store<br/>secrets]
+  L --> A[Anthropic API<br/>Haiku answers]
+  L --> VY[Voyage embeddings]
+  L --> SES[SES email]
+  L --> SL[Slack webhook]
+```
+
+Everything is described in Terraform (`infra/terraform`), including the certificate, DNS, IAM and schedules. Secrets exist only in SSM; the widget and every HTTP response are free of keys.
+
+## Security controls and where they are tested
+
+| Control | Where it lives | Tested in |
+|---|---|---|
+| Origin allowlist per tenant (foreign sites get 403) | `src/security/origin.ts` | `test/`, `scripts/live-check.ts` (live) |
+| Per-visitor rate limit, hashed visitor id, no raw IPs stored | `src/security/rateLimit.ts`, `visitor.ts` | `test/`, live check (429) |
+| Spend cap per tenant + monthly Voyage budget | `src/security/spend.ts`, `providerBudget.ts` | `test/` |
+| Prompt-injection, prompt-leak, foreign-link and off-topic attacks | `src/rag/`, `src/security/links.ts` | `evals/` attack suite (OWASP LLM Top 10), live check |
+| Link filter: only allowlisted domains survive | `src/security/links.ts` | `test/` |
+| SSRF guard on every crawl fetch | `src/security/ssrf.ts` | `test/` |
+| Owner links: random 256-bit token, hashed at rest, 14 days; sessions HttpOnly + SameSite=Strict | `src/gaps/ownerLinks.ts`, `src/server/ownerPage.ts` | `test/`, `e2e/` |
+| Secrets only in SSM, never in the bundle | `src/config/secrets.ts` | `test/build-lambda.test.ts`, live check scans responses |
+| CSP, HSTS, nosniff, no-store on private pages | `src/server/app.ts` | `test/`, live check |
+| Secret scanning, dependency audit, vibe-security review | CI, `report/security-scan.md` | CI (gitleaks), `npm audit` 0 |
+
+## Scores (from `REPORT.md`)
+
+- English held-out set: answerable 20/20, uncovered 6/6, all 30/30; attacks 26/26 across OWASP LLM01, 02, 05, 06, 07, 10. Tuning set 68/70.
+- Languages held-out set (7 languages plus unsupported-language cases): 37/38; tuning 77/78.
+- Live check (2026-12-06, from the owner's computer): 9/9.
+
+## Cost
+
+Per 1,000 answered chats about $0.25 to $0.33 on Haiku 5.5 (`REPORT.md`, Cost). The AWS design targets under $3 a month plus the domain, inside the project's $10 cap: Lambda, API Gateway and Scheduler sit in free tiers at demo traffic and Neon runs on its free plan. Anthropic spend is hard-capped by a workspace limit and per-tenant caps.
+
+## Run it locally
+
+```bash
+npm ci
+DEMO_FAKE_AI=1 npm run demo
+```
+
+This needs no keys and no cloud account (fake AI). With `CHATBOT_ANTHROPIC_API_KEY` and `VOYAGE_API_KEY` set in `.env` it uses the real models. Deploying to your own AWS account: `infra/README.md` and `docs/gate-c-setup.md`.
+
+---
+
+Design and tech-stack reference follows.
 
 ## Architecture
 
