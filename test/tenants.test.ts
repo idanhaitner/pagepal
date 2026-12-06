@@ -20,6 +20,7 @@ const base = (over: Partial<Tenant> = {}): Tenant => ({
   language: 'en',
   languages: false,
   answerModel: 'haiku',
+  imageIngest: false,
   ...over,
 });
 
