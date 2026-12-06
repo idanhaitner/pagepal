@@ -1,5 +1,5 @@
 output "api_endpoint" {
-  description = "Default execute-api URL of the HTTP API (the public URLs are https://chat.<domain> and https://demo.<domain>)."
+  description = "Default execute-api URL of the HTTP API (the public URLs are https://chatbot-api.<domain> and https://chatbot-demo.<domain>)."
   value       = aws_apigatewayv2_api.http.api_endpoint
 }
 

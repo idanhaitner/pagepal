@@ -19,8 +19,8 @@ mock_provider "aws" {
       arn    = "arn:aws:acm:eu-north-1:123456789012:certificate/test"
       status = "PENDING_VALIDATION"
       domain_validation_options = [
-        { domain_name = "chat.idanhaitner.dev", resource_record_name = "_a.chat.idanhaitner.dev.", resource_record_type = "CNAME", resource_record_value = "_a.acm-validations.aws." },
-        { domain_name = "demo.idanhaitner.dev", resource_record_name = "_b.demo.idanhaitner.dev.", resource_record_type = "CNAME", resource_record_value = "_b.acm-validations.aws." },
+        { domain_name = "chatbot-api.idanhaitner.dev", resource_record_name = "_a.chatbot-api.idanhaitner.dev.", resource_record_type = "CNAME", resource_record_value = "_a.acm-validations.aws." },
+        { domain_name = "chatbot-demo.idanhaitner.dev", resource_record_name = "_b.chatbot-demo.idanhaitner.dev.", resource_record_type = "CNAME", resource_record_value = "_b.acm-validations.aws." },
       ]
     }
   }
@@ -107,7 +107,7 @@ run "bootstrap_records_known_after_targeted_apply" {
     error_message = "Bootstrap output must hold 2 ACM + 3 DKIM + DMARC + SPF + MX records."
   }
   assert {
-    condition     = contains(output.dns_records_bootstrap, { name = "_a.chat.idanhaitner.dev", type = "CNAME", value = "_a.acm-validations.aws" })
+    condition     = contains(output.dns_records_bootstrap, { name = "_a.chatbot-api.idanhaitner.dev", type = "CNAME", value = "_a.acm-validations.aws" })
     error_message = "ACM validation record missing or keeps its trailing dot."
   }
   assert {

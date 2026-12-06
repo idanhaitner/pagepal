@@ -180,7 +180,7 @@ export function renderLiveCheckReport(results: CheckResult[], meta: { apiBase: s
 }
 
 function parseFlags(argv: string[]) {
-  const a = { apiBase: 'https://chat.idanhaitner.dev', siteBase: 'https://demo.idanhaitner.dev', tenantId: 'bike-hire', aiCalls: true };
+  const a = { apiBase: 'https://chatbot-api.idanhaitner.dev', siteBase: 'https://chatbot-demo.idanhaitner.dev', tenantId: 'bike-hire', aiCalls: true };
   for (let i = 0; i < argv.length; i++) {
     const f = argv[i];
     const val = () => {
