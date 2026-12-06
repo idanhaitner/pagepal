@@ -1,13 +1,10 @@
-# Routine prompt (cloud, triggered by Idan or on a schedule)
+# Run prompt (cloud session, started by Idan's request)
 
-This is the exact prompt the scheduled cloud routine runs (trigger `trig_01ERW4egrTuVJwukA6DBL52y`,
-"secure-support-bot build"). Keep it in sync with the routine: paste the block below into the routine's
-prompt whenever this file changes.
+This is the exact prompt a cloud build session runs.
 
-Trigger: **manual only** (Idan, 2026-12-06). The routine stays disabled so it never fires on a
-schedule; Idan starts each run himself with "Run now" on the routine page
-(https://claude.ai/code/routines/trig_01ERW4egrTuVJwukA6DBL52y). The stored cron `45 */3 * * *` is
-inert while disabled. The cloud environment stays as it is. Model: Opus orchestrator.
+Trigger: **on request only** (Idan, 2026-12-06). There is no claude.ai routine and no schedule. When Idan asks, Claude
+starts a cloud session from the Claude app and gives it the block below as its prompt. The old routine
+(`trig_01ERW4egrTuVJwukA6DBL52y`) is unused and can be deleted. The cloud environment's allowed domains still apply.
 
 Revision 2026-12-06 (Idan moved to the Max plan): up to 8 tasks per run instead of 5, Opus
 implementers for security-sensitive tasks, a whole-gate security review before AT_GATE, and a stop
