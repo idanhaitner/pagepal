@@ -19,7 +19,8 @@ Terraform holds **no secret values**. Secrets live in SSM SecureString parameter
 | `domains.tf` (Task 41) | ACM certificate for `chat.<domain>` + SAN `demo.<domain>` (DNS validation, regional), `aws_acm_certificate_validation` (only with Cloudflare), two regional API Gateway domain names (`TLS_1_2` policy) mapped to the `$default` stage |
 | `ses.tf` (Task 41) | SES v2 domain identity for `<domain>` with Easy DKIM (2048-bit), custom MAIL FROM `mail.<domain>` (falls back to amazonses.com if its MX is missing). `iam.tf` scopes `ses:SendEmail` to this identity's ARN |
 | `dns.tf` (Task 41) | All DNS records as data (`dns_records` output); written to Cloudflare only when `cloudflare_zone_id` is set, every record `proxied = false` |
-| `outputs.tf` | `api_endpoint`, `function_name`, `log_group`, `dns_records`, `certificate_status` |
+| `outputs.tf` | `api_endpoint`, `function_name`, `log_group`, `dns_records`, `dns_records_bootstrap`, `certificate_status` |
+| `tests/dns.tftest.hcl` | `terraform test` with mocked providers: Cloudflare off/on, every record `proxied = false`, bootstrap records known after the targeted step 1, `ses_from` on the domain |
 
 Expected cost at demo traffic: well under $3/month (Lambda, HTTP API and Scheduler stay in or
 near the free tier; logs are small and kept 14 days; no NAT, VPC, X-Ray or KMS CMK). Task 41
@@ -50,6 +51,13 @@ The output `dns_records` lists every record (`name`, `type`, `value`), names as 
 | `mail.<domain>` | TXT | `v=spf1 include:amazonses.com ~all` |
 | `mail.<domain>` | MX | `10 feedback-smtp.eu-north-1.amazonses.com` (custom MAIL FROM needs it) |
 
+**Before the first apply**, check the zone for records that already exist on the root domain:
+an existing `_dmarc` TXT (a second one makes receivers ignore DMARC entirely, so edit the
+existing one instead of adding another), an SPF TXT (only one `v=spf1` per name; the SES SPF
+record goes on `mail.<domain>`, so the root's own SPF is untouched) and MX records (root MX
+are not changed; the SES MX goes on `mail.<domain>`). With Cloudflare, an existing record
+with the same name and type makes the apply fail or duplicate it: delete or import it first.
+
 Every record is **DNS only, never proxied**. A proxied (orange-cloud) `chat` record would put
 Cloudflare in front of API Gateway, so `requestContext.http.sourceIp` would be a Cloudflare edge
 IP and all visitors would share a few rate-limit buckets; it would also break ACM validation.
@@ -65,10 +73,12 @@ Cloudflare provider configures without one, and `validate`/`plan` work. The cust
 need an `ISSUED` certificate, so apply in two steps:
 
 1. `terraform apply -target=aws_acm_certificate.api -target=aws_sesv2_email_identity_mail_from_attributes.domain`
-   then `terraform output dns_records` and add the ACM, DKIM, DMARC, SPF and MX records at the
-   DNS host.
-2. When `terraform refresh && terraform output certificate_status` says `ISSUED`, run the
-   full `terraform apply`, then add the `chat` and `demo` CNAMEs from `dns_records`.
+   then `terraform output dns_records_bootstrap` and add those records (ACM validation, DKIM,
+   DMARC, SPF and MX) at the DNS host. `dns_records` is not complete yet at this point: the
+   `chat`/`demo` targets only exist after step 2.
+2. When `terraform apply -refresh-only` followed by `terraform output certificate_status` says
+   `ISSUED`, run the full `terraform apply`, then add the `chat` and `demo` CNAMEs from
+   `terraform output dns_records`.
 
 State is local (`terraform.tfstate`, gitignored). Single operator; move to an S3 backend with
 `use_lockfile` if anyone else ever deploys.
@@ -81,8 +91,10 @@ statement in `iam.tf` locally.
 ## CI
 
 The `infra` job in `.github/workflows/ci.yml` runs `terraform fmt -check -recursive`,
-`terraform init -backend=false`, `terraform validate` and a Trivy config scan
-(HIGH/CRITICAL fails the build). It needs no AWS credentials and never plans or applies.
+`terraform init -backend=false`, `terraform validate`, `terraform test` and a Trivy config
+scan (HIGH/CRITICAL fails the build). It needs no AWS or Cloudflare credentials and never
+plans or applies against a real account: `terraform test` mocks both providers (and points
+`lambda_zip` at an existing file, so no bundle is needed).
 `validate` passes without `dist-lambda/lambda.zip` because variables are unknown during
 validation, so the file is never read.
 
