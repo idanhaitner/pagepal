@@ -20,6 +20,7 @@
     "release-check": "tsx scripts/release-check.ts",
     "attack": "tsx scripts/attack.ts",
     "build:widget": "tsx scripts/build-widget.ts",
+    "build:lambda": "tsx scripts/build-lambda.ts",
     "demo": "tsx scripts/demo.ts",
     "prospect": "tsx scripts/prospect-demo.ts",
     "e2e": "playwright test --trace off"
