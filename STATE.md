@@ -4,10 +4,9 @@ status: RUNNING         # RUNNING | PAUSED | BLOCKED_MANUAL | PAUSED_USAGE | AT_
 gate: C                # deploy (B3 merged in PR #8)
 plan: docs/plans/gate-c.md   # approved by Idan 2026-12-06; Tasks 35-45
 spec: docs/specs/design.md   # Gate C section; features-1.md and owner-dashboard.md still apply
-last_done: Task 41 (Terraform domains, ACM, SES, DNS, fe64b7b)
-next: Task 42 (put-secrets and deploy scripts)
+last_done: Task 42 (put-secrets and deploy scripts, 754938d)
+next: Task 43 (live check script, then STOP for Idan's deploy)
 updated: 2026-12-05
-run: routine/2026-12-05-task-35 in progress (started 2026-12-05 23:23 UTC)
 
 ## Blockers / manual steps for Idan
 - None open. Gate C prerequisites cleared by Idan on 2026-12-06 (plan approved, Anthropic credit topped up, Terraform domains allowed in the cloud environment, Cloudflare token created, site-design item moved to the premium-look round). Idan starts each run with "Run now" (claude.ai/code/routines/trig_01ERW4egrTuVJwukA6DBL52y); manual-only, up to 8 tasks per run. Task 43 stops for his deploy.
@@ -21,7 +20,7 @@ run: routine/2026-12-05-task-35 in progress (started 2026-12-05 23:23 UTC)
 - Only one session works on the repo at a time. Live sessions are closed; the manually triggered routine is the only writer while status is RUNNING.
 
 ## Next steps (in order)
-1. Routine runs build Tasks 35-43 (Idan starts each run and merges each PR).
+1. Tasks 35-42 built in routine run PR #11 (2026-12-06). Next run: Task 43 (Idan starts each run and merges each PR).
 2. Task 43 stops for Idan's deploy (put-secrets, deploy.sh, SES production access, live check).
 3. Tasks 44-45: proof assets, pre-public checks, Gate C at gate.
 
@@ -157,6 +156,10 @@ run: routine/2026-12-05-task-35 in progress (started 2026-12-05 23:23 UTC)
 - 2026-12-06 Task 40 (044ba67): infra/terraform core. Lambda nodejs24.x arm64 512 MB, timeout 300, reserved concurrency 5, handler index.handler, env per plan plus DEMO_BASE_URL=https://demo.<domain> (PUBLIC_BASE_URL=https://chat.<domain>), async retries 0 (no double digest). IAM: logs on its own group only; ssm:GetParametersByPath on parameter/ssb and /ssb/*; kms:Decrypt on alias/aws/ssm with kms:ViaService; ses:SendEmail on the domain identity with an ses:FromAddress condition. HTTP API $default -> Lambda (payload 2.0), throttling 10/20, access log 14 days with no IP, user agent or query string (tokens travel in ?t=, so they never reach it). Scheduler: purge 03:00 daily, digest Mon 07:00, resync Sun 04:00 UTC, role limited to lambda:InvokeFunction with aws:SourceAccount. CI job `infra`: fmt -check, init -backend=false, validate, trivy config HIGH/CRITICAL (0 findings), actions pinned by SHA (review fix: checkout pinned too). Notes for the deploy: the aws/ssm KMS key exists only after the first SecureString, so put-secrets.sh runs before the first apply; .terraform.lock.hcl not committed (README: `providers lock` for darwin_arm64 + linux_amd64); README IAM permission list not yet checked against a real apply. Parked minors: execute-api default endpoint still enabled (origin checks still apply); no integrationErrorMessage in the access log.
 
 - 2026-12-06 Task 41 (ead1604, fe64b7b): domains.tf (one DNS-validated ACM cert for chat. + demo., two REGIONAL API domain names, TLS 1.2, mappings), ses.tf (SESv2 identity, Easy DKIM 2048, MAIL FROM mail.<domain>), dns.tf (Cloudflare records only when cloudflare_zone_id != ""; every record proxied = false so sourceIp stays the visitor's IP), outputs dns_records (full list) and dns_records_bootstrap (ACM + DKIM + DMARC p=quarantine + SPF + MX on mail.; review fix: the no-Cloudflare first apply could not show records before the API domains existed). variables: ses_from must be on var.domain. IAM SES resource now references the created identity. Committed infra/terraform/tests/dns.tftest.hcl (mocked providers, no accounts; CI runs `terraform test`). README: check the zone for an existing _dmarc/SPF/MX before the first apply; `apply -refresh-only`. Parked minors: DMARC has no rua= reporting address; MX value written as "10 host"; Cloudflare TXT quoting untested against a live zone.
+
+- 2026-12-06 Task 42 (287964f, 754938d): scripts/put-secrets.sh --profile ssb (read -rs prompts; Neon URL must contain -pooler and sslmode=require, email shape, Slack prefix https://hooks.slack.com/services/, none echoed; values only through a umask-077 mktemp file passed as file://, emptied after each put and removed by an EXIT/INT/TERM/HUP trap; VISITOR_HASH_SECRET from openssl rand -hex 32 only when missing; empty answer keeps a stored value / skips Slack). scripts/deploy.sh --profile ssb: checks the SSM names, runs npm ci/test/build:widget/build:lambda in a subshell WITHOUT the Cloudflare token or AWS profile (review fix), terraform plan -out + `Apply? [y/N]`, two-step path when cloudflare_zone_id is empty (prints dns_records_bootstrap; stops non-zero on a FAILED/VALIDATION_TIMED_OUT certificate), then invokes migrate and ingest per prod tenant (AWS_MAX_ATTEMPTS=1, read timeout 330 s); a Lambda FunctionError stops it printing only the error name; ends with `Next: npm run live-check`. test/deploy-scripts.test.ts: text assertions plus runs against fake aws/terraform/npm (portable to macOS bash 3.2 after review). CI job `shellcheck`. docs/gate-c-setup.md step 6 points to the script (Cloudflare token stays local, never SSM); infra/README.md order points to both scripts. Parked minors: a pending certificate does not re-run a partly failed step-1 apply; Cloudflare mode detected only from terraform.tfvars (TF_VAR_cloudflare_zone_id missed); invokes not retried; tests not yet run on a real Mac.
+
+- 2026-12-06 Run end (PR #11, Tasks 35-42). CI note: every superseded PR head shows a red `test` check from the gitleaks step only ('Invalid revision range': gitleaks-action scans the PR's newest commits, not the run's checkout); the final head scans cleanly. Narrowing the scan to push events was refused by the session's permission check, so the workflow is unchanged; a `concurrency` group that cancels superseded runs is Idan's call. CARRY TO TASK 45 security review: (1) a failed Lambda start after the DB connects leaks a connection per event; (2) the live notifier receives every secret (pass only DEMO_OWNER_EMAIL and SLACK_WEBHOOK_*); (3) execute-api default endpoint still enabled; (4) DMARC without rua=. No real-AI spend this run ($0).
 
 ## Scores log
 - 2026-12-05 B3: no eval runs; real-AI only the e2e run above (~$0.02-0.04)
