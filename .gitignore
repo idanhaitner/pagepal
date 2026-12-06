@@ -14,3 +14,4 @@ playwright-report/
 *.tfvars
 !*.tfvars.example
 .neon
+dist-lambda/
