@@ -45,6 +45,13 @@ describe('parseTenant premium fields', () => {
   });
 });
 
+describe('parseTenant imageIngest', () => {
+  it('defaults false', () => expect(parseTenant(raw).imageIngest).toBe(false));
+  it('accepts true with premium', () => expect(parseTenant({ ...raw, premium: true, imageIngest: true }).imageIngest).toBe(true));
+  it('requires premium', () => expect(() => parseTenant({ ...raw, imageIngest: true })).toThrow(/imageIngest.*premium/));
+  it('rejects non-boolean', () => expect(() => parseTenant({ ...raw, premium: true, imageIngest: 'yes' })).toThrow(/imageIngest/));
+});
+
 describe('prompt language rule', () => {
   it('off: always reply in the tenant language', () => {
     const p = buildSystemPrompt(base({ language: 'es' }), 'C');

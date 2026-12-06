@@ -16,7 +16,7 @@ export type Tenant = {
   viewToken?: string;
   /** Owner gap-fixer page on/off. parseTenant fills false. */
   gapFixer?: boolean;
-  /** Premium plan: required for `languages: true` and `answerModel: 'sonnet'`. parseTenant fills false. */
+  /** Premium plan: required for `languages: true`, `answerModel: 'sonnet'` and `imageIngest: true`. parseTenant fills false. */
   premium?: boolean;
   /** Two-letter lowercase language code. parseTenant fills 'en'. */
   language?: string;
@@ -24,6 +24,8 @@ export type Tenant = {
   languages?: boolean;
   /** Premium answer model. parseTenant fills 'haiku'. */
   answerModel?: 'haiku' | 'sonnet';
+  /** Premium: read images on ingest with Claude vision. parseTenant fills false. */
+  imageIngest?: boolean;
 };
 
 export type Features = {
