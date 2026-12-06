@@ -93,6 +93,34 @@ describe('createProspectDemo', () => {
     expect((await app.request(`/p/${r.tenantId}?t=${token}`)).status).toBe(404);
   });
 
+  it('chat for a prospect tenant needs the view token; every failure is the same 404 as an unknown tenant (VS-02)', async () => {
+    const r = await createProspectDemo(`${ORIGIN}/`, deps());
+    const app = mkApp();
+    const token = new URL(r.url).searchParams.get('t')!;
+    const post = (tenantId: string, headers: Record<string, string | undefined>) =>
+      app.request('/v1/chat', { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify({ tenantId, message: 'hello' }) });
+    const unknown = await post('p-nope-abcdef', { origin: BASE });
+    expect(unknown.status).toBe(404);
+    const unknownBody = await unknown.text();
+    for (const headers of [{ origin: BASE }, { origin: BASE, 'x-demo-token': '0'.repeat(32) }, { origin: BASE, 'x-demo-token': 'short' }, { origin: 'https://evil.test', 'x-demo-token': token }, { 'x-demo-token': token }]) {
+      const res = await post(r.tenantId, headers);
+      expect(res.status, JSON.stringify(headers)).toBe(404);
+      expect(await res.text()).toBe(unknownBody);
+    }
+    const ok = await post(r.tenantId, { origin: BASE, 'x-demo-token': token });
+    expect(ok.status).toBe(200);
+  });
+
+  it('the private page hands the token to the widget, and the preflight allows the header', async () => {
+    const r = await createProspectDemo(`${ORIGIN}/`, deps());
+    const app = mkApp();
+    const token = new URL(r.url).searchParams.get('t')!;
+    const html = await (await app.request(`/p/${r.tenantId}?t=${token}`)).text();
+    expect(html).toContain(`data-token="${token}"`);
+    const pre = await app.request('/v1/chat', { method: 'OPTIONS', headers: { origin: BASE } });
+    expect(pre.headers.get('access-control-allow-headers')).toContain('X-Demo-Token');
+  });
+
   it('ingests at most 20 pages', async () => {
     const urls = Array.from({ length: 30 }, (_, i) => `<url><loc>${ORIGIN}/p${i}.html</loc></url>`).join('');
     const sm = `<urlset>${urls}</urlset>`;
