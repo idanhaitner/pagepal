@@ -1,14 +1,11 @@
-LittleFernCafé
-
-FlatWhite 3.2
-OatLatte 3.6
+Little Fern Café
+Flat White 3.2
+Oat Latte 3.6
 Chai 3.4
-HotChocolate 3.8
-BananaBread 3.9
-CheeseScone 3.5
-AlmondCroissant 3.7
-SoupoftheDay 6.5
-
-soupcomeswithsourdough·askaboutoatmilk
-
+Hot Chocolate 3.8
+Banana Bread 3.9
+Cheese Scone 3.5
+Almond Croissant 3.7
+Soup of the Day 6.5
+soup comes with sourdough · ask about oat milk
 Fictional business, test image
