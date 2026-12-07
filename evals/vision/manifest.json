@@ -1017,37 +1017,43 @@
         "name": "Sourdough Loaf",
         "prices": [
           "£4.20"
-        ]
+        ],
+        "struck": "£4.80"
       },
       {
         "name": "Seeded Rye",
         "prices": [
           "£4.50"
-        ]
+        ],
+        "struck": "£5.00"
       },
       {
         "name": "Cinnamon Bun",
         "prices": [
           "£2.60"
-        ]
+        ],
+        "struck": "£3.10"
       },
       {
         "name": "Pain au Chocolat",
         "prices": [
           "£2.40"
-        ]
+        ],
+        "struck": "£2.70"
       },
       {
         "name": "Sausage Roll",
         "prices": [
           "£3.20"
-        ]
+        ],
+        "struck": "£3.60"
       },
       {
         "name": "Lemon Drizzle Slice",
         "prices": [
           "£2.90"
-        ]
+        ],
+        "struck": "£3.40"
       }
     ]
   },
