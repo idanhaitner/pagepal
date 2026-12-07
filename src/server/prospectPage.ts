@@ -11,8 +11,6 @@ const GENERIC: Record<'sans' | 'serif' | 'mono', string> = {
   serif: '"Iowan Old Style","Palatino Linotype",Georgia,serif',
   mono: 'ui-monospace,"SF Mono",Menlo,Consolas,monospace',
 };
-const RADIUS = { square: '4px', soft: '12px', round: '20px' } as const;
-
 const googleCss = (family: string) => `https://fonts.googleapis.com/css2?family=${encodeURIComponent(family).replace(/%20/g, '+')}&display=swap`;
 
 /** The families this page loads from Google Fonts (only ones the prospect's own site loads from there). */
@@ -40,7 +38,7 @@ export function prospectCsp(tenant: Tenant, apiBase: string): string {
 }
 
 /**
- * The private demo page, dressed in the prospect's own look (colour, fonts, corners, logo) when the crawl found it.
+ * The private demo page, dressed in the prospect's own look (colour, fonts, logo) when the crawl found it.
  * Every brand value is re-validated here (cleanBrand) and HTML-escaped, so a bad stored value can only fall back.
  */
 export function prospectPage(tenant: Tenant, apiBase: string): string {
@@ -54,7 +52,6 @@ export function prospectPage(tenant: Tenant, apiBase: string): string {
   const generic = GENERIC[b.fontGeneric ?? 'sans'];
   const body = b.font ? `"${b.font}",${generic}` : generic;
   const heading = b.headingFont ? `"${b.headingFont}",${generic}` : body;
-  const r = RADIUS[b.corners ?? 'round'];
   const qs = `?t=${encodeURIComponent(token)}`;
   const id = encodeURIComponent(tenant.id);
   const logo = b.hasLogo ? `${apiBase}/p/${id}/logo${qs}` : '';
@@ -70,7 +67,6 @@ export function prospectPage(tenant: Tenant, apiBase: string): string {
     'data-font': 'page',
     // A heading font only when this page can load it (Google Fonts); otherwise the widget keeps its own weights.
     ...(b.headingFont && b.headingFontFromGoogle ? { 'data-heading-font': b.headingFont } : {}),
-    ...(b.corners ? { 'data-corners': b.corners } : {}),
     ...(logo ? { 'data-logo': logo } : {}),
   };
   const attrs = Object.entries(widgetAttrs)
@@ -89,7 +85,7 @@ export function prospectPage(tenant: Tenant, apiBase: string): string {
 <title>Private demo for ${esc(host)}</title>
 ${fontLinks}
 <style>
-:root{--acc:${accSolid};--accfg:${accFg};--link:${link};--fg:#1b1e26;--mut:#5a6070;--line:color-mix(in srgb,var(--acc) 10%,#e6e3dd);--bg:color-mix(in srgb,var(--acc) 5%,#f7f6f3);--card:#fff;--r:${r};--body:${body};--head:${heading}}
+:root{--acc:${accSolid};--accfg:${accFg};--link:${link};--fg:#1b1e26;--mut:#5a6070;--line:color-mix(in srgb,var(--acc) 10%,#e6e3dd);--bg:color-mix(in srgb,var(--acc) 5%,#f7f6f3);--card:#fff;--r:20px;--body:${body};--head:${heading}}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);font:17px/1.65 var(--body);-webkit-font-smoothing:antialiased}
 .top{display:flex;align-items:center;gap:12px;max-width:44rem;margin:0 auto;padding:28px 20px 0}

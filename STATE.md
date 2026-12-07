@@ -39,6 +39,7 @@ updated: 2026-12-07
 ## Decisions log
 Entries from 2026-12-01 to 2026-12-05 (Gates A and B, Round 1 features, owner dashboard) are in `docs/state-archive.md`.
 
+- 2026-12-08 widget always round (Idan's ruling): every site gets the Port Alder rounded shape; the site's corner style is no longer read (brand reader, prospect page, tenant config, `npm run brand`) and `data-corners` is ignored. Widget 11,156 B gzipped. Handbook Rev 21. Branch `claude/widget-always-round`, not deployed.
 - 2026-12-07 deployed main: Idan ran `./scripts/deploy.sh --profile ssb` on his Mac (restaurant demo and image ingest now live); `npm run live-check` 9/9 on bike-hire (report/live-check.md).
 - 2026-12-06 Idan dropped the claude.ai routine: runs are cloud sessions started from the Claude app on request, with the ROUTINE.md prompt. The old routine (trig_01ERW4egrTuVJwukA6DBL52y) is unused; Idan can delete it on claude.ai.
 - 2026-12-06 deployed: Terraform applied in eu-north-1, chat.idanhaitner.dev and demo.idanhaitner.dev live (renamed the same day to chatbot-api.idanhaitner.dev and chatbot-demo.idanhaitner.dev, fede64b), migrate applied for bike-hire and pagestack, live check 9/9. Account Lambda limit is 10 (new account), so `reserved_concurrency` defaults to null; set it to 5 in terraform.tfvars once Idan's Service Quotas increase lands. The `ssb` profile uses `aws login`, not SSO. Still open for Idan: SES production access, routine allowed domains.
