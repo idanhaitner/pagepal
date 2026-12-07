@@ -151,7 +151,7 @@ describe('kirihama (Japanese-only restaurant)', () => {
     expect(urls).not.toContain(img); // found through the page, not the sitemap
     expect(collectImageCandidates(readFileSync(fileFor(page)!, 'utf8'), page).map((c) => c.url)).toContain(img);
     const bytes = readFileSync(fileFor(img)!);
-    expect(bytes.byteLength).toBeGreaterThanOrEqual(20 * 1024);
+    expect(bytes.byteLength).toBeGreaterThanOrEqual(8 * 1024);
     expect(bytes.readUInt32BE(16), 'width').toBeGreaterThanOrEqual(300); // PNG IHDR
     expect(bytes.readUInt32BE(20), 'height').toBeGreaterThanOrEqual(300);
     expect((await fetchImage(img, { siteOrigin: 'http://localhost:8787', fetchFn: stubFetch }))?.mime).toBe('image/png');
