@@ -19,7 +19,7 @@ import { checkSpend } from '../security/spend.js';
 import { visitorKey } from '../security/visitor.js';
 import { getTenant, parseTenant } from '../tenants/store.js';
 import type { Tenant } from '../tenants/types.js';
-import { esc } from './esc.js';
+import { prospectCsp, prospectPage } from './prospectPage.js';
 import { registerOwnerPage, OWNER_CSP } from './ownerPage.js';
 import { renderDashboard } from './dashboardView.js';
 import { sampleDashboardModel } from '../insights/stats.js';
@@ -307,7 +307,6 @@ export function createApp(deps: AppDeps): Hono {
 
   // ---- private prospect demo ----
   const PROSPECT_ID = /^p-[a-z0-9-]+-[0-9a-f]{6}$/;
-  const PAGE_CSP = `default-src 'none'; script-src 'self'; connect-src ${apiBase} 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`;
   /** Shared gate for the prospect page and its sample dashboard: rate limit (own bucket), id shape, expiry, view token. */
   async function prospectGate(c: Context, bucket: string): Promise<Tenant | Response> {
     // Same plain 404 for every failure so nothing reveals whether a tenant exists.
@@ -329,11 +328,28 @@ export function createApp(deps: AppDeps): Hono {
   app.get('/p/:tenantId', async (c) => {
     const tenant = await prospectGate(c, 'prospect-view');
     if (tenant instanceof Response) return tenant;
-    const host = tenant.allowedLinkDomains[0] ?? 'prospect';
-    return c.html(prospectPage(host, tenant.id, tenant.viewToken ?? '', apiBase), 200, {
+    return c.html(prospectPage(tenant, apiBase), 200, {
       'X-Robots-Tag': 'noindex, nofollow',
       'Referrer-Policy': 'no-referrer',
-      'Content-Security-Policy': PAGE_CSP,
+      'Content-Security-Policy': prospectCsp(tenant, apiBase),
+    });
+  });
+  // The prospect's logo, read once at crawl time: raster only (sniffed), at most 100 KB, never SVG.
+  app.get('/p/:tenantId/logo', async (c) => {
+    const tenant = await prospectGate(c, 'prospect-logo');
+    if (tenant instanceof Response) return tenant;
+    const { rows } = await db.query<{ mime: string; data: string }>('select mime, data from brand_logos where tenant_id = $1', [tenant.id]);
+    const row = rows[0];
+    const mime = row && ['image/png', 'image/jpeg', 'image/webp', 'image/x-icon'].includes(row.mime) ? row.mime : null;
+    if (!row || !mime) return c.body('Not found', 404, { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex, nofollow' });
+    return c.body(new Uint8Array(Buffer.from(row.data, 'base64')), 200, {
+      'Content-Type': mime,
+      'X-Content-Type-Options': 'nosniff',
+      'Content-Security-Policy': "default-src 'none'; sandbox",
+      'Cross-Origin-Resource-Policy': 'same-origin',
+      'Cache-Control': 'private, max-age=3600',
+      'X-Robots-Tag': 'noindex, nofollow',
+      'Referrer-Policy': 'no-referrer',
     });
   });
   // The owner dashboard with made-up numbers: read-only, never creates a session or sets a cookie.
@@ -373,44 +389,3 @@ export function createApp(deps: AppDeps): Hono {
   return app;
 }
 
-/** Generic starter questions that fit most business sites; the widget drops any it cannot use. */
-const PROSPECT_SUGGESTIONS = 'What do you offer?|What are your prices?|How can I contact you?';
-
-function prospectPage(host: string, tenantId: string, viewToken: string, apiBase: string): string {
-  return `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<meta name="referrer" content="no-referrer">
-<title>Private demo for ${esc(host)}</title>
-<style>
-:root{--fg:#1d2230;--mut:#5a6275;--bg:#f6f5f2;--card:#fff;--line:#e3e1db;--acc:#1b5fd1}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 16px 120px;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{width:min(40rem,100%);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:40px 36px;box-shadow:0 12px 32px -18px rgba(29,34,48,.35)}
-h1{margin:0 0 12px;font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
-p{margin:0 0 12px;color:var(--mut)}
-ol{margin:20px 0 0;padding-left:1.2em;color:var(--fg)}
-li{margin:6px 0}
-.note{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:.9rem}
-::selection{background:#cfe0ff}
-</style>
-</head>
-<body>
-<main>
-<h1>Private demo for ${esc(host)}</h1>
-<p>This assistant answers from the pages of ${esc(host)}. Try asking it a question using the chat button.</p>
-<ol>
-<li>Open the chat with the button in the bottom-right corner.</li>
-<li>Ask what your customers usually ask, or tap a suggested question.</li>
-<li>Each answer links the page it came from. When the site does not cover a question, the assistant says so and offers an email handoff.</li>
-</ol>
-<p>Curious what you would see as the owner? <a href="/p/${esc(encodeURIComponent(tenantId))}/dashboard?t=${esc(encodeURIComponent(viewToken))}">See a sample owner dashboard</a> (made-up numbers).</p>
-<p class="note">This demo is private and expires automatically.</p>
-</main>
-<script src="/widget.js" data-tenant="${esc(tenantId)}" data-token="${esc(viewToken)}" data-api="${esc(apiBase)}" data-title="${esc(host.slice(0, 60))}" data-suggest="${esc(PROSPECT_SUGGESTIONS)}" defer></script>
-</body>
-</html>`;
-}
