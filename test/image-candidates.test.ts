@@ -56,6 +56,11 @@ describe('collectImageCandidates', () => {
     expect(collectImageCandidates(html, PAGE).map((c) => c.url)).toEqual(['https://cdn.test/w_800,c_fill/x.jpg']);
   });
 
+  it('reads picture sources and data-srcset', () => {
+    const html = '<picture><source srcset="/p-small.webp 300w, /p-big.webp 900w"><img src="/p.jpg"></picture><img data-srcset="/d-1.jpg 400w, /d-2.jpg 800w">';
+    expect(collectImageCandidates(html, PAGE).map((c) => c.url)).toEqual(['https://example.test/p-big.webp', 'https://example.test/p.jpg', 'https://example.test/d-2.jpg']);
+  });
+
   it('resolves protocol-relative srcset URLs', () => {
     expect(collectImageCandidates('<img srcset="//cdn.test/a.jpg 300w">', PAGE).map((c) => c.url)).toEqual(['https://cdn.test/a.jpg']);
   });
