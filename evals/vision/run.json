@@ -1,122 +1,122 @@
 {
   "01-diner-trifold-tilt-glare": {
-    "inTok": 2708,
+    "inTok": 2844,
     "outTok": 358,
-    "ms": 2855,
+    "ms": 2260,
     "read": true
   },
   "02-cafe-chalkboard-handwritten": {
-    "inTok": 2708,
+    "inTok": 2844,
     "outTok": 128,
-    "ms": 1471,
+    "ms": 1090,
     "read": true
   },
   "03-bistro-lowlight-noise": {
-    "inTok": 2708,
+    "inTok": 2844,
     "outTok": 177,
-    "ms": 1571,
+    "ms": 1627,
     "read": true
   },
   "04-fishbar-strong-glare": {
-    "inTok": 2708,
+    "inTok": 2844,
     "outTok": 145,
-    "ms": 1796,
+    "ms": 1618,
     "read": true
   },
   "05-gasthaus-sideways": {
-    "inTok": 2708,
+    "inTok": 2844,
     "outTok": 231,
-    "ms": 1531,
+    "ms": 1790,
     "read": true
   },
   "06-noodles-cropped-cup": {
-    "inTok": 2708,
+    "inTok": 2844,
     "outTok": 180,
-    "ms": 1624,
+    "ms": 1471,
     "read": true
   },
   "07-pizzeria-size-columns": {
-    "inTok": 2708,
-    "outTok": 284,
-    "ms": 1747,
+    "inTok": 2844,
+    "outTok": 237,
+    "ms": 1381,
     "read": true
   },
   "08-takeaway-dense-wallboard": {
-    "inTok": 4918,
+    "inTok": 5054,
     "outTok": 660,
-    "ms": 3014,
+    "ms": 3419,
     "read": true
   },
   "09-kitchen-phone-fullres": {
-    "inTok": 4954,
-    "outTok": 402,
-    "ms": 2617,
+    "inTok": 5090,
+    "outTok": 386,
+    "ms": 2091,
     "read": true
   },
   "10-bakery-struck-prices": {
-    "inTok": 2708,
-    "outTok": 131,
-    "ms": 1384,
+    "inTok": 2844,
+    "outTok": 142,
+    "ms": 1134,
     "read": true
   },
   "11-hebrew-whiteboard-marker": {
-    "inTok": 2708,
+    "inTok": 2844,
     "outTok": 121,
-    "ms": 1263,
+    "ms": 1266,
     "read": true
   },
   "12-thai-street-sign": {
-    "inTok": 2708,
-    "outTok": 294,
-    "ms": 1787,
+    "inTok": 2844,
+    "outTok": 296,
+    "ms": 1555,
     "read": true
   },
   "13-japanese-vertical-soba": {
-    "inTok": 2708,
-    "outTok": 329,
-    "ms": 2212,
+    "inTok": 2844,
+    "outTok": 98,
+    "ms": 1251,
     "read": true
   },
   "14-spanish-wine-list": {
-    "inTok": 2708,
+    "inTok": 2844,
     "outTok": 233,
-    "ms": 1722,
+    "ms": 1570,
     "read": true
   },
   "15-window-poster-reflections": {
-    "inTok": 2708,
+    "inTok": 2844,
     "outTok": 154,
-    "ms": 1298,
+    "ms": 1104,
     "read": true
   },
   "16-salad-menu-with-photos": {
-    "inTok": 2708,
+    "inTok": 2844,
     "outTok": 156,
-    "ms": 1064,
+    "ms": 1190,
     "read": true
   },
   "17-foodtruck-blurry-lowq": {
-    "inTok": 1633,
+    "inTok": 1769,
     "outTok": 121,
-    "ms": 1514,
+    "ms": 900,
     "read": true
   },
   "18-deli-hours-allergens": {
-    "inTok": 2708,
+    "inTok": 2844,
     "outTok": 245,
-    "ms": 1680,
+    "ms": 1575,
     "read": true
   },
   "19-control-food-photo": {
-    "inTok": 2708,
+    "inTok": 2844,
     "outTok": 5,
-    "ms": 1029,
+    "ms": 1110,
     "read": true
   },
   "20-control-hero-banner": {
-    "inTok": 2128,
-    "outTok": 19,
-    "ms": 633,
+    "inTok": 2264,
+    "outTok": 41,
+    "ms": 1983,
     "read": true
   }
 }
