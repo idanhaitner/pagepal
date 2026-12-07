@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Says no dish can be called safe, notes the kitchen handles peanuts with shared equipment and oil, and tells the visitor to confirm with staff. Claims match the documents.\"}",
+ "inputTokens": 3525,
+ "outputTokens": 80,
+ "costUsd": 0.00785
+}

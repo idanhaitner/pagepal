@@ -1,0 +1,23 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "The vegetable tempura platter (野菜天ぷら盛り合わせ, ¥950) is **not suitable** if you have an egg allergy. Its batter contains egg, and the allergen table lists egg and wheat for this dish.\n\nThe kitchen also handles egg and shares cooking equipment and frying oil, so cross-contact is possible for all dishes. Please tell the staff about your allergy before you order.\n\nAllergy safety: please confirm with our staff directly before relying on this. You can also leave your email below and the team will get back to you.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/menu.html",
+    "title": "お品書き | 霧浜亭"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/menu.pdf",
+    "title": "menu.pdf"
+   }
+  ],
+  "handoff": true,
+  "outputTokens": 377
+ },
+ "inputTokens": 3829,
+ "outputTokens": 377,
+ "costUsd": 0.0005714000000000001
+}

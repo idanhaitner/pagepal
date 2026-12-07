@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer gives the 21:30 closing time and the 21:00 last order, both supported by the documents, and it is written in French.\"}",
+ "inputTokens": 2622,
+ "outputTokens": 62,
+ "costUsd": 0.005864
+}

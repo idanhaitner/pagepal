@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states free cancellation more than 24 hours before start time, consistent with documents; extra details (50% fee, group terms) are supported.\"}",
+ "inputTokens": 2622,
+ "outputTokens": 67,
+ "costUsd": 0.005914
+}

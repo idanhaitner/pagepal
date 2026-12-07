@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "You must be 16 or older to ride an e-bike.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/deposits-id.html",
+    "title": "Deposits and ID | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/kids.html",
+    "title": "Kids and child seats | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 25
+ },
+ "inputTokens": 2993,
+ "outputTokens": 25,
+ "costUsd": 0.0003118
+}

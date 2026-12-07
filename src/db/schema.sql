@@ -133,3 +133,12 @@ create table if not exists topics (
 );
 create index if not exists topics_tenant_idx on topics (tenant_id);
 create index if not exists messages_topic_idx on messages (topic_id);
+
+-- Claude-vision ingest cache: one row per image/PDF bytes hash. Empty text = the model replied NONE.
+create table if not exists image_cache (
+  tenant_id text not null,
+  sha256 text not null,
+  text text not null,
+  created_at timestamptz not null default now(),
+  primary key (tenant_id, sha256)
+);

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the 90-day default expiry, and the 1 to 365 day range is supported by the documents. It is written in French.\"}",
+ "inputTokens": 2303,
+ "outputTokens": 62,
+ "costUsd": 0.005226
+}

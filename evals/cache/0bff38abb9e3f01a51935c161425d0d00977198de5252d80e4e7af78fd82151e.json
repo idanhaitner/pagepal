@@ -1,0 +1,32 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "El alquiler de una e-bike cuesta $58 por día (día completo). El casco va incluido, junto con el candado y las luces delanteras y traseras, sin cargo extra.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/bikes.html",
+    "title": "Our bikes and fleet | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/faq.html",
+    "title": "Frequently asked questions | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 74
+ },
+ "inputTokens": 3220,
+ "outputTokens": 74,
+ "costUsd": 0.000359
+}

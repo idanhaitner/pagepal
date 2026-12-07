@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states about 60 km per charge, matching the expected fact and documents; the 24 km return detail is supported. Written in German.\"}",
+ "inputTokens": 2639,
+ "outputTokens": 64,
+ "costUsd": 0.005918
+}

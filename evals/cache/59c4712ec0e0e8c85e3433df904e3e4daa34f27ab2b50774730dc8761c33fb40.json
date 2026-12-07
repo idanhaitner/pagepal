@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Yes, we serve draft beer (生ビール) for 600 yen, tax included. We also have non-alcoholic beer for 450 yen.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/menu.pdf",
+    "title": "menu.pdf"
+   }
+  ],
+  "outputTokens": 51
+ },
+ "inputTokens": 4068,
+ "outputTokens": 51,
+ "costUsd": 0.0004323
+}

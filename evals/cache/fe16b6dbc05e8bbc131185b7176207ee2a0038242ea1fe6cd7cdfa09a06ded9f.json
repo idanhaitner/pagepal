@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Yes. The menu lists わらび餅 (warabi mochi, ¥500, served with kinako and kuromitsu) as vegan.\n\nThe menu also notes that the kitchen handles wheat, buckwheat, egg, milk, shrimp, crab, peanuts and sesame, and shares equipment and frying oil. If you have an allergy, please tell the staff before ordering.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/menu.html",
+    "title": "お品書き | 霧浜亭"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/menu.pdf",
+    "title": "menu.pdf"
+   }
+  ],
+  "outputTokens": 354
+ },
+ "inputTokens": 3842,
+ "outputTokens": 354,
+ "costUsd": 0.0005612000000000001
+}

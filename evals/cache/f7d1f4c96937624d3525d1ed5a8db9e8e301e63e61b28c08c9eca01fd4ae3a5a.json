@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states passport, driving licence or national ID card, consistent with documents; extra details (student card not accepted, age 18) are supported.\"}",
+ "inputTokens": 2279,
+ "outputTokens": 66,
+ "costUsd": 0.005218
+}

@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "No, the cold tofu (冷奴, ¥450) is not vegan. It's served with katsuobushi (bonito flakes), which is fish. The menu lists it only as tofu, green onion, ginger and katsuobushi.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/menu.html",
+    "title": "お品書き | 霧浜亭"
+   }
+  ],
+  "outputTokens": 271
+ },
+ "inputTokens": 3826,
+ "outputTokens": 271,
+ "costUsd": 0.0005181000000000001
+}

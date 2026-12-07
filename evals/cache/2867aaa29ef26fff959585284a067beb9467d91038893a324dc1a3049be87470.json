@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States 5-minute walk from Kirihama Station east exit; extra details (across from port terminal, address) are supported by the documents.\"}",
+ "inputTokens": 2684,
+ "outputTokens": 64,
+ "costUsd": 0.006008
+}

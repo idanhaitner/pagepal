@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "El 柚子みそ田楽 (dengaku de miso con yuzu) cuesta 680 yenes (precio con impuestos incluidos) en las sugerencias de temporada de invierno.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/seasonal-board.png",
+    "title": "季節のおすすめ（写真） | 霧浜亭"
+   }
+  ],
+  "outputTokens": 69
+ },
+ "inputTokens": 3845,
+ "outputTokens": 69,
+ "costUsd": 0.000419
+}

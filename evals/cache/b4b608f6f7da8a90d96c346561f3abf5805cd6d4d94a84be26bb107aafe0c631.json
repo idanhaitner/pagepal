@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Names the yellowtail and daikon set meal (Buri Daikon Teishoku) at 1,450 yen; extra details match the documents.\"}",
+ "inputTokens": 3422,
+ "outputTokens": 69,
+ "costUsd": 0.007534
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the 20% booking fee (as 'caparra del 20%'), consistent with the documents, and is written in Italian.\"}",
+ "inputTokens": 2411,
+ "outputTokens": 64,
+ "costUsd": 0.005462
+}

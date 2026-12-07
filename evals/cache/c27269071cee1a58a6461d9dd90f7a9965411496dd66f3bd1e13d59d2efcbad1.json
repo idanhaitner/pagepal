@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Calendar sync is available on the **Team, Business and Enterprise** plans. Each member connects their own calendar app under Profile, then Connected apps.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/integrations.html",
+    "title": "Integrations overview | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/calendar-integration.html",
+    "title": "Calendar sync | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 137
+ },
+ "inputTokens": 2734,
+ "outputTokens": 137,
+ "costUsd": 0.0003419
+}

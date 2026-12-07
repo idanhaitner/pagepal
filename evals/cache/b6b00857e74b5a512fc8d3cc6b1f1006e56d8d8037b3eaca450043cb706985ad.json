@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "L'URL di base dell'API REST è https://api.pagestack.example/v1. È disponibile su tutti i piani.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/api-auth.html",
+    "title": "API authentication | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 45
+ },
+ "inputTokens": 2504,
+ "outputTokens": 45,
+ "costUsd": 0.00027289999999999997
+}

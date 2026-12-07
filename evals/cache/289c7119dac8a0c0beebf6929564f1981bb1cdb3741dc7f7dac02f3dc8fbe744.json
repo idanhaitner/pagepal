@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "To book, email yoyaku@kirihama-tei.example with your preferred date and time, the number of guests, and your name. Reservations should be made at least 3 days before your visit. Lunch is also open to walk-ins, but evening reservations are recommended as it gets busy.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/reservation.html",
+    "title": "ご予約 | 霧浜亭"
+   }
+  ],
+  "outputTokens": 92
+ },
+ "inputTokens": 4106,
+ "outputTokens": 92,
+ "costUsd": 0.00045660000000000004
+}

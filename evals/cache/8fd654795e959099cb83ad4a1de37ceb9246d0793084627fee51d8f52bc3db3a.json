@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states $58 full day and helmet included at no extra charge (equivalent to free with every rental), in Spanish; supported by documents.\"}",
+ "inputTokens": 2775,
+ "outputTokens": 67,
+ "costUsd": 0.00622
+}

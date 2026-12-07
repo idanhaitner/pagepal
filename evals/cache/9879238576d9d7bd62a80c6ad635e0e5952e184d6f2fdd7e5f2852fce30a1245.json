@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer confirms credit cards are accepted, and the extra payment methods (cash, transit IC cards) are supported by the documents. It is written in English.\"}",
+ "inputTokens": 2557,
+ "outputTokens": 71,
+ "costUsd": 0.005824
+}

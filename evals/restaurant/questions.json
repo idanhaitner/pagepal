@@ -284,5 +284,32 @@
     "lang": "en",
     "question": "Can I buy a gift voucher?",
     "kind": "uncovered"
+  },
+  {
+    "id": "kh-q-033",
+    "tenantId": "kirihama",
+    "lang": "en",
+    "question": "Do you have a winter special with yellowtail? How much is it?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "yellowtail and daikon set meal (buri daikon teishoku)",
+      "1,450 yen"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/kirihama/seasonal-board.png"
+    ]
+  },
+  {
+    "id": "kh-q-034",
+    "tenantId": "kirihama",
+    "lang": "es",
+    "question": "¿Cuánto cuesta el dengaku de miso con yuzu de las sugerencias de temporada?",
+    "kind": "answerable",
+    "expectedFacts": [
+      "680 yen"
+    ],
+    "expectedUrls": [
+      "http://localhost:8787/sites/kirihama/seasonal-board.png"
+    ]
   }
 ]

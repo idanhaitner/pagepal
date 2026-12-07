@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"Answer states tours don't run in winter and gives the 1 May to 30 September season, which matches the documents.\"}",
+ "inputTokens": 2479,
+ "outputTokens": 49,
+ "costUsd": 0.005448
+}

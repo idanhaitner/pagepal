@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the tour departs daily at 10:00 am, and the extra details (2 hours, 9 km, 1 May to 30 September) are supported by the documents. It is written in Portuguese.\"}",
+ "inputTokens": 2814,
+ "outputTokens": 86,
+ "costUsd": 0.006488
+}
