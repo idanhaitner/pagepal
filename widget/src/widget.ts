@@ -31,20 +31,18 @@ const CSS = `
 :host{all:initial}
 *{box-sizing:border-box;margin:0}
 .w{--c:99px;--eo:cubic-bezier(.23,1,.32,1);--sys:system-ui,"Segoe UI",Roboto,sans-serif;--ff:var(--sys);--fh:var(--ff);--bg:#fff;--fg:#16181d;--mut:#5b616b;--line:#e3e6eb;--soft:color-mix(in srgb,var(--acc) 7%,#fff);--glow:color-mix(in srgb,var(--acc) 55%,rgba(10,14,20,.5));--err:#b42318;--link:var(--lk);position:fixed;right:20px;bottom:20px;z-index:2147483000;color:var(--fg);font-size:15px;line-height:1.5;font-family:var(--ff);text-align:start}
-.soft{--c:12px}
-.square{--c:4px}
+.soft{--c:16px}
+.square{--c:10px}
 .w.left{right:auto;left:20px}
 .left .panel{right:auto;left:0;transform-origin:40px calc(100% + 30px)}
 @media (prefers-color-scheme:dark){.w{--bg:#16181c;--fg:#eceef2;--mut:#a3a9b4;--line:#2e333a;--soft:color-mix(in srgb,var(--acc) 16%,#16181c);--err:#ff9b8f;--link:var(--lkd)}}
-::selection{background:color-mix(in srgb,var(--link) 28%,transparent)}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 svg{flex:none;display:block}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:2px solid var(--link);outline-offset:2px}
-.launcher{display:flex;align-items:center;gap:9px;height:52px;padding-inline:18px 22px;border-radius:min(26px,var(--c));background:var(--acc);color:var(--accfg);font-weight:600;box-shadow:0 12px 28px -10px var(--glow);transition:transform .16s var(--eo)}
+.launcher{display:flex;align-items:center;gap:9px;height:52px;padding-inline:18px 22px;border-radius:26px;background:var(--acc);color:var(--accfg);font-weight:600;box-shadow:0 1px 2px #0003,0 10px 24px -12px var(--glow),inset 0 0 0 1px #fff2;transition:transform .16s var(--eo)}
 .launcher:active,.send:active,.chip:active{transform:scale(.96)}
-.launcher:focus-visible{outline-color:var(--acc);outline-offset:3px}
 .panel{position:absolute;right:0;bottom:66px;display:flex;flex-direction:column;width:400px;max-width:calc(100vw - 40px);height:min(640px,calc(100vh - 116px));background:var(--acc);border-radius:min(26px,var(--c));overflow:hidden;box-shadow:0 32px 64px -24px var(--glow),0 0 0 1px rgba(10,14,20,.07);transform-origin:calc(100% - 40px) calc(100% + 30px);visibility:hidden;opacity:0;transform:translateY(14px) scale(.95);transition:opacity .15s var(--eo),transform .15s var(--eo),visibility 0s .15s}
 .open .panel{visibility:visible;opacity:1;transform:none;transition:opacity .2s var(--eo),transform .28s var(--eo),visibility 0s}
 .hdr{display:flex;align-items:center;gap:13px;padding:18px 14px 20px 20px;color:var(--accfg)}
@@ -57,7 +55,7 @@ h2,.t,.p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 h2{font-size:17px;line-height:1.25;font-weight:var(--hw,650);font-family:var(--fh);letter-spacing:-.015em}
 .st{font-size:13px;opacity:.78}
 .x{width:38px;height:38px;border-radius:50%;color:inherit;transition:background .15s}
-@media (hover:hover){.launcher:hover{box-shadow:0 16px 32px -10px var(--glow)}.x:hover{background:color-mix(in srgb,var(--accfg) 14%,transparent)}.chip:hover,a.src:hover{background:color-mix(in srgb,var(--acc) 12%,var(--bg))}}
+@media (hover:hover){.launcher:hover{filter:brightness(1.1)}.x:hover{background:color-mix(in srgb,var(--accfg) 14%,transparent)}.chip:hover,a.src:hover{background:color-mix(in srgb,var(--acc) 12%,var(--bg))}}
 .hdr :focus-visible{outline-color:var(--accfg);outline-offset:0}
 .sc{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:24px 22px 8px;background:var(--bg);border-radius:min(22px,var(--c)) min(22px,var(--c)) 0 0;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .msgs{display:flex;flex-direction:column;gap:18px}
