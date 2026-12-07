@@ -142,3 +142,11 @@ create table if not exists image_cache (
   created_at timestamptz not null default now(),
   primary key (tenant_id, sha256)
 );
+
+-- Site-design matching: a prospect's square logo icon, read once at crawl time (raster only, at most 100 KB, base64).
+create table if not exists brand_logos (
+  tenant_id text primary key,
+  mime text not null,
+  data text not null,
+  created_at timestamptz not null default now()
+);
