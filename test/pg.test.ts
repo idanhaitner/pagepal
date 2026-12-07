@@ -51,7 +51,7 @@ describe.skipIf(!URL_)('Postgres adapter (TEST_DATABASE_URL)', () => {
     const { rows } = await db.query<{ n: string }>(
       `select count(*)::text as n from information_schema.tables where table_schema = current_schema()`,
     );
-    expect(Number(rows[0].n)).toBe(15);
+    expect(Number(rows[0].n)).toBe(16); // 16 tables since brand_logos (f6b51c3)
   });
 
   test('int8 and count(*) come back as numbers (PGlite parity); numeric stays a string', async () => {
