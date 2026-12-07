@@ -26,6 +26,20 @@ export type Tenant = {
   answerModel?: 'haiku' | 'sonnet';
   /** Premium: read images on ingest with Claude vision. parseTenant fills false. */
   imageIngest?: boolean;
+  /** Site look read at crawl time (prospect demos), every field validated; see src/ingest/brand.ts. */
+  brand?: TenantBrand;
+};
+
+export type TenantBrand = {
+  accent?: string;
+  font?: string;
+  headingFont?: string;
+  fontFromGoogle?: boolean;
+  headingFontFromGoogle?: boolean;
+  fontGeneric?: 'sans' | 'serif' | 'mono';
+  corners?: 'square' | 'soft' | 'round';
+  /** A logo is stored in brand_logos and served at /p/:id/logo. */
+  hasLogo?: boolean;
 };
 
 export type Features = {
