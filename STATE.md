@@ -6,7 +6,7 @@ plan: docs/plans/gate-c.md   # approved by Idan 2026-12-06; Tasks 35-45
 spec: docs/specs/design.md   # Gate C section; features-1.md and owner-dashboard.md still apply
 last_done: 2026-12-07 deployed main (PRs #20-#24 live); live check 9/9
 next: parked ideas need Idan's go-ahead
-updated: 2026-12-07
+updated: 2026-12-08
 
 ## Blockers / manual steps for Idan
 - Optional, after the 2026-12-07 deploy: set `dmarc_rua_email` in terraform.tfvars; run the digest job and capture the live owner dashboard for the proof assets.
@@ -39,6 +39,7 @@ updated: 2026-12-07
 ## Decisions log
 Entries from 2026-12-01 to 2026-12-05 (Gates A and B, Round 1 features, owner dashboard) are in `docs/state-archive.md`.
 
+- 2026-12-08 bug fix, refused attacks were owner gaps (found by Idan while capturing the portfolio video): an injection the bot refused showed under "Missing information". New column `messages.refused` (schema.sql, default false); `answerQuestion` sets `refused` when the model replies OFF_TOPIC, when a reply would leak the canary, or when `looksLikeInjection` (src/security/input.ts, English patterns only) matches a not_sure message; `updateGaps` skips refused rows. Low-retrieval off-topic (no model call) still becomes a gap, since real uncovered questions land there too. Rows stored before the fix keep refused = false, so existing attack gaps must be dismissed by hand. Tests in test/api.test.ts and test/security.test.ts. Handbook Rev 22. Not deployed.
 - 2026-12-08 widget always round (Idan's ruling): every site gets the Port Alder rounded shape; the site's corner style is no longer read (brand reader, prospect page, tenant config, `npm run brand`) and `data-corners` is ignored. Widget 11,156 B gzipped. Handbook Rev 21. Branch `claude/widget-always-round`, not deployed.
 - 2026-12-07 deployed main: Idan ran `./scripts/deploy.sh --profile ssb` on his Mac (restaurant demo and image ingest now live); `npm run live-check` 9/9 on bike-hire (report/live-check.md).
 - 2026-12-06 Idan dropped the claude.ai routine: runs are cloud sessions started from the Claude app on request, with the ROUTINE.md prompt. The old routine (trig_01ERW4egrTuVJwukA6DBL52y) is unused; Idan can delete it on claude.ai.
