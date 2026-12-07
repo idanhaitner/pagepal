@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
+import { recordProviderUsage } from '../src/security/providerBudget.js';
 import { PDFDocument } from 'pdf-lib';
 import { openDb, type Db } from '../src/db/client.js';
 import { createFakeLlm, type ContentBlock, type Llm, type LlmRequest } from '../src/ai/llm.js';
@@ -129,6 +130,23 @@ describe('extractImageDocs', () => {
     expect(llm.calls).toHaveLength(0);
     expect(docs).toEqual([]);
     expect(stats.skippedCap).toBe(3);
+  });
+
+  it('an exhausted global Anthropic budget makes no calls', async () => {
+    await recordProviderUsage(db, 'anthropic', 1, 100);
+    const llm = createFakeLlm(() => 'x');
+    const { fn } = stubFetch();
+    const { stats } = await extractImageDocs({ db, llm, fetchFn: fn }, tenant, { candidates: [cand(1)], scannedPdfs: [] });
+    expect(llm.calls).toHaveLength(0);
+    expect(stats.skippedCap).toBe(1);
+  });
+
+  it('an exhausted wall-clock budget makes no calls', async () => {
+    const llm = createFakeLlm(() => 'x');
+    const { fn } = stubFetch();
+    const { stats } = await extractImageDocs({ db, llm, fetchFn: fn, limits: { maxMs: -1 } }, tenant, { candidates: [cand(1)], scannedPdfs: [] });
+    expect(llm.calls).toHaveLength(0);
+    expect(stats.skippedCap).toBe(1);
   });
 
   it('31 candidates make at most 30 calls', async () => {
