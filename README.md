@@ -7,7 +7,7 @@ An AI support chat widget that answers website visitors from a business's own pa
 - Pagestack help centre (startup tier, docs + Slack handoff + weekly digest): https://chatbot-demo.idanhaitner.dev/sites/pagestack/
 - API and widget host: https://chatbot-api.idanhaitner.dev
 
-Status: Gate C (live) is deployed and waiting for review. `STATE.md` has the build state, `docs/specs/design.md` the design, `docs/writeup.md` a short write-up.
+Status: Gate C is merged and live on AWS. The restaurant demo and image ingest (PRs #22-#24) are merged and wait for the next deploy. `STATE.md` has the build state, `docs/specs/design.md` the design, `docs/writeup.md` a short write-up.
 
 ## What it does
 
