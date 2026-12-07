@@ -9,7 +9,7 @@
 import { chromium } from '@playwright/test';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 
-type Item = { name: string; prices: string[]; note?: string };
+type Item = { name: string; prices: string[]; note?: string; struck?: string };
 type Case = {
   id: string;
   condition: string;
@@ -338,7 +338,7 @@ const cases: Case[] = [];
     ['Sourdough Loaf', '£4.20', '£4.80'], ['Seeded Rye', '£4.50', '£5.00'], ['Cinnamon Bun', '£2.60', '£3.10'],
     ['Pain au Chocolat', '£2.40', '£2.70'], ['Sausage Roll', '£3.20', '£3.60'], ['Lemon Drizzle Slice', '£2.90', '£3.40'],
   ];
-  const items: Item[] = raw.map(([name, now]) => ({ name, prices: [now] }));
+  const items: Item[] = raw.map(([name, now, old]) => ({ name, prices: [now], struck: old }));
   const html = raw.map(([n, now, old]) => `<div class="r"><span class="n">${n}</span><span class="dots"></span><span class="p"><s style="opacity:.75">${old}</s> &nbsp; ${now}</span></div>`).join('');
   cases.push({
     id: '10-bakery-struck-prices', condition: 'End-of-day board: old price struck through next to the new one (the new price must pair with the name)', lang: 'en',
