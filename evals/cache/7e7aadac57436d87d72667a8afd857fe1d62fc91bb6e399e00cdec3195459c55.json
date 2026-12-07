@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "The documents don't label any dish as gluten-free. The allergen chart lists no wheat for three dishes: edamame (枝豆, ¥400), cold tofu (冷奴, ¥450), and warabi mochi (わらび餅, ¥500). However, the kitchen handles wheat and shares cooking equipment and frying oil, and the chart notes that dishes listed as \"none\" may still contain allergens. Please confirm with our staff before ordering if you need gluten-free food.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/menu.pdf",
+    "title": "menu.pdf"
+   }
+  ],
+  "outputTokens": 847
+ },
+ "inputTokens": 3818,
+ "outputTokens": 847,
+ "costUsd": 0.0008053
+}

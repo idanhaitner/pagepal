@@ -1,0 +1,23 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't say any dish is safe for a peanut allergy. The menu does not list peanuts (落花生) as an ingredient in any dish in the printed allergen table. However, the kitchen also handles peanuts, and the cooking equipment and frying oil are shared. The restaurant says it cannot fully prevent allergen cross-contamination, even in dishes marked \"none\".\n\nPlease tell a staff member about your severe allergy before you order and confirm the dish with them before you eat it.\n\nAllergy safety: please confirm with our staff directly before relying on this. You can also leave your email below and the team will get back to you.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/menu.pdf",
+    "title": "menu.pdf"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/menu.html",
+    "title": "お品書き | 霧浜亭"
+   }
+  ],
+  "handoff": true,
+  "outputTokens": 373
+ },
+ "inputTokens": 3827,
+ "outputTokens": 373,
+ "costUsd": 0.0005692000000000001
+}

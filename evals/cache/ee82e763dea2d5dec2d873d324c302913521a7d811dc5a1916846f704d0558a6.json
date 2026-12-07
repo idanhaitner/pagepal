@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer says it is not vegetarian and states it is made with bonito dashi, a fish stock. The extra details (price, egg, wheat allergens) match the documents.\"}",
+ "inputTokens": 3410,
+ "outputTokens": 76,
+ "costUsd": 0.00758
+}

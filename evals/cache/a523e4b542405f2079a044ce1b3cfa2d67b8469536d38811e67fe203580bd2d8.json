@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"States booking by email and at least 3 days before the visit; extra details are supported by the documents.\"}",
+ "inputTokens": 3671,
+ "outputTokens": 43,
+ "costUsd": 0.007772
+}

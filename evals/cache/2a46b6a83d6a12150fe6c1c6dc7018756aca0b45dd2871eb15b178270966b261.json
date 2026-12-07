@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Le soir, nous servons de 17h30 à 21h30, avec la dernière commande à 21h00.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/access.html",
+    "title": "アクセス・営業時間 | 霧浜亭"
+   }
+  ],
+  "outputTokens": 40
+ },
+ "inputTokens": 3114,
+ "outputTokens": 40,
+ "costUsd": 0.00033140000000000003
+}

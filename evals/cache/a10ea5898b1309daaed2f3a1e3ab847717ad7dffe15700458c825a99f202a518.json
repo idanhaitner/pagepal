@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states guide and assistance dogs are allowed and other pets are not, matching the documents; written in English.\"}",
+ "inputTokens": 3437,
+ "outputTokens": 57,
+ "costUsd": 0.007444
+}
