@@ -64,7 +64,7 @@ Cross-origin image hosts (Wix, Squarespace CDNs): Idan chose to **allow** them t
 
 ## Left to the builder
 
-- Exact thresholds (300 px, 20 KB, 30 images, $0.05) may be tuned after the sample.
+- Exact thresholds (300 px, 20 KB, 30 images, $0.05) may be tuned after the sample. Tuned 2026-12-07: size floor lowered to 8 KB after the language sample.
 - Exact prompt wording and the near-empty-PDF threshold.
 - File layout (`src/ingest/images.ts` is suggested).
 
