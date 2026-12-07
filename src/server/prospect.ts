@@ -52,7 +52,7 @@ export async function createProspectDemo(rawUrl: string, deps: ProspectDeps): Pr
   const { docs } = await crawlSite(start.href, { maxPages: MAX_PAGES_PROSPECT, fetchFn });
   if (docs.length === 0) throw new Error('No pages could be fetched (blocked by robots.txt, errors, or a non-public address)');
 
-  // The site's look (colour, fonts, corners, logo). Best effort: a failure here never stops the demo.
+  // The site's look (colour, fonts, logo). Best effort: a failure here never stops the demo.
   let brand: Tenant['brand'];
   let logo: BrandLogo | undefined;
   try {

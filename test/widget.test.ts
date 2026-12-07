@@ -183,6 +183,7 @@ describe('bundle', () => {
     // Cap raised 10 -> 11 KB (Idan's ruling) for the per-page chips lookup; measured 10386 B here (10277 B for dist/widget.js).
     // 2026-12-07 site-design matching (fonts, logo, corners, position): 11263 B for dist/widget.js, at the cap.
     // 2026-12-07 premium restyle (CSS only, trimmed to fit): 11260 B; pill launcher on every site, softer corner floors: 11260 B.
+    // 2026-12-08 always round on every site (data-corners no longer read): 11156 B.
     expect(gzipSync(code, { level: 9 }).byteLength).toBeLessThanOrEqual(11 * 1024);
     // The CSS string is minified at build time (no indentation or comment survives).
     expect(code).not.toMatch(/\}\n[.:@a-z]/);
