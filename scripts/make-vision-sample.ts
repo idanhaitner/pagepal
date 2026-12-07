@@ -78,12 +78,13 @@ for (const el of document.querySelectorAll('.jit')) {
     for (const c of [...node.childNodes]) {
       if (c.nodeType === 3) {
         const frag = document.createDocumentFragment();
-        const parts = el.dataset.words ? c.textContent.split(/(\s+)/) : [...c.textContent];
+        const parts = el.dataset.words ? c.textContent.split(/( +)/) : [...c.textContent];
         for (const ch of parts) {
           const sp = document.createElement('span');
-          sp.textContent = ch;
+          // A plain space in its own inline-block collapses to nothing; a no-break space keeps the word gap.
+          // (This is a template literal: no regex backslash escapes here.)
+          sp.textContent = /^ +$/.test(ch) ? String.fromCharCode(160) : ch;
           sp.style.display = 'inline-block';
-          if (/^\s+$/.test(ch)) sp.style.width = '0.3em';
           sp.style.transform = 'rotate(' + ((rnd() - .5) * 7).toFixed(1) + 'deg) translateY(' + ((rnd() - .5) * 3).toFixed(1) + 'px)';
           frag.appendChild(sp);
         }
@@ -339,7 +340,8 @@ const cases: Case[] = [];
     ['Pain au Chocolat', '£2.40', '£2.70'], ['Sausage Roll', '£3.20', '£3.60'], ['Lemon Drizzle Slice', '£2.90', '£3.40'],
   ];
   const items: Item[] = raw.map(([name, now, old]) => ({ name, prices: [now], struck: old }));
-  const html = raw.map(([n, now, old]) => `<div class="r"><span class="n">${n}</span><span class="dots"></span><span class="p"><s style="opacity:.75">${old}</s> &nbsp; ${now}</span></div>`).join('');
+  // Jitter the names only: a strike line does not reach into the per-letter inline-block spans the jitter makes.
+  const html = raw.map(([n, now, old]) => `<div class="r"><span class="n jit">${n}</span><span class="dots"></span><span class="p"><s style="opacity:.75">${old}</s> &nbsp; ${now}</span></div>`).join('');
   cases.push({
     id: '10-bakery-struck-prices', condition: 'End-of-day board: old price struck through next to the new one (the new price must pair with the name)', lang: 'en',
     w: 1200, h: 1600, quality: 80, items,
@@ -347,7 +349,7 @@ const cases: Case[] = [];
     body: scene({
       inner: `<div class="table" style="background:#cfc6b4"></div><div style="position:absolute;left:100px;top:90px;width:1000px;height:1420px;background:#fdfdf8;border:16px solid #d9d9d9;border-radius:12px;padding:70px 70px;box-sizing:border-box;transform:rotate(-1.5deg)">
         <h1 class="jit" style="font-family:Marker,cursive;font-size:64px;margin:0 0 20px;color:#1d4e89;text-align:center">Tideline Bakery</h1>
-        <p class="jit" style="font-family:Caveat,cursive;font-size:44px;color:#c1121f;text-align:center;margin:0 0 50px">After 3pm prices!</p><div class="jit">${html}</div><div class="fict">${FICTIONAL}</div></div>`,
+        <p class="jit" style="font-family:Caveat,cursive;font-size:44px;color:#c1121f;text-align:center;margin:0 0 50px">After 3pm prices!</p><div>${html}</div><div class="fict">${FICTIONAL}</div></div>`,
       noise: 0.06,
     }),
   });
