@@ -20,3 +20,9 @@ infra/terraform/.terraform/
 infra/terraform/terraform.tfvars
 *.tfplan
 tf.plan
+# Portfolio video (docs/specs/portfolio-video.md): footage, renders and music stay local
+video/node_modules/
+video/raw/
+video/out/
+video/public/footage/
+video/public/music.mp3
