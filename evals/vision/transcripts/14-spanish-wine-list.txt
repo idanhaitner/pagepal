@@ -1,0 +1,16 @@
+Bodega La Higuera Azul
+Carta de vinos · precios en euros
+
+Vino	Copa	Botella
+Tinto Crianza 2019	4,50	22,00
+Tinto Reserva 2016	6,00	31,00
+Garnacha Joven 2023	3,50	17,50
+Mencía 2021	4,80	24,00
+Blanco Verdejo 2023	3,80	18,50
+Albariño 2022	5,20	26,00
+Godello 2021	5,50	27,50
+Rosado de Garnacha 2023	3,60	17,00
+Cava Brut Nature	4,20	21,00
+Moscatel Dulce	4,00	—
+
+Fictional business, test image

@@ -1,0 +1,122 @@
+{
+  "01-diner-trifold-tilt-glare": {
+    "inTok": 2844,
+    "outTok": 358,
+    "ms": 2838,
+    "read": true
+  },
+  "02-cafe-chalkboard-handwritten": {
+    "inTok": 2844,
+    "outTok": 124,
+    "ms": 1361,
+    "read": true
+  },
+  "03-bistro-lowlight-noise": {
+    "inTok": 2844,
+    "outTok": 177,
+    "ms": 1710,
+    "read": true
+  },
+  "04-fishbar-strong-glare": {
+    "inTok": 2844,
+    "outTok": 145,
+    "ms": 1533,
+    "read": true
+  },
+  "05-gasthaus-sideways": {
+    "inTok": 2844,
+    "outTok": 231,
+    "ms": 1634,
+    "read": true
+  },
+  "06-noodles-cropped-cup": {
+    "inTok": 2844,
+    "outTok": 180,
+    "ms": 1543,
+    "read": true
+  },
+  "07-pizzeria-size-columns": {
+    "inTok": 2844,
+    "outTok": 237,
+    "ms": 1268,
+    "read": true
+  },
+  "08-takeaway-dense-wallboard": {
+    "inTok": 5054,
+    "outTok": 660,
+    "ms": 2962,
+    "read": true
+  },
+  "09-kitchen-phone-fullres": {
+    "inTok": 5090,
+    "outTok": 386,
+    "ms": 2084,
+    "read": true
+  },
+  "10-bakery-struck-prices": {
+    "inTok": 2844,
+    "outTok": 141,
+    "ms": 1214,
+    "read": true
+  },
+  "11-hebrew-whiteboard-marker": {
+    "inTok": 2844,
+    "outTok": 121,
+    "ms": 1551,
+    "read": true
+  },
+  "12-thai-street-sign": {
+    "inTok": 2844,
+    "outTok": 296,
+    "ms": 1529,
+    "read": true
+  },
+  "13-japanese-vertical-soba": {
+    "inTok": 2844,
+    "outTok": 98,
+    "ms": 1221,
+    "read": true
+  },
+  "14-spanish-wine-list": {
+    "inTok": 2844,
+    "outTok": 233,
+    "ms": 1536,
+    "read": true
+  },
+  "15-window-poster-reflections": {
+    "inTok": 2844,
+    "outTok": 154,
+    "ms": 1032,
+    "read": true
+  },
+  "16-salad-menu-with-photos": {
+    "inTok": 2844,
+    "outTok": 156,
+    "ms": 1053,
+    "read": true
+  },
+  "17-foodtruck-blurry-lowq": {
+    "inTok": 1769,
+    "outTok": 120,
+    "ms": 931,
+    "read": true
+  },
+  "18-deli-hours-allergens": {
+    "inTok": 2844,
+    "outTok": 245,
+    "ms": 1846,
+    "read": true
+  },
+  "19-control-food-photo": {
+    "inTok": 2844,
+    "outTok": 5,
+    "ms": 1108,
+    "read": true
+  },
+  "20-control-hero-banner": {
+    "inTok": 2264,
+    "outTok": 51,
+    "ms": 1612,
+    "read": true
+  }
+}
