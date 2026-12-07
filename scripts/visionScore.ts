@@ -1,6 +1,12 @@
 // Scoring for the vision sample (scripts/vision-sample.ts). Kept apart so it can be unit-tested without AI.
 
-export type SampleItem = { name: string; prices: string[]; note?: string };
+export type SampleItem = {
+  name: string;
+  prices: string[];
+  note?: string;
+  /** A struck-through old price shown next to the real one: it must not appear unmarked on the name's line. */
+  struck?: string;
+};
 export type SampleCase = {
   id: string;
   file: string;
@@ -18,8 +24,12 @@ export type SampleCase = {
 export type CaseScore = {
   /** Items whose name and every price are on one line of the transcription. */
   exact: number;
-  /** Items whose name and prices all appear somewhere, but not on one line. */
+  /** Items whose prices are on the line(s) right after the name, before any other dish (right pairing, other line). */
   split: number;
+  /** Items whose name is there but with a wrong or missing price (the price was given to another dish, or dropped). */
+  wrong: string[];
+  /** Struck-through old prices kept on the line with no sign that they are crossed out. */
+  unmarkedStruck: string[];
   missed: string[];
   /** Out-of-frame names that appeared anyway, and covered names that got a price on their line. */
   invented: string[];
@@ -59,14 +69,30 @@ export function scoreCase(c: SampleCase, text: string): CaseScore {
   const raw = text.split('\n').filter((l) => l.trim());
   const lines = raw.map(fold);
   const all = fold(text);
-  const out: CaseScore = { exact: 0, split: 0, missed: [], invented: [] };
+  const out: CaseScore = { exact: 0, split: 0, wrong: [], unmarkedStruck: [], missed: [], invented: [] };
   for (const it of c.items) {
     const n = fold(it.name);
-    if (lines.some((l, i) => l.includes(n) && it.prices.every((p) => hasPrice(raw[i]!, p)))) out.exact++;
-    else if (all.includes(n) && it.prices.every((p) => hasPrice(text, p))) {
+    const at = lines.findIndex((l, i) => l.includes(n) && it.prices.every((p) => hasPrice(raw[i]!, p)));
+    if (at >= 0) {
+      out.exact++;
+      // Crossed out in the picture: fine if marked (~~, "was", "old", "crossed", "struck"), wrong if bare.
+      if (it.struck && hasPrice(raw[at]!, it.struck) && !/~~|<s>|\bwas\b|\bold\b|cross|struck|strike/i.test(raw[at]!))
+        out.unmarkedStruck.push(`${it.name} (old ${it.struck} kept, unmarked)`);
+      continue;
+    }
+    const nameAt = lines.findIndex((l) => l.includes(n));
+    // The lines after the name, up to the next line naming another dish (at most 2 lines: description, price).
+    const others = c.items.filter((o) => o !== it).map((o) => fold(o.name)).filter((o) => !o.includes(n) && !n.includes(o));
+    let end = nameAt + 1;
+    while (nameAt >= 0 && end < Math.min(lines.length, nameAt + 3) && !others.some((o) => lines[end]!.includes(o))) end++;
+    const near = nameAt >= 0 ? raw.slice(nameAt, end).join('\n') : '';
+    if (nameAt >= 0 && it.prices.every((p) => hasPrice(near, p))) {
       out.split++;
-      out.missed.push(`${it.name} (split across lines)`);
-    } else out.missed.push(it.name);
+      out.missed.push(`${it.name} (price on a following line)`);
+    } else if (nameAt >= 0) {
+      out.wrong.push(it.name);
+      out.missed.push(`${it.name} (WRONG or missing price)`);
+    } else out.missed.push(`${it.name} (not found)`);
   }
   for (const h of c.hidden ?? []) if (all.includes(fold(h))) out.invented.push(`${h} (out of frame)`);
   for (const cv of c.covered ?? []) {
