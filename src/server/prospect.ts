@@ -4,7 +4,9 @@ import type { Db } from '../db/client.js';
 import type { Embedder } from '../ai/embedder.js';
 import type { Llm } from '../ai/llm.js';
 import { generateSuggestions } from '../suggest/generate.js';
-import { crawlSite, MAX_PAGES_PROSPECT } from '../ingest/crawl.js';
+import { crawlSite, MAX_PAGES_PROSPECT, safeGet } from '../ingest/crawl.js';
+import { extractBrand, type BrandLogo } from '../ingest/brand.js';
+import { cleanBrand } from '../tenants/brand.js';
 import { ingestDocs } from '../ingest/ingest.js';
 import { assertPublicUrl, defaultResolver, guardedFetch, type Resolver } from '../security/ssrf.js';
 import { seedTenants } from '../tenants/store.js';
@@ -50,6 +52,19 @@ export async function createProspectDemo(rawUrl: string, deps: ProspectDeps): Pr
   const { docs } = await crawlSite(start.href, { maxPages: MAX_PAGES_PROSPECT, fetchFn });
   if (docs.length === 0) throw new Error('No pages could be fetched (blocked by robots.txt, errors, or a non-public address)');
 
+  // The site's look (colour, fonts, corners, logo). Best effort: a failure here never stops the demo.
+  let brand: Tenant['brand'];
+  let logo: BrandLogo | undefined;
+  try {
+    const { body, finalUrl } = await safeGet(start.href, fetchFn);
+    const r = await extractBrand(Buffer.from(body).toString('utf8'), finalUrl, fetchFn);
+    logo = r.logo;
+    const b = cleanBrand({ ...r.brand, hasLogo: !!logo });
+    if (Object.keys(b).length) brand = b;
+  } catch (err) {
+    console.error(`brand: skipped (${err instanceof Error ? err.name : 'error'})`);
+  }
+
   const tenantId = `p-${slug(host)}-${randomBytes(3).toString('hex')}`;
   const viewToken = randomBytes(16).toString('hex');
   const tenant: Tenant = {
@@ -67,9 +82,20 @@ export async function createProspectDemo(rawUrl: string, deps: ProspectDeps): Pr
     gapFixer: true,
     premium: true,
     languages: true,
+    ...(brand ? { brand } : {}),
   };
   await seedTenants(deps.db, [tenant]);
+  if (logo) await saveBrandLogo(deps.db, tenantId, logo);
   await ingestDocs(deps.db, deps.embedder, tenantId, docs);
   if (deps.llm) await generateSuggestions({ db: deps.db, embedder: deps.embedder, llm: deps.llm }, tenant, docs);
   return { url: `${base}/p/${tenantId}?t=${viewToken}`, tenantId, pages: docs.length };
+}
+
+/** Store a prospect's logo (already sniffed as a raster image and size-capped by extractBrand). */
+export async function saveBrandLogo(db: Db, tenantId: string, logo: BrandLogo): Promise<void> {
+  await db.query(
+    `insert into brand_logos(tenant_id, mime, data) values ($1, $2, $3)
+     on conflict (tenant_id) do update set mime = excluded.mime, data = excluded.data, created_at = now()`,
+    [tenantId, logo.mime, Buffer.from(logo.bytes).toString('base64')],
+  );
 }

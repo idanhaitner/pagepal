@@ -15,6 +15,28 @@ export interface Theme {
   /** Accent adjusted to ≥4.5:1 on the light and dark panel backgrounds, for links and focus rings. */
   link: string;
   linkDark: string;
+  /** 'page' = use the host page's own font; otherwise a plain family name (validated), or undefined for system-ui. */
+  font?: string;
+  headingFont?: string;
+  /** Raw logo URL (http/https, no credentials). mountWidget also requires the page's or the API's origin. */
+  logo?: string;
+  corners: Corners;
+  position: 'left' | 'right';
+}
+
+export type Corners = 'square' | 'soft' | 'round';
+/** Plain family names only: no quotes, commas, semicolons or braces can reach CSS. */
+export const FONT_NAME = /^[A-Za-z0-9][A-Za-z0-9 -]{0,39}$/;
+
+function logoUrl(raw: string | null): string | undefined {
+  if (!raw) return undefined;
+  try {
+    const u = new URL(raw.trim());
+    if ((u.protocol !== 'https:' && u.protocol !== 'http:') || u.username || u.password) return undefined;
+    return u.href;
+  } catch {
+    return undefined;
+  }
 }
 
 export const DEFAULT_ACCENT = '#1b5fd1';
@@ -65,5 +87,28 @@ export function parseConfig(attr: (name: string) => string | null): Theme {
     .filter((q) => q.length > 0 && q.length <= 80)
     .slice(0, 3);
   const nav = typeof navigator === 'undefined' ? [] : navigator.languages ?? [navigator.language];
-  return { lang: pickLang(attr('data-lang'), nav), title, suggest, staticChips: attr('data-suggest-mode') === 'static', acc, accFg, link: ensureContrast(acc, LIGHT_BG), linkDark: ensureContrast(acc, DARK_BG) };
+  const fontAttr = (n: string) => {
+    const v = (attr(n) ?? '').trim();
+    return v === 'page' || FONT_NAME.test(v) ? v : undefined;
+  };
+  const font = fontAttr('data-font');
+  const headingFont = fontAttr('data-heading-font');
+  const logo = logoUrl(attr('data-logo'));
+  const c = attr('data-corners');
+  const corners: Corners = c === 'square' || c === 'soft' ? c : 'round';
+  return {
+    lang: pickLang(attr('data-lang'), nav),
+    title,
+    suggest,
+    staticChips: attr('data-suggest-mode') === 'static',
+    acc,
+    accFg,
+    link: ensureContrast(acc, LIGHT_BG),
+    linkDark: ensureContrast(acc, DARK_BG),
+    ...(font ? { font } : {}),
+    ...(headingFont ? { headingFont } : {}),
+    ...(logo ? { logo } : {}),
+    corners,
+    position: attr('data-position') === 'left' ? 'left' : 'right',
+  };
 }
