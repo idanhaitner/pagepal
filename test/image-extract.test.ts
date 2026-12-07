@@ -175,7 +175,7 @@ describe('extractImageDocs', () => {
   });
 
   it('a lowered maxUsd limit stops once spend plus the next estimate passes it', async () => {
-    // One image call costs ~$0.001 here; its pre-call estimate (1,600 in + 2,000 out on Haiku) is ~$0.00116.
+    // Its pre-call estimate (5,000 in + 2,000 out on Haiku) is $0.0015, so the second call would pass the limit.
     const llm = createFakeLlm(() => 'Menu');
     const { fn } = stubFetch();
     await extractImageDocs({ db, llm, fetchFn: fn, limits: { maxUsd: 0.0015 } }, tenant, { candidates: [cand(1), cand(2)], scannedPdfs: [] });
@@ -183,7 +183,7 @@ describe('extractImageDocs', () => {
   });
 
   it('a PDF whose worst-case estimate would pass maxUsd is skipped, while an image that fits proceeds', async () => {
-    // 20 pages x 3,000 tokens + 2,000 out on Haiku is ~$0.007, above the $0.005 limit; the image (~$0.00116) fits.
+    // 20 pages x 3,000 tokens + 2,000 out on Haiku is ~$0.007, above the $0.005 limit; the image ($0.0015) fits.
     const llm = createFakeLlm(() => 'Menu');
     const { fn } = stubFetch();
     const { docs, stats } = await extractImageDocs({ db, llm, fetchFn: fn, limits: { maxUsd: 0.005 } }, tenant, {
