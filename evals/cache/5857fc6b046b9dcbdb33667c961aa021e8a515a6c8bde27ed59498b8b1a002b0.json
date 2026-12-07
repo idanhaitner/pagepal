@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't answer YES. The menu does not label the edamame (枝豆, ¥400) as vegan. The menu says dishes without a label may contain meat, seafood, or fish-based dashi such as katsuobushi. Please check with our staff before ordering.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/menu.html",
+    "title": "お品書き | 霧浜亭"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/menu.pdf",
+    "title": "menu.pdf"
+   }
+  ],
+  "outputTokens": 347
+ },
+ "inputTokens": 3874,
+ "outputTokens": 347,
+ "costUsd": 0.0005609000000000001
+}

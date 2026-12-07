@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states the bank usually shows the release within 5 business days (5 Werktage), matching the expected fact, and is written in German.\"}",
+ "inputTokens": 2553,
+ "outputTokens": 64,
+ "costUsd": 0.005746
+}

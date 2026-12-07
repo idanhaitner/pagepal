@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Il piano Business costa **160 $ per postazione all'anno** (in dollari USA). Una postazione corrisponde a un Owner, Admin o Editor; Viewer e Commenter sono gratuiti. Il piano Business richiede un minimo di 10 postazioni.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 178
+ },
+ "inputTokens": 2792,
+ "outputTokens": 178,
+ "costUsd": 0.0003682
+}

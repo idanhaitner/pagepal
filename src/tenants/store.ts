@@ -67,7 +67,7 @@ function positive(x: unknown, path: string): number {
   return x;
 }
 
-/** Validate untrusted input into a Tenant. Defaults: gapFixer false, premium false, language 'en', languages false, answerModel 'haiku'; throws on anything missing or invalid. */
+/** Validate untrusted input into a Tenant. Defaults: gapFixer false, premium false, language 'en', languages false, answerModel 'haiku', imageIngest false; throws on anything missing or invalid. */
 export function parseTenant(x: unknown): Tenant {
   const o = obj(x, 'tenant');
   const tier = o.tier;
@@ -107,6 +107,7 @@ export function parseTenant(x: unknown): Tenant {
     premium: false,
     languages: false,
     answerModel: 'haiku',
+    imageIngest: false,
   };
   if (o.expiresAt !== undefined) {
     const e = str(o.expiresAt, 'expiresAt');
@@ -134,6 +135,10 @@ export function parseTenant(x: unknown): Tenant {
     if (o.answerModel !== 'haiku' && o.answerModel !== 'sonnet') fail('answerModel', "must be 'haiku' or 'sonnet'");
     tenant.answerModel = o.answerModel;
   }
+  if (o.imageIngest !== undefined) {
+    if (typeof o.imageIngest !== 'boolean') fail('imageIngest', 'must be a boolean');
+    tenant.imageIngest = o.imageIngest;
+  }
   if (o.premium !== undefined) {
     if (typeof o.premium !== 'boolean') fail('premium', 'must be a boolean');
     tenant.premium = o.premium;
@@ -141,6 +146,7 @@ export function parseTenant(x: unknown): Tenant {
   if (tenant.premium !== true) {
     if (tenant.languages === true) fail('languages', 'requires premium: true');
     if (tenant.answerModel === 'sonnet') fail('answerModel', "'sonnet' requires premium: true");
+    if (tenant.imageIngest === true) fail('imageIngest', 'requires premium: true');
   }
   return tenant;
 }

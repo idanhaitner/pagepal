@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Group bookings need to be made at least 48 hours ahead, by email at groups@portalderbikes.example or by phone.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/groups.html",
+    "title": "Group bookings | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 43
+ },
+ "inputTokens": 2906,
+ "outputTokens": 43,
+ "costUsd": 0.0003121
+}

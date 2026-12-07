@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "No plano Business, o suporte por e-mail e chat ao vivo tem como meta uma primeira resposta em até 4 horas úteis. Esse é um prazo de referência, não uma garantia. O horário de atendimento é de segunda a sexta-feira, das 8h às 18h (horário da Costa Leste dos EUA).",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/support.html",
+    "title": "Contacting support | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 231
+ },
+ "inputTokens": 2695,
+ "outputTokens": 231,
+ "costUsd": 0.000385
+}

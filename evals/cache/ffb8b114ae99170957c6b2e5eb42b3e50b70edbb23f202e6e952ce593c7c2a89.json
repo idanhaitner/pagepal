@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States $5 per day and city bikes only (not e-bikes or tandems), matching the documents; written in Portuguese.\"}",
+ "inputTokens": 2770,
+ "outputTokens": 61,
+ "costUsd": 0.00615
+}

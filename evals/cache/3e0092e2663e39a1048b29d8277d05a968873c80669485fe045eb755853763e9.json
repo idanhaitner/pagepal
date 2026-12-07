@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Yes, bank transfer is available for Business annual plans, against an invoice with payment terms of net 30 days. Only the workspace Owner can manage billing.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/billing.html",
+    "title": "Billing and invoices | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 58
+ },
+ "inputTokens": 2535,
+ "outputTokens": 58,
+ "costUsd": 0.0002825
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states 10% off for 8-15 bikes and 15% off for 16+, in German; extra details match the documents.\"}",
+ "inputTokens": 2570,
+ "outputTokens": 61,
+ "costUsd": 0.00575
+}

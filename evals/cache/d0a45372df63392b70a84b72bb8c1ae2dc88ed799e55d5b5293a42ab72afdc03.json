@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "O aluguel da child seat custa $5 por dia. Ela só pode ser instalada em city bikes, não em e-bikes nem em tandems.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/kids.html",
+    "title": "Kids and child seats | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/bikes.html",
+    "title": "Our bikes and fleet | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 60
+ },
+ "inputTokens": 3223,
+ "outputTokens": 60,
+ "costUsd": 0.0003523
+}

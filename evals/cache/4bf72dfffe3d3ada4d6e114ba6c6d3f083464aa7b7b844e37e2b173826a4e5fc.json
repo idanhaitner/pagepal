@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States lunch 11:30–14:30 and dinner 17:30–21:30; extra details (last orders, closed days) are supported by the documents.\"}",
+ "inputTokens": 2676,
+ "outputTokens": 69,
+ "costUsd": 0.006042
+}

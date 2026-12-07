@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states $64 for a full-day tandem rental, and the helmet, lock and lights inclusion is supported by the documents. It is written in French.\"}",
+ "inputTokens": 2725,
+ "outputTokens": 70,
+ "costUsd": 0.00615
+}

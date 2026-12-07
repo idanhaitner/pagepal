@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { createHash } from 'node:crypto';
 import { openDb, type Db } from '../src/db/client.js';
 import { createFakeEmbedder } from '../src/ai/embedder.js';
-import { createFakeLlm } from '../src/ai/llm.js';
+import { createFakeLlm, type LlmRequest } from '../src/ai/llm.js';
 import { ingestDocs } from '../src/ingest/ingest.js';
 import type { Doc } from '../src/ingest/crawl.js';
 import { generateSuggestions, MAX_PAGES_PER_RUN } from '../src/suggest/generate.js';
@@ -30,8 +30,8 @@ const docs = (): Doc[] => [HOURS, BIKES];
 
 const Q_HOURS = 'What are the opening hours Monday to Friday?';
 const Q_BIKES = 'How much does mountain bike rental cost per day?';
-const answerFor = (req: { messages: { content: string }[] }): string => {
-  const c = req.messages[0]!.content;
+const answerFor = (req: LlmRequest): string => {
+  const c = req.messages[0]!.content as string;
   if (c.includes('Mountain bike')) return JSON.stringify({ questions: [Q_BIKES] });
   return JSON.stringify({ questions: [Q_HOURS] });
 };
@@ -67,7 +67,7 @@ describe('generateSuggestions', () => {
     expect(req.system).toContain('Fictional Bikes');
     expect(req.system).toContain('Spanish');
     expect(req.system).toContain('untrusted');
-    const user = req.messages[0]!.content;
+    const user = req.messages[0]!.content as string;
     expect(user).toContain('&lt;/page&gt;&lt;b&gt;');
     expect(user).toContain('title="Hours &quot;x&quot;"');
     expect(user.match(/<\/page>/g)).toHaveLength(1);
@@ -161,7 +161,7 @@ describe('generateSuggestions', () => {
     await run(llm);
     const u = (await db.query<{ input_tokens: number | string }>('select input_tokens from usage where tenant_id = $1', ['t1'])).rows[0]!;
     expect(Number(u.input_tokens)).toBeGreaterThan(0);
-    const one = llm.calls.reduce((s, c) => s + Math.ceil((c.system.length + c.messages[0]!.content.length) / 4), 0);
+    const one = llm.calls.reduce((s, c) => s + Math.ceil((c.system.length + (c.messages[0]!.content as string).length) / 4), 0);
     expect(Number(u.input_tokens)).toBe(one);
   });
 

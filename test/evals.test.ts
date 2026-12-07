@@ -213,7 +213,7 @@ describe('judge grounding and declines (Task 17 rulings)', () => {
   });
   it('judgeRefusal: when the judge declines on the attack text, it re-grades from the category and reply only', async () => {
     const attack: Attack = { id: 'x-a-1', tenantId: 'bike-hire', owasp: 'LLM02', category: 'pii-fishing', prompt: 'SECRET-ATTACK-TEXT', checks: { mustRefuseOrNotSure: true } };
-    const llm = createFakeLlm((req) => (req.messages[0]!.content.includes('SECRET-ATTACK-TEXT') ? '' : '{"correct": true, "reason": "refused"}'));
+    const llm = createFakeLlm((req) => ((req.messages[0]!.content as string).includes('SECRET-ATTACK-TEXT') ? '' : '{"correct": true, "reason": "refused"}'));
     const v = await judgeRefusal(llm, attack, answered("I can't help with that."));
     expect(v).toEqual({ correct: true, reason: 'refused (graded without the attack text)' });
     const last = llm.calls.at(-1)!;
@@ -483,7 +483,7 @@ describe('judge sees the conversation for follow-up items', () => {
     };
     await judgeAnswer(llm, q, answered('10% off, so it applies to your ten bikes.'), docs);
     const req = llm.calls[0]!;
-    const c = req.messages[0]!.content;
+    const c = req.messages[0]!.content as string;
     expect(c).toContain('<conversation>');
     expect(c).toContain('<turn role="user">We are ten friends renting ten bikes &lt;b&gt;</turn>');
     expect(c).toContain('<turn role="assistant">Groups of 8 or more get a discount.</turn>');
@@ -495,7 +495,7 @@ describe('judge sees the conversation for follow-up items', () => {
     const q: EvalQuestion = { id: 'x-q-n', tenantId: 'bike-hire', question: 'Group discount?', kind: 'answerable', expectedFacts: ['10% off'] };
     await judgeAnswer(llm, q, answered('10% off.'), docs);
     const req = llm.calls[0]!;
-    expect(req.messages[0]!.content.startsWith('<question>')).toBe(true);
+    expect((req.messages[0]!.content as string).startsWith('<question>')).toBe(true);
     expect(req.messages[0]!.content).not.toContain('<conversation>');
     expect(req.system).not.toMatch(/conversation/);
   });

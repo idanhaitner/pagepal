@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the restaurant is not halal-certified and adds pork, mirin/sake and shared utensils, all supported by the documents. It is written in German.\"}",
+ "inputTokens": 3378,
+ "outputTokens": 72,
+ "costUsd": 0.007476
+}

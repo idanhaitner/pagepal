@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Le plan Business coûte 16 $ par siège et par mois (ou 160 $ par siège et par an). Un siège correspond à un Propriétaire, un Administrateur ou un Éditeur; les Lecteurs et Commentateurs sont gratuits. Le plan Business demande un minimum de 10 sièges.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/seats.html",
+    "title": "Seats and members | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 122
+ },
+ "inputTokens": 2910,
+ "outputTokens": 122,
+ "costUsd": 0.000352
+}

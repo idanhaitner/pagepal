@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Owners, Admins and Editors are billed seats. Commenters, Viewers and guests are free. Pagestack's plans page also defines a seat as an Owner, Admin or Editor.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/seats.html",
+    "title": "Seats and members | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/workspaces-roles.html",
+    "title": "Workspaces and roles | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 70
+ },
+ "inputTokens": 2709,
+ "outputTokens": 70,
+ "costUsd": 0.0003059
+}

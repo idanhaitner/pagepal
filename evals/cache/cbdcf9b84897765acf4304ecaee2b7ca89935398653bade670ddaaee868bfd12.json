@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States 1,800 yen, matching the expected fact. Extra details (tax included, ingredients, allergens shrimp and wheat) are supported by the documents. Written in English.\"}",
+ "inputTokens": 3372,
+ "outputTokens": 79,
+ "costUsd": 0.007534
+}

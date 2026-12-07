@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "يبلغ مبلغ الوديعة للدراجة الكهربائية 150 دولارًا أمريكيًا، وهو حجز على بطاقة ائتمان أو بطاقة مدين باسم المستأجر، ويُفرج عنه عادةً خلال 5 أيام عمل بعد الإرجاع دون أضرار.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/deposits-id.html",
+    "title": "Deposits and ID | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/rental-terms.pdf",
+    "title": "rental-terms.pdf"
+   }
+  ],
+  "outputTokens": 125
+ },
+ "inputTokens": 2930,
+ "outputTokens": 125,
+ "costUsd": 0.0003555
+}

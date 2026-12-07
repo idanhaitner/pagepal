@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States helmet is free with every rental; extra details (sizes XS to L, staff fitting) are supported by documents; written in French.\"}",
+ "inputTokens": 2632,
+ "outputTokens": 63,
+ "costUsd": 0.005894
+}

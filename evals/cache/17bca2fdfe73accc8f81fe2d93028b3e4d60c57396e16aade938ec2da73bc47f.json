@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "For a group of 16 or more bikes, you get 15% off. Group bookings are 8 or more bikes on the same day, and the maximum group size is 30 bikes. Please book at least 48 hours ahead by email at groups@portalderbikes.example or by phone.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/groups.html",
+    "title": "Group bookings | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 98
+ },
+ "inputTokens": 2972,
+ "outputTokens": 98,
+ "costUsd": 0.0003462
+}

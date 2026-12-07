@@ -6,6 +6,7 @@ import { applySchema as applyPgSchema } from '../db/pg.js';
 import { updateGaps } from '../gaps/cluster.js';
 import { buildGapDigest } from '../gaps/digest.js';
 import { ingestTenant } from '../ingest/tenant.js';
+import type { ImageIngestStats } from '../ingest/images.js';
 import { TOPIC_BATCH, updateTopics } from '../insights/topics.js';
 import type { Notifier } from '../notify/notifier.js';
 import { purgeExpired, type PurgeCounts } from '../notify/purge.js';
@@ -50,7 +51,7 @@ const errKind = (e: unknown) => (e instanceof UpstreamError ? `upstream ${e.stat
 
 // ---------------------------------------------------------------- shared with the CLIs
 
-export type IngestCounts = { tenantId: string; added: number; unchanged: number; removed: number; suggestions?: { generated: number; kept: number; skippedUnchanged: number; skippedBudget: number; costUsd: number } };
+export type IngestCounts = { tenantId: string; added: number; unchanged: number; removed: number; suggestions?: { generated: number; kept: number; skippedUnchanged: number; skippedBudget: number; costUsd: number }; images?: ImageIngestStats };
 
 async function spentUsd(db: Db, tenantId: string): Promise<number> {
   const r = await db.query<{ c: string | number | null }>('select sum(cost_usd) as c from usage where tenant_id = $1', [tenantId]);
@@ -72,6 +73,7 @@ export async function ingestOne(db: Db, embedder: Embedder, tenantId: string, ll
       costUsd: (await spentUsd(db, tenantId)) - before,
     };
   }
+  if (r.images) out.images = r.images;
   return out;
 }
 

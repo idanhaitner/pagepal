@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"States $49 per person; extras ($15 e-bike add-on, minimum age 12, season 1 May–30 Sep, USD) are supported by the price list.\", \"languageOk\": true}",
+ "inputTokens": 2755,
+ "outputTokens": 74,
+ "costUsd": 0.00625
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States 3 free spaces behind the restaurant; the extra municipal harbor parking at 200 yen/hour is supported by the document.\"}",
+ "inputTokens": 1805,
+ "outputTokens": 66,
+ "costUsd": 0.00427
+}

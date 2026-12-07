@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states it is not vegan, labelled vegetarian, batter contains egg; extra details (¥950, wheat and egg allergens) are supported by the documents.\"}",
+ "inputTokens": 3383,
+ "outputTokens": 76,
+ "costUsd": 0.007526
+}

@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Yes. Kirihama-tei has one private room that holds 2 to 8 guests. Private room use is by reservation only. You can book by email at yoyaku@kirihama-tei.example, giving your preferred date and time, number of guests, and name, at least 3 days before your visit.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/reservation.html",
+    "title": "ご予約 | 霧浜亭"
+   }
+  ],
+  "outputTokens": 96
+ },
+ "inputTokens": 2291,
+ "outputTokens": 96,
+ "costUsd": 0.0002771
+}

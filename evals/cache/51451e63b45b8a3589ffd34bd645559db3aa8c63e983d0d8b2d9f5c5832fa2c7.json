@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer confirms webhook retries 5 times with exponential backoff over 24 hours, matching the documents; written in Portuguese.\"}",
+ "inputTokens": 2140,
+ "outputTokens": 66,
+ "costUsd": 0.00494
+}

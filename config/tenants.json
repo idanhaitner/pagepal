@@ -74,6 +74,7 @@
     "gapFixer": true,
     "language": "ja",
     "premium": true,
+    "imageIngest": true,
     "languages": true,
     "handoff": {
       "email": "owner@kirihama-tei.example"

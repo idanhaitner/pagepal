@@ -31,6 +31,7 @@ export async function purgeExpired(db: Db, now: Date = new Date()): Promise<Purg
   const ids = rows.map((r) => r.id);
   if (ids.length > 0) {
     await del(db, 'delete from chunks where tenant_id = any($1::text[])', [ids]);
+    await del(db, 'delete from image_cache where tenant_id = any($1::text[])', [ids]);
     await del(db, 'delete from messages where tenant_id = any($1::text[])', [ids]);
     await del(db, 'delete from usage where tenant_id = any($1::text[])', [ids]);
     rateLimits += await del(db, 'delete from rate_limits where tenant_id = any($1::text[])', [ids]);

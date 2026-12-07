@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States not halal certified, some dishes contain pork, many use mirin or sake; shared cookware is supported by the documents.\"}",
+ "inputTokens": 3392,
+ "outputTokens": 61,
+ "costUsd": 0.007394
+}

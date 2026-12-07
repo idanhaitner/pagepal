@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Per prenotare un gruppo è necessario farlo almeno 48 ore prima, via email a groups@portalderbikes.example o telefonicamente.\n\nInoltre, una precisazione sul mio messaggio precedente: lo sconto è del 10% per 8-15 bici e del 15% per 16 o più bici.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/groups.html",
+    "title": "Group bookings | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 333
+ },
+ "inputTokens": 2990,
+ "outputTokens": 333,
+ "costUsd": 0.0004655
+}

@@ -11,7 +11,9 @@ export const FAKE_NOT_SURE_MARKER = 'FAKE_NOT_SURE';
  */
 export function createDemoFakeLlm(): Llm & { calls: LlmRequest[] } {
   return createFakeLlm((req) => {
-    const last = req.messages[req.messages.length - 1]?.content ?? '';
+    const content = req.messages[req.messages.length - 1]?.content ?? '';
+    if (typeof content !== 'string') return 'NOT_SURE';
+    const last = content;
     let m = /<doc n="(1)"[^>]*>([\s\S]*?)<\/doc>/.exec(last);
     if (!m) return 'NOT_SURE';
     if (m[2]!.includes(FAKE_NOT_SURE_MARKER)) {

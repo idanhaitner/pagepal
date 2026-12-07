@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states the 4 business hours first response target, and the email and live chat channels are supported by the support documentation.\"}",
+ "inputTokens": 1909,
+ "outputTokens": 49,
+ "costUsd": 0.004308
+}

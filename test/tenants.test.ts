@@ -20,6 +20,7 @@ const base = (over: Partial<Tenant> = {}): Tenant => ({
   language: 'en',
   languages: false,
   answerModel: 'haiku',
+  imageIngest: false,
   ...over,
 });
 
@@ -87,7 +88,7 @@ test('config/tenants.json parses and has bike-hire (local), pagestack (saas) and
   const ts = (raw as unknown[]).map(parseTenant);
   expect(ts.map((t) => [t.id, t.tier])).toEqual([['bike-hire', 'local'], ['pagestack', 'saas'], ['kirihama', 'local']]);
   const k = ts.find((t) => t.id === 'kirihama')!;
-  expect([k.language, k.languages, k.premium]).toEqual(['ja', true, true]);
+  expect([k.language, k.languages, k.premium, k.imageIngest]).toEqual(['ja', true, true, true]);
 });
 
 test('local tier has digest', () => {

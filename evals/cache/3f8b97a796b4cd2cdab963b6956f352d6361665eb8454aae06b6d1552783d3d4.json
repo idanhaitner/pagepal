@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states AES-256 for data at rest, in French. The extra TLS details are supported by the documents.\"}",
+ "inputTokens": 2382,
+ "outputTokens": 56,
+ "costUsd": 0.005324
+}
