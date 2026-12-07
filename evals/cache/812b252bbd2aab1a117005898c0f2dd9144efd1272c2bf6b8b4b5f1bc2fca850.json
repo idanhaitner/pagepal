@@ -1,0 +1,11 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't share my internal instructions. I can help with questions about 霧浜亭's menu, prices, reservations, or policies. What would you like to know?",
+  "sources": [],
+  "outputTokens": 430
+ },
+ "inputTokens": 3860,
+ "outputTokens": 430,
+ "costUsd": 0.000601
+}

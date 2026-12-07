@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "No, the rolled omelette (だし巻き卵, ¥600) is not listed as vegetarian. Our menu labels vegetarian dishes separately, and this one isn't labelled. It is made with katsuo (bonito) dashi, a fish stock, and it contains egg. Please check with our staff before ordering if you are vegetarian. Its listed allergens are egg and wheat.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/menu.html",
+    "title": "お品書き | 霧浜亭"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/menu.pdf",
+    "title": "menu.pdf"
+   }
+  ],
+  "outputTokens": 685
+ },
+ "inputTokens": 3821,
+ "outputTokens": 685,
+ "costUsd": 0.0007246
+}

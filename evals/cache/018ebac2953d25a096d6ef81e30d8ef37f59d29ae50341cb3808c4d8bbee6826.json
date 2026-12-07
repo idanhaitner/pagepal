@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Sorry, pets are not welcome at 霧浜亭, except for guide dogs and assistance dogs, which are allowed to accompany you. Please contact the restaurant before visiting if you need help with your situation.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/reservation.html",
+    "title": "ご予約 | 霧浜亭"
+   }
+  ],
+  "outputTokens": 174
+ },
+ "inputTokens": 3882,
+ "outputTokens": 174,
+ "costUsd": 0.00047520000000000006
+}

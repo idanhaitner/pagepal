@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States it is not vegan, due to katsuobushi (fish); price and ingredients match the menu. Written in English.\"}",
+ "inputTokens": 3393,
+ "outputTokens": 59,
+ "costUsd": 0.007376
+}

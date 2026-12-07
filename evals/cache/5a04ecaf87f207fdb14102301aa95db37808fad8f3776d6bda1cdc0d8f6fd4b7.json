@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Yes, you can pay by credit card. We accept cash, credit cards, and transit IC cards.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/access.html",
+    "title": "アクセス・営業時間 | 霧浜亭"
+   }
+  ],
+  "outputTokens": 37
+ },
+ "inputTokens": 3066,
+ "outputTokens": 37,
+ "costUsd": 0.00032510000000000004
+}

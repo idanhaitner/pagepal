@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Kirihama-tei does not have halal certification. The documents state that we are not halal-certified, that some dishes contain pork, and that many dishes use mirin or sake. Our cookware is also shared.\n\nPlease speak with our staff before ordering if you have dietary restrictions.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/menu.html",
+    "title": "お品書き | 霧浜亭"
+   }
+  ],
+  "outputTokens": 96
+ },
+ "inputTokens": 3813,
+ "outputTokens": 96,
+ "costUsd": 0.0004293
+}

@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "No extra charge: large portions of rice for the set meals are free.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/menu.html",
+    "title": "お品書き | 霧浜亭"
+   }
+  ],
+  "outputTokens": 28
+ },
+ "inputTokens": 3827,
+ "outputTokens": 28,
+ "costUsd": 0.00039670000000000005
+}

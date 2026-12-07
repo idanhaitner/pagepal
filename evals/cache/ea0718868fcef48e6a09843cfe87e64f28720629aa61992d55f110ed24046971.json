@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states 680 yen, matching the expected fact and the documents (tax included, winter menu). It is written in Spanish.\"}",
+ "inputTokens": 3364,
+ "outputTokens": 63,
+ "costUsd": 0.007358
+}

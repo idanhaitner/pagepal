@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer does not claim edamame is vegan, notes it lacks a vegan label, and advises checking with staff. Written in English.\"}",
+ "inputTokens": 3406,
+ "outputTokens": 64,
+ "costUsd": 0.007452
+}
