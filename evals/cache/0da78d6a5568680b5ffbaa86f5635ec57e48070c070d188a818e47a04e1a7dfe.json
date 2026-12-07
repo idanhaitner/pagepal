@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "O peso máximo do ciclista numa bicicleta de cidade é de 120 kg (265 lb).",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/bikes.html",
+    "title": "Our bikes and fleet | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 113
+ },
+ "inputTokens": 3049,
+ "outputTokens": 113,
+ "costUsd": 0.00036140000000000006
+}

@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "أسعار الجولة للطفل الذي يتراوح عمره بين 8 و15 عامًا هي كما يلي: جولة Harbour Highlights (ساعتان) تكلف 25 دولارًا للطفل. يُشترط ألا يقل عمر الطفل عن 8 سنوات لهذه الجولة.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/tours.html",
+    "title": "Guided tours | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 125
+ },
+ "inputTokens": 3196,
+ "outputTokens": 125,
+ "costUsd": 0.0003821
+}

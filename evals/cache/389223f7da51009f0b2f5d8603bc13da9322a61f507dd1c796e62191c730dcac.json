@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "The restaurant is a 5-minute walk from Kirihama Station (east exit), directly across from the port passenger terminal at Kirihama-machi Minatodori 3-7.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/access.html",
+    "title": "アクセス・営業時間 | 霧浜亭"
+   }
+  ],
+  "outputTokens": 63
+ },
+ "inputTokens": 3149,
+ "outputTokens": 63,
+ "costUsd": 0.0003464
+}

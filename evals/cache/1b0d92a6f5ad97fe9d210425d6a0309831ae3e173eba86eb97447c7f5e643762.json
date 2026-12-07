@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"Answer states closed on Tuesdays in winter; extra details (1 Oct–30 Apr, Thursday to Monday, 10–4) match the documents.\"}",
+ "inputTokens": 2384,
+ "outputTokens": 67,
+ "costUsd": 0.005438
+}

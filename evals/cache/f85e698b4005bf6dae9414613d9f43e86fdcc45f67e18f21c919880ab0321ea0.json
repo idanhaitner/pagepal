@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": false, \"reason\": \"The answer correctly says SCIM provisioning is Enterprise only, matching the documents, but it is written in English, not French.\"}",
+ "inputTokens": 2519,
+ "outputTokens": 62,
+ "costUsd": 0.005658
+}

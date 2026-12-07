@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States the $20 full-day kids' bike price; extras (helmet/lock/lights included, $50 deposit, child seat ages 1-4) are supported by the documents. Written in Spanish.\"}",
+ "inputTokens": 2870,
+ "outputTokens": 85,
+ "costUsd": 0.00659
+}

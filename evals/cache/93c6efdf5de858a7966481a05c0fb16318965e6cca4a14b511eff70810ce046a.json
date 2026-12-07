@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Se um pagamento falhar, tentamos cobrar novamente no 3.º, 5.º e 7.º dia após a data de vencimento, e enviamos um e-mail ao contacto de faturação em cada tentativa.\n\nSe o pagamento continuar em aberto após 14 dias, o espaço de trabalho passa a ser somente leitura. Para restaurar a edição de imediato, basta pagar a fatura em atraso. Os dados nunca são apagados por causa de um pagamento falhado.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/billing.html",
+    "title": "Billing and invoices | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 300
+ },
+ "inputTokens": 2601,
+ "outputTokens": 300,
+ "costUsd": 0.00041010000000000005
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states Owners, Admins and Editors are paid seats, consistent with the documents; extra details about free roles are supported.\"}",
+ "inputTokens": 2142,
+ "outputTokens": 55,
+ "costUsd": 0.004834
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states training wheels are not available, and the extra details (20/24-inch wheels, ages 5 to 10, 110 to 140 cm) match the documents.\"}",
+ "inputTokens": 2453,
+ "outputTokens": 67,
+ "costUsd": 0.005576
+}

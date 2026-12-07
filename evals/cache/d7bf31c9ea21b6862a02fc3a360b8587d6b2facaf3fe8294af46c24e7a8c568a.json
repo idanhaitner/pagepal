@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states a typical range of about 60 km (37 miles) per charge, matching the expected fact. The extra details are supported by the documents.\"}",
+ "inputTokens": 2402,
+ "outputTokens": 59,
+ "costUsd": 0.005394
+}

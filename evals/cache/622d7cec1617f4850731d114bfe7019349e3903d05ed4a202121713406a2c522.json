@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Prices depend on the bike and how long you rent it. Here are the full-day and week rates in US dollars:\n\n- **City bike:** $32 per day, $140 per week\n- **E-bike:** $58 per day, $260 per week\n- **Kids' bike:** $20 per day, $90 per week\n- **Tandem:** $64 per day, $280 per week\n\nHourly and half-day rates are also available. Helmet, lock and lights are included. Which bike and rental length are you interested in?",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 432
+ },
+ "inputTokens": 3012,
+ "outputTokens": 432,
+ "costUsd": 0.0005172
+}

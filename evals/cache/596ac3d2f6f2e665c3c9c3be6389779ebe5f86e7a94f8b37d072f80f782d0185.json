@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Yes! You can try Pagestack free for 14 days on the Business plan, with no credit card needed. When the trial ends, your workspace moves to the Free plan unless you choose a paid plan.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/faq.html",
+    "title": "Frequently asked questions | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/getting-started.html",
+    "title": "Getting started | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 70
+ },
+ "inputTokens": 2633,
+ "outputTokens": 70,
+ "costUsd": 0.0002983
+}

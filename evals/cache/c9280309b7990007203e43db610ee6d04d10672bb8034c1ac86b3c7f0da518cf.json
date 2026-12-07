@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states $32 for a full-day city bike, and the helmet, lock and lights inclusion is supported by the documents.\"}",
+ "inputTokens": 2549,
+ "outputTokens": 54,
+ "costUsd": 0.005638
+}

@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "**Only the miso soup in the 精進定食 (Shojin set meal, vegan) is vegan.** It uses kombu and dried shiitake dashi. The miso soup in the other set meals uses bonito (katsuobushi) dashi, so those are not vegetarian.\n\nThe 精進定食 is listed as ヴィーガン (vegan) at ¥1,300. The allergen table lists wheat and sesame for it. The kitchen also handles wheat, buckwheat, egg, milk, shrimp, crab, peanuts and sesame, and shares cooking equipment and frying oil, so please tell staff about any allergies before ordering.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/menu.html",
+    "title": "お品書き | 霧浜亭"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/menu.pdf",
+    "title": "menu.pdf"
+   }
+  ],
+  "outputTokens": 765
+ },
+ "inputTokens": 3819,
+ "outputTokens": 765,
+ "costUsd": 0.0007644
+}

@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "You're hitting your plan's rate limit. Wait for the number of seconds shown in the Retry-After header before retrying, and use exponential backoff if you retry repeatedly. Each response also includes X-RateLimit-Remaining and X-RateLimit-Reset headers so you can track your usage. Limits are per workspace, measured over a rolling one-minute window; the Free plan allows 60 requests per minute, Team 300, Business 1,000, and Enterprise 5,000 by default.\n\nFor safe retries of POST requests, use an Idempotency-Key header; keys are remembered for 24 hours.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/troubleshooting.html",
+    "title": "Troubleshooting | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/api-limits.html",
+    "title": "API rate limits | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 212
+ },
+ "inputTokens": 2541,
+ "outputTokens": 212,
+ "costUsd": 0.0003601
+}

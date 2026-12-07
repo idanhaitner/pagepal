@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the 5 MB maximum for JSON request bodies, matching the expected fact and the documents, and is written in Portuguese.\"}",
+ "inputTokens": 1984,
+ "outputTokens": 67,
+ "costUsd": 0.004638
+}

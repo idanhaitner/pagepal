@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "SSO en Pagestack es compatible con SAML 2.0 y OpenID Connect. Está disponible en los planes Business y Enterprise.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/sso.html",
+    "title": "Single sign-on and account security | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 54
+ },
+ "inputTokens": 2787,
+ "outputTokens": 54,
+ "costUsd": 0.0003057
+}

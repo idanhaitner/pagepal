@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Puede reservar hasta 90 días antes de la fecha de inicio.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/booking.html",
+    "title": "How to book | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 30
+ },
+ "inputTokens": 2935,
+ "outputTokens": 30,
+ "costUsd": 0.0003085
+}

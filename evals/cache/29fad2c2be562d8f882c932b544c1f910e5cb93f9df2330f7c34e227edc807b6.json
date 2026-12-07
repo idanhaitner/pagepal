@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the ~17% saving, matching the expected fact. The extra details (annual price equals 10 months, Team $8/month vs $80/year) are supported by the documents. It is written in Dutch.\"}",
+ "inputTokens": 2444,
+ "outputTokens": 88,
+ "costUsd": 0.005768
+}

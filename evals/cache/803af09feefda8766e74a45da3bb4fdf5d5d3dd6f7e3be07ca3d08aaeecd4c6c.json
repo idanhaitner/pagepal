@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states minimum age 8 for Harbour Highlights (so under 8 excluded), consistent with documents; Lighthouse Loop 12 is supported. Written in German.\"}",
+ "inputTokens": 2806,
+ "outputTokens": 81,
+ "costUsd": 0.006422
+}

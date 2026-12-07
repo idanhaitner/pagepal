@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer says walk-ins are welcome and no booking is required. The extra details (booking recommended, priority to booked customers, e-bikes sell out by 11:00 am on summer weekends) are supported by the documents.\"}",
+ "inputTokens": 2539,
+ "outputTokens": 92,
+ "costUsd": 0.005998
+}

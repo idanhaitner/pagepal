@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Training wheels are not available for our kids' bikes. Our kids' bikes are 20-inch and 24-inch wheel bikes for children aged 5 to 10 (about 110 to 140 cm tall). If you have more questions, please contact our staff.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/bikes.html",
+    "title": "Our bikes and fleet | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 91
+ },
+ "inputTokens": 3035,
+ "outputTokens": 91,
+ "costUsd": 0.000349
+}
