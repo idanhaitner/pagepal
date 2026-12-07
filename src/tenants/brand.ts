@@ -14,7 +14,6 @@ export function cleanBrand(x: unknown): TenantBrand {
   if (o.fontFromGoogle === true && out.font) out.fontFromGoogle = true;
   if (o.headingFontFromGoogle === true && out.headingFont) out.headingFontFromGoogle = true;
   if (o.fontGeneric === 'sans' || o.fontGeneric === 'serif' || o.fontGeneric === 'mono') out.fontGeneric = o.fontGeneric;
-  if (o.corners === 'square' || o.corners === 'soft' || o.corners === 'round') out.corners = o.corners;
   if (o.hasLogo === true) out.hasLogo = true;
   return out;
 }

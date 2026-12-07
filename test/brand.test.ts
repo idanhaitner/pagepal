@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { brandAttributes, brandFromCss, cornersFromPx, extractBrand, googleFamilies, MAX_LOGO_BYTES, parseColor, sniffLogo } from '../src/ingest/brand.js';
+import { brandAttributes, brandFromCss, extractBrand, googleFamilies, MAX_LOGO_BYTES, parseColor, sniffLogo } from '../src/ingest/brand.js';
 import { cleanBrand } from '../src/tenants/brand.js';
 import { demoFetch } from './brandFetch.js';
 
@@ -39,7 +39,7 @@ describe('brandFromCss', () => {
       .btn-primary:hover{background:#000000}`;
     const b = brandFromCss(css, '#123456');
     expect(b.accent).toBe('#5b3fd6');
-    expect(b.corners).toBe('soft');
+    expect(b).not.toHaveProperty('corners'); // the widget is always round; corners are not read
   });
   it('resolves var() in button backgrounds, with fallbacks', () => {
     expect(brandFromCss(':root{--teal:#0b6e6e}.tw-btn--primary{background:var(--teal)}').accent).toBe('#0b6e6e');
@@ -68,14 +68,6 @@ describe('brandFromCss', () => {
       if (font !== undefined) expect(font).toMatch(/^[A-Za-z0-9][A-Za-z0-9 -]{0,39}$/);
     }
     expect(brandFromCss('body{font-family:url(evil), sans-serif}').font).toBeUndefined();
-  });
-  it('buckets corners', () => {
-    expect(cornersFromPx(0)).toBe('square');
-    expect(cornersFromPx(3)).toBe('square');
-    expect(cornersFromPx(8)).toBe('soft');
-    expect(cornersFromPx(999)).toBe('round');
-    expect(brandFromCss('.button{border-radius:50%}').corners).toBe('round');
-    expect(brandFromCss('.button{border-radius:.25rem}').corners).toBe('square');
   });
   it('ignores rules inside @media blocks only as plain rules (no crash on nesting)', () => {
     expect(brandFromCss('@media (min-width:600px){.btn-primary{background:#0b6e6e}}').accent).toBe('#0b6e6e');
@@ -113,7 +105,7 @@ describe('extractBrand', () => {
       </head><body></body></html>`;
     const { fetchFn, seen } = site({ 'https://shop.example/a.css': 'body{font-family:Inter,sans-serif}.btn-primary{background:#c0392b;border-radius:0}', 'https://shop.example/apple.png': PNG });
     const { brand, logo } = await extractBrand(html, page, fetchFn);
-    expect(brand).toMatchObject({ accent: '#c0392b', font: 'Inter', fontFromGoogle: true, corners: 'square', logoUrl: 'https://shop.example/apple.png' });
+    expect(brand).toMatchObject({ accent: '#c0392b', font: 'Inter', fontFromGoogle: true, logoUrl: 'https://shop.example/apple.png' });
     expect(logo?.mime).toBe('image/png');
     expect(seen).not.toContain('https://cdn.other.example/b.css'); // stylesheets are same-origin only
     expect(seen).not.toContain('https://shop.example/icon.svg'); // SVG never fetched
@@ -151,7 +143,7 @@ describe('our three fictional demo sites', () => {
     return (await extractBrand(await (await demoFetch(url)).text(), url, demoFetch)).brand;
   };
   it('bike hire: teal pill buttons, Figtree with Young Serif headings', async () => {
-    expect(await run('bike-hire')).toMatchObject({ accent: '#0b6e6e', corners: 'round', font: 'Figtree', headingFont: 'Young Serif' });
+    expect(await run('bike-hire')).toMatchObject({ accent: '#0b6e6e', font: 'Figtree', headingFont: 'Young Serif' });
   });
   it('Pagestack: violet accent, Schibsted Grotesk', async () => {
     expect(await run('pagestack')).toMatchObject({ accent: '#5b3fd6', font: 'Schibsted Grotesk' });
@@ -163,13 +155,13 @@ describe('our three fictional demo sites', () => {
 
 describe('brandAttributes and cleanBrand', () => {
   it('maps a brand to script attributes', () => {
-    expect(brandAttributes({ accent: '#0b6e6e', font: 'Figtree', corners: 'soft', from: {} }, 'https://shop.example/a.png')).toEqual({
-      'data-accent': '#0b6e6e', 'data-font': 'Figtree', 'data-corners': 'soft', 'data-logo': 'https://shop.example/a.png',
+    expect(brandAttributes({ accent: '#0b6e6e', font: 'Figtree', from: {} }, 'https://shop.example/a.png')).toEqual({
+      'data-accent': '#0b6e6e', 'data-font': 'Figtree', 'data-logo': 'https://shop.example/a.png',
     });
   });
   it('cleanBrand drops anything invalid instead of throwing', () => {
     expect(cleanBrand({ accent: 'red', font: 'x;}', corners: 'blob', fontGeneric: 'comic', hasLogo: 'yes', fontFromGoogle: true })).toEqual({});
     expect(cleanBrand('nope')).toEqual({});
-    expect(cleanBrand({ accent: '#0b6e6e', font: 'Inter', fontFromGoogle: true, corners: 'soft', hasLogo: true })).toEqual({ accent: '#0b6e6e', font: 'Inter', fontFromGoogle: true, corners: 'soft', hasLogo: true });
+    expect(cleanBrand({ accent: '#0b6e6e', font: 'Inter', fontFromGoogle: true, corners: 'soft', hasLogo: true })).toEqual({ accent: '#0b6e6e', font: 'Inter', fontFromGoogle: true, hasLogo: true });
   });
 });

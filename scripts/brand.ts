@@ -3,7 +3,7 @@ import { safeGet } from '../src/ingest/crawl.js';
 import { defaultResolver, guardedFetch } from '../src/security/ssrf.js';
 
 const USAGE = `Usage: npm run brand -- <https://site> [--tenant <id>] [--api <https://bot-host>] [--local]
-Reads the site's colour, fonts, button corners and square logo (static HTML and CSS only: no JavaScript is run,
+Reads the site's colour, fonts and square logo (static HTML and CSS only: no JavaScript is run,
 no AI is called) and prints a suggested widget script tag to review. Nothing is stored.
 --local allows http://localhost:8787 (the dev server's demo sites); every other address must be public.`;
 
@@ -42,7 +42,6 @@ async function main() {
   row('colour', brand.accent, brand.from.accent);
   row('font', brand.font, brand.from.font);
   row('heading font', brand.headingFont, brand.from.headingFont);
-  row('corners', brand.corners, brand.from.corners);
   row('logo', brand.logoUrl, brand.from.logo);
   if (brand.logoUrl && !logoOk) console.log('  note: the logo is on another host. The widget only loads a logo from the page\'s own site, so host it there and add data-logo.');
   console.log('\nSuggested script tag (review it, then add data-title, data-suggest and data-position if you like):\n');
