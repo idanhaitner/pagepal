@@ -8,7 +8,7 @@ type Props = {
   at: number[];
   /** Max width in px, so a caption never runs into the widget. */
   maxWidth?: number;
-  /** Draw the left scrim (off on plain brand-colour cards). */
+  /** Draw the left scrim (off on plain brand-colour cards). It stays dark under the whole text block, then fades before the panel. */
   scrim?: boolean;
   align?: 'left' | 'center';
   /** Bigger type for title cards. */
@@ -23,7 +23,7 @@ export const Caption = ({ lines, at, maxWidth = 1100, scrim = true, align = 'lef
   return (
     <>
       {scrim && (
-        <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(90deg, ${C.bg}eb 0%, ${C.bg}d0 42%, ${C.bg}00 68%)`, opacity: interpolate(frame, [at[0]! - 6, at[0]!], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) }} />
+        <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(90deg, ${C.bg}eb 0px, ${C.bg}d8 ${110 + maxWidth}px, ${C.bg}00 ${170 + maxWidth}px)`, opacity: interpolate(frame, [at[0]! - 6, at[0]!], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) }} />
       )}
       <div style={{ position: 'absolute', left: align === 'left' ? 110 : 0, right: align === 'center' ? 0 : undefined, top: '50%', transform: 'translateY(-50%)', maxWidth: align === 'left' ? maxWidth : undefined, textAlign: align, fontFamily: FONT, color: C.text }}>
         {lines.map((line, li) => {

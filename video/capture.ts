@@ -189,7 +189,8 @@ async function dashboard(browser: Browser, srv: DevServer): Promise<boolean> {
   await updateTopics(srv.db, srv.embedder, 'bike-hire', since);
   const n = (await srv.db.query<{ n: number }>(`select count(*)::int as n from messages where tenant_id = 'bike-hire'`)).rows[0]?.n ?? 0;
   const out = join(FOOTAGE, 'dashboard.png');
-  if (n < 3) {
+  // Under 10 conversations the real page looks empty (and can list this run's attack prompt as a gap): use the sample.
+  if (n < 10) {
     copyFileSync('report/screenshots/dashboard-sample-desktop-light.png', out);
     return true;
   }
