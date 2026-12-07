@@ -37,7 +37,6 @@ export type TenantBrand = {
   fontFromGoogle?: boolean;
   headingFontFromGoogle?: boolean;
   fontGeneric?: 'sans' | 'serif' | 'mono';
-  corners?: 'square' | 'soft' | 'round';
   /** A logo is stored in brand_logos and served at /p/:id/logo. */
   hasLogo?: boolean;
 };

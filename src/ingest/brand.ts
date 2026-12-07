@@ -2,13 +2,11 @@ import * as cheerio from 'cheerio';
 import { safeGet } from './crawl.js';
 
 /**
- * Read a site's look from its start page and a few of its stylesheets: brand colour, fonts, a square logo icon
- * and the corner style of its buttons. Static only: no JavaScript is run and no AI is called. Everything here is
+ * Read a site's look from its start page and a few of its stylesheets: brand colour, fonts and a square logo icon.
+ * Static only: no JavaScript is run and no AI is called. Everything here is
  * untrusted page content, so every value returned has passed a strict format check (hex colour, plain font name,
- * enum, http(s) URL) and is safe to put in a script-tag attribute or a CSS custom property.
+ * http(s) URL) and is safe to put in a script-tag attribute or a CSS custom property.
  */
-
-export type Corners = 'square' | 'soft' | 'round';
 
 export type Brand = {
   /** #rrggbb */
@@ -23,11 +21,10 @@ export type Brand = {
   headingFontFromGoogle?: boolean;
   /** Generic family closest to the site's font, for pages that cannot load it. */
   fontGeneric?: 'sans' | 'serif' | 'mono';
-  corners?: Corners;
   /** Square raster icon, http(s). */
   logoUrl?: string;
   /** Where each value came from, for the `npm run brand` report. Never logged. */
-  from: Partial<Record<'accent' | 'font' | 'headingFont' | 'corners' | 'logo', string>>;
+  from: Partial<Record<'accent' | 'font' | 'headingFont' | 'logo', string>>;
 };
 
 export type BrandLogo = { bytes: Uint8Array; mime: LogoMime };
@@ -141,18 +138,6 @@ const firstColor = (v: string): string | null => {
   return null;
 };
 
-function toPx(v: string): number | null {
-  const m = /^(-?[\d.]+)(px|rem|em|%)?$/.exec(v.trim().split(/\s+/)[0] ?? '');
-  if (!m) return null;
-  const n = parseFloat(m[1]!);
-  if (!Number.isFinite(n)) return null;
-  if (m[2] === 'rem' || m[2] === 'em') return n * 16;
-  if (m[2] === '%') return n >= 25 ? 999 : n; // 50% on a button is a pill or circle
-  return n;
-}
-
-export const cornersFromPx = (px: number): Corners => (px <= 4 ? 'square' : px <= 12 ? 'soft' : 'round');
-
 function familyList(v: string): string[] {
   return v
     .split(',')
@@ -213,9 +198,8 @@ export function brandFromCss(
   const from: Brand['from'] = {};
   const out: Omit<Brand, 'logoUrl' | 'fontFromGoogle' | 'headingFontFromGoogle'> = { from };
 
-  // Button colours and radii, scored: a primary-looking selector counts more, secondary ones are skipped.
+  // Button colours, scored: a primary-looking selector counts more, secondary ones are skipped.
   const colorScore = new Map<string, number>();
-  const radii: { px: number; score: number }[] = [];
   for (const r of rules) {
     const sel = r.selector;
     if (!BUTTONISH.test(sel) || PSEUDO_STATE.test(sel)) continue;
@@ -225,9 +209,6 @@ export function brandFromCss(
     const bg = r.decls.get('background-color') ?? r.decls.get('background');
     const c = bg ? firstColor(resolveVars(bg, vars)) : null;
     if (c && (isChromatic(c) || isDarkNeutral(c))) colorScore.set(c, (colorScore.get(c) ?? 0) + weight * (isChromatic(c) ? 2 : 1));
-    const rad = r.decls.get('border-radius');
-    const px = rad ? toPx(resolveVars(rad, vars)) : null;
-    if (px !== null && px >= 0) radii.push({ px, score: weight });
   }
   const best = [...colorScore].sort((a, b) => b[1] - a[1])[0];
   if (best) {
@@ -252,27 +233,6 @@ export function brandFromCss(
     if (c && isChromatic(c)) {
       out.accent = c;
       from.accent = 'theme-color meta tag';
-    }
-  }
-
-  if (radii.length) {
-    const top = radii.sort((a, b) => b.score - a.score)[0]!;
-    out.corners = cornersFromPx(top.px);
-    from.corners = `button border-radius ${top.px >= 999 ? 'pill' : Math.round(top.px) + 'px'}`;
-  } else {
-    // No buttons: the site's most common corner radius (cards, inputs, menus), leaving out circles and pills (avatars, dots).
-    const count = new Map<string, number>();
-    for (const r of rules) {
-      const rad = r.decls.get('border-radius');
-      const px = rad ? toPx(resolveVars(rad, vars)) : null;
-      if (px === null || px < 0 || px >= 100) continue;
-      const k = cornersFromPx(px);
-      count.set(k, (count.get(k) ?? 0) + 1);
-    }
-    const top = [...count].sort((a, b) => b[1] - a[1])[0];
-    if (top && top[1] >= 2) {
-      out.corners = top[0] as Corners;
-      from.corners = 'most common border-radius';
     }
   }
 
@@ -456,7 +416,6 @@ export function brandAttributes(brand: Brand, logoUrl?: string): Record<string, 
   if (brand.accent) a['data-accent'] = brand.accent;
   if (brand.font) a['data-font'] = brand.font;
   if (brand.headingFont) a['data-heading-font'] = brand.headingFont;
-  if (brand.corners) a['data-corners'] = brand.corners;
   if (logoUrl) a['data-logo'] = logoUrl;
   return a;
 }
