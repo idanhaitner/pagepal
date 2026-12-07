@@ -1,0 +1,15 @@
+Pizzeria Il Gufo Rosso
+
+Pizze | Piccola | Media | Grande
+Margherita | 7,00 | 9,50 | 12,00
+Marinara | 6,00 | 8,00 | 10,50
+Diavola | 8,50 | 11,00 | 14,00
+Quattro Formaggi | 9,00 | 11,50 | 14,50
+Capricciosa | 9,00 | 12,00 | 15,00
+Ortolana | 8,00 | 10,50 | 13,50
+Prosciutto e Funghi | 8,50 | 11,50 | 14,50
+Bufalina | 10,00 | 13,00 | 16,50
+Tonno e Cipolla | 8,50 | 11,00 | 14,00
+Calzone Ripieno | 9,50 | — | —
+
+Fictional business, test image
