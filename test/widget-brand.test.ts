@@ -10,9 +10,8 @@ const mount = (o: Record<string, string>) => mountWidget({ tenant: 't', api: API
 const wrapOf = (h: ReturnType<typeof mount>) => h.root.querySelector('.w') as HTMLElement;
 
 describe('brand options: parseConfig', () => {
-  it('defaults: round corners, right side, system font, no logo', () => {
+  it('defaults: right side, system font, no logo', () => {
     const t = cfg({});
-    expect(t.corners).toBe('round');
     expect(t.position).toBe('right');
     expect(t.font).toBeUndefined();
     expect(t.headingFont).toBeUndefined();
@@ -26,10 +25,7 @@ describe('brand options: parseConfig', () => {
     for (const bad of ['"Inter"', 'Inter;color:red', 'a}b', 'Inter, serif', 'x'.repeat(41), "Comic'", 'url(x)', '-x'])
       expect(cfg({ 'data-font': bad }).font).toBeUndefined();
   });
-  it('corners and position are enums', () => {
-    expect(cfg({ 'data-corners': 'square' }).corners).toBe('square');
-    expect(cfg({ 'data-corners': 'soft' }).corners).toBe('soft');
-    expect(cfg({ 'data-corners': '0px' }).corners).toBe('round');
+  it('position is an enum', () => {
     expect(cfg({ 'data-position': 'left' }).position).toBe('left');
     expect(cfg({ 'data-position': 'top' }).position).toBe('right');
   });
@@ -41,12 +37,12 @@ describe('brand options: parseConfig', () => {
 });
 
 describe('brand options: mounted widget', () => {
-  it('sets fonts as CSS variables and corner/position classes', () => {
+  it('sets fonts as CSS variables and the position class; ignores data-corners (always round)', () => {
     const h = mount({ 'data-font': 'Inter', 'data-heading-font': 'Fraunces', 'data-corners': 'square', 'data-position': 'left' });
     const w = wrapOf(h);
     expect(w.style.getPropertyValue('--ff')).toContain('"Inter"');
     expect(w.style.getPropertyValue('--fh')).toContain('"Fraunces"');
-    expect(w.classList.contains('square')).toBe(true);
+    expect(w.classList.contains('square')).toBe(false);
     expect(w.classList.contains('left')).toBe(true);
   });
   it('font "page" makes the widget inherit the page font', () => {

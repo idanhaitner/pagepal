@@ -48,14 +48,14 @@ describe('prospect demo picks up the site look', () => {
   it('stores the brand and the logo, and the page and widget use them', async () => {
     const r = await make(files);
     const t = await getTenant(db, r.tenantId, now);
-    expect(t?.brand).toEqual({ accent: '#7a3e9d', font: 'Lora', fontFromGoogle: true, fontGeneric: 'serif', corners: 'soft', hasLogo: true });
+    expect(t?.brand).toEqual({ accent: '#7a3e9d', font: 'Lora', fontFromGoogle: true, fontGeneric: 'serif', hasLogo: true });
     const app = mkApp();
     const token = new URL(r.url).searchParams.get('t')!;
     const res = await app.request(`/p/${r.tenantId}?t=${token}`);
     const html = await res.text();
     expect(html).toContain('data-accent="#7a3e9d"');
     expect(html).toContain('data-font="page"');
-    expect(html).toContain('data-corners="soft"');
+    expect(html).not.toContain('data-corners');
     expect(html).toContain(`data-logo="${BASE}/p/${r.tenantId}/logo?t=${token}"`);
     expect(html).toContain('https://fonts.googleapis.com/css2?family=Lora&amp;display=swap');
     const csp = res.headers.get('content-security-policy')!;
@@ -104,7 +104,7 @@ describe('prospect demo picks up the site look', () => {
     expect(html).not.toContain('<script>alert');
     expect(html).not.toContain('body{display:none');
     expect(html).not.toContain('x;}');
-    expect(html).toContain('data-corners="soft"');
+    expect(html).not.toContain('data-corners');
   });
 
   it('purge removes an expired prospect logo', async () => {

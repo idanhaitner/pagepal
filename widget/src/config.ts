@@ -20,11 +20,9 @@ export interface Theme {
   headingFont?: string;
   /** Raw logo URL (http/https, no credentials). mountWidget also requires the page's or the API's origin. */
   logo?: string;
-  corners: Corners;
   position: 'left' | 'right';
 }
 
-export type Corners = 'square' | 'soft' | 'round';
 /** Plain family names only: no quotes, commas, semicolons or braces can reach CSS. */
 export const FONT_NAME = /^[A-Za-z0-9][A-Za-z0-9 -]{0,39}$/;
 
@@ -94,8 +92,6 @@ export function parseConfig(attr: (name: string) => string | null): Theme {
   const font = fontAttr('data-font');
   const headingFont = fontAttr('data-heading-font');
   const logo = logoUrl(attr('data-logo'));
-  const c = attr('data-corners');
-  const corners: Corners = c === 'square' || c === 'soft' ? c : 'round';
   return {
     lang: pickLang(attr('data-lang'), nav),
     title,
@@ -108,7 +104,6 @@ export function parseConfig(attr: (name: string) => string | null): Theme {
     ...(font ? { font } : {}),
     ...(headingFont ? { headingFont } : {}),
     ...(logo ? { logo } : {}),
-    corners,
     position: attr('data-position') === 'left' ? 'left' : 'right',
   };
 }
