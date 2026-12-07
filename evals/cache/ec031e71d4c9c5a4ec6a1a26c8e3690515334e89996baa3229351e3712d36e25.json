@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": false, \"reason\": \"The answer names Business and Enterprise but omits the expected fact that SSO uses SAML 2.0.\"}",
+ "inputTokens": 2193,
+ "outputTokens": 49,
+ "costUsd": 0.004876
+}

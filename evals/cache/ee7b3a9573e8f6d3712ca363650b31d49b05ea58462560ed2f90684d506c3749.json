@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Chuva leve não é motivo para cancelamento gratuito, mas oferecemos capas impermeáveis gratuitas. Se fecharmos por tempestade, gelo ou vento sustentado acima de 50 km/h, você pode escolher reembolso total ou remarcar gratuitamente para qualquer dia em até 12 meses. Se cancelar por causa de uma previsão do tempo, pode remarcar uma vez, sem custo, até 2 horas antes do horário de início.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/weather-cancellation.html",
+    "title": "Weather and cancellation | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 516
+ },
+ "inputTokens": 3050,
+ "outputTokens": 516,
+ "costUsd": 0.000563
+}

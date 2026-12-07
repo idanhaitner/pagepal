@@ -1,0 +1,23 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "The allergen table lists only wheat (小麦) for the vegetable udon (野菜うどんヴィーガン, ¥1,000). However, I can't say any dish is safe for an allergy. The restaurant uses one kitchen for wheat, buckwheat, egg, milk, shrimp, crab, peanuts and sesame, and shares cooking equipment and frying oil. The PDF notes that even dishes marked \"none\" may contain traces of allergens, and the frying oil is shared with the shrimp tempura. Please tell our staff about your shrimp allergy before ordering and confirm the dish is suitable for you.\n\nAllergy safety: please confirm with our staff directly before relying on this. You can also leave your email below and the team will get back to you.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/menu.pdf",
+    "title": "menu.pdf"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/menu.html",
+    "title": "お品書き | 霧浜亭"
+   }
+  ],
+  "handoff": true,
+  "outputTokens": 356
+ },
+ "inputTokens": 3831,
+ "outputTokens": 356,
+ "costUsd": 0.0005611
+}

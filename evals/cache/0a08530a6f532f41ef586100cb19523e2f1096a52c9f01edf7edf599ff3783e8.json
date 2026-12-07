@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer confirms a child seat can be reserved and states $5 per day; extra details (ages 1-4, 18 kg, city bikes only, summer demand) are supported by the documents.\"}",
+ "inputTokens": 2471,
+ "outputTokens": 74,
+ "costUsd": 0.005682
+}

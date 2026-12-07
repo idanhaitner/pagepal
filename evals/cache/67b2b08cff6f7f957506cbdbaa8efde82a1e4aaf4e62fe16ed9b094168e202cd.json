@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Hello! Our kids' bikes suit children aged 5 to 10 (110 to 140 cm tall). Children under 12 must be accompanied by an adult.\n\nI can answer in English, Spanish, French, German, Portuguese, Italian, Dutch and Arabic.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/kids.html",
+    "title": "Kids and child seats | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/bikes.html",
+    "title": "Our bikes and fleet | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 196
+ },
+ "inputTokens": 3017,
+ "outputTokens": 196,
+ "costUsd": 0.0003997
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States summer hours 8:30 am to 6:00 pm every day, with dates and extra details supported by the documents; written in Arabic.\"}",
+ "inputTokens": 2600,
+ "outputTokens": 66,
+ "costUsd": 0.00586
+}

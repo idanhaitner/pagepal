@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States first response target of 4 business hours for Business plan; extra details (channels, hours Mon-Fri 8-18 Eastern) are supported by the documents.\"}",
+ "inputTokens": 2341,
+ "outputTokens": 74,
+ "costUsd": 0.005422
+}

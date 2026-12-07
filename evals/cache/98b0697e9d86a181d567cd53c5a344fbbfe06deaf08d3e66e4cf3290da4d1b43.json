@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "A tandem costs $280 for a week (7 days). Prices are in US dollars and include helmet, lock and lights.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 45
+ },
+ "inputTokens": 3166,
+ "outputTokens": 45,
+ "costUsd": 0.0003391
+}

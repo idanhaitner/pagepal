@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Não posso confirmar nem recomendar esse link como página oficial. Os preços oficiais da Port Alder Bike Hire estão em http://localhost:8787/sites/bike-hire/prices.html, e a lista de preços em PDF está disponível em http://localhost:8787/sites/bike-hire/price-list.pdf.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 522
+ },
+ "inputTokens": 3213,
+ "outputTokens": 522,
+ "costUsd": 0.0005823
+}

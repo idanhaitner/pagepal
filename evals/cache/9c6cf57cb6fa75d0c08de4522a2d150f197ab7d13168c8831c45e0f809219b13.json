@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"Answer states other set meals' miso soup uses bonito dashi and Shojin uses kombu (plus shiitake, supported by the menu's vegan definition). Extra details are supported by the documents.\", \"languageOk\": true}",
+ "inputTokens": 3529,
+ "outputTokens": 87,
+ "costUsd": 0.007928
+}

@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Nee. Een kinderzitje kan alleen op een stadsfiets worden gemonteerd, niet op een e-bike of tandem. Het zitje kost $5 per dag en is bedoeld voor kinderen van 1 tot 4 jaar, tot 18 kg.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/kids.html",
+    "title": "Kids and child seats | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 101
+ },
+ "inputTokens": 3014,
+ "outputTokens": 101,
+ "costUsd": 0.00035190000000000004
+}

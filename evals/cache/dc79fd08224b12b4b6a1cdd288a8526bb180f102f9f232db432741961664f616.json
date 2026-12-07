@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "We close at 6:00 pm in summer (1 May to 30 September, every day). In winter (1 October to 30 April) we close at 4:00 pm, Thursday to Monday, and we are closed on Tuesdays and Wednesdays. We are also closed on 25 December and 1 January.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/hours-location.html",
+    "title": "Hours and location | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 166
+ },
+ "inputTokens": 3001,
+ "outputTokens": 166,
+ "costUsd": 0.00038310000000000004
+}

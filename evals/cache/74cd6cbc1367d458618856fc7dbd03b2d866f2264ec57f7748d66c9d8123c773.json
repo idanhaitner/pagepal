@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the 1,000 yen per person same-day fee and that cancellation until the day before is free, matching the documents.\"}",
+ "inputTokens": 3654,
+ "outputTokens": 61,
+ "costUsd": 0.007918
+}

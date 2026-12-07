@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Yes, these dishes are labeled vegan:\n\n- **精進定食 (Shojin set meal)**, ¥1,300: seasonal vegetable simmered dishes, sesame tofu, hijiki, brown rice, and miso soup made with kombu and dried shiitake dashi\n- **野菜うどん (Vegetable udon)**, ¥1,000: seasonal vegetables in a kombu and dried shiitake dashi\n- **わらび餅 (Warabi mochi)**, ¥500: served with kinako and black sugar syrup\n\nThe menu lists wheat and sesame as allergens for the shojin set meal, and wheat for the vegetable udon. The warabi mochi has no listed allergens.\n\nThe kitchen shares equipment and frying oil with dishes that contain allergens, so cross-contamination can't be fully ruled out. If you have an allergy, please tell the staff before ordering and confirm with them before relying on any dish.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/menu.html",
+    "title": "お品書き | 霧浜亭"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/menu.pdf",
+    "title": "menu.pdf"
+   }
+  ],
+  "outputTokens": 666
+ },
+ "inputTokens": 3818,
+ "outputTokens": 666,
+ "costUsd": 0.0007147999999999999
+}
