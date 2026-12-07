@@ -102,11 +102,11 @@ describe('fetchImage', () => {
     expect(await fetchImage('https://cdn.test/1.jpg', { siteOrigin: SITE, fetchFn: fn, resolver })).not.toBeNull();
   });
 
-  it('refuses non-2xx, under 20 KB, non-image bytes, and over 5 MB (streamed or declared)', async () => {
+  it('refuses non-2xx, under 8 KB, non-image bytes, and over 5 MB (streamed or declared)', async () => {
     const html = new TextEncoder().encode('<html>' + 'x'.repeat(30_000) + '</html>');
     const { fn } = stub({
       [`${SITE}/404.jpg`]: () => new Response(jpeg(30_000), { status: 404 }),
-      [`${SITE}/small.jpg`]: ok(jpeg(10_000)),
+      [`${SITE}/small.jpg`]: ok(jpeg(5_000)),
       [`${SITE}/html.jpg`]: ok(html),
       [`${SITE}/big.jpg`]: ok(jpeg(6 * 1024 * 1024)),
       [`${SITE}/declared.jpg`]: () => new Response(jpeg(30_000), { headers: { 'content-length': String(6 * 1024 * 1024) } }),
