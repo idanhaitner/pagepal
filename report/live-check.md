@@ -1,6 +1,6 @@
 # Live check
 
-Date: 2026-12-06T09:41:05.003Z
+Date: 2026-12-07T20:04:39.597Z
 API base: https://chatbot-api.idanhaitner.dev
 Site base: https://chatbot-demo.idanhaitner.dev
 Tenant: bike-hire
