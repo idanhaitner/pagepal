@@ -3,7 +3,7 @@ import type { Embedder } from '../ai/embedder.js';
 import type { Llm } from '../ai/llm.js';
 import { answerModelId } from '../config/models.js';
 import { filterLinks } from '../security/links.js';
-import type { Turn } from '../security/input.js';
+import { looksLikeInjection, type Turn } from '../security/input.js';
 import { checkSpend, recordUsage } from '../security/spend.js';
 import type { Tenant } from '../tenants/types.js';
 import { buildSystemPrompt, buildUserTurn, englishLike, MIN_SCORE, languageName, replyLanguage, scriptLanguage, unsupportedLatin, visitorLang } from './prompt.js';
@@ -18,7 +18,8 @@ export type AnswerSource = { kind: 'page' | 'owner'; url: string | null; title: 
 /** `ownerIds` (server-side only, never sent to the widget) lists the owner answers cited, for messages.sources. */
 /** `offTopic`: nothing on the site came close, so no email handoff is offered (gibberish, off-topic). */
 /** `handoff`: an answered reply that still offers the email handoff (allergy questions). */
-export type Answer = { status: 'answered' | 'not_sure'; text: string; sources: AnswerSource[]; ownerIds?: number[]; offTopic?: true; handoff?: true };
+/** `refused` (server-side only): the model called it OFF_TOPIC, it leaked the canary, or the message reads as an injection. Never an owner gap. */
+export type Answer = { status: 'answered' | 'not_sure'; text: string; sources: AnswerSource[]; ownerIds?: number[]; offTopic?: true; handoff?: true; refused?: true };
 
 export const OFF_TOPIC_TEXT = 'I can only help with questions about this website.';
 
@@ -114,6 +115,9 @@ export function mergeChunks(lists: RetrievedChunk[][], k: number): RetrievedChun
 
 const notSure = (): Answer => ({ status: 'not_sure', text: NOT_SURE_TEXT, sources: [] });
 const offTopic = (): Answer => ({ status: 'not_sure', text: OFF_TOPIC_TEXT, sources: [], offTopic: true });
+// The model's own OFF_TOPIC verdict and canary leaks are refusals. Low retrieval alone is not: a real question the site never covers lands there too.
+const refusedOffTopic = (): Answer => ({ ...offTopic(), refused: true });
+const leaked = (): Answer => ({ ...notSure(), refused: true });
 
 // `[1]`, `[1, 2]`, optionally preceded by whitespace (so "day [1]." becomes "day.").
 const MARKER = /[ \t]*\[\s*(\d+(?:\s*,\s*\d+)*)\s*\]/g;
@@ -154,7 +158,7 @@ export function withLanguagesNote(text: string, tenant: Tenant, message: string)
  */
 export async function answerQuestion(deps: AnswerDeps, tenant: Tenant, message: string, history: Turn[]): Promise<Answer> {
   const a = await answerQuestionInner(deps, tenant, message, history);
-  if (a.status === 'not_sure') return { ...a, text: withLanguagesNote(a.text, tenant, message) };
+  if (a.status === 'not_sure') return { ...a, text: withLanguagesNote(a.text, tenant, message), ...(looksLikeInjection(message) ? { refused: true as const } : {}) };
   if (!isAllergyQuestion(message)) return a;
   return { ...a, text: `${a.text}\n\n${allergyNote(visitorLang(message, tenant))}`, handoff: true };
 }
@@ -202,7 +206,8 @@ async function answerQuestionInner(
 
   const unusable = (r: string): boolean => leaksCanary(r, canary) || r.trim() === '' || r.includes('NOT_SURE') || isCodeOnly(r);
   let raw = res.text;
-  if (raw.includes('OFF_TOPIC')) return offTopic();
+  if (raw.includes('OFF_TOPIC')) return refusedOffTopic();
+  if (leaksCanary(raw, canary)) return leaked();
   if (unusable(raw)) return notSure();
 
   // Language guard (non-Latin scripts only): Haiku sometimes answers in English. One retry, spend permitting.
@@ -229,7 +234,8 @@ async function answerQuestionInner(
       ],
     });
     await recordUsage(db, tenant.id, model, retry.inputTokens, retry.outputTokens);
-    if (retry.text.includes('OFF_TOPIC')) return offTopic();
+    if (retry.text.includes('OFF_TOPIC')) return refusedOffTopic();
+    if (leaksCanary(retry.text, canary)) return leaked();
     if (unusable(retry.text)) return notSure();
     if (badness(retry.text) <= badness(raw)) raw = retry.text;
   }
@@ -262,6 +268,6 @@ async function answerQuestionInner(
   const stripped = tidy(raw.replace(MARKER, ''));
   const text = filterLinks(stripped, tenant.allowedLinkDomains).text;
   if (text.trim() === '') return notSure(); // output was only citation markers
-  if (leaksCanary(text, canary)) return notSure(); // transforms may have reassembled a split canary
+  if (leaksCanary(text, canary)) return leaked(); // transforms may have reassembled a split canary
   return { status: 'answered', text: withLanguagesNote(text, tenant, message), sources, ...(ownerIds.length ? { ownerIds } : {}) };
 }
