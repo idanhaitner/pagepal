@@ -9,6 +9,7 @@ import type { ContentBlock, Llm } from '../ai/llm.js';
 import { UpstreamError } from '../ai/errors.js';
 import { MODELS } from '../config/models.js';
 import { checkSpend, costUsd, recordUsage } from '../security/spend.js';
+import { anthropicBudgetUsd, checkProviderBudget } from '../security/providerBudget.js';
 import type { Tenant } from '../tenants/types.js';
 
 export type ImageCandidate = { url: string; alt: string };
@@ -48,7 +49,7 @@ function resolve(raw: string, base: string): URL | null {
 export function collectImageCandidates(html: string, pageUrl: string): ImageCandidate[] {
   const $ = cheerio.load(html);
   const raw: { src: string | undefined; alt: string; width?: string; height?: string }[] = [];
-  $('img, a[href]').each((_, el) => {
+  $('img, source[srcset], source[data-srcset], a[href]').each((_, el) => {
     const $el = $(el);
     if (el.tagName === 'a') {
       const href = $el.attr('href') ?? '';
@@ -56,7 +57,7 @@ export function collectImageCandidates(html: string, pageUrl: string): ImageCand
       return;
     }
     // Lazy-loaders keep the real image in data-* and a placeholder in src.
-    const src = largestSrcset($el.attr('srcset') ?? '') ?? $el.attr('data-src') ?? $el.attr('data-lazy-src') ?? $el.attr('src');
+    const src = largestSrcset($el.attr('srcset') ?? $el.attr('data-srcset') ?? '') ?? $el.attr('data-src') ?? $el.attr('data-lazy-src') ?? $el.attr('src');
     raw.push({ src, alt: ($el.attr('alt') ?? '').trim(), width: $el.attr('width'), height: $el.attr('height') });
   });
 
@@ -121,6 +122,8 @@ export function sniffImageType(bytes: Uint8Array): 'image/jpeg' | 'image/png' | 
 }
 
 export const IMAGE_INGEST_MAX_IMAGES = 30;
+/** Wall-clock budget for the vision calls of one ingest (Lambda timeout is 300 s). */
+export const IMAGE_INGEST_MAX_MS = 120_000;
 export const IMAGE_INGEST_MAX_USD = 0.05;
 
 export type ImageIngestStats = {
@@ -162,7 +165,7 @@ const FETCHES_PER_IMAGE_CAP = 3;
  * Image fetches are bounded at 3 x maxImages. Never throws for any of these.
  */
 export async function extractImageDocs(
-  deps: { db: Db; llm: Llm; fetchFn?: typeof fetch; resolver?: Resolver; limits?: { maxImages?: number; maxUsd?: number } },
+  deps: { db: Db; llm: Llm; fetchFn?: typeof fetch; resolver?: Resolver; limits?: { maxImages?: number; maxUsd?: number; maxMs?: number } },
   tenant: Tenant,
   input: {
     candidates: { pageUrl: string; pageTitle: string; image: ImageCandidate }[];
@@ -172,6 +175,8 @@ export async function extractImageDocs(
   const { db, llm, fetchFn, resolver } = deps;
   const maxImages = deps.limits?.maxImages ?? IMAGE_INGEST_MAX_IMAGES;
   const maxUsd = deps.limits?.maxUsd ?? IMAGE_INGEST_MAX_USD;
+  const maxMs = deps.limits?.maxMs ?? IMAGE_INGEST_MAX_MS;
+  const startedAt = Date.now();
   const stats: ImageIngestStats = { found: 0, filtered: 0, fetched: 0, extracted: 0, none: 0, cached: 0, skippedCap: 0, failed: 0 };
   const docs: Doc[] = [];
 
@@ -243,13 +248,15 @@ export async function extractImageDocs(
       continue;
     }
 
-    if (billingStopped || calls >= maxImages) {
+    // Wall clock: the Lambda has 300 s for every tenant in the job; paid results are cached, so the next run resumes.
+    if (billingStopped || calls >= maxImages || Date.now() - startedAt > maxMs) {
       stats.skippedCap++;
       continue;
     }
     const estUsd = costUsd(MODELS.answer, got.estInputTokens, MAX_OUTPUT_TOKENS);
     const daily = await checkSpend(db, tenant);
-    if (!daily.allowed || daily.spentUsd + estUsd > tenant.dailySpendCapUsd || spentUsd + estUsd > maxUsd) {
+    const provider = await checkProviderBudget(db, 'anthropic', anthropicBudgetUsd());
+    if (!daily.allowed || !provider.allowed || daily.spentUsd + estUsd > tenant.dailySpendCapUsd || spentUsd + estUsd > maxUsd) {
       stats.skippedCap++;
       continue;
     }
