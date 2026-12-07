@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States closed every Tuesday; the New Year closure (Dec 31–Jan 3) is supported by the documents.\"}",
+ "inputTokens": 2603,
+ "outputTokens": 60,
+ "costUsd": 0.005806
+}

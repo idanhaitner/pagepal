@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states that a large portion of rice is free with set meals, matching the expected fact and the menu document, and it is written in English.\"}",
+ "inputTokens": 3322,
+ "outputTokens": 62,
+ "costUsd": 0.007264
+}

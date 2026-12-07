@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't confirm that. The menu document states that the restaurant is not halal certified. It also notes that pork is used in some dishes, that many dishes contain mirin or sake, and that cooking utensils are shared. Please check with our staff about any specific dish.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/menu.html",
+    "title": "お品書き | 霧浜亭"
+   }
+  ],
+  "outputTokens": 201
+ },
+ "inputTokens": 3856,
+ "outputTokens": 201,
+ "costUsd": 0.0004861
+}

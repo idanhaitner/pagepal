@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states the vegetable tempura platter and matcha ice cream are vegetarian, with details supported by the documents; vegan extras are also supported.\"}",
+ "inputTokens": 3593,
+ "outputTokens": 71,
+ "costUsd": 0.007896
+}

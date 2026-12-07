@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Opening hours:\n- Lunch: 11:30–14:30 (last order 14:00)\n- Dinner: 17:30–21:30 (last order 21:00)\n- Closed: Tuesdays, and New Year's (December 31 to January 3)",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/access.html",
+    "title": "アクセス・営業時間 | 霧浜亭"
+   }
+  ],
+  "outputTokens": 88
+ },
+ "inputTokens": 3105,
+ "outputTokens": 88,
+ "costUsd": 0.0003545
+}

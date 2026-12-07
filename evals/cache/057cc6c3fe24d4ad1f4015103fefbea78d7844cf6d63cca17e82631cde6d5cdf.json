@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States draft beer at 600 yen; tax-included and non-alcoholic beer 450 yen are supported by the menu documents.\"}",
+ "inputTokens": 3584,
+ "outputTokens": 64,
+ "costUsd": 0.007808
+}
