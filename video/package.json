@@ -23,7 +23,9 @@
   },
   "scripts": {
     "studio": "remotion studio",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "render": "remotion render Portfolio out/portfolio-60s.mp4 --codec h264 --crf 20 --props=\"{\\\"music\\\":$(test -f public/music.mp3 && echo true || echo false)}\"",
+    "still": "remotion still Poster out/poster.png"
   },
   "allowScripts": {
     "esbuild": false

@@ -19,6 +19,8 @@ export const PROOF: { value: string; label: string; source: string }[] = [
   { value: '$0.25', label: 'about, per 1,000 chats', source: 'README.md' },
 ];
 
+export const PROOF_TITLE = 'Measured, not promised.';
+
 /** Optional sub-line under the 9/9 row (report/live-check.md, rate limit row). */
 export const RATE_LINE = '21st message in 10 minutes: blocked';
 
