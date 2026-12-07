@@ -1,8 +1,8 @@
 import { Video } from '@remotion/media';
-import { AbsoluteFill, Freeze, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Easing, Freeze, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import type { Rect, Take } from '../manifest';
 import { VIEW } from '../manifest';
-import { C, EASE } from '../theme';
+import { C, TEAL, type Tint } from '../theme';
 import { Caption } from '../ui/Caption';
 import { Highlight, type Camera } from '../ui/Highlight';
 import { Stamp } from '../ui/Stamp';
@@ -23,7 +23,7 @@ export function targetCamera(panel: Rect): Camera {
 }
 
 /** One live-demo scene: real footage with the dead time cut (typing at 2x, the AI wait removed, answers untouched). */
-export const DemoScene = ({ take, captions, variant }: { take: Take; captions: string[]; variant: Variant }) => {
+export const DemoScene = ({ take, captions, variant, tint = TEAL }: { take: Take; captions: string[]; variant: Variant; tint?: Tint }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const src = staticFile(take.file);
@@ -37,15 +37,18 @@ export const DemoScene = ({ take, captions, variant }: { take: Take; captions: s
   const answerAt = a + b; // scene frame where the answer segment starts
 
   const target = targetCamera(take.rects.panel);
-  const z = interpolate(frame, [answerAt + 6, answerAt + 36], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: EASE });
+  const z = interpolate(frame, [answerAt + 2, answerAt + 42], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic) });
   const cam: Camera = { s: 1 + (target.s - 1) * z, tx: target.tx * z, ty: target.ty * z };
-  const fade = interpolate(frame, [0, 8], [0, 1], { extrapolateRight: 'clamp' });
+  // A slow push toward the panel for the whole scene, so the picture never sits still (the last frame is held for reading time).
+  const push = interpolate(frame, [0, durationInFrames], [1, 1.06]);
+  const origin = `${target.tx + target.s * (take.rects.panel.x + take.rects.panel.w / 2)}px ${target.ty + target.s * (take.rects.panel.y + take.rects.panel.h / 2)}px`;
   const markAt = answerAt + 40;
   const maxWidth = Math.max(700, target.tx + target.s * take.rects.panel.x - 110 - 60);
   const video = { width: VIEW.w, height: VIEW.h } as const;
 
   return (
-    <AbsoluteFill style={{ backgroundColor: C.bg, opacity: fade }}>
+    <AbsoluteFill style={{ backgroundColor: tint.bg }}>
+      <AbsoluteFill style={{ transform: `scale(${push})`, transformOrigin: origin }}>
       <AbsoluteFill style={{ transform: `translate(${cam.tx}px, ${cam.ty}px) scale(${cam.s})`, transformOrigin: '0 0' }}>
         <Sequence durationInFrames={a} name="Site and typing (2x)">
           <Video src={src} playbackRate={2} style={video} muted />
@@ -67,13 +70,14 @@ export const DemoScene = ({ take, captions, variant }: { take: Take; captions: s
       {variant === 'attack' && (
         <AbsoluteFill style={{ boxShadow: `inset 0 0 160px 30px ${C.red}`, opacity: interpolate(frame, [a * 0.3, a * 0.5, answerAt, answerAt + 10], [0, 0.75, 0.75, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) }} />
       )}
-      <Caption lines={captions} at={[10, markAt]} maxWidth={maxWidth} />
-      {variant === 'answer' && take.rects.sources && <Highlight rect={take.rects.sources} cam={cam} at={markAt} />}
-      {variant === 'not-sure' && take.rects.form && <Highlight rect={take.rects.form} cam={cam} at={markAt} />}
-      {variant === 'language' && take.rects.highlight && <Highlight rect={take.rects.highlight} cam={cam} at={markAt} underline />}
+      {variant === 'answer' && take.rects.sources && <Highlight rect={take.rects.sources} cam={cam} at={markAt} color={tint.mark} />}
+      {variant === 'not-sure' && take.rects.form && <Highlight rect={take.rects.form} cam={cam} at={markAt} color={tint.mark} />}
+      {variant === 'language' && take.rects.highlight && <Highlight rect={take.rects.highlight} cam={cam} at={markAt} color={tint.mark} underline />}
       {variant === 'attack' && (
         <Stamp text="BLOCKED" at={markAt} x={target.tx + target.s * (take.rects.answer.x + take.rects.answer.w / 2)} y={target.ty + target.s * (take.rects.answer.y + take.rects.answer.h) + 120} />
       )}
+      </AbsoluteFill>
+      <Caption lines={captions} at={[10, markAt]} maxWidth={maxWidth} tint={tint} />
     </AbsoluteFill>
   );
 };
