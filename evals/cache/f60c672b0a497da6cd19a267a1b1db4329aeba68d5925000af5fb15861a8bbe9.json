@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the fried oyster set meal at 1,600 yen and the December to February period. The other items match the documents.\", \"languageOk_note\": \"English\"}",
+ "inputTokens": 3559,
+ "outputTokens": 71,
+ "costUsd": 0.007828
+}

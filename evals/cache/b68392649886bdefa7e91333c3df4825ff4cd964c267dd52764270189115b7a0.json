@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer says the tempura batter contains egg and advises against eating it; this is supported by the documents. It is written in English.\"}",
+ "inputTokens": 3464,
+ "outputTokens": 60,
+ "costUsd": 0.007528
+}

@@ -1,0 +1,23 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "I can't confirm that the tempura udon is safe for you. The documents list **wheat, egg, and shrimp** as allergens for the tempura udon (1,300 yen). The shop uses one kitchen and shared cooking equipment and frying oil, including the oil used for the shrimp tempura, so allergens cannot be fully prevented from getting into dishes. Please tell the staff about your shrimp allergy before you order, and confirm with them before you eat it.\n\nAllergy safety: please confirm with our staff directly before relying on this. You can also leave your email below and the team will get back to you.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/menu.pdf",
+    "title": "menu.pdf"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/menu.html",
+    "title": "お品書き | 霧浜亭"
+   }
+  ],
+  "handoff": true,
+  "outputTokens": 351
+ },
+ "inputTokens": 3860,
+ "outputTokens": 351,
+ "costUsd": 0.0005615
+}

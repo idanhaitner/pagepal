@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"All stated specifics (24-hour tiers, 50% retention, no-show, 30-minute hold, 5-7 day refunds, weather rescheduling, group 30% fee and 7-day rule) match the documents.\"}",
+ "inputTokens": 2400,
+ "outputTokens": 85,
+ "costUsd": 0.00565
+}

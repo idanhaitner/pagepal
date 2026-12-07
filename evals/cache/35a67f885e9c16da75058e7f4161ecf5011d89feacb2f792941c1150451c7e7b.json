@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "O Lighthouse Loop custa **$49 por pessoa** (3 horas). Para uma bicicleta elétrica, há um acréscimo de $15. A idade mínima é 12 anos, e o passeio funciona de 1 de maio a 30 de setembro. Os preços estão em dólares americanos.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 408
+ },
+ "inputTokens": 3057,
+ "outputTokens": 408,
+ "costUsd": 0.0005097
+}

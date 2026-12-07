@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Puoi configurare fino a 10 endpoint webhook per workspace. I webhook sono disponibili dal piano Team in su.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/webhooks.html",
+    "title": "Webhooks | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 51
+ },
+ "inputTokens": 2528,
+ "outputTokens": 51,
+ "costUsd": 0.0002783
+}

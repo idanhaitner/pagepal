@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States Harbour Highlights costs $25 per child aged 8-15, minimum age 8; supported by documents and matches the expected fact. Written in Arabic.\"}",
+ "inputTokens": 2893,
+ "outputTokens": 75,
+ "costUsd": 0.006536
+}

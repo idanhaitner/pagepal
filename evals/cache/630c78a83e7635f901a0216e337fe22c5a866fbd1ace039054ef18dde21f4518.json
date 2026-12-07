@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"All stated prices match the price table, helmet/lock/lights inclusion is supported, hourly and half-day rates exist, and the answer asks a clarifying question.\"}",
+ "inputTokens": 2410,
+ "outputTokens": 67,
+ "costUsd": 0.00549
+}

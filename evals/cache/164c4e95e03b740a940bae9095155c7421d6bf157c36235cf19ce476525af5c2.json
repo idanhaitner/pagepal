@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states Team $8 and Business $16 per seat per month, matching the expected facts; the extra annual prices and seat definition are supported by the documents.\"}",
+ "inputTokens": 2550,
+ "outputTokens": 72,
+ "costUsd": 0.00582
+}

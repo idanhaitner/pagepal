@@ -1,0 +1,27 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Here's how member limits work on Pagestack:\n\n- **Free plan:** up to 5 members in total, of any role.\n- **Team plan:** 3 to 100 paid seats.\n- **Business plan:** 10 seats minimum.\n- **Enterprise plan:** 100 seats minimum, with custom pricing.\n\nOnly Owners, Admins and Editors count as paid seats. Commenters, Viewers and guests are free, although guests have their own limits: 10 per workspace on Team, 50 on Business, and custom on Enterprise.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/seats.html",
+    "title": "Seats and members | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/workspaces-roles.html",
+    "title": "Workspaces and roles | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 201
+ },
+ "inputTokens": 2808,
+ "outputTokens": 201,
+ "costUsd": 0.0003813
+}

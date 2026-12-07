@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states Team minimum is 3 seats, in Dutch; extra details (max 100, Business 10, Enterprise 100) are supported by documents.\"}",
+ "inputTokens": 2337,
+ "outputTokens": 73,
+ "costUsd": 0.005404
+}

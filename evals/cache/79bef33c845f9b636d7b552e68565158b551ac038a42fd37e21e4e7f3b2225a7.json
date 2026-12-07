@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"All stated details (14-day and 7-day windows, monthly policy, seat refunds, billing email, 5-10 business days, bank transfer) match the refund document.\"}",
+ "inputTokens": 1920,
+ "outputTokens": 67,
+ "costUsd": 0.00451
+}

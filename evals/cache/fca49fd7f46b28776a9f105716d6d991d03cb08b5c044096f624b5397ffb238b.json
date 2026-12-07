@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Der Download-Link für einen Workspace-Export ist 48 Stunden gültig. Der Link wird per E-Mail zugestellt. Nur Owner und Admins können einen ganzen Workspace exportieren.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/import-export.html",
+    "title": "Importing and exporting | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 81
+ },
+ "inputTokens": 2676,
+ "outputTokens": 81,
+ "costUsd": 0.0003081
+}

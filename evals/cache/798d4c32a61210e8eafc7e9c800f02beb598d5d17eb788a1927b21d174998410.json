@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states access tokens last 1 hour, and the refresh token detail (30 days) is supported by the documents. It is written in Italian.\"}",
+ "inputTokens": 2390,
+ "outputTokens": 67,
+ "costUsd": 0.00545
+}
