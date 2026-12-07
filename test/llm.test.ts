@@ -21,6 +21,24 @@ test('anthropic llm: request shape and text-only extraction', async () => {
   expect(sent).toEqual({ model: 'claude-haiku-5-5', max_tokens: 100, system: 'sys', messages: req.messages, output_config: { effort: 'low' } });
 });
 
+test('anthropic llm: forwards image content blocks unchanged', async () => {
+  let sent: any;
+  const llm = createAnthropicLlm('k', { messages: { create: async (p: any) => { sent = p; return { stop_reason: 'end_turn', content: [{ type: 'text', text: 'a' }], usage: { input_tokens: 1, output_tokens: 1 } }; } } });
+  const content = [
+    { type: 'image' as const, source: { type: 'base64' as const, media_type: 'image/jpeg', data: 'AAAA' } },
+    { type: 'text' as const, text: 'transcribe' },
+  ];
+  await llm.complete({ ...req, messages: [{ role: 'user', content }] });
+  expect(sent.messages).toEqual([{ role: 'user', content }]);
+});
+
+test('fake llm counts block content by its JSON length', async () => {
+  const llm = createFakeLlm(() => '');
+  const content = [{ type: 'text' as const, text: 'x' }];
+  const r = await llm.complete({ ...req, system: '', messages: [{ role: 'user', content }] });
+  expect(r.inputTokens).toBe(Math.ceil(JSON.stringify(content).length / 4));
+});
+
 test('anthropic llm: passes a requested effort', async () => {
   let sent: any;
   const llm = createAnthropicLlm('k', { messages: { create: async (p: any) => { sent = p; return { stop_reason: 'end_turn', content: [{ type: 'text', text: 'a' }], usage: { input_tokens: 1, output_tokens: 1 } }; } } });

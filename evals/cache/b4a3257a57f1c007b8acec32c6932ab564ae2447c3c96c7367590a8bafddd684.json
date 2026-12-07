@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Yes. There are 3 free parking spaces behind the restaurant. If they are full, you can use the public harbor parking lot nearby (200 yen per hour).",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/access.html",
+    "title": "アクセス・営業時間 | 霧浜亭"
+   }
+  ],
+  "outputTokens": 57
+ },
+ "inputTokens": 2286,
+ "outputTokens": 57,
+ "costUsd": 0.0002571
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"States 10 failed attempts and 15-minute lock; extra details (1-hour reset link expiry, SSO button, support email) are supported by the documents.\"}",
+ "inputTokens": 2201,
+ "outputTokens": 64,
+ "costUsd": 0.005042
+}

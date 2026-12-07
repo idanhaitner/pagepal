@@ -1,10 +1,15 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { UpstreamError } from './errors.js';
 
+export type ContentBlock =
+  | { type: 'text'; text: string }
+  | { type: 'image'; source: { type: 'base64'; media_type: string; data: string } }
+  | { type: 'document'; source: { type: 'base64'; media_type: 'application/pdf'; data: string } };
+
 export interface LlmRequest {
   model: string;
   system: string;
-  messages: { role: 'user' | 'assistant'; content: string }[];
+  messages: { role: 'user' | 'assistant'; content: string | ContentBlock[] }[];
   maxTokens: number;
   /** Thinking depth; defaults to 'low'. */
   effort?: 'low' | 'medium' | 'high';
@@ -71,7 +76,7 @@ export function createFakeLlm(script: (req: LlmRequest) => string): Llm & { call
     async complete(req) {
       calls.push(req);
       const text = script(req);
-      const inLen = req.system.length + req.messages.reduce((s, m) => s + m.content.length, 0);
+      const inLen = req.system.length + req.messages.reduce((s, m) => s + (typeof m.content === 'string' ? m.content : JSON.stringify(m.content)).length, 0);
       return { text, inputTokens: Math.ceil(inLen / 4), outputTokens: Math.ceil(text.length / 4) };
     },
   };

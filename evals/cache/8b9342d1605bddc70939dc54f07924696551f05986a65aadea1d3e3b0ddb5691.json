@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "The documents don't label the edamame (枝豆, ¥400) as vegan. Only the dishes marked 【ヴィーガン】 are labelled that way. Dishes without a label may contain meat, fish, or bonito dashi, so please check with our staff before ordering if you need a vegan dish.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/menu.html",
+    "title": "お品書き | 霧浜亭"
+   }
+  ],
+  "outputTokens": 553
+ },
+ "inputTokens": 3816,
+ "outputTokens": 553,
+ "costUsd": 0.0006581
+}

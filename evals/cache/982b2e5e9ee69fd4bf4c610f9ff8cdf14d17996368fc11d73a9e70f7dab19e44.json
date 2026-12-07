@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "ساعات عمل فريق الدعم هي من الاثنين إلى الجمعة، من الساعة 8:00 حتى 18:00 بتوقيت شرق الولايات المتحدة (UTC-5/UTC-4).",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/support.html",
+    "title": "Contacting support | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 85
+ },
+ "inputTokens": 2587,
+ "outputTokens": 85,
+ "costUsd": 0.0003012
+}

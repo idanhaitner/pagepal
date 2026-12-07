@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer lists all three vegan dishes (Shojin set, vegetable udon, warabi mochi); extra details on prices, allergens and shared kitchen match the documents.\"}",
+ "inputTokens": 3638,
+ "outputTokens": 79,
+ "costUsd": 0.008066
+}

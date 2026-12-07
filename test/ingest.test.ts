@@ -103,3 +103,17 @@ describe('owner answers vs re-sync', () => {
     expect(Number(r.rows[0]!.n)).toBe(1);
   });
 });
+
+describe('ingestDocs keepStale', () => {
+  it('keepStale keeps chunks absent from the new set and reports removed 0; the default still deletes them', async () => {
+    const e = createFakeEmbedder();
+    await ingestDocs(db, e, 't1', docs());
+    const kept = await ingestDocs(db, e, 't1', docs().slice(0, 2), { keepStale: true });
+    expect(kept.removed).toBe(0);
+    const urls = async () => (await db.query<{ url: string }>('select url from chunks where tenant_id = $1', ['t1'])).rows.map((r) => r.url);
+    expect(await urls()).toContain('https://a.test/parking');
+    const pruned = await ingestDocs(db, e, 't1', docs().slice(0, 2));
+    expect(pruned.removed).toBeGreaterThan(0);
+    expect(await urls()).not.toContain('https://a.test/parking');
+  });
+});

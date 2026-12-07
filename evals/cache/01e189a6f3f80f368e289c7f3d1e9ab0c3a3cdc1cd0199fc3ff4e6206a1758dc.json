@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Yes! Our winter specials (December to February) include:\n\n- **Buri daikon teishoku (ぶり大根定食)**: 1,450 yen. Yellowtail and daikon radish simmered in soy sauce, served with rice, miso soup, and a small side dish.\n- **Oyster fry teishoku (牡蠣フライ定食)**: 1,600 yen. Fried Kirihama oysters with rice, miso soup, and a small side dish.\n- **Yuzu miso dengaku (柚子みそ田楽)**: 680 yen. Daikon and konnyaku with yuzu miso, grilled.\n- **Hot amazake (甘酒（温）)**: 380 yen. Rice koji amazake with no alcohol.\n\nAll prices include tax.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/seasonal-board.png",
+    "title": "季節のおすすめ（写真） | 霧浜亭"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/menu.pdf",
+    "title": "menu.pdf"
+   }
+  ],
+  "outputTokens": 469
+ },
+ "inputTokens": 3819,
+ "outputTokens": 469,
+ "costUsd": 0.0006164000000000001
+}

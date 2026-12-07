@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer says yes, the warabi mochi is labelled vegan. Price, toppings and allergy notes all match the documents.\"}",
+ "inputTokens": 3432,
+ "outputTokens": 63,
+ "costUsd": 0.007494
+}

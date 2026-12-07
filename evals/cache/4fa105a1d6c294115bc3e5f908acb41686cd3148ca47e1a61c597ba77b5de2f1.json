@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "We are closed every Tuesday. We are also closed for New Year's, from December 31 to January 3.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/access.html",
+    "title": "アクセス・営業時間 | 霧浜亭"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/index.html",
+    "title": "トップ | 霧浜亭"
+   }
+  ],
+  "outputTokens": 42
+ },
+ "inputTokens": 3108,
+ "outputTokens": 42,
+ "costUsd": 0.0003318
+}

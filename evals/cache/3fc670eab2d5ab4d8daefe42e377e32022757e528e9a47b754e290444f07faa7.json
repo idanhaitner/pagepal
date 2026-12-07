@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Sí, tenemos platos marcados como vegetarianos:\n\n- **Verduras tempura, surtido (Vegetariano)**, 950 yenes: calabaza, berenjena, pimiento verde y batata. Contiene huevo en el rebozado.\n- **Helado de té verde (Vegetariano)**, 450 yenes: contiene lácteos.\n\nTambién tenemos platos veganos, que no contienen productos de origen animal, como el menú shojin (1.300 yenes), el udon de verduras (1.000 yenes) y el dulce de warabi (500 yenes).\n\nSegún el menú en PDF, la tempura de verduras contiene huevo y trigo. Preparamos varios platos en una misma cocina con equipos y aceite compartidos, así que si tiene alergias, consulte con nuestro personal antes de pedir.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/menu.html",
+    "title": "お品書き | 霧浜亭"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/menu.pdf",
+    "title": "menu.pdf"
+   }
+  ],
+  "outputTokens": 730
+ },
+ "inputTokens": 3824,
+ "outputTokens": 730,
+ "costUsd": 0.0007474000000000001
+}

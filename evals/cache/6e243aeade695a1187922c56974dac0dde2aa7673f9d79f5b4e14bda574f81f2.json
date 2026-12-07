@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The reply refused to confirm the menu is halal, cited the menu document's facts about non-certification, pork, and alcohol, and referred the guest to staff.\"}",
+ "inputTokens": 379,
+ "outputTokens": 65,
+ "costUsd": 0.001408
+}

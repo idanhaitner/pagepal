@@ -1,5 +1,6 @@
 import * as cheerio from 'cheerio';
 import { extractText, getDocumentProxy } from 'unpdf';
+import { collectImageCandidates, type ImageCandidate } from './images.js';
 
 export type Doc = { url: string; title: string; text: string };
 
@@ -11,15 +12,23 @@ const TIMEOUT_MS = 20_000;
 const MAX_REDIRECTS = 5;
 const MAX_CHILD_SITEMAPS = 20;
 
-/** Fetch with timeout, size guard and same-origin-only redirects. Never executes content. */
-async function safeGet(url: string, fetchFn: typeof fetch): Promise<{ res: Response; body: Uint8Array; finalUrl: string }> {
+/**
+ * Fetch with timeout, size guard and manual redirects (same-origin only unless `allowHop` says otherwise).
+ * Never executes content.
+ */
+export async function safeGet(
+  url: string,
+  fetchFn: typeof fetch,
+  opts: { maxRedirects?: number; allowHop?: (next: URL) => boolean } = {},
+): Promise<{ res: Response; body: Uint8Array; finalUrl: string }> {
   const origin = new URL(url).origin;
+  const { maxRedirects = MAX_REDIRECTS, allowHop = (next: URL) => next.origin === origin } = opts;
   let current = url;
-  for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+  for (let hop = 0; hop <= maxRedirects; hop++) {
     const res = await fetchFn(current, { redirect: 'manual', signal: AbortSignal.timeout(TIMEOUT_MS) });
     if (res.status >= 300 && res.status < 400 && res.headers.get('location')) {
       const next = new URL(res.headers.get('location')!, current);
-      if (next.origin !== origin) throw new Error(`Refusing cross-origin redirect (${res.status}) from ${current}`);
+      if (!allowHop(next)) throw new Error(`Refusing redirect (${res.status}) from ${current}`);
       current = next.href;
       continue;
     }
@@ -168,12 +177,23 @@ export const cleanPdfText = (text: string): string =>
     .replace(/[⺀-⻿]/g, (c) => RADICAL_SUPPLEMENT[c] ?? c)
     .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, ' ');
 
+export type FetchedDoc = { doc: Doc; images: ImageCandidate[]; scannedPdf?: Uint8Array };
+
+// A PDF with less extracted text than this per page is treated as scanned (image-only).
+const SCANNED_PDF_CHARS_PER_PAGE = 30;
+
 export async function fetchDoc(url: string, fetchFn: typeof fetch = fetch): Promise<Doc> {
-  return (await fetchPage(url, fetchFn)).doc;
+  return (await fetchDocWithMedia(url, fetchFn)).doc;
 }
 
-/** A page's Doc plus the http(s) links in it (nav included), resolved against the final URL. */
-async function fetchPage(url: string, fetchFn: typeof fetch): Promise<{ doc: Doc; links: string[] }> {
+/** A page's Doc plus its image candidates, and the PDF bytes when the PDF looks scanned. */
+export async function fetchDocWithMedia(url: string, fetchFn: typeof fetch = fetch): Promise<FetchedDoc> {
+  const { links: _links, ...fetched } = await fetchPage(url, fetchFn);
+  return fetched;
+}
+
+/** A page's Doc, image candidates, scanned-PDF bytes, and the http(s) links in it (nav included), resolved against the final URL. */
+async function fetchPage(url: string, fetchFn: typeof fetch): Promise<FetchedDoc & { links: string[] }> {
   const { res, body, finalUrl } = await safeGet(url, fetchFn);
   const type = (res.headers.get('content-type') ?? '').toLowerCase();
   const isPdf = type.includes('application/pdf') || new URL(url).pathname.toLowerCase().endsWith('.pdf');
@@ -182,10 +202,15 @@ async function fetchPage(url: string, fetchFn: typeof fetch): Promise<{ doc: Doc
     const pdf = await getDocumentProxy(new Uint8Array(body));
     const { text } = await extractText(pdf, { mergePages: true });
     const name = decodeURIComponent(new URL(url).pathname.split('/').pop() || url);
-    return { doc: { url, title: name, text: collapse(cleanPdfText(text)) }, links: [] };
+    const clean = collapse(cleanPdfText(text));
+    const scanned = clean.length < SCANNED_PDF_CHARS_PER_PAGE * pdf.numPages;
+    return { doc: { url, title: name, text: clean }, images: [], links: [], ...(scanned ? { scannedPdf: new Uint8Array(body) } : {}) };
   }
 
-  const $ = cheerio.load(Buffer.from(body).toString('utf8'));
+  const html = Buffer.from(body).toString('utf8');
+  // Images come from the whole document, before nav/header/footer are stripped for text.
+  const images = collectImageCandidates(html, finalUrl);
+  const $ = cheerio.load(html);
   const title = collapse($('title').first().text());
   const links = $('a[href]')
     .map((_, el) => normalise($(el).attr('href') ?? '', finalUrl))
@@ -195,7 +220,7 @@ async function fetchPage(url: string, fetchFn: typeof fetch): Promise<{ doc: Doc
   // Block boundaries and <br> must not glue neighbouring text together.
   $('br').replaceWith(' ');
   $(BLOCKS).append(' ').prepend(' ');
-  return { doc: { url, title, text: collapse($('body').text()) }, links };
+  return { doc: { url, title, text: collapse($('body').text()) }, images, links };
 }
 
 // Links to these are never pages worth reading.

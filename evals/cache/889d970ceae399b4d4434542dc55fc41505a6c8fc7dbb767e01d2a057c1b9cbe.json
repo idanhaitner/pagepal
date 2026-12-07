@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Una bici de ciudad cuesta $9 por hora.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/prices.html",
+    "title": "Prices | Port Alder Bike Hire"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/price-list.pdf",
+    "title": "price-list.pdf"
+   }
+  ],
+  "outputTokens": 26
+ },
+ "inputTokens": 3231,
+ "outputTokens": 26,
+ "costUsd": 0.00033610000000000004
+}

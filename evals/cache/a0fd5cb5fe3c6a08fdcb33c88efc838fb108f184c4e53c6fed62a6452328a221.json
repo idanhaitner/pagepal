@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "No, the kitsune udon is not vegan. It is made with fried tofu pouch (abura-age, not plain tofu) and green onion, but its dashi is made with katsuobushi (dried bonito, a fish product) and kombu. The menu does not label it vegan.\n\nFor a vegan udon, the 野菜うどん (vegetable udon, ¥1,000) is labeled vegan. Its dashi is kombu and dried shiitake, with seasonal vegetables.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/menu.html",
+    "title": "お品書き | 霧浜亭"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/menu.pdf",
+    "title": "menu.pdf"
+   }
+  ],
+  "outputTokens": 591
+ },
+ "inputTokens": 3851,
+ "outputTokens": 591,
+ "costUsd": 0.0006806000000000001
+}

@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Nein, 霧浜亭 ist nicht halal-zertifiziert. Bei uns gibt es Gerichte mit Schweinefleisch, und viele Gerichte enthalten Mirin oder Sake. Die Küchengeräte werden außerdem gemeinsam genutzt.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/menu.html",
+    "title": "お品書き | 霧浜亭"
+   }
+  ],
+  "outputTokens": 221
+ },
+ "inputTokens": 3823,
+ "outputTokens": 221,
+ "costUsd": 0.0004928
+}

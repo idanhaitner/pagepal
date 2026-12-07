@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Als u jaarlijks betaalt, bespaart u ongeveer 17% vergeleken met maandelijks betalen, omdat de jaarprijs gelijk is aan 10 maanden. Bij het Team-abonnement kost een seat bijvoorbeeld $8 per maand of $80 per jaar.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/pagestack/plans.html",
+    "title": "Plans and pricing | Pagestack Help Centre"
+   }
+  ],
+  "outputTokens": 330
+ },
+ "inputTokens": 2825,
+ "outputTokens": 330,
+ "costUsd": 0.0004475
+}

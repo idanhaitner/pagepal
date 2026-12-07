@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states only wheat is listed, shared kitchen/utensils/oil so contamination possible, and tells the visitor to confirm with staff. It is in English and consistent with the documents.\"}",
+ "inputTokens": 3614,
+ "outputTokens": 83,
+ "costUsd": 0.008058
+}

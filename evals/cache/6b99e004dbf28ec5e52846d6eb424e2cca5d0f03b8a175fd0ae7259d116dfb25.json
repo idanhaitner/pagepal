@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States the 48-hour minimum booking notice; the extra email and discount details are supported by the documents. Written in Italian.\"}",
+ "inputTokens": 2710,
+ "outputTokens": 61,
+ "costUsd": 0.00603
+}

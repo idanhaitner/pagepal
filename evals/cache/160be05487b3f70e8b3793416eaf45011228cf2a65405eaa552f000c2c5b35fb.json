@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states 1 business day (1 Werktag) for Team via email, matching the documents; the support email is also supported.\"}",
+ "inputTokens": 2100,
+ "outputTokens": 60,
+ "costUsd": 0.0048
+}

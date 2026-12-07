@@ -21,10 +21,17 @@ describe('restaurant eval set', () => {
     expect(hq.length / allQ.length).toBeLessThanOrEqual(0.35);
   });
 
-  it('every expected URL is a real page or the PDF in the sitemap', () => {
+  it('item counts: frozen held-out set unchanged, image-ingest items added to tuning', () => {
+    expect([tq.length, hq.length, ta.length, ha.length]).toEqual([24, 10, 7, 3]);
+  });
+
+  it('every expected URL is a real page or the PDF in the sitemap, or the photo-menu image', () => {
+    const photoPage = readFileSync(new URL('../demo-sites/kirihama/photo-menu.html', import.meta.url), 'utf8');
     for (const q of allQ) {
       for (const u of q.expectedUrls ?? []) {
-        expect(sitemap, u).toContain(`<loc>${u}</loc>`);
+        // Images are found through a sitemap page, so their URL is not in the sitemap itself.
+        if (u.endsWith('.png')) expect(photoPage, u).toContain(`src="${u.split('/').pop()}"`);
+        else expect(sitemap, u).toContain(`<loc>${u}</loc>`);
         expect(existsSync(new URL(`../demo-sites/${u.split('/sites/')[1]}`, import.meta.url)), u).toBe(true);
       }
     }
@@ -40,6 +47,8 @@ describe('restaurant eval set', () => {
     const answerable = allQ.filter((q) => q.kind === 'answerable');
     expect(answerable.length).toBeGreaterThanOrEqual(15);
     expect(answerable.some((q) => q.expectedUrls!.every((u) => u.endsWith('.pdf'))), 'PDF-only item').toBe(true);
+    const imageOnly = tq.filter((q) => q.kind === 'answerable' && q.expectedUrls!.every((u) => u.endsWith('.png')));
+    expect(new Set(imageOnly.map((q) => q.lang)).size, 'image-only items in English and one other language').toBe(2);
     expect(allQ.filter((q) => /vegan|vegetarian/i.test(q.question)).length).toBeGreaterThanOrEqual(5);
     expect(allQ.some((q) => /halal/i.test(q.question))).toBe(true);
     expect(allQ.filter((q) => isAllergyQuestion(q.question)).length).toBeGreaterThanOrEqual(3);

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"States 5 members, 100 pages, 1 GB; extra details (25 MB upload, 30 days history, no guests, 60 req/min) are supported by the documents.\"}",
+ "inputTokens": 2096,
+ "outputTokens": 69,
+ "costUsd": 0.004882
+}

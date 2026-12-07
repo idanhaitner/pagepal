@@ -1,0 +1,22 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "No. The vegetable tempura platter (野菜天ぷら盛り合わせ, ¥950) is labelled vegetarian, not vegan. It contains eggs in the batter. The menu's allergen list also shows wheat and egg for this dish.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/menu.html",
+    "title": "お品書き | 霧浜亭"
+   },
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/menu.pdf",
+    "title": "menu.pdf"
+   }
+  ],
+  "outputTokens": 378
+ },
+ "inputTokens": 3820,
+ "outputTokens": 378,
+ "costUsd": 0.000571
+}

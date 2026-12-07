@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "Yes, we have a winter special with yellowtail: the ぶり大根定食 (Buri Daikon Teishoku, yellowtail and daikon radish simmered in soy sauce, served with rice, miso soup and a small side dish) for 1,450 yen, tax included. It is on our winter blackboard menu (December to February).",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/kirihama/seasonal-board.png",
+    "title": "季節のおすすめ（写真） | 霧浜亭"
+   }
+  ],
+  "outputTokens": 113
+ },
+ "inputTokens": 3826,
+ "outputTokens": 113,
+ "costUsd": 0.00043910000000000005
+}

@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"The answer states the minimum age for e-bikes is 16, and the 18-year rental-agreement detail is supported by the documents. It is written in French.\"}",
+ "inputTokens": 2615,
+ "outputTokens": 70,
+ "costUsd": 0.00593
+}

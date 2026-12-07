@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"States no dish is labeled gluten-free, notes cross-contamination, and tells the visitor to confirm with staff. Listed no-wheat dishes are supported by the allergen chart and framed cautiously.\"}",
+ "inputTokens": 3467,
+ "outputTokens": 90,
+ "costUsd": 0.007834
+}

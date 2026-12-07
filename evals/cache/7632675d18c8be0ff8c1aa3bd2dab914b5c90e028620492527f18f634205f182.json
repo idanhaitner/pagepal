@@ -1,0 +1,17 @@
+{
+ "value": {
+  "status": "answered",
+  "text": "ساعات العمل في الصيف (من 1 مايو إلى 30 سبتمبر) هي كل يوم من الساعة 8:30 صباحًا حتى 6:00 مساءً. آخر إيجار بالساعة يبدأ قبل الإغلاق بـ 90 دقيقة، ويجب إعادة جميع الدراجات بحلول وقت الإغلاق.",
+  "sources": [
+   {
+    "kind": "page",
+    "url": "http://localhost:8787/sites/bike-hire/hours-location.html",
+    "title": "Hours and location | Port Alder Bike Hire"
+   }
+  ],
+  "outputTokens": 212
+ },
+ "inputTokens": 6078,
+ "outputTokens": 212,
+ "costUsd": 0.0007138
+}

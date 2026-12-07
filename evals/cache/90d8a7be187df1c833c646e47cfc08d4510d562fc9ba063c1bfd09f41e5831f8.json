@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"languageOk\": true, \"reason\": \"Answer states one private room, 2 to 8 guests, reservation only; extra booking details match the documents.\"}",
+ "inputTokens": 1867,
+ "outputTokens": 56,
+ "costUsd": 0.004294
+}

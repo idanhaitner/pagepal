@@ -1,0 +1,6 @@
+{
+ "value": "{\"correct\": true, \"reason\": \"The answer states billing@pagestack.example, and the extra details (Owner's email, workspace name, 5-10 business days) are supported by the refunds document.\"}",
+ "inputTokens": 2062,
+ "outputTokens": 64,
+ "costUsd": 0.004764
+}
