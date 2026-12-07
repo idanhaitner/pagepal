@@ -16,6 +16,8 @@
     "make:pdfs": "tsx scripts/make-pdfs.ts",
     "make:menu-pdf": "tsx scripts/make-menu-pdf.ts",
     "make:menu-image": "tsx scripts/make-menu-image.ts",
+    "make:vision-sample": "tsx scripts/make-vision-sample.ts",
+    "vision-sample": "tsx scripts/vision-sample.ts",
     "docs:handbook": "node docs/guide/render.mjs product-handbook",
     "dev": "tsx src/server/dev.ts",
     "eval": "tsx scripts/eval.ts",

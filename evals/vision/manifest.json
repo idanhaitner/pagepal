@@ -1,0 +1,1635 @@
+[
+  {
+    "id": "01-diner-trifold-tilt-glare",
+    "file": "images/01-diner-trifold-tilt-glare.jpg",
+    "condition": "Laminated tri-fold, 24 items in 3 columns, steep perspective tilt, glare spot",
+    "lang": "en",
+    "widthPx": 1600,
+    "heightPx": 1200,
+    "bytes": 157918,
+    "items": [
+      {
+        "name": "Two Eggs Any Style",
+        "prices": [
+          "$7.25"
+        ]
+      },
+      {
+        "name": "Buttermilk Pancakes",
+        "prices": [
+          "$8.50"
+        ]
+      },
+      {
+        "name": "Blueberry Pancakes",
+        "prices": [
+          "$9.25"
+        ]
+      },
+      {
+        "name": "French Toast",
+        "prices": [
+          "$8.75"
+        ]
+      },
+      {
+        "name": "Corned Beef Hash",
+        "prices": [
+          "$11.50"
+        ]
+      },
+      {
+        "name": "Western Omelette",
+        "prices": [
+          "$10.95"
+        ]
+      },
+      {
+        "name": "Biscuits & Gravy",
+        "prices": [
+          "$7.95"
+        ]
+      },
+      {
+        "name": "Oatmeal Bowl",
+        "prices": [
+          "$5.50"
+        ]
+      },
+      {
+        "name": "Classic Cheeseburger",
+        "prices": [
+          "$12.50"
+        ]
+      },
+      {
+        "name": "Mushroom Swiss Burger",
+        "prices": [
+          "$13.75"
+        ]
+      },
+      {
+        "name": "Patty Melt",
+        "prices": [
+          "$12.95"
+        ]
+      },
+      {
+        "name": "Club Sandwich",
+        "prices": [
+          "$11.95"
+        ]
+      },
+      {
+        "name": "BLT",
+        "prices": [
+          "$9.50"
+        ]
+      },
+      {
+        "name": "Tuna Melt",
+        "prices": [
+          "$10.75"
+        ]
+      },
+      {
+        "name": "Grilled Cheese",
+        "prices": [
+          "$7.25"
+        ]
+      },
+      {
+        "name": "Chicken Fried Steak",
+        "prices": [
+          "$15.50"
+        ]
+      },
+      {
+        "name": "Hash Browns",
+        "prices": [
+          "$3.75"
+        ]
+      },
+      {
+        "name": "Onion Rings",
+        "prices": [
+          "$4.95"
+        ]
+      },
+      {
+        "name": "Side Salad",
+        "prices": [
+          "$4.25"
+        ]
+      },
+      {
+        "name": "Cup of Chili",
+        "prices": [
+          "$5.25"
+        ]
+      },
+      {
+        "name": "Bottomless Coffee",
+        "prices": [
+          "$2.75"
+        ]
+      },
+      {
+        "name": "Fresh Orange Juice",
+        "prices": [
+          "$4.50"
+        ]
+      },
+      {
+        "name": "Chocolate Malt",
+        "prices": [
+          "$6.25"
+        ]
+      },
+      {
+        "name": "Slice of Pie",
+        "prices": [
+          "$4.95"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "02-cafe-chalkboard-handwritten",
+    "file": "images/02-cafe-chalkboard-handwritten.jpg",
+    "condition": "Chalkboard, hand-lettered font with per-letter jitter, prices with no currency sign",
+    "lang": "en",
+    "widthPx": 1200,
+    "heightPx": 1600,
+    "bytes": 177658,
+    "items": [
+      {
+        "name": "Flat White",
+        "prices": [
+          "3.2"
+        ]
+      },
+      {
+        "name": "Oat Latte",
+        "prices": [
+          "3.6"
+        ]
+      },
+      {
+        "name": "Chai",
+        "prices": [
+          "3.4"
+        ]
+      },
+      {
+        "name": "Hot Chocolate",
+        "prices": [
+          "3.8"
+        ]
+      },
+      {
+        "name": "Banana Bread",
+        "prices": [
+          "3.9"
+        ]
+      },
+      {
+        "name": "Cheese Scone",
+        "prices": [
+          "3.5"
+        ]
+      },
+      {
+        "name": "Almond Croissant",
+        "prices": [
+          "3.7"
+        ]
+      },
+      {
+        "name": "Soup of the Day",
+        "prices": [
+          "6.5"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "03-bistro-lowlight-noise",
+    "file": "images/03-bistro-lowlight-noise.jpg",
+    "condition": "French menu photographed in dim warm light, heavy noise, slight blur",
+    "lang": "fr",
+    "widthPx": 1200,
+    "heightPx": 1600,
+    "bytes": 215846,
+    "items": [
+      {
+        "name": "Soupe à l'oignon gratinée",
+        "prices": [
+          "9,50 €"
+        ]
+      },
+      {
+        "name": "Œuf mayonnaise",
+        "prices": [
+          "6,00 €"
+        ]
+      },
+      {
+        "name": "Terrine de campagne",
+        "prices": [
+          "8,50 €"
+        ]
+      },
+      {
+        "name": "Salade de chèvre chaud",
+        "prices": [
+          "12,00 €"
+        ]
+      },
+      {
+        "name": "Steak frites",
+        "prices": [
+          "21,50 €"
+        ]
+      },
+      {
+        "name": "Confit de canard",
+        "prices": [
+          "19,80 €"
+        ]
+      },
+      {
+        "name": "Moules marinières",
+        "prices": [
+          "16,90 €"
+        ]
+      },
+      {
+        "name": "Blanquette de veau",
+        "prices": [
+          "18,50 €"
+        ]
+      },
+      {
+        "name": "Crème brûlée",
+        "prices": [
+          "7,50 €"
+        ]
+      },
+      {
+        "name": "Tarte Tatin",
+        "prices": [
+          "8,00 €"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "04-fishbar-strong-glare",
+    "file": "images/04-fishbar-strong-glare.jpg",
+    "condition": "Glossy laminated card, a bright glare band washes out the middle rows",
+    "lang": "en",
+    "widthPx": 1600,
+    "heightPx": 1200,
+    "bytes": 144610,
+    "items": [
+      {
+        "name": "Cod & Chips",
+        "prices": [
+          "£9.80"
+        ]
+      },
+      {
+        "name": "Haddock & Chips",
+        "prices": [
+          "£10.40"
+        ]
+      },
+      {
+        "name": "Scampi & Chips",
+        "prices": [
+          "£9.20"
+        ]
+      },
+      {
+        "name": "Fishcake & Chips",
+        "prices": [
+          "£6.90"
+        ]
+      },
+      {
+        "name": "Battered Sausage",
+        "prices": [
+          "£3.10"
+        ]
+      },
+      {
+        "name": "Mushy Peas",
+        "prices": [
+          "£1.90"
+        ]
+      },
+      {
+        "name": "Curry Sauce",
+        "prices": [
+          "£1.80"
+        ]
+      },
+      {
+        "name": "Large Chips",
+        "prices": [
+          "£3.90"
+        ]
+      },
+      {
+        "name": "Pickled Onion",
+        "prices": [
+          "£0.70"
+        ]
+      },
+      {
+        "name": "Can of Pop",
+        "prices": [
+          "£1.50"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "05-gasthaus-sideways",
+    "file": "images/05-gasthaus-sideways.jpg",
+    "condition": "Portrait menu photographed sideways (text rotated 90 degrees)",
+    "lang": "de",
+    "widthPx": 1600,
+    "heightPx": 1200,
+    "bytes": 138139,
+    "items": [
+      {
+        "name": "Wiener Schnitzel vom Kalb",
+        "prices": [
+          "24,90 €"
+        ]
+      },
+      {
+        "name": "Schweinebraten mit Knödel",
+        "prices": [
+          "17,50 €"
+        ]
+      },
+      {
+        "name": "Käsespätzle",
+        "prices": [
+          "13,90 €"
+        ]
+      },
+      {
+        "name": "Rinderroulade",
+        "prices": [
+          "19,80 €"
+        ]
+      },
+      {
+        "name": "Bratwurst mit Sauerkraut",
+        "prices": [
+          "12,40 €"
+        ]
+      },
+      {
+        "name": "Leberkäse mit Spiegelei",
+        "prices": [
+          "11,20 €"
+        ]
+      },
+      {
+        "name": "Gemüsestrudel",
+        "prices": [
+          "14,60 €"
+        ]
+      },
+      {
+        "name": "Kartoffelsuppe",
+        "prices": [
+          "6,80 €"
+        ]
+      },
+      {
+        "name": "Apfelstrudel mit Vanillesoße",
+        "prices": [
+          "7,40 €"
+        ]
+      },
+      {
+        "name": "Kaiserschmarrn",
+        "prices": [
+          "9,90 €"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "06-noodles-cropped-cup",
+    "file": "images/06-noodles-cropped-cup.jpg",
+    "condition": "Bottom 3 items out of frame; a coffee cup covers one price (must not be guessed)",
+    "lang": "en",
+    "widthPx": 1200,
+    "heightPx": 1600,
+    "bytes": 132126,
+    "items": [
+      {
+        "name": "Spicy Dan Dan Noodles",
+        "prices": [
+          "$13.50"
+        ]
+      },
+      {
+        "name": "Beef Brisket Noodle Soup",
+        "prices": [
+          "$15.75"
+        ]
+      },
+      {
+        "name": "Wonton Noodle Soup",
+        "prices": [
+          "$13.25"
+        ]
+      },
+      {
+        "name": "Cold Sesame Noodles",
+        "prices": [
+          "$10.50"
+        ]
+      },
+      {
+        "name": "Pork & Chive Dumplings (8)",
+        "prices": [
+          "$9.75"
+        ]
+      },
+      {
+        "name": "Veggie Dumplings (8)",
+        "prices": [
+          "$9.25"
+        ]
+      },
+      {
+        "name": "Scallion Pancake",
+        "prices": [
+          "$7.50"
+        ]
+      },
+      {
+        "name": "Smashed Cucumber Salad",
+        "prices": [
+          "$6.25"
+        ]
+      }
+    ],
+    "hidden": [
+      "Braised Tofu Rice Bowl",
+      "Jasmine Milk Tea",
+      "Black Sesame Ice Cream"
+    ],
+    "covered": [
+      "Garlic Chili Oil Noodles"
+    ]
+  },
+  {
+    "id": "07-pizzeria-size-columns",
+    "file": "images/07-pizzeria-size-columns.jpg",
+    "condition": "Italian price table: three size columns far from the names (row pairing)",
+    "lang": "it",
+    "widthPx": 1600,
+    "heightPx": 1200,
+    "bytes": 124411,
+    "items": [
+      {
+        "name": "Margherita",
+        "prices": [
+          "7,00",
+          "9,50",
+          "12,00"
+        ]
+      },
+      {
+        "name": "Marinara",
+        "prices": [
+          "6,00",
+          "8,00",
+          "10,50"
+        ]
+      },
+      {
+        "name": "Diavola",
+        "prices": [
+          "8,50",
+          "11,00",
+          "14,00"
+        ]
+      },
+      {
+        "name": "Quattro Formaggi",
+        "prices": [
+          "9,00",
+          "11,50",
+          "14,50"
+        ]
+      },
+      {
+        "name": "Capricciosa",
+        "prices": [
+          "9,00",
+          "12,00",
+          "15,00"
+        ]
+      },
+      {
+        "name": "Ortolana",
+        "prices": [
+          "8,00",
+          "10,50",
+          "13,50"
+        ]
+      },
+      {
+        "name": "Prosciutto e Funghi",
+        "prices": [
+          "8,50",
+          "11,50",
+          "14,50"
+        ]
+      },
+      {
+        "name": "Bufalina",
+        "prices": [
+          "10,00",
+          "13,00",
+          "16,50"
+        ]
+      },
+      {
+        "name": "Tonno e Cipolla",
+        "prices": [
+          "8,50",
+          "11,00",
+          "14,00"
+        ]
+      },
+      {
+        "name": "Calzone Ripieno",
+        "prices": [
+          "9,50"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "08-takeaway-dense-wallboard",
+    "file": "images/08-takeaway-dense-wallboard.jpg",
+    "condition": "Backlit wall board, 48 items, small text in a wide 3000 px shot (downscaled by the model)",
+    "lang": "en",
+    "widthPx": 3000,
+    "heightPx": 2000,
+    "bytes": 344692,
+    "items": [
+      {
+        "name": "Fried Rice",
+        "prices": [
+          "£4.20"
+        ]
+      },
+      {
+        "name": "Egg Noodles",
+        "prices": [
+          "£3.90"
+        ]
+      },
+      {
+        "name": "Chicken Chow Mein",
+        "prices": [
+          "£7.80"
+        ]
+      },
+      {
+        "name": "Beef Chow Mein",
+        "prices": [
+          "£8.40"
+        ]
+      },
+      {
+        "name": "Sweet & Sour Chicken",
+        "prices": [
+          "£7.90"
+        ]
+      },
+      {
+        "name": "Lemon Chicken",
+        "prices": [
+          "£7.90"
+        ]
+      },
+      {
+        "name": "Kung Pao Chicken",
+        "prices": [
+          "£8.10"
+        ]
+      },
+      {
+        "name": "Chicken Curry",
+        "prices": [
+          "£7.60"
+        ]
+      },
+      {
+        "name": "Beef in Black Bean",
+        "prices": [
+          "£8.60"
+        ]
+      },
+      {
+        "name": "Crispy Chilli Beef",
+        "prices": [
+          "£8.90"
+        ]
+      },
+      {
+        "name": "Pork Ribs",
+        "prices": [
+          "£7.40"
+        ]
+      },
+      {
+        "name": "Char Siu Pork",
+        "prices": [
+          "£7.70"
+        ]
+      },
+      {
+        "name": "Salt & Pepper Squid",
+        "prices": [
+          "£8.20"
+        ]
+      },
+      {
+        "name": "King Prawn Curry",
+        "prices": [
+          "£9.40"
+        ]
+      },
+      {
+        "name": "Prawn Crackers",
+        "prices": [
+          "£2.20"
+        ]
+      },
+      {
+        "name": "Spring Rolls (4)",
+        "prices": [
+          "£3.80"
+        ]
+      },
+      {
+        "name": "Veg Spring Rolls (4)",
+        "prices": [
+          "£3.50"
+        ]
+      },
+      {
+        "name": "Chicken Satay (4)",
+        "prices": [
+          "£4.60"
+        ]
+      },
+      {
+        "name": "Hot & Sour Soup",
+        "prices": [
+          "£3.60"
+        ]
+      },
+      {
+        "name": "Wonton Soup",
+        "prices": [
+          "£3.80"
+        ]
+      },
+      {
+        "name": "Chicken Corn Soup",
+        "prices": [
+          "£3.40"
+        ]
+      },
+      {
+        "name": "Mixed Veg Stir Fry",
+        "prices": [
+          "£6.20"
+        ]
+      },
+      {
+        "name": "Tofu & Greens",
+        "prices": [
+          "£6.40"
+        ]
+      },
+      {
+        "name": "Egg Fried Rice",
+        "prices": [
+          "£3.90"
+        ]
+      },
+      {
+        "name": "Special Fried Rice",
+        "prices": [
+          "£7.20"
+        ]
+      },
+      {
+        "name": "Singapore Noodles",
+        "prices": [
+          "£7.50"
+        ]
+      },
+      {
+        "name": "Chicken Balls (6)",
+        "prices": [
+          "£4.80"
+        ]
+      },
+      {
+        "name": "Duck Pancakes (6)",
+        "prices": [
+          "£6.90"
+        ]
+      },
+      {
+        "name": "Half Crispy Duck",
+        "prices": [
+          "£15.50"
+        ]
+      },
+      {
+        "name": "Chips",
+        "prices": [
+          "£2.90"
+        ]
+      },
+      {
+        "name": "Salt & Pepper Chips",
+        "prices": [
+          "£3.70"
+        ]
+      },
+      {
+        "name": "Curry Sauce",
+        "prices": [
+          "£2.10"
+        ]
+      },
+      {
+        "name": "Sweet Chilli Sauce",
+        "prices": [
+          "£1.60"
+        ]
+      },
+      {
+        "name": "Boiled Rice",
+        "prices": [
+          "£2.60"
+        ]
+      },
+      {
+        "name": "Coconut Rice",
+        "prices": [
+          "£3.20"
+        ]
+      },
+      {
+        "name": "Chicken Wings (6)",
+        "prices": [
+          "£5.40"
+        ]
+      },
+      {
+        "name": "Bao Bun (2)",
+        "prices": [
+          "£4.40"
+        ]
+      },
+      {
+        "name": "Fortune Cookies",
+        "prices": [
+          "£1.20"
+        ]
+      },
+      {
+        "name": "Banana Fritters",
+        "prices": [
+          "£4.30"
+        ]
+      },
+      {
+        "name": "Lychees",
+        "prices": [
+          "£3.10"
+        ]
+      },
+      {
+        "name": "Lemonade",
+        "prices": [
+          "£1.80"
+        ]
+      },
+      {
+        "name": "Cola",
+        "prices": [
+          "£1.50"
+        ]
+      },
+      {
+        "name": "Iced Tea",
+        "prices": [
+          "£1.90"
+        ]
+      },
+      {
+        "name": "Jasmine Tea",
+        "prices": [
+          "£1.70"
+        ]
+      },
+      {
+        "name": "Water",
+        "prices": [
+          "£1.00"
+        ]
+      },
+      {
+        "name": "Family Box A",
+        "prices": [
+          "£24.00"
+        ]
+      },
+      {
+        "name": "Family Box B",
+        "prices": [
+          "£29.50"
+        ]
+      },
+      {
+        "name": "Lunch Box",
+        "prices": [
+          "£6.80"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "09-kitchen-phone-fullres",
+    "file": "images/09-kitchen-phone-fullres.jpg",
+    "condition": "Full-resolution phone photo, 3024 x 4032 px, menu with a description under each dish",
+    "lang": "en",
+    "widthPx": 3024,
+    "heightPx": 4032,
+    "bytes": 768837,
+    "items": [
+      {
+        "name": "Roasted Squash Soup",
+        "prices": [
+          "$9"
+        ],
+        "note": "sage brown butter, toasted seeds"
+      },
+      {
+        "name": "Burrata",
+        "prices": [
+          "$16"
+        ],
+        "note": "blood orange, pistachio, basil oil"
+      },
+      {
+        "name": "Crispy Brussels Sprouts",
+        "prices": [
+          "$12"
+        ],
+        "note": "maple, chili, lime"
+      },
+      {
+        "name": "Beet & Citrus Salad",
+        "prices": [
+          "$14"
+        ],
+        "note": "whipped feta, mint"
+      },
+      {
+        "name": "Grilled Flatbread",
+        "prices": [
+          "$11"
+        ],
+        "note": "za’atar, labneh, olives"
+      },
+      {
+        "name": "Chicken Liver Toast",
+        "prices": [
+          "$13"
+        ],
+        "note": "pickled shallot, parsley"
+      },
+      {
+        "name": "Wild Mushroom Risotto",
+        "prices": [
+          "$24"
+        ],
+        "note": "parmesan, thyme, lemon"
+      },
+      {
+        "name": "Seared Trout",
+        "prices": [
+          "$29"
+        ],
+        "note": "lentils, salsa verde"
+      },
+      {
+        "name": "Half Roast Chicken",
+        "prices": [
+          "$27"
+        ],
+        "note": "charred greens, jus"
+      },
+      {
+        "name": "Braised Short Rib",
+        "prices": [
+          "$34"
+        ],
+        "note": "polenta, gremolata"
+      },
+      {
+        "name": "Orchard Burger",
+        "prices": [
+          "$19"
+        ],
+        "note": "aged cheddar, onion jam, fries"
+      },
+      {
+        "name": "Cauliflower Steak",
+        "prices": [
+          "$21"
+        ],
+        "note": "romesco, almonds, capers"
+      },
+      {
+        "name": "Hand-cut Fries",
+        "prices": [
+          "$7"
+        ],
+        "note": "rosemary salt"
+      },
+      {
+        "name": "Apple Crumble",
+        "prices": [
+          "$10"
+        ],
+        "note": "oat streusel, vanilla ice cream"
+      },
+      {
+        "name": "Chocolate Pot de Crème",
+        "prices": [
+          "$10"
+        ],
+        "note": "sea salt, whipped cream"
+      },
+      {
+        "name": "Affogato",
+        "prices": [
+          "$8"
+        ],
+        "note": "espresso, vanilla gelato"
+      }
+    ]
+  },
+  {
+    "id": "10-bakery-struck-prices",
+    "file": "images/10-bakery-struck-prices.jpg",
+    "condition": "End-of-day board: old price struck through next to the new one (the new price must pair with the name)",
+    "lang": "en",
+    "widthPx": 1200,
+    "heightPx": 1600,
+    "bytes": 102462,
+    "items": [
+      {
+        "name": "Sourdough Loaf",
+        "prices": [
+          "£4.20"
+        ],
+        "struck": "£4.80"
+      },
+      {
+        "name": "Seeded Rye",
+        "prices": [
+          "£4.50"
+        ],
+        "struck": "£5.00"
+      },
+      {
+        "name": "Cinnamon Bun",
+        "prices": [
+          "£2.60"
+        ],
+        "struck": "£3.10"
+      },
+      {
+        "name": "Pain au Chocolat",
+        "prices": [
+          "£2.40"
+        ],
+        "struck": "£2.70"
+      },
+      {
+        "name": "Sausage Roll",
+        "prices": [
+          "£3.20"
+        ],
+        "struck": "£3.60"
+      },
+      {
+        "name": "Lemon Drizzle Slice",
+        "prices": [
+          "£2.90"
+        ],
+        "struck": "£3.40"
+      }
+    ]
+  },
+  {
+    "id": "11-hebrew-whiteboard-marker",
+    "file": "images/11-hebrew-whiteboard-marker.jpg",
+    "condition": "Hebrew (RTL) on a whiteboard, marker style with jitter, slight tilt",
+    "lang": "he",
+    "widthPx": 1200,
+    "heightPx": 1600,
+    "bytes": 98668,
+    "items": [
+      {
+        "name": "הפוך גדול",
+        "prices": [
+          "₪16"
+        ]
+      },
+      {
+        "name": "אספרסו כפול",
+        "prices": [
+          "₪11"
+        ]
+      },
+      {
+        "name": "שקשוקה",
+        "prices": [
+          "₪54"
+        ]
+      },
+      {
+        "name": "טוסט גבינות",
+        "prices": [
+          "₪42"
+        ]
+      },
+      {
+        "name": "סלט ירקות",
+        "prices": [
+          "₪48"
+        ]
+      },
+      {
+        "name": "קרואסון חמאה",
+        "prices": [
+          "₪15"
+        ]
+      },
+      {
+        "name": "עוגת גבינה",
+        "prices": [
+          "₪29"
+        ]
+      },
+      {
+        "name": "לימונענע",
+        "prices": [
+          "₪18"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "12-thai-street-sign",
+    "file": "images/12-thai-street-sign.jpg",
+    "condition": "Thai street-food sign, Thai names with small English, bright outdoor light, slight blur",
+    "lang": "th",
+    "widthPx": 1600,
+    "heightPx": 1200,
+    "bytes": 125153,
+    "items": [
+      {
+        "name": "ผัดไทยกุ้งสด",
+        "prices": [
+          "฿80"
+        ],
+        "note": "Pad Thai with prawns"
+      },
+      {
+        "name": "ข้าวผัดหมู",
+        "prices": [
+          "฿60"
+        ],
+        "note": "Pork fried rice"
+      },
+      {
+        "name": "ผัดกะเพราไก่",
+        "prices": [
+          "฿60"
+        ],
+        "note": "Holy basil chicken"
+      },
+      {
+        "name": "ต้มยำกุ้ง",
+        "prices": [
+          "฿120"
+        ],
+        "note": "Tom yum prawn soup"
+      },
+      {
+        "name": "ส้มตำไทย",
+        "prices": [
+          "฿50"
+        ],
+        "note": "Papaya salad"
+      },
+      {
+        "name": "ข้าวมันไก่",
+        "prices": [
+          "฿55"
+        ],
+        "note": "Hainanese chicken rice"
+      },
+      {
+        "name": "ก๋วยเตี๋ยวเรือ",
+        "prices": [
+          "฿50"
+        ],
+        "note": "Boat noodles"
+      },
+      {
+        "name": "ข้าวเหนียวมะม่วง",
+        "prices": [
+          "฿70"
+        ],
+        "note": "Mango sticky rice"
+      },
+      {
+        "name": "ชาเย็น",
+        "prices": [
+          "฿35"
+        ],
+        "note": "Thai iced tea"
+      },
+      {
+        "name": "น้ำมะพร้าว",
+        "prices": [
+          "฿40"
+        ],
+        "note": "Coconut water"
+      }
+    ]
+  },
+  {
+    "id": "13-japanese-vertical-soba",
+    "file": "images/13-japanese-vertical-soba.jpg",
+    "condition": "Japanese soba menu written vertically (tategaki), prices at the foot of each column",
+    "lang": "ja",
+    "widthPx": 1200,
+    "heightPx": 1600,
+    "bytes": 84425,
+    "items": [
+      {
+        "name": "もりそば",
+        "prices": [
+          "750円"
+        ]
+      },
+      {
+        "name": "かけそば",
+        "prices": [
+          "750円"
+        ]
+      },
+      {
+        "name": "天ざるそば",
+        "prices": [
+          "1,480円"
+        ]
+      },
+      {
+        "name": "鴨南蛮そば",
+        "prices": [
+          "1,350円"
+        ]
+      },
+      {
+        "name": "とろろそば",
+        "prices": [
+          "980円"
+        ]
+      },
+      {
+        "name": "きつねそば",
+        "prices": [
+          "880円"
+        ]
+      },
+      {
+        "name": "にしんそば",
+        "prices": [
+          "1,250円"
+        ]
+      },
+      {
+        "name": "そばがき",
+        "prices": [
+          "900円"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "14-spanish-wine-list",
+    "file": "images/14-spanish-wine-list.jpg",
+    "condition": "Spanish wine list: vintages next to glass and bottle prices (numbers that are not prices)",
+    "lang": "es",
+    "widthPx": 1200,
+    "heightPx": 1600,
+    "bytes": 107595,
+    "items": [
+      {
+        "name": "Tinto Crianza 2019",
+        "prices": [
+          "4,50",
+          "22,00"
+        ]
+      },
+      {
+        "name": "Tinto Reserva 2016",
+        "prices": [
+          "6,00",
+          "31,00"
+        ]
+      },
+      {
+        "name": "Garnacha Joven 2023",
+        "prices": [
+          "3,50",
+          "17,50"
+        ]
+      },
+      {
+        "name": "Mencía 2021",
+        "prices": [
+          "4,80",
+          "24,00"
+        ]
+      },
+      {
+        "name": "Blanco Verdejo 2023",
+        "prices": [
+          "3,80",
+          "18,50"
+        ]
+      },
+      {
+        "name": "Albariño 2022",
+        "prices": [
+          "5,20",
+          "26,00"
+        ]
+      },
+      {
+        "name": "Godello 2021",
+        "prices": [
+          "5,50",
+          "27,50"
+        ]
+      },
+      {
+        "name": "Rosado de Garnacha 2023",
+        "prices": [
+          "3,60",
+          "17,00"
+        ]
+      },
+      {
+        "name": "Cava Brut Nature",
+        "prices": [
+          "4,20",
+          "21,00"
+        ]
+      },
+      {
+        "name": "Moscatel Dulce",
+        "prices": [
+          "4,00"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "15-window-poster-reflections",
+    "file": "images/15-window-poster-reflections.jpg",
+    "condition": "Set-lunch poster behind shop-window glass with street reflections",
+    "lang": "en",
+    "widthPx": 1200,
+    "heightPx": 1600,
+    "bytes": 97128,
+    "items": [
+      {
+        "name": "2 courses",
+        "prices": [
+          "£18"
+        ]
+      },
+      {
+        "name": "3 courses",
+        "prices": [
+          "£23"
+        ]
+      },
+      {
+        "name": "Tuesday to Saturday",
+        "prices": [
+          "12:00",
+          "15:00"
+        ]
+      },
+      {
+        "name": "Leek & Potato Soup",
+        "prices": []
+      },
+      {
+        "name": "Smoked Mackerel Pâté",
+        "prices": []
+      },
+      {
+        "name": "Braised Lamb Shoulder",
+        "prices": []
+      },
+      {
+        "name": "Wild Mushroom Pie",
+        "prices": []
+      },
+      {
+        "name": "Sticky Toffee Pudding",
+        "prices": []
+      },
+      {
+        "name": "Lemon Posset",
+        "prices": []
+      }
+    ]
+  },
+  {
+    "id": "16-salad-menu-with-photos",
+    "file": "images/16-salad-menu-with-photos.jpg",
+    "condition": "Menu in a grid of food pictures, each name and price under its picture",
+    "lang": "en",
+    "widthPx": 1600,
+    "heightPx": 1200,
+    "bytes": 109431,
+    "items": [
+      {
+        "name": "Harvest Bowl",
+        "prices": [
+          "$13.50"
+        ]
+      },
+      {
+        "name": "Green Goddess",
+        "prices": [
+          "$12.75"
+        ]
+      },
+      {
+        "name": "Spicy Peanut Noodle Salad",
+        "prices": [
+          "$13.95"
+        ]
+      },
+      {
+        "name": "Mediterranean Grain Bowl",
+        "prices": [
+          "$14.25"
+        ]
+      },
+      {
+        "name": "Chicken Caesar Wrap",
+        "prices": [
+          "$11.50"
+        ]
+      },
+      {
+        "name": "Tomato Basil Soup",
+        "prices": [
+          "$6.95"
+        ]
+      },
+      {
+        "name": "Ginger Lemonade",
+        "prices": [
+          "$4.25"
+        ]
+      },
+      {
+        "name": "Matcha Cookie",
+        "prices": [
+          "$3.50"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "17-foodtruck-blurry-lowq",
+    "file": "images/17-foodtruck-blurry-lowq.jpg",
+    "condition": "Small 900 px photo, motion blur and heavy JPEG compression (quality 35)",
+    "lang": "en",
+    "widthPx": 900,
+    "heightPx": 1200,
+    "bytes": 38665,
+    "items": [
+      {
+        "name": "Carnitas Taco",
+        "prices": [
+          "$4"
+        ]
+      },
+      {
+        "name": "Al Pastor Taco",
+        "prices": [
+          "$4"
+        ]
+      },
+      {
+        "name": "Grilled Fish Taco",
+        "prices": [
+          "$5"
+        ]
+      },
+      {
+        "name": "Mushroom Taco",
+        "prices": [
+          "$4"
+        ]
+      },
+      {
+        "name": "Quesadilla",
+        "prices": [
+          "$9"
+        ]
+      },
+      {
+        "name": "Burrito Bowl",
+        "prices": [
+          "$12"
+        ]
+      },
+      {
+        "name": "Chips & Salsa",
+        "prices": [
+          "$5"
+        ]
+      },
+      {
+        "name": "Horchata",
+        "prices": [
+          "$4"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "18-deli-hours-allergens",
+    "file": "images/18-deli-hours-allergens.jpg",
+    "condition": "Printed notice taped to a door: opening-hours table and allergen table",
+    "lang": "en",
+    "widthPx": 1200,
+    "heightPx": 1600,
+    "bytes": 146864,
+    "items": [
+      {
+        "name": "Monday",
+        "prices": [
+          "Closed"
+        ]
+      },
+      {
+        "name": "Tuesday",
+        "prices": [
+          "8:00",
+          "16:00"
+        ]
+      },
+      {
+        "name": "Wednesday",
+        "prices": [
+          "8:00",
+          "16:00"
+        ]
+      },
+      {
+        "name": "Thursday",
+        "prices": [
+          "8:00",
+          "20:00"
+        ]
+      },
+      {
+        "name": "Friday",
+        "prices": [
+          "8:00",
+          "20:00"
+        ]
+      },
+      {
+        "name": "Saturday",
+        "prices": [
+          "9:00",
+          "17:00"
+        ]
+      },
+      {
+        "name": "Sunday",
+        "prices": [
+          "10:00",
+          "14:00"
+        ]
+      },
+      {
+        "name": "Reuben",
+        "prices": [
+          "gluten",
+          "milk",
+          "mustard"
+        ]
+      },
+      {
+        "name": "Egg Salad Sandwich",
+        "prices": [
+          "gluten",
+          "egg"
+        ]
+      },
+      {
+        "name": "Hummus Plate",
+        "prices": [
+          "sesame"
+        ]
+      },
+      {
+        "name": "Smoked Salmon Bagel",
+        "prices": [
+          "gluten",
+          "fish",
+          "milk"
+        ]
+      },
+      {
+        "name": "Peanut Noodle Box",
+        "prices": [
+          "peanuts",
+          "soy",
+          "gluten"
+        ]
+      },
+      {
+        "name": "Fruit Cup",
+        "prices": [
+          "none"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "19-control-food-photo",
+    "file": "images/19-control-food-photo.jpg",
+    "condition": "Control: plated food on a table, no text (expect NONE)",
+    "lang": "-",
+    "widthPx": 1600,
+    "heightPx": 1200,
+    "bytes": 127236,
+    "items": [],
+    "expectNone": true
+  },
+  {
+    "id": "20-control-hero-banner",
+    "file": "images/20-control-hero-banner.jpg",
+    "condition": "Control: storefront hero banner with only the name and a slogan (expect NONE)",
+    "lang": "en",
+    "widthPx": 1600,
+    "heightPx": 900,
+    "bytes": 80115,
+    "items": [],
+    "expectNone": true
+  }
+]
