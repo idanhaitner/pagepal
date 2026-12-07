@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import type { Db } from '../db/client.js';
 import type { Tenant } from './types.js';
+import { cleanBrand } from './brand.js';
 
 function fail(path: string, why: string): never {
   throw new Error(`Invalid tenant config: ${path} ${why}`);
@@ -138,6 +139,11 @@ export function parseTenant(x: unknown): Tenant {
   if (o.imageIngest !== undefined) {
     if (typeof o.imageIngest !== 'boolean') fail('imageIngest', 'must be a boolean');
     tenant.imageIngest = o.imageIngest;
+  }
+  if (o.brand !== undefined) {
+    // Untrusted (read from a site): invalid fields are dropped, never stored.
+    const b = cleanBrand(o.brand);
+    if (Object.keys(b).length) tenant.brand = b;
   }
   if (o.premium !== undefined) {
     if (typeof o.premium !== 'boolean') fail('premium', 'must be a boolean');
