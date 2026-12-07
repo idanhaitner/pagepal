@@ -84,7 +84,7 @@ export async function updateGaps(
 ): Promise<{ created: number; updated: number }> {
   const res = await db.query<Row>(
     `select id, question, created_at from messages
-      where tenant_id = $1 and answered = false and gap_id is null and created_at >= $2
+      where tenant_id = $1 and answered = false and not refused and gap_id is null and created_at >= $2
       order by created_at asc, id asc limit ${MAX_ROWS}`,
     [tenantId, since],
   );
