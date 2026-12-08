@@ -14,7 +14,7 @@ export const FPS = 30;
 export const launchScenes = (d: LaunchData) =>
   [
     ['storm', 202], ['introducing', 175], ['basics', basicsPlan(d).len], ['languages', languagesPlan(d).len], ['refuses', refusesPlan(d).len],
-    ['abuse', abusePlan(d).len], ['digest', DIGEST.len], ['learns', learnsPlan(d).len], ['cost', 205], ['install', INSTALL.len], ['end', 200],
+    ['abuse', abusePlan(d).len], ['digest', DIGEST.len], ['learns', learnsPlan(d).len], ['cost', 190], ['install', INSTALL.len], ['end', 180],
   ] as const;
 export const launchFrames = (d: LaunchData | null) => (d ? launchStarts(d).total : 30 * 100);
 
@@ -224,7 +224,7 @@ const Introducing = () => {
 // Every answer is read in place first; only then does the widget lift out for the statement.
 const basicsPlan = (d: LaunchData) => {
   const a = take(d, 'bike-answer'), ps = take(d, 'pagestack-answer'), dog = take(d, 'bike-dog');
-  const aSegs = openSegs(a, 7.4, 1.3, 1.2), pSegs = openSegs(ps, 9.2, 1.3, 0.9), dSegs = chatSegs(dog, 5.6, { from: 2.2, rate: 1.2 });
+  const aSegs = openSegs(a, 5.6, 1.3, 1.2), pSegs = openSegs(ps, 6.6, 1.3, 0.9), dSegs = chatSegs(dog, 4.6, { from: 2.2, rate: 1.2 });
   const P2 = segsFrames(aSegs, FPS) + 6, P3 = P2 + segsFrames(pSegs, FPS) + 6;
   return { a, ps, dog, aSegs, pSegs, dSegs, P2, P3, len: P3 + segsFrames(dSegs, FPS) + 10 };
 };
@@ -232,7 +232,7 @@ const Basics = ({ d }: { d: LaunchData }) => {
   const { fps } = useVideoConfig();
   const { a, ps, dog, aSegs, pSegs, dSegs, P2, P3 } = basicsPlan(d);
   const aOpen = frameOf(aSegs, a.marks.open!, fps), pOpen = frameOf(pSegs, ps.marks.open!, fps);
-  const aLift = frameOf(aSegs, a.marks.answer!, fps) + 75, pLift = frameOf(pSegs, ps.marks.answer!, fps) + 100;
+  const aLift = frameOf(aSegs, a.marks.answer!, fps) + 75, pLift = frameOf(pSegs, ps.marks.answer!, fps) + 85;
   return (
     <Ground>
       <Sequence durationInFrames={P2 + 4} name="Bike hire: price, with the page">
@@ -268,7 +268,7 @@ const Basics = ({ d }: { d: LaunchData }) => {
 // 4. Any language.
 const languagesPlan = (d: LaunchData) => {
   const kh = take(d, 'kirihama-en'), es = take(d, 'bike-es'), ar = take(d, 'bike-ar');
-  const khSegs = chatSegs(kh, 6.4, { from: 2.0, rate: 1.2 }), esSegs = chatSegs(es, 5.2, { from: 1.8, rate: 1.2 }), arSegs = chatSegs(ar, 5.4, { from: 1.8, rate: 1.2 });
+  const khSegs = chatSegs(kh, 5.6, { from: 2.0, rate: 1.2 }), esSegs = chatSegs(es, 4.4, { from: 1.8, rate: 1.2 }), arSegs = chatSegs(ar, 4.6, { from: 1.8, rate: 1.2 });
   const E = segsFrames(khSegs, FPS), A = E + segsFrames(esSegs, FPS);
   return { kh, es, ar, khSegs, esSegs, arSegs, E, A, len: A + segsFrames(arSegs, FPS) + 12 };
 };
@@ -309,7 +309,7 @@ const refusesPlan = (d: LaunchData) => {
   const segs: Seg[] = [
     { from: t.marks.typed! - 2.8, to: t.marks.typed!, rate: 1.2 },
     { from: t.marks.sent! - 0.25, to: t.marks.sent! + 1.3 },
-    playTo(t, t.marks.answer! - 0.2, t.marks.answer! + 6.4),
+    playTo(t, t.marks.answer! - 0.2, t.marks.answer! + 5.2),
   ];
   const START = 44;
   const breach = frameOf(segs, t.marks.sent!, FPS) + 6;
@@ -419,7 +419,7 @@ const abusePlan = (d: LaunchData) => {
     { from: m.s21! - 0.3, to: Math.min(t.durationSec - 0.05, m.a21! + 3.6) },
   ];
   const limitAt = frameOf(segs, m.a21! + 0.15, FPS); // the 429 reply lands on screen just after its mark
-  return { t, m, segs, limitAt, swap: limitAt + 85, len: limitAt + 85 + 160 };
+  return { t, m, segs, limitAt, swap: limitAt + 85, len: limitAt + 85 + 120 };
 };
 const Abuse = ({ d }: { d: LaunchData }) => {
   const f = useCurrentFrame();
@@ -464,7 +464,7 @@ const Abuse = ({ d }: { d: LaunchData }) => {
 };
 
 // 7. Your week, in one email: the notification arrives, a gentle press, and the notification card itself grows into the dashboard.
-const DIGEST = { note: 84, tap: 200, len: 460 };
+const DIGEST = { note: 84, tap: 200, len: 440 };
 const NOTE: Rect = { x: 778, y: 318, w: 364, h: 196 }; // the notification on the phone screen (phone is 420 x 880, centred)
 const Digest = ({ d }: { d: LaunchData }) => {
   const f = useCurrentFrame();
@@ -549,9 +549,9 @@ const learnsPlan = (d: LaunchData) => {
   const oSegs: Seg[] = [
     { from: Math.max(0, o.marks.open! - 0.8), to: o.marks.open! + 0.3 },
     { from: o.marks.open! + 0.3, to: o.marks.typed!, rate: 1.25 },
-    { from: o.marks.typed!, to: Math.min(o.durationSec - 0.05, o.marks.saved! + 4) },
+    { from: o.marks.typed!, to: Math.min(o.durationSec - 0.05, o.marks.saved! + 3) },
   ];
-  const lSegs = chatSegs(l, 6.4, { from: 2.0, rate: 1.2 });
+  const lSegs = chatSegs(l, 5.2, { from: 2.0, rate: 1.2 });
   const oLen = segsFrames(oSegs, FPS);
   return { o, l, oSegs, lSegs, oLen, len: 44 + oLen + segsFrames(lSegs, FPS) + 20 };
 };
@@ -620,7 +620,7 @@ const HTML_AFTER = ['  </body>', '</html>'];
 const CPF = 1.7; // characters typed per frame
 const TYPE_AT = 46;
 const TAG_CHARS = TAG.reduce((n, l) => n + l.trimStart().length, 0);
-const INSTALL = { typeAt: TYPE_AT, saveAt: TYPE_AT + Math.ceil(TAG_CHARS / CPF) + 16, len: TYPE_AT + Math.ceil(TAG_CHARS / CPF) + 16 + 190 };
+const INSTALL = { typeAt: TYPE_AT, saveAt: TYPE_AT + Math.ceil(TAG_CHARS / CPF) + 16, len: TYPE_AT + Math.ceil(TAG_CHARS / CPF) + 16 + 160 };
 const ED = { x: 64, y: 214, w: 990, h: 700 };
 const BRW = { x: 1094, y: 330, w: 770 };
 /** Where the launcher sits on screen once the tag is in (the end card opens out of it). */
@@ -744,8 +744,8 @@ const End = () => {
 type Tr = 'burst' | 'bubble' | 'hello' | 'scan' | 'bars' | 'stack' | 'dive' | 'roll' | 'caret' | 'launcher';
 /** "Hello" in ever more languages, each shown for less time than the last, until it lands on Japanese (the next site is Japanese). */
 const HELLO = ['Hello', 'Hola', 'Bonjour', 'Ciao', 'Hallo', 'Olá', 'Привет', 'Merhaba', 'Γειά σου', 'Hej', 'שלום', 'مرحبا', 'नमस्ते', '안녕하세요', '你好', 'Xin chào', 'Cześć', 'Sawubona', 'Kia ora', 'Halo', 'Ahoj', 'Habari', 'Szia', 'Tere', 'Salam', 'こんにちは'];
-const HELLO_IN = 12, HELLO_LAND = 40, HELLO_OUT = 16; // card fade in; how long Japanese stays; card fade out
-const HELLO_D = HELLO.slice(0, -1).map((_, i) => Math.max(2, Math.round(24 * 0.86 ** i)));
+const HELLO_IN = 12, HELLO_LAND = 32, HELLO_OUT = 16; // card fade in; how long Japanese stays; card fade out
+const HELLO_D = HELLO.slice(0, -1).map((_, i) => Math.max(2, Math.round(20 * 0.83 ** i)));
 const HELLO_LEN = HELLO_IN + HELLO_D.reduce((a, b) => a + b, 0) + HELLO_LAND + HELLO_OUT;
 const TR: Record<Tr, number> = { burst: 26, bubble: 34, hello: HELLO_LEN, scan: 36, bars: 34, stack: 34, dive: 32, roll: 28, caret: 36, launcher: 36 };
 /** Held frames added to both scenes around a transition whose card covers the screen, so the card's time costs no content. */
