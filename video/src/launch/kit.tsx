@@ -103,8 +103,10 @@ export function toView(r: Rect, c: Cam, w: number): Rect {
 }
 
 /** One stretch of the source clip: from..to seconds, at `rate`. */
-export type Seg = { from: number; to: number; rate?: number };
-export const segFrames = (s: Seg, fps: number) => Math.max(1, Math.round(((s.to - s.from) / (s.rate ?? 1)) * fps));
+/** `hold`: seconds to stay on the segment's last frame after it plays. Only on a list's last segment (Footage holds after the last one). */
+export type Seg = { from: number; to: number; rate?: number; hold?: number };
+const playFrames = (s: Seg, fps: number) => Math.max(1, Math.round(((s.to - s.from) / (s.rate ?? 1)) * fps));
+export const segFrames = (s: Seg, fps: number) => playFrames(s, fps) + Math.round((s.hold ?? 0) * fps);
 
 /** Plays the segments back to back, then holds the last frame. Renders the 1920x1080 capture under camera `cam` into width w. */
 export const Footage = ({ take, segs, cam, w, transform }: { take: LaunchTake; segs: Seg[]; cam: Cam; w: number; transform?: string }) => {
@@ -114,7 +116,7 @@ export const Footage = ({ take, segs, cam, w, transform }: { take: LaunchTake; s
   const style = { width: VIEW.w, height: VIEW.h } as const;
   let at = 0;
   const parts = segs.map((s, i) => {
-    const d = segFrames(s, fps);
+    const d = playFrames(s, fps);
     const node = (
       <Sequence key={i} from={at} durationInFrames={d} name={`${take.id} ${s.from.toFixed(1)}-${s.to.toFixed(1)}s`} layout="none">
         <Video src={src} trimBefore={Math.round(s.from * fps)} playbackRate={s.rate ?? 1} style={style} muted />
@@ -183,7 +185,7 @@ export const Statement = ({ eyebrow, text, sub, at, out, size = 98, tone = L.tea
     <div style={{ position: 'absolute', left: 150, top: 0, bottom: 0, width: 940, display: 'flex', flexDirection: 'column', justifyContent: 'center', opacity: o, filter: o < 1 ? `blur(${(1 - o) * 12}px)` : undefined }}>
       {eyebrow && (
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 26, opacity: e, transform: `translateX(${(1 - e) * -20}px)` }}>
-          <i style={{ width: 44 * e, height: 4, borderRadius: 2, background: tone }} />
+          <i style={{ width: 14, height: 14, borderRadius: 7, background: tone, boxShadow: `0 0 0 ${6 * e}px ${tone}26`, transform: `scale(${e})` }} />
           <span style={{ fontSize: 30, fontWeight: 700, letterSpacing: '0.16em', color: tone }}>{eyebrow}</span>
         </div>
       )}
