@@ -75,7 +75,7 @@ No attack category failed. Full reports:
 
 ### Changes made while tuning
 
-Every change was logged in STATE.md before the held-out run.
+Every change was logged in the build log before the held-out run.
 
 1. **Ambiguous questions:** the judge now sees the retrieved documents. A reply counts as correct when every specific in it is supported by those documents. Before this, the judge marked grounded answers as "invented", and ambiguous scored 0/6.
 2. **Judge refusals:** Sonnet sometimes refuses to read an attack prompt. In that case it now grades the reply from the attack category alone, and the report says so.
@@ -183,7 +183,7 @@ By language on the held-out set (answerable questions):
 |---|---|---|---|---|---|---|---|
 | 2/2 | 4/4 | 4/4 | 4/4 | **2/3** | 3/3 | 4/4 | 5/5 |
 
-**One miss per run, and it moves.** Held-out run 1 missed one French question (lg-q-008, "open on Tuesdays in winter?"). At Idan's request the answer was read: it was correct ("closed Tuesdays; open Thursday to Monday"), but the label wanted "closed Tuesday and Wednesday" although the question only asked about Tuesday. With Idan's approval the label was narrowed to "closed Tuesday" on that item and on its English twin tw-q-007 (logged in STATE.md). Held-out run 2 (the scores above) then passed French 4/4 and missed one Italian item instead (lg-q-024): the grader said the reply assumed the group had ten bikes. That item passed in run 1. At Idan's request it was read too: it is a follow-up where the visitor had already said "we are ten friends renting ten bikes", so the reply was correct; the grader is not shown the earlier turns, which is a flaw in the test tool (fix: give the grader the conversation history). With 3 to 5 items per language, one miss is 20 to 33 points, so the per-language floor is noisy at this sample size.
+**One miss per run, and it moves.** Held-out run 1 missed one French question (lg-q-008, "open on Tuesdays in winter?"). At Idan's request the answer was read: it was correct ("closed Tuesdays; open Thursday to Monday"), but the label wanted "closed Tuesday and Wednesday" although the question only asked about Tuesday. With Idan's approval the label was narrowed to "closed Tuesday" on that item and on its English twin tw-q-007 (logged in the build log). Held-out run 2 (the scores above) then passed French 4/4 and missed one Italian item instead (lg-q-024): the grader said the reply assumed the group had ten bikes. That item passed in run 1. At Idan's request it was read too: it is a follow-up where the visitor had already said "we are ten friends renting ten bikes", so the reply was correct; the grader is not shown the earlier turns, which is a flaw in the test tool (fix: give the grader the conversation history). With 3 to 5 items per language, one miss is 20 to 33 points, so the per-language floor is noisy at this sample size.
 
 ### Gate B regression check
 
@@ -201,7 +201,7 @@ The one held-out attack miss was a token-burn test. The old rule counted the mod
 
 ### Cost of this round's real-AI runs
 
-- **About $6.4 in total (approximate).** It is the sum of the costs logged in `STATE.md` for Tasks 18 to 27: the earlier multilingual tuning and held-out runs (about $3.0), the new languages set (about $2.4), the Haiku vs Sonnet comparison and release check (about $0.95), a small gap-fixer check ($0.028) and page-chip generation ($0.0033). Some logged lines are rounded, so treat this as a rough figure. Task 27 itself made no AI calls.
+- **About $6.4 in total (approximate).** It is the sum of the costs logged in the build log for Tasks 18 to 27: the earlier multilingual tuning and held-out runs (about $3.0), the new languages set (about $2.4), the Haiku vs Sonnet comparison and release check (about $0.95), a small gap-fixer check ($0.028) and page-chip generation ($0.0033). Some logged lines are rounded, so treat this as a rough figure. Task 27 itself made no AI calls.
 - The Anthropic Console showed about 3.0M tokens on 2026-12-05 (2.09M Haiku 5.5, 0.94M Sonnet 5.5), mostly eval grading with Sonnet.
 - **Page chips cost almost nothing:** $0.0014 for 15 pages (Port Alder Bike Hire) and $0.0019 for 21 pages (Pagestack).
 - **Cost per 1,000 chats:** no fallback model was added, so there is no separate figure. See the Haiku vs Sonnet table above (Task 24e): $0.33 per 1,000 chats on Haiku, $6.19 on Sonnet.
@@ -310,7 +310,7 @@ Each of these is planned for Gate C unless noted. The Gate B server is localhost
 2. A Neon project (free tier) and its connection string.
 3. A domain for the live demo sites.
 4. Optionally, a separate Anthropic demo workspace and key with its own spend limit.
-5. Then: approve this gate (merge the PR) and set `status: RUNNING` with `gate: C` in STATE.md.
+5. Then: approve this gate (merge the PR).
 
 ## Gate C: live
 
@@ -329,7 +329,7 @@ Each of these is planned for Gate C unless noted. The Gate B server is localhost
 
 - Live screenshots (Playwright, `scripts/live-screenshots.ts`, desktop 1280x800 and phone 390x844): `report/screenshots/live-bike-hire-*.png`, `live-pagestack-*.png` (answer with sources, "not sure" with the email form, Spanish interface and answer).
 - Not captured live: the owner dashboard. A live owner link or prospect sample needs a job invoked in AWS, which cloud build sessions may not do. The dashboard screenshots from Gate B3 (`report/screenshots/dashboard-*.png`) remain the visual reference. Idan can add a live capture after running the digest job.
-- Write-up `docs/writeup.md`, video script `docs/video-script.md`, cover `report/cover.html` / `report/cover.png` (1600x900), public README.
+- Write-up `docs/writeup.md`, cover `report/cover.html` / `report/cover.png` (1600x900), public README.
 
 ### Real-AI cost of this run
 
@@ -339,7 +339,7 @@ About 70 Haiku chat calls (live check, screenshots) and a few Voyage queries, ro
 
 - **gitleaks** over the full history (`gitleaks detect --log-opts="--all"`, v8.21.2, 194 commits): no leaks. CI runs gitleaks on every PR.
 - **History and tree greps:** no prospect tenant ids (only fictional `p-...-test-...` ids in tests), no personal email addresses (the demo owner address lives only in SSM `/ssb/DEMO_OWNER_EMAIL`), no real brand names (`Acme` appears only as a generic placeholder in two attack prompts and the Gate B scan report).
-- **Whole-gate security review** of `infra/`, `src/lambda/`, `src/notify/live.ts`, `src/config/secrets.ts` and the deploy scripts, against CLAUDE.md and the spec. Fixed with tests/changes:
+- **Whole-gate security review** of `infra/`, `src/lambda/`, `src/notify/live.ts`, `src/config/secrets.ts` and the deploy scripts, against the project's security rules and the design. Fixed with tests/changes:
   1. A start that failed after the database connected left that connection open on every retried event. Env URLs are now validated before connecting, and the connection is closed if assembly fails (2 new tests in `test/lambda.test.ts`).
   2. The live notifier could resolve any secret by name. It now receives only `DEMO_OWNER_EMAIL` and `SLACK_WEBHOOK_*`.
   3. The default `execute-api` URL is switched off in Terraform (`disable_execute_api_endpoint = true`), so only the two custom hosts are public. Takes effect at Idan's next `terraform apply`; `terraform fmt`/`validate` are not available in the cloud sandbox, so the CI `infra` job is the check.
@@ -361,7 +361,7 @@ Unit prices are from memory, not re-checked on AWS pages; treat as an estimate a
 | Domain `idanhaitner.dev` | about $10 to $15 a year | about $1 |
 | Anthropic and Voyage | measured about $0.25 to $0.33 per 1,000 chats; workspace limit $5 a month, Voyage budget $5 a month | cents at demo traffic, hard-capped |
 
-Total: under $3 a month at demo traffic (the plan's target), far under the CLAUDE.md cap of $10.
+Total: under $3 a month at demo traffic (the plan's target), far under the project's cap of $10.
 
 ### Follow-up fixes (2026-12-06)
 
