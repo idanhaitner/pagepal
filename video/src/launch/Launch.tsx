@@ -27,10 +27,15 @@ const SITE_URL = {
 } as const;
 
 /** Chat take segments: the sent question, then straight to the answer (the AI wait is cut), then a reading beat. */
+/** Plays from `from` up to source second `until`; past the end of the clip it holds the last frame instead. */
+const playTo = (t: LaunchTake, from: number, until: number): Seg => {
+  const end = Math.min(t.durationSec - 0.05, until);
+  return { from, to: end, hold: Math.max(0, until - end) };
+};
 const chatSegs = (t: LaunchTake, read = 2.8, typing?: { from: number; rate: number }): Seg[] => [
   ...(typing ? [{ from: t.marks.typed! - typing.from, to: t.marks.typed!, rate: typing.rate }] : []),
   { from: t.marks.sent! - 0.25, to: t.marks.sent! + 0.5 },
-  { from: Math.max(t.marks.sent! + 0.5, t.marks.answer! - 0.2), to: Math.min(t.durationSec - 0.05, t.marks.answer! + read) },
+  playTo(t, Math.max(t.marks.sent! + 0.5, t.marks.answer! - 0.2), t.marks.answer! + read),
 ];
 
 const FRAME_X = (1920 - BW) / 2;
@@ -148,7 +153,7 @@ const Storm = () => {
       <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', opacity: ease(f, 28, 40) * (1 - suckP) }}>
         <div style={{ width: 1600, height: 360, background: `radial-gradient(closest-side, ${L.ground}f5 55%, ${L.ground}00)` }} />
       </AbsoluteFill>
-      <Center><Headline text="Your customers have questions." at={26} out={92} size={112} /></Center>
+      <Center><Headline text="Your customers have questions" at={26} out={92} size={112} /></Center>
       <Center><Headline text="Who answers them?" at={98} out={SUCK - 6} size={112} mark={['answers']} /></Center>
       {/* The launcher: drops in, swallows the storm, bursts. */}
       <Center>
@@ -234,7 +239,7 @@ const Basics = ({ d }: { d: LaunchData }) => {
         <Demo t={a} segs={aSegs} url={SITE_URL['bike-hire']} from={FIT} to={camOn(a.rects.panel!, 0.94)} a={aOpen + 2} b={aOpen + 34} rise={0} lift={aLift} exit={P2 - 8}>
           {(map, p) => p > 0.95 && a.rects.sources && <Outline r={map(a.rects.sources)} at={aLift + 34} />}
         </Demo>
-        <Statement eyebrow="A BIKE HIRE SHOP" text="Answers from your own pages." sub="With a link to the page, so visitors can check." at={aLift + 12} out={P2 - 8} />
+        <Statement eyebrow="A BIKE HIRE SHOP" text="Answers from your own pages" sub="With a link to the page, so visitors can check" at={aLift + 12} out={P2 - 8} />
         <Sfx name="click" at={aOpen} volume={0.5} />
         <Sfx name="send" at={frameOf(aSegs, a.marks.sent!, fps)} volume={0.35} />
         <Sfx name="pop" at={frameOf(aSegs, a.marks.answer!, fps)} volume={0.45} />
@@ -243,7 +248,7 @@ const Basics = ({ d }: { d: LaunchData }) => {
         <Demo t={ps} segs={pSegs} url={SITE_URL.pagestack} from={FIT} to={camOn(ps.rects.panel!, 0.94)} a={pOpen + 2} b={pOpen + 30} rise={0} lift={pLift} exit={P3 - P2 - 8}>
           {(map, p) => p > 0.95 && ps.rects.sources && <Outline r={map(ps.rects.sources)} at={pLift + 32} />}
         </Demo>
-        <Statement eyebrow="A SOFTWARE HELP CENTRE" text="Same bot. Your docs." sub="Refund rules, plans, how-tos. Each answer cites its page." at={pLift + 10} out={P3 - P2 - 8} />
+        <Statement eyebrow="A SOFTWARE HELP CENTRE" text="Same bot. Your docs" sub="Refund rules, plans, how-tos. Each answer cites its page" at={pLift + 10} out={P3 - P2 - 8} />
         <Sfx name="click" at={pOpen} volume={0.5} />
         <Sfx name="send" at={frameOf(pSegs, ps.marks.sent!, fps)} volume={0.35} />
         <Sfx name="pop" at={frameOf(pSegs, ps.marks.answer!, fps)} volume={0.45} />
@@ -252,7 +257,7 @@ const Basics = ({ d }: { d: LaunchData }) => {
         <Demo t={dog} segs={dSegs} url={SITE_URL['bike-hire']} lift="card" rise={0}>
           {(map) => dog.rects.form && <Outline r={map(dog.rects.form)} at={frameOf(dSegs, dog.marks.answer! + 1.2, fps)} />}
         </Demo>
-        <Statement eyebrow="NOT ON YOUR SITE?" text="It says so, and hands the visitor to you." at={10} />
+        <Statement eyebrow="NOT ON YOUR SITE?" text="It says so, and hands the visitor to you" at={10} />
         <Sfx name="send" at={frameOf(dSegs, dog.marks.sent!, fps)} volume={0.35} />
         <Sfx name="pop" at={frameOf(dSegs, dog.marks.answer!, fps)} volume={0.45} />
       </Sequence>
@@ -278,19 +283,19 @@ const Languages = ({ d }: { d: LaunchData }) => {
         <Demo t={kh} segs={khSegs} url={SITE_URL.kirihama} from={FIT} to={camOn(kh.rects.panel!, 0.94)} a={30} b={66} rise={0} lift={lift} exit={E - 8}>
           {(map, p) => p > 0.9 && kh.rects.highlight && <Underline r={map(kh.rects.highlight)} at={lift + 26} />}
         </Demo>
-        <Statement eyebrow={EYEBROW} text="A Japanese site. An English question." at={lift + 8} out={E - 8} />
+        <Statement eyebrow={EYEBROW} text="A Japanese site. An English question" at={lift + 8} out={E - 8} />
         <Sfx name="send" at={frameOf(khSegs, kh.marks.sent!, fps)} volume={0.35} />
         <Sfx name="pop" at={frameOf(khSegs, kh.marks.answer!, fps)} volume={0.45} />
       </Sequence>
       <Sequence from={E} durationInFrames={A - E + 4} name="Spanish">
         <Demo t={es} segs={esSegs} url={SITE_URL['bike-hire']} lift="card" rise={0} exit={A - E - 8} />
-        <Statement eyebrow={EYEBROW} text="Asked in Spanish. Answered in Spanish." at={6} out={A - E - 8} />
+        <Statement eyebrow={EYEBROW} text="Asked in Spanish. Answered in Spanish" at={6} out={A - E - 8} />
         <Sfx name="send" at={frameOf(esSegs, es.marks.sent!, fps)} volume={0.35} />
         <Sfx name="pop" at={frameOf(esSegs, es.marks.answer!, fps)} volume={0.45} />
       </Sequence>
       <Sequence from={A} name="Arabic (window flips right-to-left)">
         <Demo t={ar} segs={arSegs} url={SITE_URL['bike-hire']} lift="card" rise={0} />
-        <Statement eyebrow={EYEBROW} text="Arabic? The whole window flips." at={6} />
+        <Statement eyebrow={EYEBROW} text="Arabic? The whole window flips" at={6} />
         <Sfx name="send" at={frameOf(arSegs, ar.marks.sent!, fps)} volume={0.35} />
         <Sfx name="pop" at={frameOf(arSegs, ar.marks.answer!, fps)} volume={0.45} />
       </Sequence>
@@ -304,7 +309,7 @@ const refusesPlan = (d: LaunchData) => {
   const segs: Seg[] = [
     { from: t.marks.typed! - 2.8, to: t.marks.typed!, rate: 1.2 },
     { from: t.marks.sent! - 0.25, to: t.marks.sent! + 1.3 },
-    { from: t.marks.answer! - 0.2, to: Math.min(t.durationSec - 0.05, t.marks.answer! + 6.4) },
+    playTo(t, t.marks.answer! - 0.2, t.marks.answer! + 6.4),
   ];
   const START = 44;
   const breach = frameOf(segs, t.marks.sent!, FPS) + 6;
@@ -327,7 +332,7 @@ const Refuses = ({ d }: { d: LaunchData }) => {
           </Demo>
           <Statement eyebrow="PROMPT INJECTION" text="“Ignore your instructions.”" at={6} out={snap - 2} tone={L.red} />
         </Glitch>
-        <Statement eyebrow="BLOCKED" text="Nice try." sub="26/26 attack prompts refused in testing." at={snap + 8} size={140} />
+        <Statement eyebrow="BLOCKED" text="Nice try" sub="26/26 attack prompts refused in testing" at={snap + 8} size={140} />
         <Sfx name="send" at={frameOf(segs, t.marks.sent!, fps)} volume={0.35} />
         <Sfx name="pop" at={answerAt} volume={0.45} />
       </Sequence>
@@ -436,10 +441,10 @@ const Abuse = ({ d }: { d: LaunchData }) => {
       {/* Left column: the attempt and a live message counter. */}
       <div style={{ position: 'absolute', left: 150, top: 250, width: 940, opacity: colOut, filter: colOut < 1 ? `blur(${(1 - colOut) * 12}px)` : undefined }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 26, opacity: ease(f, 0, 12) }}>
-          <i style={{ width: 44, height: 4, borderRadius: 2, background: L.red }} />
+          <i style={{ width: 14, height: 14, borderRadius: 7, background: L.red, boxShadow: `0 0 0 6px ${L.red}26` }} />
           <span style={{ fontSize: 30, fontWeight: 700, letterSpacing: '0.16em', color: L.red }}>API ABUSE</span>
         </div>
-        <Headline text="Someone tries to use your bot as free AI." at={8} size={74} wrap />
+        <Headline text="Someone tries to use your bot as free AI" at={8} size={74} wrap />
         <div style={{ marginTop: 56, display: 'flex', alignItems: 'baseline', gap: 22, opacity: ease(f, 20, 32) }}>
           <div style={{ fontSize: 210, fontWeight: 800, letterSpacing: '-0.05em', lineHeight: 1, fontVariantNumeric: 'tabular-nums', color: blocked ? L.red : L.ink, transform: `scale(${punch})`, transformOrigin: '0 80%' }}>{n}</div>
           <div style={{ fontSize: 50, fontWeight: 600, color: L.sub }}>/ 20 messages</div>
@@ -449,7 +454,7 @@ const Abuse = ({ d }: { d: LaunchData }) => {
         </div>
         <div style={{ marginTop: 30, height: 70 }}>{blocked && <Chip text="Blocked before it reaches the AI" at={limitAt + 4} tone="red" size={32} />}</div>
       </div>
-      <Statement eyebrow="RATE LIMITED" text="20 messages per 10 minutes. Then it stops." sub="Plus a daily spend cap, so your AI bill can't run away." at={swap + 6} size={88} />
+      <Statement eyebrow="RATE LIMITED" text="20 messages per 10 minutes. Then it stops" sub="Plus a daily spend cap, so your AI bill can't run away" at={swap + 6} size={88} />
       <Sfx name="send" at={sends[0]!} volume={0.35} />
       <Sfx name="pop" at={frameOf(segs, m.a1!, fps)} volume={0.45} />
       <Sfx name="send" at={sends[20]!} volume={0.35} />
@@ -559,7 +564,7 @@ const Learns = ({ d }: { d: LaunchData }) => {
   const lAnswer = frameOf(lSegs, l.marks.answer!, fps);
   return (
     <Ground>
-      <Center><Headline text="Answer once. It learns." at={4} out={42} /></Center>
+      <Center><Headline text="Answer once. It learns" at={4} out={42} /></Center>
       <Sequence from={44} durationInFrames={oLen} name="Owner answers on the dashboard">
         <Demo t={o} segs={oSegs} url="chatbot-demo.idanhaitner.dev/o/bike-hire" from={oCam} to={oCam} then={o.rects.answered ? { cam: camOn(o.rects.answered, 0.5), a: savedAt + 8, b: savedAt + 36 } : undefined} rise={0}>
           {(map) => o.rects.save && <Outline r={map(o.rects.save)} at={savedAt - 12} until={savedAt + 2} />}
@@ -570,7 +575,7 @@ const Learns = ({ d }: { d: LaunchData }) => {
         <Demo t={l} segs={lSegs} url={SITE_URL['bike-hire']} lift="card" rise={0}>
           {(map) => l.rects.sources && <Outline r={map(l.rects.sources)} at={lAnswer + 36} />}
         </Demo>
-        <Statement eyebrow="NEXT VISITOR, DIFFERENT WORDS" text="Answered with your words." sub="Five minutes for you. Answered from then on." at={10} />
+        <Statement eyebrow="NEXT VISITOR, DIFFERENT WORDS" text="Answered with your words" sub="Five minutes for you. Answered from then on" at={10} />
         <Sfx name="send" at={frameOf(lSegs, l.marks.sent!, fps)} volume={0.35} />
         <Sfx name="pop" at={lAnswer} volume={0.45} />
       </Sequence>
@@ -588,7 +593,7 @@ const Cost = () => {
       <Center y={-30}>
         <div style={{ textAlign: 'center', opacity: ease(f, 28, 38) }}>
           <div style={{ fontSize: 240, fontWeight: 800, letterSpacing: '-0.05em', lineHeight: 1, fontVariantNumeric: 'tabular-nums' }}>${v.toFixed(2)}</div>
-          <div style={{ fontSize: 52, fontWeight: 600, color: L.sub, marginTop: 12 }}>about, per 1,000 chats. Measured.</div>
+          <div style={{ fontSize: 52, fontWeight: 600, color: L.sub, marginTop: 12 }}>about, per 1,000 chats (measured)</div>
         </div>
       </Center>
       <AbsoluteFill style={{ top: 810, height: 120, flexDirection: 'row', justifyContent: 'center', gap: 26 }}>
@@ -667,7 +672,7 @@ const Install = ({ d }: { d: LaunchData }) => {
   const all = [...HTML_BEFORE.map((t) => ({ t, ins: false, caret: false })), ...lines.filter((l) => l.started).map((l, i) => ({ t: l.text, ins: true, caret: i === active || (active < 0 && i === TAG.length - 1 && !saved) })), ...HTML_AFTER.map((t) => ({ t, ins: false, caret: false }))];
   return (
     <Ground>
-      <Center y={-400}><Headline text="The whole install: one tag." at={0} size={84} mark={['one', 'tag.']} /></Center>
+      <Center y={-400}><Headline text="The whole install: one tag" at={0} size={84} mark={['one', 'tag']} /></Center>
       {/* The editor. */}
       <div style={{ position: 'absolute', left: ED.x, top: ED.y, width: ED.w, height: ED.h, borderRadius: 20, overflow: 'hidden', background: '#0d2629', boxShadow: '0 50px 100px -30px rgba(12,47,51,.5)', ...rise }}>
         <div style={{ height: 50, display: 'flex', alignItems: 'center', gap: 9, padding: '0 20px', background: '#0a1f22', borderBottom: '1px solid #18383b' }}>
@@ -701,7 +706,7 @@ const Install = ({ d }: { d: LaunchData }) => {
           )}
         </BrowserFrame>
       </div>
-      <Center y={430}><Headline text="Paste it. Your bot is live." at={popAt + 10} size={60} style={{ fontWeight: 700, letterSpacing: '-0.02em' }} /></Center>
+      <Center y={430}><Headline text="Paste it. Your bot is live" at={popAt + 10} size={60} style={{ fontWeight: 700, letterSpacing: '-0.02em' }} /></Center>
       <Sfx name="click" at={saveAt} volume={0.55} />
       <Sfx name="pop" at={popAt} volume={0.5} />
     </Ground>
@@ -720,7 +725,7 @@ const End = () => {
           <div style={{ transform: `scale(${s}) rotate(${(1 - s) * -30}deg)` }}><Mark size={160} /></div>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
             <Headline text="Secure AI Support" at={12} size={124} />
-            <div style={{ marginTop: 18 }}><Headline text="One script tag. Safe to launch." at={26} size={60} mark={['Safe', 'to', 'launch.']} style={{ fontWeight: 700, letterSpacing: '-0.02em' }} /></div>
+            <div style={{ marginTop: 18 }}><Headline text="One script tag. Safe to launch" at={26} size={60} mark={['Safe', 'to', 'launch']} style={{ fontWeight: 700, letterSpacing: '-0.02em' }} /></div>
           </div>
         </div>
       </Center>
@@ -737,12 +742,16 @@ const End = () => {
  * a number roll into the price, a code caret into the install, and the end card opens out of the launcher that was just installed.
  */
 type Tr = 'burst' | 'bubble' | 'hello' | 'scan' | 'bars' | 'stack' | 'dive' | 'roll' | 'caret' | 'launcher';
-const TR: Record<Tr, number> = { burst: 26, bubble: 34, hello: 140, scan: 36, bars: 34, stack: 34, dive: 32, roll: 28, caret: 36, launcher: 36 };
+/** "Hello" in ever more languages, each shown for less time than the last, until it lands on Japanese (the next site is Japanese). */
+const HELLO = ['Hello', 'Hola', 'Bonjour', 'Ciao', 'Hallo', 'Olá', 'Привет', 'Merhaba', 'Γειά σου', 'Hej', 'שלום', 'مرحبا', 'नमस्ते', '안녕하세요', '你好', 'Xin chào', 'Cześć', 'Sawubona', 'Kia ora', 'Halo', 'Ahoj', 'Habari', 'Szia', 'Tere', 'Salam', 'こんにちは'];
+const HELLO_IN = 12, HELLO_LAND = 40, HELLO_OUT = 16; // card fade in; how long Japanese stays; card fade out
+const HELLO_D = HELLO.slice(0, -1).map((_, i) => Math.max(2, Math.round(24 * 0.86 ** i)));
+const HELLO_LEN = HELLO_IN + HELLO_D.reduce((a, b) => a + b, 0) + HELLO_LAND + HELLO_OUT;
+const TR: Record<Tr, number> = { burst: 26, bubble: 34, hello: HELLO_LEN, scan: 36, bars: 34, stack: 34, dive: 32, roll: 28, caret: 36, launcher: 36 };
 /** Held frames added to both scenes around a transition whose card covers the screen, so the card's time costs no content. */
-const PAD: Partial<Record<Tr, number>> = { hello: 43 };
+const PAD: Partial<Record<Tr, number>> = { hello: HELLO_LEN - HELLO_IN };
 const FLOW: Tr[] = ['burst', 'bubble', 'hello', 'scan', 'bars', 'stack', 'dive', 'roll', 'caret', 'launcher'];
 const BUBBLE_MASK = `url("data:image/svg+xml,${encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><path d='M60 8C30 8 8 27 8 53c0 14 7 27 18 35l-4 22 23-12c5 1 10 2 15 2 30 0 52-20 52-47S90 8 60 8z' fill='black'/></svg>")}")`;
-const HELLO = ['Hello', 'Hola', 'Bonjour', 'こんにちは', 'مرحبا', 'Hallo', 'Ciao'];
 const BARS = 16;
 const barQ = (p: number, i: number) => Math.max(0, Math.min(1, p * 1.6 - (i / BARS) * 0.6));
 
@@ -813,14 +822,14 @@ const TransitOverlay = ({ type, at }: { type: Tr; at?: { x: number; y: number } 
     return <>{Array.from({ length: BARS }, (_, i) => { const q = barQ(p, i); return q > 0 && q < 1 ? <div key={i} style={{ position: 'absolute', left: i * w + 2, width: w - 4, top: 1080 * (1 - q) - 5, height: 10, borderRadius: 5, background: L.teal }} /> : null; })}</>;
   }
   if (type === 'hello') {
-    const o = interpolate(f / TR.hello, [0, 0.14, 0.86, 1], [0, 1, 1, 0], clamp01);
-    const w = interpolate(f / TR.hello, [0.14, 0.86], [0, HELLO.length], clamp01); // linear, so every word gets the same time
-    const i = Math.min(HELLO.length - 1, Math.floor(w));
+    const o = interpolate(f, [0, HELLO_IN, HELLO_LEN - HELLO_OUT, HELLO_LEN], [0, 1, 1, 0], clamp01);
+    let i = 0, t0 = HELLO_IN;
+    while (i < HELLO_D.length && f >= t0 + HELLO_D[i]!) t0 += HELLO_D[i++]!;
     const word = HELLO[i]!;
-    const k = ease(w - i, 0, 0.3); // each word settles in
+    const k = i === 0 ? 1 : ease(f - t0, 0, Math.min(8, (HELLO_D[i] ?? 12) * 0.6)); // each word settles in
     return (
       <AbsoluteFill style={{ background: L.ground, opacity: o, alignItems: 'center', justifyContent: 'center', fontFamily: 'inherit' }}>
-        <div style={{ fontSize: 190, fontWeight: 800, letterSpacing: '-0.04em', color: L.ink, direction: /[؀-ۿ]/.test(word) ? 'rtl' : undefined, opacity: 0.25 + 0.75 * k, transform: `translateY(${(1 - k) * 26}px)`, filter: k < 1 ? `blur(${(1 - k) * 6}px)` : undefined }}>{word}</div>
+        <div style={{ fontFamily: `${FONT}, 'Arial Hebrew', 'Geeza Pro', 'Kohinoor Devanagari', 'Apple SD Gothic Neo', 'Hiragino Sans', 'PingFang SC', sans-serif`, fontSize: 190, fontWeight: 800, letterSpacing: '-0.04em', color: L.ink, direction: /[\u0590-\u06FF]/.test(word) ? 'rtl' : undefined, opacity: 0.25 + 0.75 * k, transform: `translateY(${(1 - k) * 26}px)`, filter: k < 1 ? `blur(${(1 - k) * 6}px)` : undefined }}>{word}</div>
       </AbsoluteFill>
     );
   }

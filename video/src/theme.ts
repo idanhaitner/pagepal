@@ -9,6 +9,6 @@ export type Tint = { bg: string; accent: string; mark: string };
 export const TEAL: Tint = { bg: C.bg, accent: C.accent, mark: C.accent2 };
 export const INK: Tint = { bg: '#1c1411', accent: '#f2b49c', mark: '#c8412f' };
 
-export const { fontFamily: FONT } = loadFont('normal', { weights: ['400', '600', '800'], subsets: ['latin'] });
+export const { fontFamily: FONT } = loadFont('normal', { weights: ['400', '600', '800'], subsets: ['latin', 'greek', 'cyrillic'] });
 
 export const EASE = Easing.bezier(0.23, 1, 0.32, 1);
