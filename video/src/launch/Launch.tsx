@@ -1,7 +1,7 @@
 // The launch film (brief: video/LAUNCH.md). Real footage from video/capture-launch.ts, everything else in code.
 import { Audio } from '@remotion/media';
 import type { CSSProperties, ReactNode } from 'react';
-import { AbsoluteFill, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Freeze, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import type { Rect } from '../manifest';
 import { FONT } from '../theme';
 import { take, type LaunchData, type LaunchTake } from './data';
@@ -467,6 +467,11 @@ const Digest = ({ d }: { d: LaunchData }) => {
   const sd = d.sampleDashboard;
   const { note: noteAt, tap } = DIGEST;
   const rise = useRise(30, 1000);
+  // The rising phone bumps the headline up, then tosses it into its own screen, where it lands as the notification.
+  const phoneTop = 100 + (1 - spring({ frame: f - 30, fps, config: { damping: 20, stiffness: 90, mass: 1 } })) * 1000;
+  const push = Math.min(0, phoneTop - 650); // the headline rides just above the phone's top edge
+  const toss = ease(f, 50, 82, 0, 1, smooth);
+  const headY = lerp(push, NOTE.y + NOTE.h / 2 - 540, toss);
   const note = spring({ frame: f - noteAt, fps, config: { damping: 15, stiffness: 160 } });
   const press = interpolate(f, [tap - 5, tap, tap + 6], [0, 1, 0], clamp01);
   const q = ease(f, tap + 4, tap + 32, 0, 1, smooth); // notification -> browser window
@@ -479,7 +484,6 @@ const Digest = ({ d }: { d: LaunchData }) => {
   const maxPan = Math.max(0, sd.cssSize.h * k - BH);
   return (
     <Ground>
-      <Center><Headline text="Your week, in one email" at={4} out={44} /></Center>
       {/* The phone steps back as the notification takes over. */}
       <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', opacity: 1 - ease(f, tap + 4, tap + 18), filter: q > 0 ? `blur(${q * 10}px)` : undefined }}>
         <div style={{ ...rise, transform: `${rise.transform} scale(${1 - 0.08 * q})` }}>
@@ -491,6 +495,14 @@ const Digest = ({ d }: { d: LaunchData }) => {
           </Phone>
         </div>
       </AbsoluteFill>
+      {f < 90 && (
+        <Center y={headY}>
+          {/* It shrinks into a white card on the phone screen and hands over to the real notification. */}
+          <div style={{ padding: '44px 64px', borderRadius: 90, background: `rgba(255,255,255,${0.95 * toss})`, boxShadow: `0 40px 90px -40px rgba(12,47,51,${0.5 * toss})`, transform: `scale(${lerp(1, 0.27, toss)}) rotate(${-2 * Math.min(1, -push / 400) * (1 - toss)}deg)`, opacity: 1 - ease(f, 80, 90) }}>
+            <Headline text="Your week, in one email" at={4} />
+          </div>
+        </Center>
+      )}
       {/* The notification card: slides in, is pressed, then grows into the browser window. */}
       {f >= noteAt && (
         <div style={{ position: 'absolute', left: box.x, top: box.y, width: box.w, height: box.h, borderRadius: lerp(26, 18, q), overflow: 'hidden', background: `rgba(255,255,255,${0.9 + 0.1 * q})`, boxShadow: `0 ${20 + 30 * q}px ${50 + 50 * q}px -30px rgba(12,47,51,${0.35 + 0.15 * q})`, opacity: Math.min(1, note * 2), transform: `translateY(${(1 - note) * -80}px) scale(${1 - 0.035 * press})` }}>
@@ -725,7 +737,9 @@ const End = () => {
  * a number roll into the price, a code caret into the install, and the end card opens out of the launcher that was just installed.
  */
 type Tr = 'burst' | 'bubble' | 'hello' | 'scan' | 'bars' | 'stack' | 'dive' | 'roll' | 'caret' | 'launcher';
-const TR: Record<Tr, number> = { burst: 26, bubble: 34, hello: 54, scan: 36, bars: 34, stack: 34, dive: 32, roll: 28, caret: 36, launcher: 36 };
+const TR: Record<Tr, number> = { burst: 26, bubble: 34, hello: 140, scan: 36, bars: 34, stack: 34, dive: 32, roll: 28, caret: 36, launcher: 36 };
+/** Held frames added to both scenes around a transition whose card covers the screen, so the card's time costs no content. */
+const PAD: Partial<Record<Tr, number>> = { hello: 43 };
 const FLOW: Tr[] = ['burst', 'bubble', 'hello', 'scan', 'bars', 'stack', 'dive', 'roll', 'caret', 'launcher'];
 const BUBBLE_MASK = `url("data:image/svg+xml,${encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><path d='M60 8C30 8 8 27 8 53c0 14 7 27 18 35l-4 22 23-12c5 1 10 2 15 2 30 0 52-20 52-47S90 8 60 8z' fill='black'/></svg>")}")`;
 const HELLO = ['Hello', 'Hola', 'Bonjour', 'こんにちは', 'مرحبا', 'Hallo', 'Ciao'];
@@ -772,6 +786,7 @@ const Transit = ({ len, enter, exit, origin, at, children }: { len: number; ente
     if (exit === 'roll') Object.assign(st, { transform: `translateY(${-p * 1080}px)`, filter: `blur(${3 * Math.sin(Math.PI * p)}px)` });
     if (exit === 'scan' || exit === 'caret') st.filter = `brightness(${1 - 0.04 * p})`;
   }
+  if (exit === 'stack' && f >= len - TR.stack) st.zIndex = 2; // from frame 0 of the swipe, else the next scene flashes over it for a frame
   return <AbsoluteFill style={st}>{children}</AbsoluteFill>;
 };
 
@@ -798,11 +813,14 @@ const TransitOverlay = ({ type, at }: { type: Tr; at?: { x: number; y: number } 
     return <>{Array.from({ length: BARS }, (_, i) => { const q = barQ(p, i); return q > 0 && q < 1 ? <div key={i} style={{ position: 'absolute', left: i * w + 2, width: w - 4, top: 1080 * (1 - q) - 5, height: 10, borderRadius: 5, background: L.teal }} /> : null; })}</>;
   }
   if (type === 'hello') {
-    const o = interpolate(p, [0, 0.25, 0.75, 1], [0, 1, 1, 0], clamp01);
-    const word = HELLO[Math.min(HELLO.length - 1, Math.floor(interpolate(p, [0.2, 0.8], [0, HELLO.length], clamp01)))]!;
+    const o = interpolate(f / TR.hello, [0, 0.14, 0.86, 1], [0, 1, 1, 0], clamp01);
+    const w = interpolate(f / TR.hello, [0.14, 0.86], [0, HELLO.length], clamp01); // linear, so every word gets the same time
+    const i = Math.min(HELLO.length - 1, Math.floor(w));
+    const word = HELLO[i]!;
+    const k = ease(w - i, 0, 0.3); // each word settles in
     return (
       <AbsoluteFill style={{ background: L.ground, opacity: o, alignItems: 'center', justifyContent: 'center', fontFamily: 'inherit' }}>
-        <div style={{ fontSize: 190, fontWeight: 800, letterSpacing: '-0.04em', color: L.ink, direction: /[؀-ۿ]/.test(word) ? 'rtl' : undefined }}>{word}</div>
+        <div style={{ fontSize: 190, fontWeight: 800, letterSpacing: '-0.04em', color: L.ink, direction: /[؀-ۿ]/.test(word) ? 'rtl' : undefined, opacity: 0.25 + 0.75 * k, transform: `translateY(${(1 - k) * 26}px)`, filter: k < 1 ? `blur(${(1 - k) * 6}px)` : undefined }}>{word}</div>
       </AbsoluteFill>
     );
   }
@@ -818,6 +836,16 @@ const TransitOverlay = ({ type, at }: { type: Tr; at?: { x: number; y: number } 
   return null;
 };
 
+/** Plays a scene after `pre` held frames, holding its first frame before and its last frame after. */
+const Held = ({ pre, len, children }: { pre: number; len: number; children: ReactNode }) => {
+  const f = useCurrentFrame();
+  return (
+    <Freeze frame={Math.max(pre, Math.min(pre + len - 1, f))} active={f < pre || f >= pre + len}>
+      <Sequence from={pre} durationInFrames={len} layout="none">{children}</Sequence>
+    </Freeze>
+  );
+};
+
 export type LaunchProps = { data: LaunchData | null; music: boolean };
 
 /** The music's drums come in at bar 2 (4.8 s at 100 BPM); start it so that lands on "Introducing". */
@@ -828,17 +856,19 @@ const launchStarts = (d: LaunchData) => {
   const scenes = launchScenes(d);
   const starts: number[] = [];
   let at = 0;
-  scenes.forEach(([, len], i) => {
+  const pads = scenes.map((_, i) => ({ pre: i > 0 ? PAD[FLOW[i - 1]!] ?? 0 : 0, post: i < FLOW.length ? PAD[FLOW[i]!] ?? 0 : 0 }));
+  const spans = scenes.map(([, len], i) => pads[i]!.pre + len + pads[i]!.post);
+  spans.forEach((span, i) => {
     starts.push(at);
-    at += len - (i < FLOW.length ? TR[FLOW[i]!] : 0);
+    at += span - (i < FLOW.length ? TR[FLOW[i]!] : 0);
   });
-  return { scenes, starts, total: starts[starts.length - 1]! + scenes[scenes.length - 1]![1] };
+  return { scenes, starts, pads, spans, total: starts[starts.length - 1]! + spans[spans.length - 1]! };
 };
 
 export const Launch = ({ data, music }: LaunchProps) => {
   const { durationInFrames, fps } = useVideoConfig();
   if (!data) return <Ground />;
-  const { scenes, starts } = launchStarts(data);
+  const { scenes, starts, pads, spans } = launchStarts(data);
   const scene = (key: (typeof scenes)[number][0]) => {
     switch (key) {
       case 'storm': return <Storm />;
@@ -865,9 +895,9 @@ export const Launch = ({ data, music }: LaunchProps) => {
   return (
     <AbsoluteFill style={{ background: L.ground }}>
       {scenes.map(([key, len], i) => (
-        <Sequence key={key} from={starts[i]} durationInFrames={len} name={key}>
-          <Transit len={len} enter={i > 0 ? FLOW[i - 1] : undefined} exit={FLOW[i]} origin={{ x: 960, y: 620 }} at={launcherAt}>
-            {scene(key)}
+        <Sequence key={key} from={starts[i]} durationInFrames={spans[i]} name={key}>
+          <Transit len={spans[i]!} enter={i > 0 ? FLOW[i - 1] : undefined} exit={FLOW[i]} origin={{ x: 960, y: 620 }} at={launcherAt}>
+            <Held pre={pads[i]!.pre} len={len}>{scene(key)}</Held>
           </Transit>
         </Sequence>
       ))}
