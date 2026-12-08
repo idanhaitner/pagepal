@@ -1,33 +1,37 @@
-# Portfolio video
+# Launch film (about 142 s)
 
-A 60-second, captioned, no-voice Upwork video of the support bot, built with [Remotion](https://www.remotion.dev). Design: `docs/specs/portfolio-video.md`. Plan: `docs/plans/portfolio-video.md`.
+Composition `Launch` in `src/launch/`.
 
-## 1. Capture the footage (repo root)
+## Make it
 
-```bash
-CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" npx tsx video/capture.ts
-```
+From the repo root:
 
-This starts a local server on port 8789, ingests the demo sites, asks the scripted questions and records each chat at 4K. It writes `video/public/footage/` (clips, stills and `manifest.json`). Each take is checked (the answer cites a source, the attack shows no key, and so on) and retried once.
+1. `CHROME_PATH=... npx tsx video/capture-launch.ts`: records every take fresh (`ONLY=attack,spam` re-records just those and keeps the rest; `ONLY=none` refreshes only the site stills, including the bare page with the widget blocked that the install scene uses) from the current site and widget designs against a local dev server with the real AI (a few cents of Haiku). Each answer is checked against what the film says (one retry). It writes `video/public/footage/launch*.{mp4,png,json}`.
+2. `npx tsx video/sfx.ts`: synthesizes the quiet UI sounds (pop, send, click) and the swell and impact that cover the attack glitch into `video/public/sfx/`.
+3. `npx tsx video/music.ts 160`: synthesizes the background music (100 BPM, warm electric piano, pad and glass arpeggio over soft drums) into `video/public/launch-music.mp3`, plus `launch-music-glitch.mp3`, the same music stuttered and filtered. Made in code, so no licence. Drums come in on "Introducing". During the attack glitch the film crossfades into the glitch stem and back, so the music never stops. To use a licensed track, replace `launch-music.mp3` (same name, 125 s or longer) and make a matching glitch stem or copy the main file over it.
+4. From `video/`: `npx remotion render Launch out/launch-draft-half.mp4 --scale=0.5` for a draft, drop `--scale` for 1080p, or use `--scale=2 --crf=16` (to `out/launch-4k.mp4`) for 4K. The footage is captured at 3840x2160, so 4K is real detail.
 
-Needs `CHATBOT_ANTHROPIC_API_KEY` and `VOYAGE_API_KEY` in the root `.env`. A full run uses about 12 chats, well inside the spend cap.
+Scene lengths come from the footage (`launchScenes` in `src/launch/Launch.tsx`): each answer gets time to be read in place before the widget lifts out (when the clip ends first, its last frame is held), so a new capture can change the total by a second or two.
 
-**The 10-minute rule:** the chat rate limit allows 20 messages per 10 minutes per visitor. If a take fails with "temporarily unavailable", wait 10 minutes and run it again.
+## Scenes
 
-## 2. Preview
+| Order | Scene | Footage |
+|---|---|---|
+| 1 | Opening: a storm of visitor questions, a chat launcher swallows them | code (fictional questions for the three demo sites) |
+| 2 | Introducing / "Answers only from your site" | code |
+| 3 | The basics: answers from your pages, with links | bike-answer, pagestack-answer (source cards outlined), bike-dog ("I'm not sure" + email handoff) |
+| 4 | Any language | kirihama-en, bike-es, bike-ar (Arabic browser, so the window is right-to-left) |
+| 5 | Refuses tricks | attack: the screen glitches, snaps back, the attack bubble is tagged BLOCKED, the bot refuses ("26/26 attack prompts refused") |
+| 6 | API abuse: rate limit | spam: 21 real sends from one visitor, fast-forwarded and labelled; the 21st gets the widget's real "too fast" reply (the server refuses it before any AI call) |
+| 7 | Your week, in one email | phone notification (real digest subject format) that grows into the sample dashboard (fictional numbers; the page itself says so) |
+| 8 | Answer once. It learns. | owner-answer (real dashboard, real save), bike-dog-learned ("From Port Alder Bike Hire") |
+| 9 | Costs almost nothing | code: $0.33 per 1,000 chats (REPORT.md, measured), limits from config/tenants.json |
+| 10 | The whole install: one tag | code: an editor types the real embed tag (`data-tenant`, `data-api`, `data-title`, `data-accent`) into a page, saves, and the browser reloads the bare bike-hire still with the real launcher crop popping in |
+| 11 | End card | code |
 
-```bash
-cd video && npm install && npm run studio
-```
+Each cut has its own transition, matched to what it joins: the launcher bursts into "Introducing", a chat bubble mask opens the first site, a "Hello" card runs through 26 languages, faster and faster, and lands on Japanese just before the Japanese site, a scan line wipes into the attack, stripe bars (like rapid messages) wipe into the rate limit, the chat card flies up off the digest stack, a zoom dives into the dashboard, a roll into cost, an editor caret selection opens the install, and the installed launcher grows into the end card. Scenes overlap by each transition's length (`TR` in `Launch.tsx`).
 
-## 3. Render
+## Brief changes
 
-```bash
-cd video && npm run render && npm run still
-```
-
-Output: `video/out/portfolio-60s.mp4` (1920x1080, 30 fps, H.264) and `video/out/poster.png` (the Upwork thumbnail).
-
-## Music (optional)
-
-Put a royalty-free track at `video/public/music.mp3` and render again. The render script turns music on only when that file exists. It plays quietly, fades in over 1 second and fades out across the end card. Check the track's licence allows commercial use; `public/music.mp3` is gitignored.
+- The Kirihama question is "Is the agedashi tofu vegan?" rather than miso soup, because the menu has no miso soup.
+- The owner answer ("Dogs are welcome...") is text the fictional owner typed into the real dashboard. The bot's later answer is the real reply.
