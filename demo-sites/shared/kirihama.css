@@ -1,254 +1,253 @@
-/* Kirihama-tei (fictional Japanese restaurant demo): washi paper, sumi ink, one vermilion (shu) accent.
-   Japanese system fonts only, no font files, no images: every texture and pattern is CSS or inline SVG.
-   Decorative kanji live in CSS `content` or data attributes, so the crawler never reads them as facts. */
+/* Kirihama-tei (fictional Japanese restaurant demo): a light harbour dining room in daylight.
+   Limestone ground, pine ink, one salmon-roe accent; large Mincho display over a quiet Gothic body.
+   Photos are AI-generated (provenance in demo-sites/NOTES.md) and set as CSS backgrounds on purpose:
+   the ingest reads <img> tags as menu images, and these photos carry no facts. */
 .kh {
-  --washi: #f3ecdf;
-  --paper: #faf6ee;
-  --sumi: #1e1a17;
-  --ink: #2b2521;
-  --muted: #5c5249;
-  --line: #cdbfa8;
-  --line-soft: #e0d5c3;
-  --shu: #9b2f22;
-  --shu-soft: #ecd6c9;
-  --bg: var(--washi);
+  --stone: #f3ede4;
+  --stone-2: #e8dfd1;
+  --card: #fbf8f3;
+  --ink: #1c2622;
+  --muted: #545b55;
+  --line: #d9cfbf;
+  --pine: #22362d;
+  --pine-2: #2f4a3e;
+  --roe: #b8461f;
+  --bg: var(--stone);
   --fg: var(--ink);
-  --link: var(--shu);
-  --focus: var(--shu);
-  --selection: var(--shu-soft);
-  --scrollbar: var(--line);
-  --measure: 62rem;
+  --selection: #f0cdb9;
+  --selection-fg: var(--ink);
+  --wrap: 78rem;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
   --mincho: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", "Noto Serif JP", "Noto Serif CJK JP", serif;
-  font-family: var(--mincho);
-  font-size: 1.0625rem;
+  --gothic: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "YuGothic", "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
+  margin: 0;
+  background: var(--stone);
+  color: var(--ink);
+  font-family: var(--gothic);
+  font-size: 1rem;
   line-height: 1.95;
-  letter-spacing: .04em;
-  font-feature-settings: "palt" 0;
-  /* Washi: fine fractal grain plus long horizontal fibres, both from SVG turbulence. */
-  background-color: var(--washi);
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.01 .3' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 .55 0 0 0 -.34'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .24 0 0 0 0 .17 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  letter-spacing: .03em;
+  font-feature-settings: "palt" 1;
+  scrollbar-color: var(--line) var(--stone);
+  accent-color: var(--pine);
+  caret-color: var(--roe);
 }
 
-.kh a { color: var(--shu); text-decoration-thickness: 1px; text-underline-offset: .3em; transition: color .2s; }
-.kh a:hover { color: var(--sumi); }
-.kh :focus-visible { outline: 2px solid var(--shu); outline-offset: 4px; border-radius: 2px; }
-.kh .skip-link { border-radius: 0; font-weight: 400; letter-spacing: .1em; }
+.kh h1, .kh h2, .kh h3 { font-family: var(--mincho); font-weight: 600; color: var(--ink); letter-spacing: .04em; line-height: 1.3; }
+.kh a { color: var(--roe); text-decoration-thickness: 1px; text-underline-offset: .32em; transition: color .2s; }
+.kh a:hover { color: var(--pine); }
+.kh :focus-visible { outline: 2px solid var(--roe); outline-offset: 3px; border-radius: 4px; }
+.kh .skip-link { border-radius: 999px; background: var(--pine); color: #fff; font-weight: 400; }
 
-/* ---------- Seigaiha (blue-ocean-wave) pattern, pure radial gradients ---------- */
-.kh-wave, .kh-footer::before {
-  --wb: var(--washi);
-  --wl: var(--line);
-  display: block;
-  height: 3.5rem;
-  background-color: var(--wb);
-  background-image:
-    radial-gradient(circle at 100% 150%, var(--wb) 24%, var(--wl) 24%, var(--wl) 28%, var(--wb) 28%, var(--wb) 36%, var(--wl) 36%, var(--wl) 40%, transparent 40%, transparent),
-    radial-gradient(circle at 0 150%, var(--wb) 24%, var(--wl) 24%, var(--wl) 28%, var(--wb) 28%, var(--wb) 36%, var(--wl) 36%, var(--wl) 40%, transparent 40%, transparent),
-    radial-gradient(circle at 50% 100%, var(--wl) 10%, var(--wb) 10%, var(--wb) 23%, var(--wl) 23%, var(--wl) 30%, var(--wb) 30%, var(--wb) 43%, var(--wl) 43%, var(--wl) 50%, var(--wb) 50%, var(--wb) 63%, var(--wl) 63%, var(--wl) 71%, transparent 71%, transparent),
-    radial-gradient(circle at 100% 50%, var(--wl) 5%, var(--wb) 5%, var(--wb) 15%, var(--wl) 15%, var(--wl) 20%, var(--wb) 20%, var(--wb) 29%, var(--wl) 29%, var(--wl) 34%, var(--wb) 34%, var(--wb) 44%, var(--wl) 44%, var(--wl) 49%, transparent 49%, transparent),
-    radial-gradient(circle at 0 50%, var(--wl) 5%, var(--wb) 5%, var(--wb) 15%, var(--wl) 15%, var(--wl) 20%, var(--wb) 20%, var(--wb) 29%, var(--wl) 29%, var(--wl) 34%, var(--wb) 34%, var(--wb) 44%, var(--wl) 44%, var(--wl) 49%, transparent 49%, transparent);
-  background-size: 56px 28px;
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-}
-
-/* ---------- Header ---------- */
-.kh-header { border-bottom: 1px solid var(--line); position: relative; }
-.kh-header::after { content: ""; position: absolute; inset: auto 0 -5px; border-bottom: 1px solid var(--line-soft); }
+/* ---------- Header: floats over every page's photograph ---------- */
+.kh-header { position: absolute; inset: 0 0 auto; z-index: 10; }
 .kh-header__inner {
-  max-width: var(--measure); margin: 0 auto; padding: 1.4rem 1.5rem 1.2rem;
-  display: grid; grid-template-columns: auto 1fr; grid-template-areas: "brand nav" "tag nav"; align-items: center; column-gap: 2rem;
+  max-width: var(--wrap); margin: 0 auto; padding: 1.6rem var(--gutter);
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem 2.5rem;
 }
-.kh .kh-brand {
-  grid-area: brand; justify-self: start; display: inline-flex; align-items: center; gap: .7rem;
-  font-size: 1.55rem; font-weight: 600; letter-spacing: .32em; color: var(--sumi); text-decoration: none;
-}
-/* Small hanko beside the name. */
-.kh-brand::after {
-  content: "霧"; display: grid; place-items: center; width: 1.7rem; height: 1.7rem;
-  font-size: .95rem; letter-spacing: 0; color: var(--paper); background: var(--shu); border-radius: 3px;
-  box-shadow: inset 0 0 0 2px var(--shu), inset 0 0 0 3px rgba(250, 246, 238, .7);
-  transform: rotate(-3deg);
-}
-.kh-tagline { grid-area: tag; margin: .1rem 0 0; color: var(--muted); font-size: .8rem; letter-spacing: .24em; }
-.kh-nav { grid-area: nav; justify-self: end; display: flex; flex-wrap: wrap; gap: .3rem 1.9rem; font-size: .95rem; letter-spacing: .14em; }
-.kh .kh-nav a { position: relative; color: var(--ink); text-decoration: none; padding: .35rem 0; }
-.kh .kh-nav a:hover { color: var(--shu); }
-.kh-nav a::after {
-  content: ""; position: absolute; left: 50%; bottom: 0; width: 0; height: 1px; background: var(--shu);
-  transition: width .3s ease, left .3s ease;
-}
-.kh-nav a:hover::after, .kh-nav a[aria-current="page"]::after { left: 0; width: 100%; }
-.kh .kh-nav a[aria-current="page"] { color: var(--shu); }
+.kh-brand { display: inline-flex; align-items: center; gap: .8rem; color: var(--ink) !important; text-decoration: none; font-family: var(--mincho); font-size: 1.55rem; font-weight: 600; letter-spacing: .22em; line-height: 1; }
+.kh-mark { width: 2.6rem; height: 2.6rem; flex: none; color: var(--roe); }
+.kh-tagline { display: none; }
+.kh-nav { display: flex; justify-content: center; gap: .3rem 2.1rem; flex-wrap: wrap; }
+.kh-nav a { position: relative; color: var(--ink); text-decoration: none; font-size: .9rem; letter-spacing: .08em; padding: .4rem 0; white-space: nowrap; }
+.kh-nav a:hover { color: var(--roe); }
+.kh-nav a[aria-current="page"] { font-weight: 600; }
+.kh-nav a[aria-current="page"]::after { content: ""; position: absolute; left: 50%; bottom: -.15rem; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--roe); }
 
-/* ---------- Page ---------- */
-.kh-page { max-width: var(--measure); margin: 0 auto; padding: 0 1.5rem 4rem; }
-.kh-page p, .kh-page li { max-width: 38em; }
-.kh-page h1 { font-weight: 600; color: var(--sumi); }
-.kh-page h2 { font-weight: 600; color: var(--sumi); letter-spacing: .2em; }
-.kh-page ul { padding-left: 1.2em; }
-
-/* Inner-page heading: centred title between hairlines, large faint kanji behind (from data-orn). */
-.kh-pagehead { position: relative; text-align: center; padding: 4.5rem 0 3rem; margin-bottom: 1rem; }
-.kh-pagehead::before {
-  content: attr(data-orn); position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  font-size: clamp(7rem, 16vw, 11rem); line-height: 1; color: var(--sumi); opacity: .06; pointer-events: none;
+/* The one primary action, everywhere: a pine pill. */
+.kh-cta {
+  display: inline-flex; align-items: center; gap: .75rem;
+  padding: .85rem 1.7rem; border-radius: 999px;
+  background: var(--pine); color: #fff !important; text-decoration: none;
+  font-family: var(--gothic); font-size: .95rem; letter-spacing: .12em; line-height: 1.2; white-space: nowrap;
+  box-shadow: 0 10px 24px -12px rgba(28, 38, 34, .55);
+  transition: background .25s, transform .25s var(--ease-out), box-shadow .25s;
 }
-.kh-pagehead h1 {
-  position: relative; display: inline-flex; align-items: center; gap: 1.2rem; margin: 0;
-  font-size: clamp(1.7rem, 3.6vw, 2.3rem); letter-spacing: .3em; text-indent: .3em;
-}
-.kh-pagehead h1::before, .kh-pagehead h1::after { content: ""; width: 2.5rem; height: 1px; background: var(--sumi); }
-.kh-pagehead > p { margin: 1rem auto 0; color: var(--muted); font-size: .95rem; position: relative; }
+.kh-cta:hover { background: var(--pine-2); transform: translateY(-1px); box-shadow: 0 14px 28px -12px rgba(28, 38, 34, .6); }
+.kh-cta:active { transform: translateY(0) scale(.98); }
+.kh-cta svg { width: 1.1rem; height: 1.1rem; transition: transform .3s var(--ease-out); }
+.kh-cta:hover svg { transform: translateX(3px); }
+.kh-cta--lg { padding: 1.15rem 2.2rem; font-size: 1.05rem; }
+.kh-textlink { color: var(--ink) !important; font-size: .98rem; letter-spacing: .1em; text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: .2rem; }
+.kh-textlink:hover { color: var(--roe) !important; border-color: var(--roe); }
 
 /* ---------- Home hero ---------- */
+.kh-page { display: block; }
 .kh-hero {
-  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3rem; align-items: center;
-  padding: 5.5rem 0 4rem; min-height: min(78vh, 46rem);
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: min(100svh, 62rem);
+  display: flex; align-items: center;
+  padding: 8rem var(--gutter) 5rem;
 }
-.kh-hero__text h1 { font-size: clamp(2rem, 4.4vw, 3.1rem); line-height: 1.45; letter-spacing: .16em; margin: 0 0 2.2rem; }
-.kh-hero__text h1::after { content: ""; display: block; width: 3rem; height: 1px; margin-top: 1.6rem; background: var(--shu); }
-.kh-hero__text p { font-size: 1.05rem; line-height: 2.15; }
-.kh-hero__mark { position: relative; display: flex; align-items: flex-start; gap: 1.4rem; padding: 1rem 2.5rem 1rem 0; }
-/* Pale rising sun behind the vertical name. */
-.kh-hero__mark::before {
-  content: ""; position: absolute; z-index: -1; width: 17rem; aspect-ratio: 1; right: -1rem; top: 50%; transform: translateY(-58%);
-  border-radius: 50%; background: radial-gradient(circle, rgba(155, 47, 34, .13), rgba(155, 47, 34, .07) 68%, transparent 70%);
+.kh-hero__photo, .kh-pagehead__photo {
+  position: absolute; inset: 0; z-index: -2;
+  background: var(--stone-2) center / cover no-repeat;
 }
-.kh-vbrand, .kh-vsub { writing-mode: vertical-rl; text-orientation: upright; }
-.kh-vbrand::before { content: "霧浜亭"; font-size: clamp(3.6rem, 8vw, 6.6rem); line-height: 1; letter-spacing: .28em; font-weight: 600; color: var(--sumi); }
-.kh-vsub::before { content: "霧浜港の和食処"; font-size: .95rem; letter-spacing: .5em; color: var(--muted); }
-.kh-vsub { padding-top: 3.5rem; }
-.kh-seal {
-  position: absolute; right: 0; bottom: -1.5rem; display: grid; place-items: center;
-  width: 3.6rem; height: 3.6rem; background: var(--shu); border-radius: 4px; transform: rotate(4deg);
-  box-shadow: inset 0 0 0 3px var(--shu), inset 0 0 0 4.5px rgba(250, 246, 238, .75);
+.kh-hero__photo { background-image: url("kirihama/kaisendon.webp"); background-position: 72% 60%; animation: kh-settle 2.2s var(--ease-out) both;
+  -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%); mask-image: linear-gradient(180deg, #000 62%, transparent 100%); }
+.kh-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(243, 237, 228, .92) 0%, rgba(243, 237, 228, .7) 32%, rgba(243, 237, 228, 0) 58%);
 }
-.kh-seal::before {
-  content: "霧浜"; writing-mode: vertical-rl; font-size: 1.25rem; line-height: 1.05; letter-spacing: .02em; font-weight: 600; color: var(--paper);
+.kh-hero__text { width: 100%; max-width: var(--wrap); margin: 0 auto; }
+.kh-hero__text > * { max-width: 34rem; }
+.kh-hero h1 { font-size: clamp(3rem, 6.4vw, 5.75rem); line-height: 1.12; letter-spacing: .02em; margin: 0 0 2rem; animation: kh-rise 1.4s .15s var(--ease-out) both; }
+.kh-hero h1 span { display: block; }
+.kh-accent { color: var(--roe); }
+.kh-hero p { color: var(--muted); font-size: 1.02rem; line-height: 2.05; margin: 0 0 .6rem; animation: kh-rise 1.4s .3s var(--ease-out) both; }
+.kh-hero__actions { display: flex; align-items: center; gap: 1.2rem 2.2rem; flex-wrap: wrap; margin-top: 2.6rem; animation: kh-rise 1.4s .45s var(--ease-out) both; }
+
+@keyframes kh-settle { from { transform: scale(1.07); filter: saturate(.85); } to { transform: none; filter: none; } }
+@keyframes kh-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Inner-page photo head ---------- */
+.kh-pagehead {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: clamp(26rem, 64vh, 40rem);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 9rem max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter))) clamp(3rem, 7vh, 5rem);
 }
-/* Seasonal ribbon hanging from the top edge (ornament only). */
-.kh-ribbon {
-  position: absolute; top: 0; left: 0; width: 2.4rem; padding: .7rem 0 1.4rem; text-align: center;
-  background: var(--shu); color: var(--paper);
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - .7rem), 0 100%);
+.kh-pagehead::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(243, 237, 228, .9) 0, rgba(243, 237, 228, 0) 9rem),
+              linear-gradient(0deg, rgba(243, 237, 228, .85) 0%, rgba(243, 237, 228, 0) 22%);
 }
-.kh-ribbon::before { content: "旬"; font-size: 1.05rem; }
-.kh-hero--ribbon { padding-top: 7rem; }
+.kh-pagehead .kh-pagehead__photo { left: 36%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 32%), linear-gradient(180deg, #000 60%, transparent 100%); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 32%), linear-gradient(180deg, #000 60%, transparent 100%); mask-composite: intersect; }
+.kh-pagehead h1 { font-size: clamp(2.6rem, 5.4vw, 4.5rem); line-height: 1.15; margin: 0 0 1.2rem; animation: kh-rise 1.2s .1s var(--ease-out) both; }
+.kh-pagehead p { color: var(--muted); margin-top: 0; animation: kh-rise 1.2s .25s var(--ease-out) both; }
+.kh-pagehead h1, .kh-pagehead p { max-width: 36rem; }
+.kh-pagehead__photo { animation: kh-settle 2s var(--ease-out) both; }
+.kh-pagehead__photo--menu { background-image: url("kirihama/yakizakana.webp"); background-position: 50% 55%; }
+.kh-pagehead__photo--access { background-image: url("kirihama/harbour.webp"); background-position: 60% 70%; }
+.kh-pagehead__photo--reserve { background-image: url("kirihama/tempura-udon.webp"); background-position: 70% 55%; }
+.kh-pagehead__photo--season { background-image: url("kirihama/kaisendon.webp"); background-position: 75% 60%; }
 
 /* ---------- Sections ---------- */
-.kh-section { padding: 3.5rem 0 1rem; }
-.kh-section > h2, .kh-course > h2 {
-  display: flex; align-items: center; gap: 1.2rem; font-size: 1.35rem; margin: 0 0 1.8rem;
+.kh-section, .kh-course, .kh-prose, .kh-rows { max-width: var(--wrap); margin: 0 auto; padding-inline: var(--gutter); }
+.kh-section h2, .kh-course h2, .kh-prose h2, .kh-row h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); margin: 0 0 1.4rem; }
+
+/* Home: notices beside a tall photograph */
+.kh-intro {
+  max-width: var(--wrap); margin: 0 auto; padding: clamp(4.5rem, 11vh, 8rem) var(--gutter);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: center;
 }
-.kh-section > h2::after, .kh-course > h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-.kh-section > h2::before, .kh-course > h2::before {
-  content: ""; width: .5rem; height: .5rem; background: var(--shu); transform: rotate(45deg); flex: none;
+.kh-intro .kh-section { padding: 0; margin: 0; }
+.kh-intro__photo {
+  aspect-ratio: 4 / 4.4; border-radius: 1.25rem;
+  background: var(--stone-2) url("kirihama/tempura-udon.webp") 38% 50% / cover no-repeat;
+  box-shadow: 0 40px 70px -40px rgba(28, 38, 34, .45);
 }
-.kh-news { list-style: none; padding: 0 !important; margin: 0; counter-reset: news; }
-.kh-news li {
-  position: relative; counter-increment: news; padding: 1.3rem 0 1.3rem 3.2rem; border-bottom: 1px solid var(--line-soft); max-width: none;
-}
+.kh-news { list-style: none; margin: 0; padding: 0; counter-reset: kh-news; }
+.kh-news li { position: relative; padding: 1.4rem 0 1.4rem 3rem; border-top: 1px solid var(--line); color: var(--muted); }
+.kh-news li:last-child { border-bottom: 1px solid var(--line); }
 .kh-news li::before {
-  content: counter(news, cjk-decimal); position: absolute; left: 0; top: 1.25rem;
-  font-size: 1.3rem; color: var(--shu); width: 2rem; text-align: center;
+  content: ""; position: absolute; left: .3rem; top: 2.15rem; width: 1.3rem; height: 1px; background: var(--muted);
 }
 
-/* Two-column info rows (access, reservation): label left, details right. */
-.kh-row {
-  display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 1rem 3rem;
-  padding: 2rem 0; border-top: 1px solid var(--line);
-}
-.kh-row:last-child { border-bottom: 1px solid var(--line); }
-.kh-row > h2 { margin: 0; font-size: 1.1rem; line-height: 1.95; }
-.kh-row > h2::before { content: ""; display: inline-block; width: .4rem; height: .4rem; margin-right: .9rem; vertical-align: .25em; background: var(--shu); transform: rotate(45deg); }
-.kh-row > p, .kh-row > ul { margin: 0; grid-column: 2; }
-.kh-row > ul { list-style: none; padding: 0; }
-.kh-row > ul li { font-variant-numeric: tabular-nums; }
-.kh-rows { margin-top: 1rem; }
-.kh-lead { max-width: 40em; margin: 0 auto 2.5rem; text-align: center; color: var(--muted); }
-.kh-page .kh-lead { max-width: 40em; }
-
-/* ---------- Menu (お品書き) ---------- */
-.kh-note {
-  position: relative; margin: 0 0 1rem; padding: 1.4rem 1.8rem; background: rgba(250, 246, 238, .7);
-  border: 1px solid var(--line); outline: 1px solid var(--line-soft); outline-offset: 4px;
-}
-.kh-note ul { margin: 0; padding-left: 0 !important; list-style: none; }
-.kh-note li { max-width: none; padding: .25rem 0; font-size: .95rem; }
-.kh-course { padding: 3.5rem 0 .5rem; }
-.kh-course > h2 { font-size: 1.5rem; letter-spacing: .3em; }
-.kh-course > p { color: var(--muted); font-size: .9rem; margin-top: 1rem; }
-.kh-menu { list-style: none; padding: 0 !important; margin: 0; }
+/* Menu */
+.kh-pagehead + .kh-section { padding-top: clamp(3.5rem, 9vh, 6rem); }
+.kh-note { background: var(--card); border: 1px solid var(--line); border-radius: 1rem; padding: 1.4rem 1.8rem; }
+.kh-note ul { margin: 0; padding-left: 1.2rem; color: var(--muted); font-size: .95rem; }
+.kh-note li + li { margin-top: .5rem; }
+.kh-course { padding-top: clamp(3.5rem, 8vh, 5.5rem); }
+.kh-course h2 { display: flex; align-items: center; gap: 1.5rem; }
+.kh-course h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.kh-course > p { color: var(--muted); font-size: .9rem; margin: 1.2rem 0 0; }
+.kh-menu { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 5vw, 4.5rem); }
 .kh-menu li {
-  display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; max-width: none;
-  padding: 1.15rem 0 1.05rem; border-bottom: 1px solid var(--line-soft);
+  display: grid; grid-template-columns: auto auto 1fr auto; align-items: baseline; column-gap: .7rem;
+  padding: 1.25rem 0; border-bottom: 1px solid var(--line);
 }
-.kh-menu .name { font-size: 1.28rem; font-weight: 600; letter-spacing: .08em; color: var(--sumi); }
-.kh-menu .price {
-  flex: 1 1 7rem; display: flex; align-items: baseline; justify-content: flex-end; white-space: nowrap;
-  font-size: 1.12rem; font-variant-numeric: tabular-nums; letter-spacing: .06em; color: var(--sumi);
-}
-/* Dotted leader between name and price. */
-.kh-menu .price::before {
-  content: ""; flex: 1; min-width: 1.5rem; margin: 0 .9rem; border-bottom: 2px dotted #b9a98f; transform: translateY(-.35em);
-}
-.kh-menu .desc { flex-basis: 100%; color: var(--muted); font-size: .92rem; line-height: 1.8; }
+.kh-menu .name { grid-column: 1; font-family: var(--mincho); font-size: 1.15rem; font-weight: 600; letter-spacing: .05em; }
+.kh-menu .kh-tag { grid-column: 2; }
+.kh-menu li::after { content: ""; grid-row: 1; grid-column: 3; align-self: center; border-bottom: 1px dotted #b5a993; min-width: 1rem; transform: translateY(.2rem); }
+.kh-menu .price { grid-row: 1; grid-column: 4; font-family: var(--mincho); font-size: 1.1rem; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kh-menu .desc { grid-column: 1 / -1; color: var(--muted); font-size: .9rem; line-height: 1.85; margin-top: .35rem; }
 .kh-tag {
-  align-self: center; display: inline-block; font-size: .72rem; line-height: 1; letter-spacing: .12em;
-  padding: .32em .5em .3em .6em; border: 1px solid var(--shu); color: var(--shu); background: var(--paper);
+  display: inline-block; padding: .05rem .6rem; border: 1px solid var(--pine); border-radius: 999px;
+  color: var(--pine); font-size: .72rem; letter-spacing: .1em; line-height: 1.6; white-space: nowrap; transform: translateY(-.1rem);
 }
-.kh-prose h2 { font-size: 1.15rem; margin: 2.8rem 0 .8rem; }
-.kh-prose h2::before { content: "※"; color: var(--shu); margin-right: .5rem; }
-.kh-prose { margin-top: 3rem; padding-top: 1rem; border-top: 3px double var(--line); }
-
-/* ---------- Footer ---------- */
-.kh-footer { margin-top: 2rem; background: var(--sumi); color: #d9cfbf; font-size: .85rem; letter-spacing: .12em; }
-.kh-footer::before { content: ""; --wb: var(--sumi); --wl: #3a332d; mask-image: none; height: 3rem; }
-.kh-footer__inner { max-width: var(--measure); margin: 0 auto; padding: 2rem 1.5rem 3rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; }
-.kh-footer__inner p { margin: 0; }
-.kh-footer__inner p:first-child { color: var(--paper); letter-spacing: .25em; }
-
-/* ---------- Motion: a quiet fade-up on load; the seal stamps in last ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  .kh-page > *, .kh-hero__text > *, .kh-vbrand, .kh-vsub { animation: kh-rise 1.1s cubic-bezier(.2, .7, .2, 1) both; }
-  .kh-page > :nth-child(2), .kh-hero__text > :nth-child(2) { animation-delay: .12s; }
-  .kh-page > :nth-child(3), .kh-hero__text > :nth-child(3) { animation-delay: .24s; }
-  .kh-page > :nth-child(n+4) { animation-delay: .36s; }
-  .kh-vbrand { animation-delay: .2s; animation-duration: 1.6s; }
-  .kh-vsub { animation-delay: .5s; animation-duration: 1.6s; }
-  .kh-seal { animation: kh-stamp .5s cubic-bezier(.3, 1.4, .5, 1) 1.1s both; }
-  .kh-ribbon { animation: kh-drop .9s cubic-bezier(.2, .7, .2, 1) .3s both; }
+.kh-prose {
+  margin-top: clamp(4rem, 10vh, 6.5rem); margin-bottom: clamp(4rem, 10vh, 6.5rem);
+  max-width: calc(var(--wrap) - 2 * var(--gutter)); padding: clamp(2rem, 4vw, 3.5rem);
+  background: var(--card); border: 1px solid var(--line); border-radius: 1.5rem;
+  margin-inline: max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter)));
 }
-@keyframes kh-rise { from { opacity: 0; transform: translateY(10px); } }
-@keyframes kh-stamp { from { opacity: 0; transform: rotate(4deg) scale(1.5); } }
-@keyframes kh-drop { from { transform: translateY(-100%); } }
+.kh-prose h2 { font-size: 1.4rem; }
+.kh-prose h2:not(:first-child) { margin-top: 2.4rem; }
+.kh-prose p { color: var(--muted); max-width: 46em; margin: 0; }
 
-/* ---------- Narrow screens ---------- */
-@media (max-width: 1020px) {
-  .kh-header__inner { grid-template-columns: 1fr; grid-template-areas: "brand" "tag" "nav"; }
-  .kh-nav { justify-self: start; margin-top: .6rem; }
+/* Access and reservation: label / detail rows */
+.kh-rows { padding-top: clamp(3rem, 8vh, 5rem); padding-bottom: clamp(4rem, 10vh, 6.5rem); }
+.kh-row { display: grid; grid-template-columns: minmax(10rem, 16rem) minmax(0, 1fr); gap: 1rem 3rem; padding: 2rem 0; border-top: 1px solid var(--line); }
+.kh-row:last-child { border-bottom: 1px solid var(--line); }
+.kh-row h2 { font-size: 1.3rem; margin: 0; }
+.kh-row p, .kh-row ul { margin: 0; color: var(--muted); max-width: 44em; }
+.kh-row ul { list-style: none; padding: 0; }
+.kh-row li + li { margin-top: .3rem; }
+
+/* Seasonal board photo */
+.kh-board { padding-top: clamp(3.5rem, 9vh, 6rem); padding-bottom: clamp(4rem, 10vh, 6.5rem); }
+.kh-board img { display: block; width: min(100%, 36rem); margin: 0 auto; border-radius: 1.25rem; box-shadow: 0 40px 70px -40px rgba(28, 38, 34, .45); }
+
+/* ---------- Footer: the harbour at dawn ---------- */
+.kh-footer {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: clamp(28rem, 62vh, 40rem);
+  display: flex; align-items: flex-end;
+  padding: 8rem var(--gutter) 2.4rem;
+  background: #4d5a63 url("kirihama/harbour.webp") 50% 72% / cover no-repeat;
+  color: #fff;
 }
-@media (max-width: 760px) {
-  .kh { font-size: 1rem; }
-  .kh-header__inner { padding: 1.1rem 1.25rem .9rem; }
-  .kh-nav { gap: .1rem 1.3rem; font-size: .9rem; letter-spacing: .08em; }
-  .kh-page { padding: 0 1.25rem 3rem; }
-  .kh-hero { grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; padding: 6rem 0 2.5rem; min-height: 0; }
-  .kh-hero__text { grid-column: 1 / -1; grid-row: 2; }
-  .kh-hero__mark { grid-column: 1 / -1; grid-row: 1; justify-self: end; padding-right: 1.5rem; }
-  .kh-hero__mark::before { width: 12rem; }
-  .kh-vsub { padding-top: 2rem; }
-  .kh-vbrand::before { font-size: 3.6rem; }
-  .kh-seal { width: 3rem; height: 3rem; bottom: -.5rem; }
-  .kh-seal::before { font-size: 1.05rem; }
-  .kh-row { grid-template-columns: 1fr; gap: .4rem; padding: 1.5rem 0; }
-  .kh-row > p, .kh-row > ul { grid-column: 1; }
-  .kh-pagehead { padding: 3rem 0 2rem; }
-  .kh-pagehead h1 { gap: .8rem; letter-spacing: .2em; }
-  .kh-pagehead h1::before, .kh-pagehead h1::after { width: 1.4rem; }
-  .kh-menu .name { font-size: 1.15rem; }
-  .kh-course > h2 { font-size: 1.2rem; letter-spacing: .12em; gap: .8rem; }
-  .kh-note { padding: 1.1rem 1.2rem; }
+.kh-footer::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, var(--stone) 0%, rgba(243, 237, 228, .6) 14%, rgba(243, 237, 228, 0) 38%),
+              linear-gradient(0deg, rgba(20, 28, 30, .78) 0%, rgba(20, 28, 30, .25) 50%, rgba(20, 28, 30, 0) 75%); }
+.kh-footer__inner { width: 100%; max-width: var(--wrap); margin: 0 auto; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 1.5rem 3rem; }
+.kh-footer__mark { grid-column: 1 / -1; font-family: var(--mincho); font-size: clamp(3.2rem, 9vw, 6rem); font-weight: 600; letter-spacing: .2em; line-height: 1; color: rgba(255, 255, 255, .92); text-shadow: 0 2px 30px rgba(0, 0, 0, .25); }
+.kh-footer p { margin: 0; font-size: .85rem; letter-spacing: .08em; color: rgba(255, 255, 255, .86); }
+.kh-footer p:first-of-type { font-size: 1rem; color: #fff; }
+.kh-footer__inner p:nth-of-type(2) { grid-column: 1; }
+.kh-footer .kh-cta { grid-column: 2; grid-row: 2 / span 2; background: var(--card); color: var(--pine) !important; }
+.kh-footer .kh-cta:hover { background: #fff; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .kh-header { position: relative; background: var(--stone); border-bottom: 1px solid var(--line); }
+  .kh-header__inner { grid-template-columns: 1fr auto; padding-bottom: .6rem; }
+  .kh-pagehead { padding-top: 6rem; }
+  .kh-hero { padding-top: 4rem; }
+  .kh-nav { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; gap: 0 1.4rem; }
+  .kh-intro { grid-template-columns: 1fr; }
+  .kh-intro__photo { aspect-ratio: 4 / 3; order: -1; }
+  .kh-menu { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .kh-header__inner { padding-block: 1.1rem; }
+  .kh-brand { font-size: 1.3rem; }
+  .kh-mark { width: 2.2rem; height: 2.2rem; }
+  .kh-header .kh-cta { padding: .7rem 1.2rem; font-size: .85rem; }
+  .kh-header .kh-cta svg { display: none; }
+  .kh-hero { min-height: auto; flex-direction: column; align-items: stretch; padding: 0; }
+  .kh-hero::before { display: none; }
+  .kh-hero__photo { position: relative; inset: auto; z-index: 0; height: 44svh; min-height: 18rem; background-position: 74% 70%; background-size: auto 150%; }
+  .kh-hero__text { padding: 2.4rem var(--gutter) 3.5rem; }
+  .kh-hero h1 { font-size: clamp(2.6rem, 12vw, 3.4rem); margin-bottom: 1.4rem; }
+  .kh-pagehead { min-height: 26rem; }
+  .kh-pagehead .kh-pagehead__photo { left: 0; -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent 100%); mask-image: linear-gradient(180deg, #000 50%, transparent 100%); }
+  .kh-pagehead::before { background: linear-gradient(0deg, rgba(243, 237, 228, .97) 0%, rgba(243, 237, 228, .85) 42%, rgba(243, 237, 228, 0) 75%); }
+  .kh-row { grid-template-columns: 1fr; gap: .6rem; }
+  .kh-menu li { grid-template-columns: auto 1fr auto; }
+  .kh-menu .kh-tag { grid-column: 1; grid-row: 2; justify-self: start; margin-top: .4rem; }
+  .kh-menu li::after { grid-column: 2; }
+  .kh-menu .price { grid-column: 3; }
+  .kh-menu .desc { grid-row: 3; }
+  .kh-footer__inner { grid-template-columns: 1fr; }
+  .kh-footer .kh-cta { grid-column: 1; grid-row: auto; justify-self: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kh *, .kh *::before, .kh *::after { animation: none !important; transition: none !important; }
 }

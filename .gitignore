@@ -2,7 +2,7 @@
 .env
 .env.*
 !.env.example
-node_modules/
+node_modules
 dist/
 data/
 coverage/
@@ -20,3 +20,21 @@ infra/terraform/.terraform/
 infra/terraform/terraform.tfvars
 *.tfplan
 tf.plan
+# Launch film (video/README.md): footage and renders stay local
+video/node_modules
+video/raw/
+video/out/
+video/public/footage/
+
+# Private working notes: kept on disk, not published
+CLAUDE.md
+ROUTINE.md
+STATE.md
+docs/state-archive.md
+docs/gate-c-setup.md
+docs/plans/
+docs/specs/
+docs/video-script.md
+docs/guide/*.html
+docs/*.pdf
+.impeccable/

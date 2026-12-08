@@ -7,7 +7,7 @@ An AI support chat widget that answers website visitors from a business's own pa
 - Pagestack help centre (startup tier, docs + Slack handoff + weekly digest): https://chatbot-demo.idanhaitner.dev/sites/pagestack/
 - API and widget host: https://chatbot-api.idanhaitner.dev
 
-Status: Gate C is merged and live on AWS. The restaurant demo and image ingest (PRs #22-#24) are merged and wait for the next deploy. `STATE.md` has the build state, `docs/specs/design.md` the design, `docs/writeup.md` a short write-up.
+Status: Gate C is merged and live on AWS. The restaurant demo and image ingest (PRs #22-#24) are merged and wait for the next deploy. `docs/writeup.md` has a short write-up.
 
 ## What it does
 
@@ -65,7 +65,7 @@ npm ci
 DEMO_FAKE_AI=1 npm run demo
 ```
 
-This needs no keys and no cloud account (fake AI). With `CHATBOT_ANTHROPIC_API_KEY` and `VOYAGE_API_KEY` set in `.env` it uses the real models. Deploying to your own AWS account: `infra/README.md` and `docs/gate-c-setup.md`.
+This needs no keys and no cloud account (fake AI). With `CHATBOT_ANTHROPIC_API_KEY` and `VOYAGE_API_KEY` set in `.env` it uses the real models. Deploying to your own AWS account: `infra/README.md`.
 
 ---
 
@@ -243,7 +243,7 @@ Every response carries `Cache-Control: no-store` and `X-Content-Type-Options: no
 The stack is chosen to cost under about $10 a month for the demo, to run fully on a laptop without Docker, and to deploy to AWS later without a rewrite. Each item is marked:
 
 - **In use**: already in the code on `build/chatbot`.
-- **Planned**: coming in a later task of `docs/plans/gate-b.md` (Gate B, local) or at Gate C (live on AWS).
+- **Planned**: not built yet.
 
 ### Language and runtime
 

@@ -148,8 +148,8 @@ describe('our three fictional demo sites', () => {
   it('Pagestack: violet accent, Schibsted Grotesk', async () => {
     expect(await run('pagestack')).toMatchObject({ accent: '#5b3fd6', font: 'Schibsted Grotesk' });
   });
-  it('Kirihama: vermilion accent, a Mincho serif', async () => {
-    expect(await run('kirihama')).toMatchObject({ accent: '#9b2f22', fontGeneric: 'serif' });
+  it('Kirihama: pine accent, a Gothic sans body', async () => {
+    expect(await run('kirihama')).toMatchObject({ accent: '#22362d', fontGeneric: 'sans' });
   });
 });
 

@@ -1,6 +1,6 @@
 # A support chatbot that is hard to abuse
 
-*Write-up for the Secure Support Bot portfolio piece. Live demos: https://chatbot-demo.idanhaitner.dev/sites/bike-hire/ and https://chatbot-demo.idanhaitner.dev/sites/pagestack/ (fictional businesses). Every number below comes from `REPORT.md`, `STATE.md` or the code.*
+*Write-up for the Secure Support Bot portfolio piece. Live demos: https://chatbot-demo.idanhaitner.dev/sites/bike-hire/ and https://chatbot-demo.idanhaitner.dev/sites/pagestack/ (fictional businesses). Every number below comes from `REPORT.md` or the code.*
 
 ## The problem
 
