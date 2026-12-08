@@ -21,13 +21,13 @@ export const Ground = ({ children }: { children?: ReactNode }) => (
 /**
  * Word-by-word blur-in headline (and optional blur-out from `out`). `mark` words get the mint shimmer.
  */
-export const Headline = ({ text, at = 0, out, size = 112, mark = [], style }: { text: string; at?: number; out?: number; size?: number; mark?: string[]; style?: CSSProperties }) => {
+export const Headline = ({ text, at = 0, out, size = 112, mark = [], wrap = false, style }: { text: string; at?: number; out?: number; size?: number; mark?: string[]; wrap?: boolean; style?: CSSProperties }) => {
   const f = useCurrentFrame();
   const words = text.split(' ');
   const o = out === undefined ? 1 : ease(f, out, out + 10, 1, 0);
   const ob = out === undefined ? 0 : ease(f, out, out + 10, 0, 14);
   return (
-    <div style={{ fontSize: size, fontWeight: 800, letterSpacing: '-0.035em', lineHeight: 1.05, whiteSpace: 'nowrap', opacity: o, filter: ob ? `blur(${ob}px)` : undefined, ...style }}>
+    <div style={{ fontSize: size, fontWeight: 800, letterSpacing: '-0.035em', lineHeight: 1.05, whiteSpace: wrap ? 'normal' : 'nowrap', opacity: o, filter: ob ? `blur(${ob}px)` : undefined, ...style }}>
       {words.map((w, i) => {
         const p = ease(f, at + i * 4, at + i * 4 + 14);
         const shimmer = mark.includes(w);
@@ -107,7 +107,7 @@ export type Seg = { from: number; to: number; rate?: number };
 export const segFrames = (s: Seg, fps: number) => Math.max(1, Math.round(((s.to - s.from) / (s.rate ?? 1)) * fps));
 
 /** Plays the segments back to back, then holds the last frame. Renders the 1920x1080 capture under camera `cam` into width w. */
-export const Footage = ({ take, segs, cam, w }: { take: LaunchTake; segs: Seg[]; cam: Cam; w: number }) => {
+export const Footage = ({ take, segs, cam, w, transform }: { take: LaunchTake; segs: Seg[]; cam: Cam; w: number; transform?: string }) => {
   const { fps } = useVideoConfig();
   const src = staticFile(take.file);
   const k = (w / VIEW.w) * cam.s, h = (w * 9) / 16;
@@ -125,7 +125,7 @@ export const Footage = ({ take, segs, cam, w }: { take: LaunchTake; segs: Seg[];
   });
   const last = segs[segs.length - 1]!;
   return (
-    <div style={{ position: 'absolute', left: 0, top: 0, width: VIEW.w, height: VIEW.h, transformOrigin: '0 0', transform: `translate(${w / 2 - cam.cx * k}px, ${h / 2 - cam.cy * k}px) scale(${k})` }}>
+    <div style={{ position: 'absolute', left: 0, top: 0, width: VIEW.w, height: VIEW.h, transformOrigin: '0 0', transform: transform ?? `translate(${w / 2 - cam.cx * k}px, ${h / 2 - cam.cy * k}px) scale(${k})` }}>
       {parts}
       <Sequence from={at} name={`${take.id} hold`} layout="none">
         <Freeze frame={Math.max(0, Math.round(last.to * fps) - 1)}>
@@ -171,20 +171,30 @@ export const Chip = ({ text, at, tone = 'ink', style, size = 30 }: { text: React
   );
 };
 
-/** A caption card at the bottom left, words blurring in. */
-export const Caption = ({ text, at, out, x = 110, y = 880 }: { text: string; at: number; out?: number; x?: number; y?: number }) => {
+/**
+ * The left-column statement that sits on the ground next to the floating widget: a small eyebrow, a big line, an optional sub-line.
+ * Words blur in like every headline; `out` blurs the whole block away (for swaps).
+ */
+export const Statement = ({ eyebrow, text, sub, at, out, size = 86, tone = L.teal }: { eyebrow?: string; text: string; sub?: string; at: number; out?: number; size?: number; tone?: string }) => {
   const f = useCurrentFrame();
-  const p = ease(f, at - 4, at + 10);
+  const e = ease(f, at - 6, at + 8);
   const o = out === undefined ? 1 : ease(f, out, out + 10, 1, 0);
   return (
-    <div style={{ position: 'absolute', left: x, top: y, padding: '22px 34px', borderRadius: 24, background: 'rgba(255,255,255,.94)', boxShadow: '0 30px 60px -24px rgba(12,47,51,.45)', opacity: p * o, transform: `translateY(${(1 - p) * 20}px)`, backdropFilter: 'blur(12px)' }}>
-      <Headline text={text} at={at} size={50} />
+    <div style={{ position: 'absolute', left: 150, top: 0, bottom: 0, width: 940, display: 'flex', flexDirection: 'column', justifyContent: 'center', opacity: o, filter: o < 1 ? `blur(${(1 - o) * 12}px)` : undefined }}>
+      {eyebrow && (
+        <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 26, opacity: e, transform: `translateX(${(1 - e) * -20}px)` }}>
+          <i style={{ width: 44 * e, height: 4, borderRadius: 2, background: tone }} />
+          <span style={{ fontSize: 26, fontWeight: 700, letterSpacing: '0.16em', color: tone }}>{eyebrow}</span>
+        </div>
+      )}
+      <Headline text={text} at={at} size={size} wrap />
+      {sub && <div style={{ marginTop: 28 }}><Headline text={sub} at={at + 14} size={40} wrap style={{ fontWeight: 600, letterSpacing: '-0.01em', color: L.sub }} /></div>}
     </div>
   );
 };
 
 /** A sound effect at scene frame `at`. */
-export const Sfx = ({ name, at, volume = 1 }: { name: 'pop' | 'send' | 'click' | 'thud' | 'ding' | 'tink' | 'whoosh'; at: number; volume?: number }) => (
+export const Sfx = ({ name, at, volume = 1 }: { name: 'pop' | 'send' | 'click' | 'thud' | 'ding' | 'tink' | 'whoosh' | 'shatter' | 'shield'; at: number; volume?: number }) => (
   <Sequence from={Math.max(0, Math.round(at))} durationInFrames={60} name={`sfx ${name}`} layout="none">
     <Audio src={staticFile(`sfx/${name}.wav`)} volume={volume} />
   </Sequence>
