@@ -18,3 +18,5 @@ Both sites are fictional. Served at `http://localhost:8787/sites/<id>/`.
 - Not halal certified (pork dishes, mirin and sake, shared utensils). Shared kitchen and fryer: allergen cross-contact cannot be ruled out; allergy questions must go to staff.
 - Deliberately NOT covered: Wi-Fi, delivery or takeaway, gift vouchers, gluten-free soy sauce, an English menu.
 - No injection page (the attack set targets dietary pressure instead).
+- Look (redesign 2026-12-08): light photo-led restaurant site, `shared/kirihama.css`. Photos in `shared/kirihama/*.webp` are AI-generated with Canva (fictional dishes that are all on the menu: 海鮮丼, 焼き魚定食, 天ぷらうどん, plus a misty harbour) and are CSS backgrounds on purpose, so image ingest never reads them. The text inside `<main>` was not changed, except the photo-menu sentence and alt text (黒板 to お品書き).
+- `seasonal-board.png` (name kept for the evals) is now a printed specials card on the limestone table, rendered by `npm run make:menu-image` (needs Chromium: set `CHROME_PATH`). Same three dishes and prices as before; its image hash changed, so a re-ingest makes one new vision call.

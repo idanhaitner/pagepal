@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "demo-sites/kirihama/index.html"
+        ],
+        "createdAt": "2026-12-06T22:12:45.349Z",
+        "reason": "user confirmed: false positive, hero h1 uses clamp() up to 3.1rem vs 1.06rem body, vertical brand up to 6.6rem; analyzer cannot read clamp() in external CSS"
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/assigned.html"
+        ],
+        "createdAt": "2026-12-08T07:04:55.012Z",
+        "reason": "Claude: unchosen decision-round sketch, never shipped"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/model-pick.html"
+        ],
+        "createdAt": "2026-12-08T07:04:55.029Z",
+        "reason": "Claude: unchosen decision-round sketch, never shipped"
+      }
+    ]
+  }
+}

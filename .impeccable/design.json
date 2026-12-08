@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T12:00:00Z",
+  "title": "Design System: Kirihama-tei demo site",
+  "extensions": {
+    "scope": "Kirihama-tei demo site only: demo-sites/kirihama/*.html, demo-sites/shared/kirihama.css, demo-sites/shared/kirihama/*.webp, demo-sites/kirihama/seasonal-board.png. Not the other demo sites, not the widget.",
+    "colorMeta": {
+      "stone": { "role": "neutral", "displayName": "Limestone", "canonical": "oklch(94.8% 0.014 78)", "tonalRamp": ["#0e0a05", "#28231d", "#443f38", "#625d55", "#857f77", "#a9a49b", "#cfcac1", "#f4eee5"] },
+      "stone-2": { "role": "neutral", "displayName": "Wet Limestone", "canonical": "oklch(90.7% 0.021 79)", "tonalRamp": ["#100a03", "#2a2318", "#463f33", "#645c50", "#877f72", "#aca396", "#d2c9bb", "#f6eddf"] },
+      "card": { "role": "neutral", "displayName": "Rice Paper", "canonical": "oklch(98.0% 0.007 81)", "tonalRamp": ["#0d0b08", "#262420", "#423f3b", "#605d59", "#82807b", "#a7a49f", "#cdcac5", "#f1eee9"] },
+      "ink": { "role": "neutral", "displayName": "Pine Ink", "canonical": "oklch(25.8% 0.016 169)", "tonalRamp": ["#050d0a", "#1d2723", "#38433e", "#55615c", "#77837e", "#9ba8a3", "#c1cec9", "#e5f2ec"] },
+      "muted": { "role": "neutral", "displayName": "Driftwood Grey", "canonical": "oklch(46.3% 0.013 150)", "tonalRamp": ["#070d08", "#202621", "#3b423c", "#59605a", "#7b827c", "#9fa7a0", "#c5cdc6", "#e9f1ea"] },
+      "line": { "role": "neutral", "displayName": "Hairline Sand", "canonical": "oklch(85.8% 0.024 80)", "tonalRamp": ["#110a02", "#2a2316", "#473e31", "#655c4e", "#887f70", "#ada394", "#d3c9b9", "#f7eddd"] },
+      "pine": { "role": "primary", "displayName": "Pine", "canonical": "oklch(31.3% 0.031 165)", "tonalRamp": ["#000f08", "#152920", "#31453c", "#4e6359", "#70867c", "#94aba0", "#b9d1c5", "#ddf5e9"] },
+      "pine-2": { "role": "primary", "displayName": "Pine Lift", "canonical": "oklch(38.3% 0.039 165)", "tonalRamp": ["#001007", "#0f2a1f", "#2c463b", "#496558", "#6b887a", "#8fad9e", "#b4d3c4", "#d8f7e8"] },
+      "roe": { "role": "secondary", "displayName": "Salmon Roe", "canonical": "oklch(54.4% 0.156 38)", "tonalRamp": ["#2d0000", "#4f0000", "#7d0200", "#a23101", "#cb5832", "#f57d58", "#ffa47d", "#ffd2b4"] },
+      "selection": { "role": "neutral", "displayName": "Roe Blush", "canonical": "oklch(87.3% 0.048 52)", "tonalRamp": ["#1a0400", "#361d0d", "#543828", "#745645", "#987966", "#be9d8a", "#e5c2af", "#ffe6d2"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Home hero headline only; first line in roe." },
+      "headline": { "displayName": "Headline", "purpose": "Inner-page h1 over the page-head photo." },
+      "title": { "displayName": "Title", "purpose": "Section and course headings, row labels." },
+      "dish": { "displayName": "Dish", "purpose": "Dish names; prices share the Mincho at 1.1rem, tabular numerals." },
+      "wordmark": { "displayName": "Wordmark", "purpose": "霧浜亭 beside the wave mark; footer repeats it giant and aria-hidden." },
+      "body": { "displayName": "Body", "purpose": "All running text, measure about 44-46em." },
+      "label": { "displayName": "Label", "purpose": "Nav links and the text link." },
+      "tag": { "displayName": "Tag", "purpose": "Diet tags (ヴィーガン, ベジタリアン)." }
+    },
+    "shadows": [
+      { "name": "table", "value": "0 40px 70px -40px rgba(28, 38, 34, .45)", "purpose": "Home intro photo and specials card image." },
+      { "name": "pill-rest", "value": "0 10px 24px -12px rgba(28, 38, 34, .55)", "purpose": "Primary pill at rest." },
+      { "name": "pill-lift", "value": "0 14px 28px -12px rgba(28, 38, 34, .6)", "purpose": "Primary pill on hover." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(.16, 1, .3, 1)", "purpose": "All entrances and the pill lift." },
+      { "name": "kh-settle", "value": "scale(1.07) saturate(.85) to none, 2-2.2s", "purpose": "Hero and page-head photo settles once on load." },
+      { "name": "kh-rise", "value": "opacity 0, translateY(18px) to none, 1.2-1.4s, staggered .1-.45s", "purpose": "Headline, lead and actions rise in once on load." },
+      { "name": "reduced-motion", "value": "animation: none; transition: none", "purpose": "Everything off under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "tablet", "value": "960px" },
+      { "name": "phone", "value": "720px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Pill",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one action, ご予約, in header, hero and footer.",
+      "html": "<a class=\"ds-cta\" href=\"#\">ご予約<svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 10h12M11 5l5 5-5 5\"/></svg></a>",
+      "css": ".ds-cta { display: inline-flex; align-items: center; gap: .75rem; padding: .85rem 1.7rem; border-radius: 999px; background: #22362d; color: #fff; text-decoration: none; font-family: \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Yu Gothic\", \"Noto Sans JP\", sans-serif; font-size: .95rem; letter-spacing: .12em; line-height: 1.2; white-space: nowrap; box-shadow: 0 10px 24px -12px rgba(28, 38, 34, .55); transition: background .25s, transform .25s cubic-bezier(.16, 1, .3, 1), box-shadow .25s; } .ds-cta svg { width: 1.1rem; height: 1.1rem; transition: transform .3s cubic-bezier(.16, 1, .3, 1); } .ds-cta:hover { background: #2f4a3e; transform: translateY(-1px); box-shadow: 0 14px 28px -12px rgba(28, 38, 34, .6); } .ds-cta:hover svg { transform: translateX(3px); } .ds-cta:active { transform: translateY(0) scale(.98); } .ds-cta:focus-visible { outline: 2px solid #b8461f; outline-offset: 3px; }"
+    },
+    {
+      "name": "Footer Pill (on photo)",
+      "kind": "button",
+      "refersTo": "button-primary-on-photo",
+      "description": "Inverted pill over the dark harbour footer.",
+      "html": "<div class=\"ds-dark\"><a class=\"ds-cta-inv\" href=\"#\">ご予約</a></div>",
+      "css": ".ds-dark { background: #3a4449; padding: 2rem; } .ds-cta-inv { display: inline-flex; padding: .85rem 1.7rem; border-radius: 999px; background: #fbf8f3; color: #22362d; text-decoration: none; font-family: \"Hiragino Sans\", \"Noto Sans JP\", sans-serif; font-size: .95rem; letter-spacing: .12em; transition: background .25s; } .ds-cta-inv:hover { background: #fff; } .ds-cta-inv:focus-visible { outline: 2px solid #b8461f; outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Link",
+      "kind": "button",
+      "refersTo": "text-link",
+      "description": "Secondary action beside the hero pill.",
+      "html": "<a class=\"ds-textlink\" href=\"#\">お品書きを見る</a>",
+      "css": ".ds-textlink { color: #1c2622; font-family: \"Hiragino Sans\", \"Noto Sans JP\", sans-serif; font-size: .98rem; letter-spacing: .1em; text-decoration: none; border-bottom: 1px solid #1c2622; padding-bottom: .2rem; transition: color .2s; } .ds-textlink:hover { color: #b8461f; border-color: #b8461f; } .ds-textlink:focus-visible { outline: 2px solid #b8461f; outline-offset: 3px; border-radius: 4px; }"
+    },
+    {
+      "name": "Header Nav",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Calm centred nav; current page bold with a 5px roe dot.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">トップ</a><a href=\"#\">お品書き</a><a href=\"#\">アクセス・営業時間</a></nav>",
+      "css": ".ds-nav { display: flex; gap: .3rem 2.1rem; flex-wrap: wrap; background: #f3ede4; padding: 1rem; font-family: \"Hiragino Sans\", \"Noto Sans JP\", sans-serif; } .ds-nav a { position: relative; color: #1c2622; text-decoration: none; font-size: .9rem; letter-spacing: .08em; padding: .4rem 0; transition: color .2s; } .ds-nav a:hover { color: #b8461f; } .ds-nav a:focus-visible { outline: 2px solid #b8461f; outline-offset: 3px; border-radius: 4px; } .ds-nav a[aria-current=\"page\"] { font-weight: 600; } .ds-nav a[aria-current=\"page\"]::after { content: \"\"; position: absolute; left: 50%; bottom: -.15rem; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: #b8461f; }"
+    },
+    {
+      "name": "Diet Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Outline pill marking vegan or vegetarian dishes.",
+      "html": "<span class=\"ds-tag\">ヴィーガン</span>",
+      "css": ".ds-tag { display: inline-block; padding: .05rem .6rem; border: 1px solid #22362d; border-radius: 999px; color: #22362d; font-family: \"Hiragino Sans\", \"Noto Sans JP\", sans-serif; font-size: .72rem; letter-spacing: .1em; line-height: 1.6; white-space: nowrap; }"
+    },
+    {
+      "name": "Note Card",
+      "kind": "card",
+      "refersTo": "note-card",
+      "description": "Quiet flat card for the menu's labelling notes.",
+      "html": "<div class=\"ds-note\"><ul><li>【ヴィーガン】動物性の食材を一切使用していません。</li><li>【ベジタリアン】肉・魚介を使用していません。</li></ul></div>",
+      "css": ".ds-note { background: #fbf8f3; border: 1px solid #d9cfbf; border-radius: 1rem; padding: 1.4rem 1.8rem; } .ds-note ul { margin: 0; padding-left: 1.2rem; color: #545b55; font-family: \"Hiragino Sans\", \"Noto Sans JP\", sans-serif; font-size: .95rem; line-height: 1.95; } .ds-note li + li { margin-top: .5rem; }"
+    },
+    {
+      "name": "Menu Row",
+      "kind": "custom",
+      "refersTo": "dish",
+      "description": "Printed-menu row: Mincho name, tag, dotted leader, ink price, muted description.",
+      "html": "<ul class=\"ds-menu\"><li><span class=\"n\">野菜うどん</span><span class=\"t\">ヴィーガン</span><span class=\"p\">1,000円</span><span class=\"d\">昆布と干し椎茸のだしに、季節の野菜をたっぷり。</span></li></ul>",
+      "css": ".ds-menu { list-style: none; margin: 0; padding: 0; background: #f3ede4; } .ds-menu li { display: grid; grid-template-columns: auto auto 1fr auto; align-items: baseline; column-gap: .7rem; padding: 1.25rem 0; border-bottom: 1px solid #d9cfbf; } .ds-menu li::after { content: \"\"; grid-row: 1; grid-column: 3; align-self: center; border-bottom: 1px dotted #b5a993; min-width: 1rem; } .ds-menu .n { grid-column: 1; font-family: \"Hiragino Mincho ProN\", \"Yu Mincho\", \"Noto Serif JP\", serif; font-size: 1.15rem; font-weight: 600; letter-spacing: .05em; color: #1c2622; } .ds-menu .t { grid-column: 2; padding: .05rem .6rem; border: 1px solid #22362d; border-radius: 999px; color: #22362d; font-size: .72rem; letter-spacing: .1em; } .ds-menu .p { grid-row: 1; grid-column: 4; font-family: \"Hiragino Mincho ProN\", \"Yu Mincho\", \"Noto Serif JP\", serif; font-size: 1.1rem; color: #1c2622; font-variant-numeric: tabular-nums; } .ds-menu .d { grid-column: 1 / -1; color: #545b55; font-family: \"Hiragino Sans\", \"Noto Sans JP\", sans-serif; font-size: .9rem; line-height: 1.85; margin-top: .35rem; }"
+    },
+    {
+      "name": "Label / Detail Row",
+      "kind": "custom",
+      "refersTo": "title",
+      "description": "Access and reservation facts: Mincho label beside muted detail, hairline separated.",
+      "html": "<div class=\"ds-row\"><h2>所在地</h2><p>霧浜町港通り3-7。霧浜駅の東口から徒歩5分、霧浜港の旅客ターミナルの向かいです。</p></div>",
+      "css": ".ds-row { display: grid; grid-template-columns: minmax(10rem, 16rem) minmax(0, 1fr); gap: 1rem 3rem; padding: 2rem 0; border-top: 1px solid #d9cfbf; border-bottom: 1px solid #d9cfbf; background: #f3ede4; } .ds-row h2 { margin: 0; font-family: \"Hiragino Mincho ProN\", \"Yu Mincho\", \"Noto Serif JP\", serif; font-weight: 600; font-size: 1.3rem; letter-spacing: .04em; color: #1c2622; } .ds-row p { margin: 0; color: #545b55; font-family: \"Hiragino Sans\", \"Noto Sans JP\", sans-serif; line-height: 1.95; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Harbour Dining Room in Daylight",
+    "overview": "Kirihama-tei is the upscale-restaurant category standard, executed with care: a light, warm, photo-led page with one big plated-dish hero, a large Mincho headline carrying one coloured word, a calm top nav and a dark pill reserve button. The owner chose this standard from his own reference screenshot, and that choice (recorded in PRODUCT.md) wins over the earlier direction contract wherever they differ. The site must read as a believable neighbourhood restaurant that a prospect would want to own. It is also the backdrop the chat widget is shown on.\n\nThe ground is warm limestone, the text is pine ink, and one salmon-roe orange is held back for a few marks. Photographs set the mood and type sets the order. Generous air, hairline rules and soft photographic shadows do the rest. The build rejects the \"Japanese theme\" costume of the old site: no washi texture, no seigaiha wave fills, no red hanko stamps, and no Rising Sun rays or other loaded symbols.\n\nTwo content rules sit under the whole look. Text inside <main> is the bot's knowledge base and its eval sets depend on it, so a redesign changes look, layout and decoration only. Every sentence and price stays verbatim. Photos carry no facts and are set as CSS backgrounds, so the ingest, which reads <img> tags as menu images, never sees them.",
+    "keyCharacteristics": [
+      "Light limestone ground, pine ink text, one roe accent used sparingly.",
+      "Every page opens on a full-bleed photograph that fades into the stone ground through gradient masks.",
+      "Mincho (serif) for headings, dish names, prices and the wordmark; Gothic (sans) for body, nav and labels.",
+      "One primary action everywhere: the pine pill ご予約.",
+      "Hairline rules (1px line) structure lists and rows; cards are rare and quiet.",
+      "Motion happens once on load: the photo settles, the headline rises."
+    ],
+    "rules": [
+      { "name": "The Three Places Rule", "body": "Roe appears only on the hero headline's accent word (霧浜亭), the 5px dot under the current nav item, and links, plus their interaction echoes: the brand mark, the focus ring, the caret and link or nav hover. It never fills a button, a background or a block of text. Its rarity is the point.", "section": "colors" },
+      { "name": "The Pine Acts Rule", "body": "Pine is the colour that you press. Anything filled with pine is the reservation call to action. On the dark footer photograph, the pill inverts to Rice Paper with pine text.", "section": "colors" },
+      { "name": "The Serif Speaks For The House Rule", "body": "Mincho is reserved for things the restaurant would print: headings, dish names, prices and the wordmark. Everything functional is Gothic.", "section": "typography" },
+      { "name": "The Only Photos Cast Shadows Rule", "body": "Cards, the note card and the prose panel are flat with a 1px Hairline Sand border. A shadow means \"a real object or the reservation button\".", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep every sentence, price and list item inside <main> verbatim; it is the bot's knowledge base and the evals depend on it. Change look, layout and decoration only.",
+      "Do set every photograph as a CSS background-image on an aria-hidden element, so the ingest (which reads <img> as menu images) never reads it. Only the specials card is an <img>.",
+      "Do make every decorative addition aria-hidden and fact-free. Every pictured dish must be on the menu.",
+      "Do keep roe to the Three Places (headline accent word, current-nav dot, links) and their hover and focus echoes.",
+      "Do keep roe at #b8461f or darker, so links hold at least 4.5:1 on stone.",
+      "Do use the pine pill for the reservation action and nothing else.",
+      "Do dissolve full-bleed photos into the limestone with gradient masks and washes, and keep text over them on the washed side.",
+      "Do respect prefers-reduced-motion: all animation and transition is switched off.",
+      "Do keep the footer's fictional-business notice on every page."
+    ],
+    "donts": [
+      "Don't use roe as a fill, a button colour, a price colour or a section background on the web pages.",
+      "Don't add the \"Japanese theme\" costume: washi paper texture, seigaiha wave fills, red hanko stamps, or Rising Sun rays or any other loaded symbol.",
+      "Don't add ratings, review counts, testimonials or any fact not already in the knowledge base.",
+      "Don't put a photograph in an <img> tag on these pages.",
+      "Don't add shadows to cards or panels; only photos and the pill cast shadows.",
+      "Don't add eyebrow or kicker labels above headings."
+    ]
+  }
+}
