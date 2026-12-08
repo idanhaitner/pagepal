@@ -57,6 +57,17 @@ const SOUNDS: Record<string, Float32Array> = {
   ding: make(1.4, (t) => (sine(t, 1318.5) + 0.5 * sine(t, 1975.5) + 0.25 * sine(t, 2637)) * decay(t, 3.2) * Math.min(1, t * 400), 0.45),
   // Counter tick.
   tink: make(0.09, (t) => (sine(t, 3200) + 0.4 * sine(t, 4800)) * decay(t, 55), 0.3),
+  // Glass-like shatter: a cluster of tiny bright cracks over a short noise tail.
+  shatter: make(0.7, (t) => {
+    let v = noise() * decay(t, 9) * 0.35;
+    for (let k = 0; k < 14; k++) {
+      const at = 0.012 * k + 0.004 * ((k * 7) % 5);
+      if (t > at) v += sine(t - at, 2400 + 380 * ((k * 5) % 9)) * decay(t - at, 70) * 0.5;
+    }
+    return v;
+  }, 0.55),
+  // Forcefield coming up: a rising hum with a shimmer.
+  shield: make(0.55, (t) => (sine(t, 220 + 520 * t) + 0.4 * sine(t, 660 + 1300 * t)) * (0.6 + 0.4 * sine(t, 24)) * Math.sin((Math.PI * t) / 0.55), 0.4),
   // Soft whoosh for scene changes.
   whoosh: (() => { let y = 0; return make(0.6, (t) => { const p = t / 0.6; y += 0.08 * (noise() - y); return y * Math.sin(Math.PI * p) ** 2; }, 0.35); })(),
 };
