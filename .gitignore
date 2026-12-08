@@ -25,3 +25,16 @@ video/node_modules
 video/raw/
 video/out/
 video/public/footage/
+
+# Private working notes: kept on disk, not published
+CLAUDE.md
+ROUTINE.md
+STATE.md
+docs/state-archive.md
+docs/gate-c-setup.md
+docs/plans/
+docs/specs/
+docs/video-script.md
+docs/guide/*.html
+docs/*.pdf
+.impeccable/

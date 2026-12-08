@@ -2,7 +2,7 @@
 # Writes the live deployment's secrets to AWS SSM Parameter Store as SecureString parameters
 # under /ssb/ (region eu-north-1). Run it from your own terminal, before the first
 # `terraform apply` (the aws/ssm KMS key Terraform looks up exists only after the first
-# SecureString is written). See docs/gate-c-setup.md step 6 and infra/README.md.
+# SecureString is written). See infra/README.md.
 #
 #   aws login --profile ssb
 #   ./scripts/put-secrets.sh --profile ssb
