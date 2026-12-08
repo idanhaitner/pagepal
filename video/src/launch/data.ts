@@ -20,10 +20,10 @@ export type LaunchData = {
   commit: string;
   takes: LaunchTake[];
   sampleDashboard: { file: string; cssSize: { w: number; h: number }; rects: Record<string, Rect> };
-  sites: Record<'bike-hire' | 'kirihama', string>;
+  sites: Record<'bike-hire' | 'kirihama' | 'pagestack', string>;
 };
 
-const NEED = ['kirihama-en', 'bike-es', 'bike-ar', 'bike-answer', 'bike-dog', 'attack', 'owner-answer', 'bike-dog-learned'];
+const NEED = ['kirihama-en', 'bike-es', 'bike-ar', 'bike-answer', 'bike-dog', 'attack', 'owner-answer', 'bike-dog-learned', 'pagestack-answer', 'spam'];
 
 export function parseLaunch(json: unknown): LaunchData {
   const d = json as LaunchData;

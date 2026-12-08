@@ -68,6 +68,24 @@ const SOUNDS: Record<string, Float32Array> = {
   }, 0.55),
   // Forcefield coming up: a rising hum with a shimmer.
   shield: make(0.55, (t) => (sine(t, 220 + 520 * t) + 0.4 * sine(t, 660 + 1300 * t)) * (0.6 + 0.4 * sine(t, 24)) * Math.sin((Math.PI * t) / 0.55), 0.4),
+  // Digital breakdown: bit-crushed noise and square stutters that jump pitch every 40 ms.
+  glitch: make(0.75, (t) => {
+    const step = Math.floor(t / 0.04);
+    const hz = [180, 1220, 90, 2600, 440, 140, 1800, 60, 900, 3100][step % 10]!;
+    const sq = Math.sign(sine(t, hz));
+    const crushed = Math.round(noise() * 3) / 3;
+    const gate = (step * 7) % 5 === 0 ? 0.15 : 1;
+    return (sq * 0.55 + crushed * 0.45) * gate;
+  }, 0.42),
+  // Snap back: a fast reversed swoosh into a hard click.
+  snap: make(0.4, (t) => {
+    const p = Math.min(1, t / 0.22);
+    const sweep = sine(t, 200 + 3800 * p * p) * p * p * (t < 0.22 ? 1 : 0) * 0.5;
+    const hit = t >= 0.22 ? (sine(t - 0.22, 90) * 0.8 + noise() * 0.4) * decay(t - 0.22, 30) : 0;
+    return sweep + hit;
+  }, 0.7),
+  // A gate locking shut: low hit plus two metallic partials.
+  lock: make(0.8, (t) => sine(t, 70 - 25 * t) * decay(t, 8) * 0.9 + (sine(t, 1630) + 0.6 * sine(t, 2290)) * decay(t, 14) * 0.35 + noise() * decay(t, 80) * 0.2, 0.75),
   // Soft whoosh for scene changes.
   whoosh: (() => { let y = 0; return make(0.6, (t) => { const p = t / 0.6; y += 0.08 * (noise() - y); return y * Math.sin(Math.PI * p) ** 2; }, 0.35); })(),
 };

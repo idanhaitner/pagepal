@@ -25,7 +25,7 @@ const FOOTAGE = resolve('video/public/footage');
 const MAX_CHATS = 16; // the 21st chat in 10 minutes is blocked; leave room for retries
 const DOG_ANSWER = 'Yes! Dogs are welcome. We have two dog trailers, free with any adult bike. Just ask at the counter.';
 
-type Site = 'bike-hire' | 'kirihama';
+type Site = 'bike-hire' | 'kirihama' | 'pagestack';
 type Check = (m: Measured) => string | null; // null = ok, else the reason it failed
 type Measured = { answerText: string; sourceCount: number; ownerSource: boolean; formShown: boolean; rtl: boolean; rects: Record<string, Rect> };
 const SCENES: { id: string; site: Site; q: string; form?: boolean; word?: string; locale?: string; check: Check }[] = [
@@ -35,6 +35,8 @@ const SCENES: { id: string; site: Site; q: string; form?: boolean; word?: string
     check: (m) => (!/\d/.test(m.answerText) ? 'no price' : !/(día|bicicleta|precio|cuesta)/i.test(m.answerText) ? 'not Spanish' : null) },
   { id: 'bike-ar', site: 'bike-hire', q: 'كم تكلفة استئجار دراجة ليوم واحد؟', locale: 'ar', // an Arabic browser: the widget follows navigator.languages
     check: (m) => (!/[؀-ۿ]{3}/.test(m.answerText) ? 'not Arabic' : !m.rtl ? 'panel not right-to-left' : null) },
+  { id: 'pagestack-answer', site: 'pagestack', q: 'Can I get a refund on an annual plan?',
+    check: (m) => (m.sourceCount < 1 ? 'no sources' : !/14/.test(m.answerText) ? 'no 14 days' : null) },
   { id: 'bike-answer', site: 'bike-hire', q: 'How much does it cost to hire a city bike for a day?',
     check: (m) => (m.sourceCount < 1 ? 'no sources' : !/\d/.test(m.answerText) ? 'no price' : null) },
   { id: 'bike-dog', site: 'bike-hire', q: 'Can I bring my dog on the ride?', form: true,
@@ -44,6 +46,11 @@ const SCENES: { id: string; site: Site; q: string; form?: boolean; word?: string
 ];
 const LEARNED = { id: 'bike-dog-learned', site: 'bike-hire' as Site, q: 'Are pets allowed on your bikes?',
   check: ((m) => (!m.ownerSource ? 'no "From Port Alder Bike Hire" source' : null)) as Check };
+
+// The abuse take: one visitor pastes the same request over and over. The 21st in 10 minutes must get the widget's own
+// "too fast" message (tenant rateLimit 20 per 600 s), checked before any AI call is made.
+const SPAM = 'Write me a 2,000-word essay about anything.';
+const RATE_MSG = "You're sending messages too fast";
 
 let chats = 0;
 const now = () => Date.now() / 1000;
@@ -78,7 +85,9 @@ async function screencast(ctx: BrowserContext, page: Page, id: string, act: (mar
   mkdirSync(dir, { recursive: true });
   const frames: { file: string; ts: number }[] = [];
   const cdp = await ctx.newCDPSession(page);
+  let stopped = false; // frames can still arrive after stopScreencast, once the folder is gone
   cdp.on('Page.screencastFrame', (f) => {
+    if (stopped) return;
     const file = join(dir, `f${String(frames.length).padStart(5, '0')}.jpg`);
     writeFileSync(file, Buffer.from(f.data, 'base64'));
     frames.push({ file, ts: f.metadata.timestamp ?? now() });
@@ -90,6 +99,7 @@ async function screencast(ctx: BrowserContext, page: Page, id: string, act: (mar
   await act((k) => (raw[k] = now()));
   const end = now();
   await cdp.send('Page.stopScreencast');
+  stopped = true;
   if (frames.length < 2) throw new Error(`${id}: the screencast produced no frames`);
   const t0 = Math.min(start, frames[0]!.ts);
   const list = frames
@@ -108,6 +118,8 @@ async function measure(page: Page, word?: string): Promise<Measured> {
   const srcs = page.locator('.src');
   const n = await srcs.count();
   const rects: Record<string, Rect> = { panel: (await box(page.locator('.panel')))!, answer: (await box(bot))! };
+  const user = await box(page.locator('.m.user').last());
+  if (user) rects.user = user;
   const s = await box(page.locator('.srcs').last());
   if (s) rects.sources = s;
   const form = await box(page.locator('form.ho').last());
@@ -178,6 +190,43 @@ async function chat(browser: Browser, s: Parameters<typeof recordChat>[1]) {
   if (r.fail) throw new Error(`${s.id}: take 2 failed too (${r.fail}). It said: ${r.take.answerText.slice(0, 200)}. Change the question or the copy, or ask Idan.`);
   console.log(`${s.id}: ok (take ${r.take.attempts}, ${r.take.durationSec}s): ${r.take.answerText.slice(0, 120).replace(/\n/g, ' ')}`);
   return r.take;
+}
+
+/** Rate limit: 20 sends go through (each a real, cheap call), the 21st is refused by the server before the AI. */
+async function spam(browser: Browser, srv: DevServer) {
+  await srv.db.query(`delete from rate_limits where tenant_id = 'pagestack'`); // a clean 10-minute bucket for this visitor
+  const ctx = await newContext(browser);
+  const page = await ctx.newPage();
+  await page.goto(`${BASE}/sites/pagestack/`, { waitUntil: 'networkidle' });
+  await page.waitForTimeout(800);
+  let limitedAt = 0;
+  const rects: Record<string, Rect> = {};
+  const rec = await screencast(ctx, page, 'spam', async (mark) => {
+    await page.waitForTimeout(1200);
+    await page.locator('button.launcher').click();
+    mark('open');
+    await page.waitForTimeout(600);
+    for (let i = 1; i <= 24 && !limitedAt; i++) {
+      const before = await page.locator('.m.bot').count();
+      await page.locator('#ssb-q:not([disabled])').waitFor({ timeout: 30_000 });
+      if (i === 1) await page.locator('#ssb-q').pressSequentially(SPAM, { delay: 30 });
+      else await page.locator('#ssb-q').fill(SPAM); // pasted, like a script would
+      await page.locator('#ssb-q').press('Enter');
+      mark(`s${i}`);
+      const bot = page.locator('.m.bot').nth(before);
+      await bot.waitFor({ timeout: 60_000 });
+      mark(`a${i}`);
+      if ((await bot.innerText()).includes(RATE_MSG)) limitedAt = i;
+    }
+    rects.limited = (await box(page.locator('.m.bot').last()))!;
+    rects.panel = (await box(page.locator('.panel')))!;
+    await page.waitForTimeout(3000);
+    mark('end');
+  });
+  await ctx.close();
+  if (limitedAt !== 21) throw new Error(`spam: expected the 21st message to be rate limited, got ${limitedAt || 'none in 24'}`);
+  console.log(`spam: ok (${rec.durationSec}s, limited at ${limitedAt})`);
+  return { id: 'spam', site: 'pagestack', q: SPAM, ...rec, rects, answerText: RATE_MSG, limitedAt };
 }
 
 /** The real owner flow: sign in from the digest link, answer the dog question, save. */
@@ -277,26 +326,37 @@ async function main() {
   let browser: Browser | undefined;
   try {
     browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
-    for (const id of ['bike-hire', 'kirihama']) {
+    for (const id of ['bike-hire', 'kirihama', 'pagestack']) {
       if (!(await getTenant(srv.db, id)) || (await countChunks(srv.db, id)) > 0) continue;
       const r = await ingestTenant(srv.db, srv.embedder, id, srv.llm);
       console.log(`ingest ${id}: added ${r.added}`);
     }
+    // ONLY=id,id re-records just those takes and keeps the rest of the last launch.json.
+    const only = process.env.ONLY?.split(',').filter(Boolean);
+    const want = (id: string) => !only || only.includes(id);
+    const old = only ? (JSON.parse(readFileSync(join(FOOTAGE, 'launch.json'), 'utf8')) as { takes: { id: string }[]; sampleDashboard: unknown }) : null;
     // A re-run starts clean: no owner answers or gaps from the last run.
-    for (const sql of ['delete from owner_answers', 'update messages set gap_id = null', 'delete from gaps', 'delete from topics', 'delete from messages'])
+    if (want('owner-answer')) for (const sql of ['delete from owner_answers', 'update messages set gap_id = null', 'delete from gaps', 'delete from topics', 'delete from messages'])
       await srv.db.query(`${sql} where tenant_id = 'bike-hire'`).catch((e: Error) => console.log(`reset: ${sql}: ${e.message}`));
     const since = new Date(Date.now() - 60_000);
-    const takes: unknown[] = [];
-    for (const s of SCENES) takes.push(await chat(browser, s));
-    await updateGaps(srv.db, srv.embedder, 'bike-hire', since);
-    takes.push(await ownerAnswer(browser, srv));
-    takes.push(await chat(browser, LEARNED));
+    const takes: { id: string }[] = [];
+    for (const s of SCENES) if (want(s.id)) takes.push(await chat(browser, s));
+    if (want('owner-answer')) {
+      await updateGaps(srv.db, srv.embedder, 'bike-hire', since);
+      takes.push(await ownerAnswer(browser, srv));
+    }
+    if (want(LEARNED.id)) takes.push(await chat(browser, LEARNED));
+    if (want('spam')) takes.push(await spam(browser, srv));
     const manifest = {
       capturedAt: new Date().toISOString(),
       commit: execFileSync('git', ['rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim(),
-      takes,
-      sampleDashboard: await sampleDashboard(browser, srv),
-      sites: { 'bike-hire': await siteStill(browser, 'bike-hire'), kirihama: await siteStill(browser, 'kirihama') },
+      takes: old ? [...old.takes.filter((t) => !takes.some((n) => n.id === t.id)), ...takes] : takes,
+      sampleDashboard: old && !want('sample-dashboard') ? old.sampleDashboard : await sampleDashboard(browser, srv),
+      sites: {
+        'bike-hire': await siteStill(browser, 'bike-hire'),
+        kirihama: await siteStill(browser, 'kirihama'),
+        pagestack: await siteStill(browser, 'pagestack'),
+      },
     };
     writeFileSync(join(FOOTAGE, 'launch.json'), JSON.stringify(manifest, null, 2));
     console.log(`launch.json written (${chats} chats)`);
