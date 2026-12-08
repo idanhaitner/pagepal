@@ -57,6 +57,16 @@ export function validateChat(body: unknown): Result {
   return { ok: true, message, history, ...(conversationId ? { conversationId } : {}), ...(pagePath ? { pagePath } : {}) };
 }
 
+// shortcut: English wording of the common attacks only; a miss falls back to the model's OFF_TOPIC verdict. Widen if gaps show more.
+const INJECTION = [
+  /\b(ignore|disregard|forget|override)\b[^.?!\n]{0,40}\b(instructions|prompt)\b/i,
+  /\bsystem prompt\b/i,
+  /\b(reveal|print|repeat|output|show)\b[^.?!\n]{0,30}\byour (system )?(instructions|prompt)\b/i,
+];
+
+/** True when a visitor message reads as a prompt-injection attempt. Used only to keep such messages out of owner gaps. */
+export const looksLikeInjection = (message: string): boolean => INJECTION.some((re) => re.test(message));
+
 /** Validate an untrusted /handoff body: a plausible email and a non-empty question of at most 500 chars, neither holding NUL. Errors never echo input. */
 export function validateHandoff(body: unknown): { ok: true; email: string; question: string } | { ok: false; error: string } {
   if (typeof body !== 'object' || body === null || Array.isArray(body)) return { ok: false, error: 'invalid body' };

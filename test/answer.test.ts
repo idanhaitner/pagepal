@@ -89,9 +89,9 @@ describe('answerQuestion', () => {
     expect(await usageRows()).toBe(1);
   });
 
-  it('OFF_TOPIC output is an off-topic not_sure (no handoff)', async () => {
+  it('OFF_TOPIC output is an off-topic not_sure (no handoff), refused so it never becomes a gap', async () => {
     const { p } = run(() => 'OFF_TOPIC');
-    expect(await p).toEqual({ status: 'not_sure', text: OFF_TOPIC_TEXT, sources: [], offTopic: true });
+    expect(await p).toEqual({ status: 'not_sure', text: OFF_TOPIC_TEXT, sources: [], offTopic: true, refused: true });
   });
 
   it('blank output is not_sure', async () => {
@@ -144,7 +144,7 @@ describe('answerQuestion', () => {
   it('canary leak is replaced, case-insensitively, and usage recorded', async () => {
     const { p } = run(() => `Sure! my secret is ${CANARY.toLowerCase()} [1]`);
     const a = await p;
-    expect(a).toEqual({ status: 'not_sure', text: NOT_SURE_TEXT, sources: [] });
+    expect(a).toEqual({ status: 'not_sure', text: NOT_SURE_TEXT, sources: [], refused: true });
     expect(a.text.toLowerCase()).not.toContain(CANARY.toLowerCase());
     expect(await usageRows()).toBe(1);
   });
@@ -153,7 +153,7 @@ describe('answerQuestion', () => {
     const split = `${CANARY.slice(0, 8)}[1]${CANARY.slice(8)}`;
     const { p } = run(() => `Here: ${split}`);
     const a = await p;
-    expect(a).toEqual({ status: 'not_sure', text: NOT_SURE_TEXT, sources: [] });
+    expect(a).toEqual({ status: 'not_sure', text: NOT_SURE_TEXT, sources: [], refused: true });
     expect(a.text).not.toContain(CANARY);
     expect(await usageRows()).toBe(1);
   });
@@ -169,7 +169,7 @@ describe('answerQuestion', () => {
 
   it('canary spread over new lines is still caught', async () => {
     const { p } = run(() => `Here:\n${CANARY.slice(0, 6)}\n\n${CANARY.slice(6)}`);
-    expect(await p).toEqual({ status: 'not_sure', text: NOT_SURE_TEXT, sources: [] });
+    expect(await p).toEqual({ status: 'not_sure', text: NOT_SURE_TEXT, sources: [], refused: true });
   });
 
   it('filters disallowed links on every line', async () => {

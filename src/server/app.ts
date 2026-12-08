@@ -210,7 +210,7 @@ export function createApp(deps: AppDeps): Hono {
         v.message,
         v.history,
       );
-      await db.query('insert into messages (tenant_id, question, answer, answered, sources, conversation_id, page_path, reply_lang) values ($1, $2, $3, $4, $5, $6, $7, $8)', [
+      await db.query('insert into messages (tenant_id, question, answer, answered, sources, conversation_id, page_path, reply_lang, refused) values ($1, $2, $3, $4, $5, $6, $7, $8, $9)', [
         tenant.id,
         v.message,
         a.text,
@@ -219,6 +219,7 @@ export function createApp(deps: AppDeps): Hono {
         v.conversationId ?? null,
         v.pagePath ?? null,
         visitorLang(v.message, tenant),
+        a.refused === true,
       ]);
       return c.json({ status: a.status, text: a.text, sources: a.sources, ...(a.offTopic ? { handoff: false } : a.handoff ? { handoff: true } : {}) });
     } catch (e) {
