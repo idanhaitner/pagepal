@@ -21,7 +21,7 @@ export const Ground = ({ children }: { children?: ReactNode }) => (
 /**
  * Word-by-word blur-in headline (and optional blur-out from `out`). `mark` words get the mint shimmer.
  */
-export const Headline = ({ text, at = 0, out, size = 112, mark = [], wrap = false, style }: { text: string; at?: number; out?: number; size?: number; mark?: string[]; wrap?: boolean; style?: CSSProperties }) => {
+export const Headline = ({ text, at = 0, out, size = 120, mark = [], wrap = false, style }: { text: string; at?: number; out?: number; size?: number; mark?: string[]; wrap?: boolean; style?: CSSProperties }) => {
   const f = useCurrentFrame();
   const words = text.split(' ');
   const o = out === undefined ? 1 : ease(f, out, out + 10, 1, 0);
@@ -158,7 +158,7 @@ export const Outline = ({ r, at, until, color = L.teal, pad = 10, radius = 18 }:
 };
 
 /** A pill label that springs in. */
-export const Chip = ({ text, at, tone = 'ink', style, size = 30 }: { text: ReactNode; at: number; tone?: 'ink' | 'mint' | 'red' | 'card'; style?: CSSProperties; size?: number }) => {
+export const Chip = ({ text, at, tone = 'ink', style, size = 34 }: { text: ReactNode; at: number; tone?: 'ink' | 'mint' | 'red' | 'card'; style?: CSSProperties; size?: number }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const s = spring({ frame: f - at, fps, config: { damping: 14, stiffness: 170 } });
@@ -175,7 +175,7 @@ export const Chip = ({ text, at, tone = 'ink', style, size = 30 }: { text: React
  * The left-column statement that sits on the ground next to the floating widget: a small eyebrow, a big line, an optional sub-line.
  * Words blur in like every headline; `out` blurs the whole block away (for swaps).
  */
-export const Statement = ({ eyebrow, text, sub, at, out, size = 86, tone = L.teal }: { eyebrow?: string; text: string; sub?: string; at: number; out?: number; size?: number; tone?: string }) => {
+export const Statement = ({ eyebrow, text, sub, at, out, size = 98, tone = L.teal }: { eyebrow?: string; text: string; sub?: string; at: number; out?: number; size?: number; tone?: string }) => {
   const f = useCurrentFrame();
   const e = ease(f, at - 6, at + 8);
   const o = out === undefined ? 1 : ease(f, out, out + 10, 1, 0);
@@ -184,17 +184,17 @@ export const Statement = ({ eyebrow, text, sub, at, out, size = 86, tone = L.tea
       {eyebrow && (
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 26, opacity: e, transform: `translateX(${(1 - e) * -20}px)` }}>
           <i style={{ width: 44 * e, height: 4, borderRadius: 2, background: tone }} />
-          <span style={{ fontSize: 26, fontWeight: 700, letterSpacing: '0.16em', color: tone }}>{eyebrow}</span>
+          <span style={{ fontSize: 30, fontWeight: 700, letterSpacing: '0.16em', color: tone }}>{eyebrow}</span>
         </div>
       )}
       <Headline text={text} at={at} size={size} wrap />
-      {sub && <div style={{ marginTop: 28 }}><Headline text={sub} at={at + 14} size={40} wrap style={{ fontWeight: 600, letterSpacing: '-0.01em', color: L.sub }} /></div>}
+      {sub && <div style={{ marginTop: 30 }}><Headline text={sub} at={at + 14} size={46} wrap style={{ fontWeight: 600, letterSpacing: '-0.01em', color: L.sub }} /></div>}
     </div>
   );
 };
 
 /** A sound effect at scene frame `at`. */
-export const Sfx = ({ name, at, volume = 1 }: { name: 'pop' | 'send' | 'click'; at: number; volume?: number }) => (
+export const Sfx = ({ name, at, volume = 1 }: { name: 'pop' | 'send' | 'click' | 'swell' | 'impact'; at: number; volume?: number }) => (
   <Sequence from={Math.max(0, Math.round(at))} durationInFrames={60} name={`sfx ${name}`} layout="none">
     <Audio src={staticFile(`sfx/${name}.wav`)} volume={volume} />
   </Sequence>

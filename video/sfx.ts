@@ -33,7 +33,7 @@ const noise = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) * 2 - 1;
 const decay = (t: number, k: number) => Math.exp(-t * k);
 const sine = (t: number, hz: number) => Math.sin(2 * Math.PI * hz * t);
 
-// Only three quiet UI sounds: the music carries the film.
+// Quiet UI sounds (click, send, receive) and the soft swell/impact that carry the glitch back into the music.
 const SOUNDS: Record<string, Float32Array> = {
   // Message received: a soft, low "bloop" (sine with a small pitch rise, rounded attack).
   pop: make(0.16, (t) => Math.sin(2 * Math.PI * (420 * t + 900 * t * t)) * decay(t, 26) * Math.min(1, t * 300), 0.4),
@@ -47,6 +47,17 @@ const SOUNDS: Record<string, Float32Array> = {
       return y * Math.sin(Math.PI * p) ** 2;
     }, 0.3);
   })(),
+  // Glitch -> snap bridge: a soft filtered swell that rises into the snap (0.9 s).
+  swell: (() => {
+    let y = 0;
+    return make(0.9, (t) => {
+      const p = t / 0.9;
+      y += (1 - Math.exp((-2 * Math.PI * (150 + 2400 * p * p)) / SR)) * (noise() - y);
+      return y * p * p * (p < 0.97 ? 1 : (1 - p) / 0.03);
+    }, 0.25);
+  })(),
+  // The snap landing: a round sub thump with a short airy tail.
+  impact: make(0.9, (t) => Math.sin(2 * Math.PI * (40 * t + (50 / 18) * (1 - Math.exp(-18 * t)))) * Math.exp(-t * 5) + noise() * Math.exp(-t * 30) * 0.06, 0.5),
   // Tap: a tiny wooden tick.
   click: make(0.04, (t) => (sine(t, 1500) * 0.7 + sine(t, 3100) * 0.3) * decay(t, 160) * Math.min(1, t * 2000), 0.35),
 };

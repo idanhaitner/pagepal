@@ -294,6 +294,26 @@ async function sampleDashboard(browser: Browser, srv: DevServer) {
   return { file: 'footage/launch-sample-dashboard.png', cssSize: size, rects };
 }
 
+/** The bike-hire site without the widget (its script blocked), and the launcher's spot once it is there: the install scene. */
+async function bareStill(browser: Browser) {
+  const ctx = await newContext(browser);
+  const page = await ctx.newPage();
+  await page.route(/\/widget\.js(\?|$)/, (r) => r.abort());
+  await page.goto(`${BASE}/sites/bike-hire/`, { waitUntil: 'networkidle' });
+  await page.waitForTimeout(1200);
+  await page.screenshot({ path: join(FOOTAGE, 'launch-site-bike-hire-bare.png') });
+  await ctx.close();
+  const ctx2 = await newContext(browser);
+  const p2 = await ctx2.newPage();
+  await p2.goto(`${BASE}/sites/bike-hire/`, { waitUntil: 'networkidle' });
+  await p2.locator('button.launcher').waitFor();
+  await p2.waitForTimeout(1200);
+  const launcher = await box(p2.locator('button.launcher'));
+  await ctx2.close();
+  if (!launcher) throw new Error('bare still: no launcher on the bike-hire page');
+  return { file: 'footage/launch-site-bike-hire-bare.png', launcher };
+}
+
 /** Plain site stills (no widget open) for backdrops. */
 async function siteStill(browser: Browser, site: Site) {
   const ctx = await newContext(browser);
@@ -357,6 +377,7 @@ async function main() {
         kirihama: await siteStill(browser, 'kirihama'),
         pagestack: await siteStill(browser, 'pagestack'),
       },
+      install: await bareStill(browser),
     };
     writeFileSync(join(FOOTAGE, 'launch.json'), JSON.stringify(manifest, null, 2));
     console.log(`launch.json written (${chats} chats)`);

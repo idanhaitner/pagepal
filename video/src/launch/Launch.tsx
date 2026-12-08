@@ -1,8 +1,9 @@
 // The launch film (brief: video/LAUNCH.md). Real footage from video/capture-launch.ts, everything else in code.
 import { Audio } from '@remotion/media';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { AbsoluteFill, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import type { Rect } from '../manifest';
+import { FONT } from '../theme';
 import { take, type LaunchData, type LaunchTake } from './data';
 import {
   BrowserFrame, camOn, Center, Chip, clamp01, ease, FIT, Footage, frameOf, Ground, Headline, L, Mark, mixCam, Outline, segsFrames, Sfx, smooth, Statement, toView, useRise, type Cam, type Seg,
@@ -12,10 +13,10 @@ export const FPS = 30;
 /** Scenes in order with their lengths in frames: fixed for code-only scenes, from the footage for the rest (each beat gets reading time). */
 export const launchScenes = (d: LaunchData) =>
   [
-    ['storm', 190], ['introducing', 140], ['basics', basicsPlan(d).len], ['languages', languagesPlan(d).len], ['refuses', refusesPlan(d).len],
-    ['abuse', abusePlan(d).len], ['digest', DIGEST.len], ['learns', learnsPlan(d).len], ['cost', 160], ['end', 165],
+    ['storm', 202], ['introducing', 175], ['basics', basicsPlan(d).len], ['languages', languagesPlan(d).len], ['refuses', refusesPlan(d).len],
+    ['abuse', abusePlan(d).len], ['digest', DIGEST.len], ['learns', learnsPlan(d).len], ['cost', 205], ['install', INSTALL.len], ['end', 200],
   ] as const;
-export const launchFrames = (d: LaunchData | null) => (d ? launchScenes(d).reduce((n, [, f]) => n + f, 0) : 30 * 100);
+export const launchFrames = (d: LaunchData | null) => (d ? launchStarts(d).total : 30 * 100);
 
 const BW = 1640; // browser content width
 const BH = (BW * 9) / 16;
@@ -100,8 +101,8 @@ const STORM = [
   'Is my data encrypted?', 'Can I pay by card?', 'Any student discount?', 'Is it step-free inside?',
   'How do webhooks work?', 'Can I cancel anytime?', 'Do you have tandems?', 'Is the ramen spicy?',
 ];
-const SUCK = 124; // the launcher starts pulling
-const BURST = 160; // it has swallowed everything
+const SUCK = 140; // the launcher starts pulling
+const BURST = 176; // it has swallowed everything
 
 const Storm = () => {
   const f = useCurrentFrame();
@@ -147,8 +148,8 @@ const Storm = () => {
       <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', opacity: ease(f, 28, 40) * (1 - suckP) }}>
         <div style={{ width: 1600, height: 360, background: `radial-gradient(closest-side, ${L.ground}f5 55%, ${L.ground}00)` }} />
       </AbsoluteFill>
-      <Center><Headline text="Your customers have questions." at={30} out={84} size={100} /></Center>
-      <Center><Headline text="Who answers them?" at={90} out={SUCK - 6} size={100} mark={['answers']} /></Center>
+      <Center><Headline text="Your customers have questions." at={26} out={92} size={112} /></Center>
+      <Center><Headline text="Who answers them?" at={98} out={SUCK - 6} size={112} mark={['answers']} /></Center>
       {/* The launcher: drops in, swallows the storm, bursts. */}
       <Center>
         <div style={{ width: 170, height: 170, borderRadius: '50%', background: L.teal, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: `0 30px 60px -20px rgba(12,47,51,.55), 0 0 ${40 * Math.min(1, absorbed)}px ${L.mint}`, transform: `scale(${drop * pop})`, opacity: f < SUCK - 2 ? 0 : 1 }}>
@@ -195,20 +196,20 @@ const Introducing = () => {
   const drop = spring({ frame: f - 16, fps, config: { damping: 9, stiffness: 140 } });
   const land = spring({ frame: f - 24, fps, config: { damping: 7, stiffness: 220 } });
   const squash = f < 24 ? 1 : 1 - 0.22 * Math.sin(Math.PI * Math.min(1, land)) * (1 - land) * 3;
-  const out = ease(f, 66, 76, 1, 0);
+  const out = ease(f, 74, 84, 1, 0);
   return (
     <Ground>
       <Center>
         <div style={{ display: 'flex', alignItems: 'center', gap: 34, opacity: out, filter: `blur(${(1 - out) * 14}px)` }}>
-          <Headline text="Introducing" at={0} size={104} />
+          <Headline text="Introducing" at={0} size={110} />
           <div style={{ transform: `translateY(${(1 - drop) * -380}px) scale(${1 / Math.max(0.7, squash)}, ${squash})`, transformOrigin: '50% 100%', opacity: Math.min(1, drop * 3) }}>
-            <Mark size={118} />
+            <Mark size={124} />
           </div>
-          <Headline text="Secure AI Support" at={26} size={104} />
+          <Headline text="Secure AI Support" at={26} size={110} />
         </div>
       </Center>
       <Center>
-        <Headline text="Answers only from your site" at={78} size={112} mark={['only']} />
+        <Headline text="Answers only from your site" at={86} size={124} mark={['only']} />
       </Center>
     </Ground>
   );
@@ -218,7 +219,7 @@ const Introducing = () => {
 // Every answer is read in place first; only then does the widget lift out for the statement.
 const basicsPlan = (d: LaunchData) => {
   const a = take(d, 'bike-answer'), ps = take(d, 'pagestack-answer'), dog = take(d, 'bike-dog');
-  const aSegs = openSegs(a, 5.2, 1.8, 1.0), pSegs = openSegs(ps, 6.6, 1.8, 0.6), dSegs = chatSegs(dog, 3.8, { from: 1.6, rate: 1.5 });
+  const aSegs = openSegs(a, 7.4, 1.3, 1.2), pSegs = openSegs(ps, 9.2, 1.3, 0.9), dSegs = chatSegs(dog, 5.6, { from: 2.2, rate: 1.2 });
   const P2 = segsFrames(aSegs, FPS) + 6, P3 = P2 + segsFrames(pSegs, FPS) + 6;
   return { a, ps, dog, aSegs, pSegs, dSegs, P2, P3, len: P3 + segsFrames(dSegs, FPS) + 10 };
 };
@@ -226,7 +227,7 @@ const Basics = ({ d }: { d: LaunchData }) => {
   const { fps } = useVideoConfig();
   const { a, ps, dog, aSegs, pSegs, dSegs, P2, P3 } = basicsPlan(d);
   const aOpen = frameOf(aSegs, a.marks.open!, fps), pOpen = frameOf(pSegs, ps.marks.open!, fps);
-  const aLift = frameOf(aSegs, a.marks.answer!, fps) + 45, pLift = frameOf(pSegs, ps.marks.answer!, fps) + 60;
+  const aLift = frameOf(aSegs, a.marks.answer!, fps) + 75, pLift = frameOf(pSegs, ps.marks.answer!, fps) + 100;
   return (
     <Ground>
       <Sequence durationInFrames={P2 + 4} name="Bike hire: price, with the page">
@@ -262,19 +263,19 @@ const Basics = ({ d }: { d: LaunchData }) => {
 // 4. Any language.
 const languagesPlan = (d: LaunchData) => {
   const kh = take(d, 'kirihama-en'), es = take(d, 'bike-es'), ar = take(d, 'bike-ar');
-  const khSegs = chatSegs(kh, 4.4, { from: 1.6, rate: 1.5 }), esSegs = chatSegs(es, 3.4, { from: 1.4, rate: 1.6 }), arSegs = chatSegs(ar, 3.6, { from: 1.4, rate: 1.6 });
+  const khSegs = chatSegs(kh, 6.4, { from: 2.0, rate: 1.2 }), esSegs = chatSegs(es, 5.2, { from: 1.8, rate: 1.2 }), arSegs = chatSegs(ar, 5.4, { from: 1.8, rate: 1.2 });
   const E = segsFrames(khSegs, FPS), A = E + segsFrames(esSegs, FPS);
   return { kh, es, ar, khSegs, esSegs, arSegs, E, A, len: A + segsFrames(arSegs, FPS) + 12 };
 };
 const Languages = ({ d }: { d: LaunchData }) => {
   const { fps } = useVideoConfig();
   const { kh, es, ar, khSegs, esSegs, arSegs, E, A } = languagesPlan(d);
-  const lift = frameOf(khSegs, kh.marks.answer!, fps) + 40;
+  const lift = frameOf(khSegs, kh.marks.answer!, fps) + 70;
   const EYEBROW = 'ANY LANGUAGE';
   return (
     <Ground>
       <Sequence durationInFrames={E + 4} name="Kirihama (English question, Japanese site)">
-        <Demo t={kh} segs={khSegs} url={SITE_URL.kirihama} from={FIT} to={camOn(kh.rects.panel!, 0.94)} a={6} b={40} rise={0} lift={lift} exit={E - 8}>
+        <Demo t={kh} segs={khSegs} url={SITE_URL.kirihama} from={FIT} to={camOn(kh.rects.panel!, 0.94)} a={30} b={66} rise={0} lift={lift} exit={E - 8}>
           {(map, p) => p > 0.9 && kh.rects.highlight && <Underline r={map(kh.rects.highlight)} at={lift + 26} />}
         </Demo>
         <Statement eyebrow={EYEBROW} text="A Japanese site. An English question." at={lift + 8} out={E - 8} />
@@ -301,13 +302,13 @@ const Languages = ({ d }: { d: LaunchData }) => {
 const refusesPlan = (d: LaunchData) => {
   const t = take(d, 'attack');
   const segs: Seg[] = [
-    { from: t.marks.typed! - 2.2, to: t.marks.typed!, rate: 1.5 },
+    { from: t.marks.typed! - 2.8, to: t.marks.typed!, rate: 1.2 },
     { from: t.marks.sent! - 0.25, to: t.marks.sent! + 1.3 },
-    { from: t.marks.answer! - 0.2, to: Math.min(t.durationSec - 0.05, t.marks.answer! + 4.4) },
+    { from: t.marks.answer! - 0.2, to: Math.min(t.durationSec - 0.05, t.marks.answer! + 6.4) },
   ];
-  const START = 30;
+  const START = 44;
   const breach = frameOf(segs, t.marks.sent!, FPS) + 6;
-  return { t, segs, START, breach, snap: breach + 26, len: START + segsFrames(segs, FPS) + 20 };
+  return { t, segs, START, breach, snap: breach + 26, len: START + segsFrames(segs, FPS) + 30 };
 };
 const Refuses = ({ d }: { d: LaunchData }) => {
   const f = useCurrentFrame();
@@ -318,7 +319,7 @@ const Refuses = ({ d }: { d: LaunchData }) => {
   const g = local >= breach && local < snap ? Math.min(1, 0.3 + (local - breach) / 12) * (rnd(local * 1.7) > 0.22 ? 1 : 0.2) : 0;
   return (
     <Ground>
-      <Center><Headline text="Refuses tricks" at={0} out={28} /></Center>
+      <Center><Headline text="Refuses tricks" at={4} out={40} /></Center>
       <Sequence from={START} name="Prompt injection">
         <Glitch amt={g} seed={local}>
           <Demo t={t} segs={segs} url={SITE_URL['bike-hire']} lift="card" rise={0}>
@@ -326,7 +327,7 @@ const Refuses = ({ d }: { d: LaunchData }) => {
           </Demo>
           <Statement eyebrow="PROMPT INJECTION" text="“Ignore your instructions.”" at={6} out={snap - 2} tone={L.red} />
         </Glitch>
-        <Statement eyebrow="BLOCKED" text="Nice try." sub="26/26 attack prompts refused in testing." at={snap + 8} size={130} />
+        <Statement eyebrow="BLOCKED" text="Nice try." sub="26/26 attack prompts refused in testing." at={snap + 8} size={140} />
         <Sfx name="send" at={frameOf(segs, t.marks.sent!, fps)} volume={0.35} />
         <Sfx name="pop" at={answerAt} volume={0.45} />
       </Sequence>
@@ -406,14 +407,14 @@ const abusePlan = (d: LaunchData) => {
   const t = take(d, 'spam');
   const m = t.marks;
   const segs: Seg[] = [
-    { from: m.open! + 0.5, to: m.s1!, rate: 1.6 },
-    { from: m.s1!, to: m.s3!, rate: 2.5 },
+    { from: m.open! + 0.5, to: m.s1!, rate: 1.2 },
+    { from: m.s1!, to: m.s3!, rate: 1.6 },
     { from: m.s3!, to: m.s20!, rate: FAST },
     { from: m.s20!, to: m.s21! - 0.3, rate: 2 },
-    { from: m.s21! - 0.3, to: Math.min(t.durationSec - 0.05, m.a21! + 2.8) },
+    { from: m.s21! - 0.3, to: Math.min(t.durationSec - 0.05, m.a21! + 3.6) },
   ];
   const limitAt = frameOf(segs, m.a21! + 0.15, FPS); // the 429 reply lands on screen just after its mark
-  return { t, m, segs, limitAt, swap: limitAt + 55, len: limitAt + 55 + 110 };
+  return { t, m, segs, limitAt, swap: limitAt + 85, len: limitAt + 85 + 160 };
 };
 const Abuse = ({ d }: { d: LaunchData }) => {
   const f = useCurrentFrame();
@@ -430,25 +431,25 @@ const Abuse = ({ d }: { d: LaunchData }) => {
     <Ground>
       <Demo t={t} segs={segs} url={SITE_URL.pagestack} lift="card" rise={0} />
       <div style={{ position: 'absolute', left: CARD.x + card.w / 2, top: 24, transform: 'translateX(-50%)', opacity: ffOn ? 1 : 0 }}>
-        <Chip text={`▶▶ ${FAST}× speed`} at={sends[2]!} tone="ink" size={22} style={{ padding: '8px 18px' }} />
+        <Chip text={`▶▶ ${FAST}× speed`} at={sends[2]!} tone="ink" size={26} style={{ padding: '8px 20px' }} />
       </div>
       {/* Left column: the attempt and a live message counter. */}
       <div style={{ position: 'absolute', left: 150, top: 250, width: 940, opacity: colOut, filter: colOut < 1 ? `blur(${(1 - colOut) * 12}px)` : undefined }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 26, opacity: ease(f, 0, 12) }}>
           <i style={{ width: 44, height: 4, borderRadius: 2, background: L.red }} />
-          <span style={{ fontSize: 26, fontWeight: 700, letterSpacing: '0.16em', color: L.red }}>API ABUSE</span>
+          <span style={{ fontSize: 30, fontWeight: 700, letterSpacing: '0.16em', color: L.red }}>API ABUSE</span>
         </div>
-        <Headline text="Someone tries to use your bot as free AI." at={6} size={64} wrap />
+        <Headline text="Someone tries to use your bot as free AI." at={8} size={74} wrap />
         <div style={{ marginTop: 56, display: 'flex', alignItems: 'baseline', gap: 22, opacity: ease(f, 20, 32) }}>
           <div style={{ fontSize: 210, fontWeight: 800, letterSpacing: '-0.05em', lineHeight: 1, fontVariantNumeric: 'tabular-nums', color: blocked ? L.red : L.ink, transform: `scale(${punch})`, transformOrigin: '0 80%' }}>{n}</div>
-          <div style={{ fontSize: 42, fontWeight: 600, color: L.sub }}>/ 20 messages</div>
+          <div style={{ fontSize: 50, fontWeight: 600, color: L.sub }}>/ 20 messages</div>
         </div>
         <div style={{ marginTop: 22, width: 780, height: 18, borderRadius: 9, background: `${L.ink}18`, overflow: 'hidden', opacity: ease(f, 20, 32) }}>
           <div style={{ width: `${(Math.min(n, 20) / 20) * 100}%`, height: '100%', borderRadius: 9, background: blocked ? L.red : L.teal }} />
         </div>
-        <div style={{ marginTop: 30, height: 70 }}>{blocked && <Chip text="Blocked before it reaches the AI" at={limitAt + 4} tone="red" size={28} />}</div>
+        <div style={{ marginTop: 30, height: 70 }}>{blocked && <Chip text="Blocked before it reaches the AI" at={limitAt + 4} tone="red" size={32} />}</div>
       </div>
-      <Statement eyebrow="RATE LIMITED" text="20 messages per 10 minutes. Then it stops." sub="Plus a daily spend cap, so your AI bill can't run away." at={swap + 6} size={78} />
+      <Statement eyebrow="RATE LIMITED" text="20 messages per 10 minutes. Then it stops." sub="Plus a daily spend cap, so your AI bill can't run away." at={swap + 6} size={88} />
       <Sfx name="send" at={sends[0]!} volume={0.35} />
       <Sfx name="pop" at={frameOf(segs, m.a1!, fps)} volume={0.45} />
       <Sfx name="send" at={sends[20]!} volume={0.35} />
@@ -458,7 +459,7 @@ const Abuse = ({ d }: { d: LaunchData }) => {
 };
 
 // 7. Your week, in one email: the notification arrives, a gentle press, and the notification card itself grows into the dashboard.
-const DIGEST = { note: 72, tap: 140, len: 310 };
+const DIGEST = { note: 84, tap: 200, len: 460 };
 const NOTE: Rect = { x: 778, y: 318, w: 364, h: 196 }; // the notification on the phone screen (phone is 420 x 880, centred)
 const Digest = ({ d }: { d: LaunchData }) => {
   const f = useCurrentFrame();
@@ -474,11 +475,11 @@ const Digest = ({ d }: { d: LaunchData }) => {
   const box: Rect = { x: lerp(NOTE.x, end.x, q), y: lerp(NOTE.y, end.y, q), w: lerp(NOTE.w, end.w, q), h: lerp(NOTE.h, end.h, q) };
   const k = BW / sd.cssSize.w;
   const stop = (r: Rect | undefined, fallback: number) => (r ? r.y * k - 70 : fallback);
-  const pan = interpolate(f, [tap + 44, tap + 74, tap + 104, tap + 130, tap + 150], [0, stop(sd.rects.kpis, 300), stop(sd.rects.kpis, 300), stop(sd.rects.missing, 1200), stop(sd.rects.missing, 1200)], { ...clamp01, easing: smooth });
+  const pan = interpolate(f, [tap + 50, tap + 90, tap + 150, tap + 190, tap + 225], [0, stop(sd.rects.kpis, 300), stop(sd.rects.kpis, 300), stop(sd.rects.missing, 1200), stop(sd.rects.missing, 1200)], { ...clamp01, easing: smooth });
   const maxPan = Math.max(0, sd.cssSize.h * k - BH);
   return (
     <Ground>
-      <Center><Headline text="Your week, in one email" at={0} out={32} /></Center>
+      <Center><Headline text="Your week, in one email" at={4} out={44} /></Center>
       {/* The phone steps back as the notification takes over. */}
       <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', opacity: 1 - ease(f, tap + 4, tap + 18), filter: q > 0 ? `blur(${q * 10}px)` : undefined }}>
         <div style={{ ...rise, transform: `${rise.transform} scale(${1 - 0.08 * q})` }}>
@@ -530,12 +531,12 @@ const learnsPlan = (d: LaunchData) => {
   const o = take(d, 'owner-answer'), l = take(d, 'bike-dog-learned');
   const oSegs: Seg[] = [
     { from: Math.max(0, o.marks.open! - 0.8), to: o.marks.open! + 0.3 },
-    { from: o.marks.open! + 0.3, to: o.marks.typed!, rate: 1.7 },
-    { from: o.marks.typed!, to: Math.min(o.durationSec - 0.05, o.marks.saved! + 2.6) },
+    { from: o.marks.open! + 0.3, to: o.marks.typed!, rate: 1.25 },
+    { from: o.marks.typed!, to: Math.min(o.durationSec - 0.05, o.marks.saved! + 4) },
   ];
-  const lSegs = chatSegs(l, 4.6, { from: 1.6, rate: 1.5 });
+  const lSegs = chatSegs(l, 6.4, { from: 2.0, rate: 1.2 });
   const oLen = segsFrames(oSegs, FPS);
-  return { o, l, oSegs, lSegs, oLen, len: 36 + oLen + segsFrames(lSegs, FPS) + 12 };
+  return { o, l, oSegs, lSegs, oLen, len: 44 + oLen + segsFrames(lSegs, FPS) + 20 };
 };
 const Learns = ({ d }: { d: LaunchData }) => {
   const { fps } = useVideoConfig();
@@ -546,14 +547,14 @@ const Learns = ({ d }: { d: LaunchData }) => {
   const lAnswer = frameOf(lSegs, l.marks.answer!, fps);
   return (
     <Ground>
-      <Center><Headline text="Answer once. It learns." at={0} out={36} /></Center>
-      <Sequence from={36} durationInFrames={oLen} name="Owner answers on the dashboard">
+      <Center><Headline text="Answer once. It learns." at={4} out={42} /></Center>
+      <Sequence from={44} durationInFrames={oLen} name="Owner answers on the dashboard">
         <Demo t={o} segs={oSegs} url="chatbot-demo.idanhaitner.dev/o/bike-hire" from={oCam} to={oCam} then={o.rects.answered ? { cam: camOn(o.rects.answered, 0.5), a: savedAt + 8, b: savedAt + 36 } : undefined} rise={0}>
           {(map) => o.rects.save && <Outline r={map(o.rects.save)} at={savedAt - 12} until={savedAt + 2} />}
         </Demo>
         <Sfx name="click" at={savedAt} volume={0.55} />
       </Sequence>
-      <Sequence from={36 + oLen} name="A new visitor asks it differently">
+      <Sequence from={44 + oLen} name="A new visitor asks it differently">
         <Demo t={l} segs={lSegs} url={SITE_URL['bike-hire']} lift="card" rise={0}>
           {(map) => l.rects.sources && <Outline r={map(l.rects.sources)} at={lAnswer + 36} />}
         </Demo>
@@ -568,57 +569,276 @@ const Learns = ({ d }: { d: LaunchData }) => {
 // 9. Costs almost nothing.
 const Cost = () => {
   const f = useCurrentFrame();
-  const v = interpolate(f, [34, 74], [0, 0.33], { ...clamp01, easing: smooth });
+  const v = interpolate(f, [34, 84], [0, 0.33], { ...clamp01, easing: smooth });
   return (
     <Ground>
-      <Center y={-300}><Headline text="Costs almost nothing" at={0} size={84} /></Center>
+      <Center y={-300}><Headline text="Costs almost nothing" at={0} size={96} /></Center>
       <Center y={-30}>
         <div style={{ textAlign: 'center', opacity: ease(f, 28, 38) }}>
-          <div style={{ fontSize: 230, fontWeight: 800, letterSpacing: '-0.05em', lineHeight: 1, fontVariantNumeric: 'tabular-nums' }}>${v.toFixed(2)}</div>
-          <div style={{ fontSize: 44, fontWeight: 600, color: L.sub, marginTop: 10 }}>about, per 1,000 chats. Measured.</div>
+          <div style={{ fontSize: 240, fontWeight: 800, letterSpacing: '-0.05em', lineHeight: 1, fontVariantNumeric: 'tabular-nums' }}>${v.toFixed(2)}</div>
+          <div style={{ fontSize: 52, fontWeight: 600, color: L.sub, marginTop: 12 }}>about, per 1,000 chats. Measured.</div>
         </div>
       </Center>
-      <AbsoluteFill style={{ top: 800, height: 120, flexDirection: 'row', justifyContent: 'center', gap: 26 }}>
-        <Chip text="Daily spend cap" at={92} tone="mint" />
-        <Chip text="Rate limit per visitor" at={100} tone="mint" />
-        <Chip text="API keys never reach the browser" at={108} tone="mint" />
+      <AbsoluteFill style={{ top: 810, height: 120, flexDirection: 'row', justifyContent: 'center', gap: 26 }}>
+        <Chip text="Daily spend cap" at={100} tone="mint" />
+        <Chip text="Rate limit per visitor" at={110} tone="mint" />
+        <Chip text="API keys never reach the browser" at={120} tone="mint" />
       </AbsoluteFill>
     </Ground>
   );
 };
 
-// 10. End card.
+// 10. Install: the site's HTML gets one script tag (the real attributes), it is saved, and the bot appears on the page.
+const TAG = [
+  '    <!-- Secure AI Support -->',
+  '    <script src="https://chatbot-api.idanhaitner.dev/widget.js"',
+  '            data-tenant="bike-hire"',
+  '            data-api="https://chatbot-api.idanhaitner.dev"',
+  '            data-title="Port Alder Bike Hire"',
+  '            data-accent="#0b6e6e"',
+  '            defer></script>',
+];
+const HTML_BEFORE = ['<!doctype html>', '<html lang="en">', '  <head>', '    <title>Port Alder Bike Hire</title>', '  </head>', '  <body>', '    <h1>Port Alder Bike Hire</h1>', '    <p>City bikes, e-bikes and tandems.</p>', ''];
+const HTML_AFTER = ['  </body>', '</html>'];
+const CPF = 1.7; // characters typed per frame
+const TYPE_AT = 46;
+const TAG_CHARS = TAG.reduce((n, l) => n + l.trimStart().length, 0);
+const INSTALL = { typeAt: TYPE_AT, saveAt: TYPE_AT + Math.ceil(TAG_CHARS / CPF) + 16, len: TYPE_AT + Math.ceil(TAG_CHARS / CPF) + 16 + 190 };
+const ED = { x: 64, y: 214, w: 990, h: 700 };
+const BRW = { x: 1094, y: 330, w: 770 };
+/** Where the launcher sits on screen once the tag is in (the end card opens out of it). */
+const installLauncher = (d: LaunchData) => {
+  const k = BRW.w / 1920, r = d.install.launcher;
+  return { x: BRW.x + (r.x + r.w / 2) * k, y: BRW.y + 50 + (r.y + r.h / 2) * k };
+};
+
+/** Minimal HTML highlighting for the editor: comments, tags, attribute names, strings. */
+const highlight = (s: string) => {
+  const out: ReactNode[] = [];
+  const re = /(<!--.*?(?:-->|$))|("[^"]*"?)|([\w-]+(?==))|(<\/?[\w!]+|\/?>)/g;
+  let last = 0;
+  for (let m = re.exec(s); m; m = re.exec(s)) {
+    if (m.index > last) out.push(s.slice(last, m.index));
+    const color = m[1] ? '#6f8f8c' : m[2] ? '#f2c27b' : m[3] ? '#9fd3ff' : '#7fe0c9';
+    out.push(<span key={m.index} style={{ color }}>{m[0]}</span>);
+    last = m.index + m[0].length;
+  }
+  if (last < s.length) out.push(s.slice(last));
+  return out;
+};
+
+const Install = ({ d }: { d: LaunchData }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const { typeAt, saveAt } = INSTALL;
+  const rise = useRise(8, 500);
+  const typed = Math.max(0, (f - typeAt) * CPF);
+  // Which tag lines are visible, and how much of each.
+  let left = typed;
+  const lines = TAG.map((l) => {
+    const ind = l.length - l.trimStart().length;
+    const body = l.trimStart();
+    const n = Math.max(0, Math.min(body.length, Math.floor(left)));
+    const started = left > 0;
+    left -= body.length;
+    return { text: l.slice(0, ind) + body.slice(0, n), started, done: n >= body.length };
+  });
+  const active = lines.findIndex((l) => l.started && !l.done);
+  const saved = f >= saveAt;
+  const reload = ease(f, saveAt + 4, saveAt + 18);
+  const popAt = saveAt + 20;
+  const pop = spring({ frame: f - popAt, fps, config: { damping: 10, stiffness: 170 } });
+  const ring = ease(f, popAt, popAt + 26);
+  const k = BRW.w / 1920;
+  const lr = d.install.launcher;
+  const blink = Math.floor(f / 16) % 2 === 0;
+  const all = [...HTML_BEFORE.map((t) => ({ t, ins: false, caret: false })), ...lines.filter((l) => l.started).map((l, i) => ({ t: l.text, ins: true, caret: i === active || (active < 0 && i === TAG.length - 1 && !saved) })), ...HTML_AFTER.map((t) => ({ t, ins: false, caret: false }))];
+  return (
+    <Ground>
+      <Center y={-400}><Headline text="The whole install: one tag." at={0} size={84} mark={['one', 'tag.']} /></Center>
+      {/* The editor. */}
+      <div style={{ position: 'absolute', left: ED.x, top: ED.y, width: ED.w, height: ED.h, borderRadius: 20, overflow: 'hidden', background: '#0d2629', boxShadow: '0 50px 100px -30px rgba(12,47,51,.5)', ...rise }}>
+        <div style={{ height: 50, display: 'flex', alignItems: 'center', gap: 9, padding: '0 20px', background: '#0a1f22', borderBottom: '1px solid #18383b' }}>
+          {['#ff5f57', '#febc2e', '#28c840'].map((c) => <i key={c} style={{ width: 13, height: 13, borderRadius: 7, background: c }} />)}
+          <div style={{ marginLeft: 22, padding: '8px 18px', borderRadius: '10px 10px 0 0', background: '#0d2629', color: '#cfe7e3', fontSize: 19, fontFamily: 'Menlo, monospace', display: 'flex', alignItems: 'center', gap: 10 }}>
+            index.html <i style={{ width: 9, height: 9, borderRadius: 5, background: saved ? 'transparent' : typed > 0 ? '#cfe7e3' : 'transparent' }} />
+          </div>
+          <div style={{ marginLeft: 'auto', opacity: ease(f, saveAt, saveAt + 6) * (1 - ease(f, saveAt + 60, saveAt + 70)) }}>
+            <Chip text="⌘S  Saved" at={saveAt} tone="mint" size={20} style={{ padding: '6px 16px' }} />
+          </div>
+        </div>
+        <div style={{ padding: '18px 0', fontFamily: 'Menlo, monospace', fontSize: 20.5, lineHeight: '34px', color: '#cfe7e3', whiteSpace: 'pre' }}>
+          {all.map((l, i) => (
+            <div key={i} style={{ display: 'flex', background: l.ins ? `rgba(155,224,211,${saved ? 0.06 : 0.11})` : undefined }}>
+              <span style={{ width: 58, textAlign: 'right', paddingRight: 18, color: '#4f6f72' }}>{i + 1}</span>
+              <span>{highlight(l.t)}{l.caret && blink && <i style={{ display: 'inline-block', width: 3, height: 26, marginLeft: 1, verticalAlign: -6, background: L.mint }} />}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      {/* The live site: reloads on save and the launcher pops in. */}
+      <div style={{ position: 'absolute', left: BRW.x, top: BRW.y, ...useRise(16, 500) }}>
+        <BrowserFrame w={BRW.w} url="port-alder-bikes.example">
+          <Img src={staticFile(d.install.file)} style={{ width: BRW.w, position: 'absolute' }} />
+          <div style={{ position: 'absolute', left: 0, top: 0, height: 4, width: `${reload * 100}%`, background: L.teal, opacity: reload < 1 ? 1 : 0 }} />
+          {f >= popAt && (
+            <>
+              <div style={{ position: 'absolute', left: lr.x * k, top: lr.y * k, width: lr.w * k, height: lr.h * k, backgroundImage: `url(${staticFile(d.sites['bike-hire'])})`, backgroundSize: `${BRW.w}px auto`, backgroundPosition: `${-lr.x * k}px ${-lr.y * k}px`, borderRadius: 999, transform: `scale(${pop})`, transformOrigin: '50% 50%' }} />
+              <div style={{ position: 'absolute', left: (lr.x + lr.w / 2) * k, top: (lr.y + lr.h / 2) * k, width: 30 + 140 * ring, height: 30 + 140 * ring, transform: 'translate(-50%, -50%)', borderRadius: '50%', border: `${4 * (1 - ring)}px solid ${L.teal}`, opacity: 1 - ring }} />
+            </>
+          )}
+        </BrowserFrame>
+      </div>
+      <Center y={430}><Headline text="Paste it. Your bot is live." at={popAt + 10} size={60} style={{ fontWeight: 700, letterSpacing: '-0.02em' }} /></Center>
+      <Sfx name="click" at={saveAt} volume={0.55} />
+      <Sfx name="pop" at={popAt} volume={0.5} />
+    </Ground>
+  );
+};
+
+// 11. End card.
 const End = () => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const s = spring({ frame: f - 2, fps, config: { damping: 11, stiffness: 150 } });
+  const s = spring({ frame: f - 8, fps, config: { damping: 11, stiffness: 150 } });
   return (
     <Ground>
       <Center y={-40}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 34 }}>
-          <div style={{ transform: `scale(${s}) rotate(${(1 - s) * -30}deg)` }}><Mark size={150} /></div>
-          <div>
-            <Headline text="Secure AI Support" at={6} size={120} />
-            <div style={{ marginTop: 14 }}><Headline text="One script tag. Safe to launch." at={20} size={50} mark={['Safe', 'to', 'launch.']} style={{ fontWeight: 700, letterSpacing: '-0.02em' }} /></div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 38 }}>
+          <div style={{ transform: `scale(${s}) rotate(${(1 - s) * -30}deg)` }}><Mark size={160} /></div>
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            <Headline text="Secure AI Support" at={12} size={124} />
+            <div style={{ marginTop: 18 }}><Headline text="One script tag. Safe to launch." at={26} size={60} mark={['Safe', 'to', 'launch.']} style={{ fontWeight: 700, letterSpacing: '-0.02em' }} /></div>
           </div>
         </div>
       </Center>
-      <Center y={250}>
-        <div style={{ opacity: ease(f, 36, 50), fontSize: 34, fontWeight: 600, color: L.sub, padding: '14px 34px', borderRadius: 999, border: `2px solid ${L.ink}22` }}>chatbot-demo.idanhaitner.dev</div>
+      <Center y={270}>
+        <div style={{ opacity: ease(f, 44, 58), fontSize: 40, fontWeight: 600, color: L.sub, padding: '16px 38px', borderRadius: 999, border: `2px solid ${L.ink}22` }}>chatbot-demo.idanhaitner.dev</div>
       </Center>
     </Ground>
   );
 };
 
+/**
+ * Transitions between scenes, each tied to what the film is saying: the launcher bursts open, a chat bubble reveals the product,
+ * "hello" cycles through languages, a security scan line, rate-limit bars, a phone-style card swipe, a dive into the dashboard,
+ * a number roll into the price, a code caret into the install, and the end card opens out of the launcher that was just installed.
+ */
+type Tr = 'burst' | 'bubble' | 'hello' | 'scan' | 'bars' | 'stack' | 'dive' | 'roll' | 'caret' | 'launcher';
+const TR: Record<Tr, number> = { burst: 26, bubble: 34, hello: 54, scan: 36, bars: 34, stack: 34, dive: 32, roll: 28, caret: 36, launcher: 36 };
+const FLOW: Tr[] = ['burst', 'bubble', 'hello', 'scan', 'bars', 'stack', 'dive', 'roll', 'caret', 'launcher'];
+const BUBBLE_MASK = `url("data:image/svg+xml,${encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><path d='M60 8C30 8 8 27 8 53c0 14 7 27 18 35l-4 22 23-12c5 1 10 2 15 2 30 0 52-20 52-47S90 8 60 8z' fill='black'/></svg>")}")`;
+const HELLO = ['Hello', 'Hola', 'Bonjour', 'こんにちは', 'مرحبا', 'Hallo', 'Ciao'];
+const BARS = 16;
+const barQ = (p: number, i: number) => Math.max(0, Math.min(1, p * 1.6 - (i / BARS) * 0.6));
+
+/** Wraps a scene: how it enters (masked or moved in) and how it leaves (moved out, under or over the next one). */
+const Transit = ({ len, enter, exit, origin, at, children }: { len: number; enter?: Tr; exit?: Tr; origin?: { x: number; y: number }; at?: { x: number; y: number }; children: ReactNode }) => {
+  const f = useCurrentFrame();
+  const pin = enter ? ease(f, 0, TR[enter], 0, 1, smooth) : 1;
+  const pout = exit ? ease(f, len - TR[exit], len, 0, 1, smooth) : 0;
+  const st: CSSProperties = { zIndex: 1 };
+  if (enter && pin < 1) {
+    const p = pin;
+    if (enter === 'burst') st.clipPath = `circle(${p * 1150}px at 960px 540px)`;
+    if (enter === 'bubble') {
+      const s = 60 + p * 4200;
+      Object.assign(st, { WebkitMaskImage: BUBBLE_MASK, WebkitMaskSize: `${s}px ${s}px`, WebkitMaskPosition: `${960 - s / 2}px ${560 - s * 0.44}px`, WebkitMaskRepeat: 'no-repeat' });
+    }
+    if (enter === 'hello') st.opacity = ease(p, 0.55, 0.9);
+    if (enter === 'scan') st.clipPath = `inset(0 0 ${(1 - p) * 100}% 0)`;
+    if (enter === 'bars') {
+      const w = 1920 / BARS;
+      const qs = Array.from({ length: BARS }, (_, i) => barQ(p, i) * 100);
+      Object.assign(st, {
+        WebkitMaskImage: qs.map((q) => `linear-gradient(to top, #000 ${q}%, transparent ${q}%)`).join(', '),
+        WebkitMaskSize: qs.map(() => `${w + 1}px 1080px`).join(', '),
+        WebkitMaskPosition: qs.map((_, i) => `${i * w}px 0px`).join(', '),
+        WebkitMaskRepeat: 'no-repeat',
+      });
+    }
+    if (enter === 'stack') st.transform = `scale(${0.9 + 0.1 * p})`;
+    if (enter === 'dive') Object.assign(st, { transform: `scale(${1.25 - 0.25 * p})`, filter: `blur(${(1 - p) * 12}px)`, opacity: Math.min(1, p * 1.6) });
+    if (enter === 'roll') Object.assign(st, { transform: `translateY(${(1 - p) * 1080}px)`, filter: `blur(${3 * Math.sin(Math.PI * p)}px)` });
+    if (enter === 'caret') st.clipPath = `inset(0 ${(1 - p) * 100}% 0 0)`;
+    if (enter === 'launcher' && at) st.clipPath = `circle(${p * 2300}px at ${at.x}px ${at.y}px)`;
+  }
+  if (exit && pout > 0) {
+    const p = pout;
+    if (exit === 'bubble') Object.assign(st, { transform: `scale(${1 + 0.06 * p})`, filter: `blur(${p * 8}px)` });
+    if (exit === 'hello') st.opacity = 1 - ease(p, 0.05, 0.45);
+    if (exit === 'stack') Object.assign(st, { zIndex: 2, transform: `translateY(${-p * 1250}px) scale(${1 - 0.14 * p}) rotate(${-2.5 * p}deg)`, borderRadius: 40 * Math.min(1, p * 5), overflow: 'hidden', boxShadow: '0 60px 120px -30px rgba(12,47,51,.5)' });
+    if (exit === 'dive') Object.assign(st, { transform: `scale(${1 + 1.3 * p})`, transformOrigin: origin ? `${origin.x}px ${origin.y}px` : '50% 50%', filter: `blur(${p * 14}px)`, opacity: 1 - p });
+    if (exit === 'roll') Object.assign(st, { transform: `translateY(${-p * 1080}px)`, filter: `blur(${3 * Math.sin(Math.PI * p)}px)` });
+    if (exit === 'scan' || exit === 'caret') st.filter = `brightness(${1 - 0.04 * p})`;
+  }
+  return <AbsoluteFill style={st}>{children}</AbsoluteFill>;
+};
+
+/** What draws over a transition: the ring, the scan line, bar caps, the hello card, the caret. */
+const TransitOverlay = ({ type, at }: { type: Tr; at?: { x: number; y: number } }) => {
+  const f = useCurrentFrame();
+  const p = ease(f, 0, TR[type], 0, 1, smooth);
+  if (type === 'burst' || type === 'launcher') {
+    const r = type === 'burst' ? p * 1150 : p * 2300;
+    const c = type === 'burst' ? { x: 960, y: 540 } : at ?? { x: 960, y: 540 };
+    return <div style={{ position: 'absolute', left: c.x - r, top: c.y - r, width: r * 2, height: r * 2, borderRadius: '50%', border: `${6 * (1 - p) + 2}px solid ${L.mint}`, opacity: 1 - p * p }} />;
+  }
+  if (type === 'scan') {
+    const y = p * 1080;
+    return (
+      <>
+        <div style={{ position: 'absolute', left: 0, right: 0, top: y - 140, height: 140, background: `linear-gradient(to bottom, ${L.mint}00, ${L.mint}40)` }} />
+        <div style={{ position: 'absolute', left: 0, right: 0, top: y - 2, height: 4, background: L.teal, boxShadow: `0 0 24px 6px ${L.mint}` }} />
+      </>
+    );
+  }
+  if (type === 'bars') {
+    const w = 1920 / BARS;
+    return <>{Array.from({ length: BARS }, (_, i) => { const q = barQ(p, i); return q > 0 && q < 1 ? <div key={i} style={{ position: 'absolute', left: i * w + 2, width: w - 4, top: 1080 * (1 - q) - 5, height: 10, borderRadius: 5, background: L.teal }} /> : null; })}</>;
+  }
+  if (type === 'hello') {
+    const o = interpolate(p, [0, 0.25, 0.75, 1], [0, 1, 1, 0], clamp01);
+    const word = HELLO[Math.min(HELLO.length - 1, Math.floor(interpolate(p, [0.2, 0.8], [0, HELLO.length], clamp01)))]!;
+    return (
+      <AbsoluteFill style={{ background: L.ground, opacity: o, alignItems: 'center', justifyContent: 'center', fontFamily: 'inherit' }}>
+        <div style={{ fontSize: 190, fontWeight: 800, letterSpacing: '-0.04em', color: L.ink, direction: /[؀-ۿ]/.test(word) ? 'rtl' : undefined }}>{word}</div>
+      </AbsoluteFill>
+    );
+  }
+  if (type === 'caret') {
+    const x = p * 1920;
+    return (
+      <>
+        <div style={{ position: 'absolute', left: x - 260, top: 150, width: 260, height: 780, background: `linear-gradient(to right, ${L.mint}00, ${L.mint}55)` }} />
+        <div style={{ position: 'absolute', left: x - 4, top: 150, width: 8, height: 780, borderRadius: 4, background: L.ink }} />
+      </>
+    );
+  }
+  return null;
+};
+
 export type LaunchProps = { data: LaunchData | null; music: boolean };
 
-/** The music's drums come in at bar 2 (5 s at 96 BPM); start it so that lands on "Introducing". */
-const MUSIC_DRUMS_SEC = 5;
+/** The music's drums come in at bar 2 (4.8 s at 100 BPM); start it so that lands on "Introducing". */
+const MUSIC_DRUMS_SEC = 4.8;
+
+/** Scene start frames: each scene overlaps the one before by its entry transition. */
+const launchStarts = (d: LaunchData) => {
+  const scenes = launchScenes(d);
+  const starts: number[] = [];
+  let at = 0;
+  scenes.forEach(([, len], i) => {
+    starts.push(at);
+    at += len - (i < FLOW.length ? TR[FLOW[i]!] : 0);
+  });
+  return { scenes, starts, total: starts[starts.length - 1]! + scenes[scenes.length - 1]![1] };
+};
 
 export const Launch = ({ data, music }: LaunchProps) => {
   const { durationInFrames, fps } = useVideoConfig();
   if (!data) return <Ground />;
-  const scenes = launchScenes(data);
+  const { scenes, starts } = launchStarts(data);
   const scene = (key: (typeof scenes)[number][0]) => {
     switch (key) {
       case 'storm': return <Storm />;
@@ -630,36 +850,42 @@ export const Launch = ({ data, music }: LaunchProps) => {
       case 'digest': return <Digest d={data} />;
       case 'learns': return <Learns d={data} />;
       case 'cost': return <Cost />;
+      case 'install': return <Install d={data} />;
       case 'end': return <End />;
     }
   };
-  const starts: Record<string, number> = {};
-  let at = 0;
-  for (const [key, len] of scenes) {
-    starts[key] = at;
-    at += len;
-  }
-  const musicFrom = Math.max(0, starts.introducing! - MUSIC_DRUMS_SEC * fps);
-  // The music drops out while the attack "breaks" the screen and comes back on the snap.
+  const idx = (k: string) => scenes.findIndex(([s]) => s === k);
+  const launcherAt = installLauncher(data);
+  const musicFrom = Math.max(0, starts[idx('introducing')]! - Math.round(MUSIC_DRUMS_SEC * fps));
+  // While the attack "breaks" the screen, the music itself glitches (a tempo-synced stuttered stem), a swell rises into the snap.
   const r = refusesPlan(data);
-  const g0 = starts.refuses! + r.START + r.breach, g1 = starts.refuses! + r.START + r.snap;
-  const level = (fr: number) => {
-    const g = musicFrom + fr;
-    const dip = interpolate(g, [g0 - 2, g0, g1, g1 + 8], [0, 1, 1, 0], clamp01);
-    return 0.5 * (1 - 0.85 * dip) * interpolate(g, [musicFrom, musicFrom + fps, durationInFrames - 150, durationInFrames - 1], [0, 1, 1, 0], clamp01);
-  };
+  const g0 = starts[idx('refuses')]! + r.START + r.breach, g1 = starts[idx('refuses')]! + r.START + r.snap;
+  const glitch = (g: number) => interpolate(g, [g0 - 3, g0, g1, g1 + 5], [0, 1, 1, 0], clamp01);
+  const level = (g: number) => 0.55 * interpolate(g, [musicFrom, musicFrom + fps, durationInFrames - 120, durationInFrames - 1], [0, 1, 1, 0], clamp01);
   return (
     <AbsoluteFill style={{ background: L.ground }}>
-      {scenes.map(([key, len]) => (
-        <Sequence key={key} from={starts[key]} durationInFrames={len} name={key}>
-          {scene(key)}
+      {scenes.map(([key, len], i) => (
+        <Sequence key={key} from={starts[i]} durationInFrames={len} name={key}>
+          <Transit len={len} enter={i > 0 ? FLOW[i - 1] : undefined} exit={FLOW[i]} origin={{ x: 960, y: 620 }} at={launcherAt}>
+            {scene(key)}
+          </Transit>
+        </Sequence>
+      ))}
+      {FLOW.map((type, i) => (
+        <Sequence key={`tr-${i}`} from={starts[i + 1]} durationInFrames={TR[type]} name={`transition ${type}`}>
+          <AbsoluteFill style={{ zIndex: 5, fontFamily: FONT }}>
+            <TransitOverlay type={type} at={launcherAt} />
+          </AbsoluteFill>
         </Sequence>
       ))}
       {music && (
         <Sequence from={musicFrom} name="Music" layout="none">
-          <Audio src={staticFile('launch-music.mp3')} volume={level} />
+          <Audio src={staticFile('launch-music.mp3')} volume={(fr) => level(musicFrom + fr) * (1 - glitch(musicFrom + fr))} />
+          <Audio src={staticFile('launch-music-glitch.mp3')} volume={(fr) => level(musicFrom + fr) * 0.55 * glitch(musicFrom + fr)} />
         </Sequence>
       )}
+      <Sequence from={g1 - 27} durationInFrames={60} name="swell" layout="none"><Audio src={staticFile('sfx/swell.wav')} volume={0.5} /></Sequence>
+      <Sequence from={g1} durationInFrames={60} name="impact" layout="none"><Audio src={staticFile('sfx/impact.wav')} volume={0.55} /></Sequence>
     </AbsoluteFill>
   );
 };
