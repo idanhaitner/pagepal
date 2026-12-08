@@ -2,7 +2,7 @@
 .env
 .env.*
 !.env.example
-node_modules/
+node_modules
 dist/
 data/
 coverage/
@@ -20,9 +20,8 @@ infra/terraform/.terraform/
 infra/terraform/terraform.tfvars
 *.tfplan
 tf.plan
-# Portfolio video (docs/specs/portfolio-video.md): footage, renders and music stay local
-video/node_modules/
+# Launch film (video/README.md): footage and renders stay local
+video/node_modules
 video/raw/
 video/out/
 video/public/footage/
-video/public/music.mp3

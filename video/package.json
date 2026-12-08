@@ -1,7 +1,7 @@
 {
   "name": "secure-support-bot-video",
   "version": "1.0.0",
-  "description": "Portfolio video (docs/specs/portfolio-video.md)",
+  "description": "Launch film for the Secure AI support chatbot (see README.md)",
   "repository": {},
   "license": "UNLICENSED",
   "engines": {
@@ -24,8 +24,8 @@
   "scripts": {
     "studio": "remotion studio",
     "typecheck": "tsc",
-    "render": "remotion render Portfolio out/portfolio-60s.mp4 --codec h264 --crf 20 --props=\"{\\\"music\\\":$(test -f public/music.mp3 && echo true || echo false)}\"",
-    "still": "remotion still Poster out/poster.png"
+    "render": "remotion render Launch out/launch.mp4",
+    "render:4k": "remotion render Launch out/launch-4k.mp4 --scale=2 --crf=16"
   },
   "allowScripts": {
     "esbuild": false
