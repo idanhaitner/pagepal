@@ -1,4 +1,4 @@
-# Launch film (about 158 s)
+# Launch film (about 142 s)
 
 Composition `Launch` in `src/launch/`. Style reference: the QuickSend launch video (light ground, blur-in headlines, real UI, camera push and pull).
 
