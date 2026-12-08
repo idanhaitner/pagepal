@@ -194,7 +194,7 @@ export const Statement = ({ eyebrow, text, sub, at, out, size = 86, tone = L.tea
 };
 
 /** A sound effect at scene frame `at`. */
-export const Sfx = ({ name, at, volume = 1 }: { name: 'pop' | 'send' | 'click' | 'thud' | 'ding' | 'tink' | 'whoosh' | 'shatter' | 'shield' | 'glitch' | 'snap' | 'lock'; at: number; volume?: number }) => (
+export const Sfx = ({ name, at, volume = 1 }: { name: 'pop' | 'send' | 'click'; at: number; volume?: number }) => (
   <Sequence from={Math.max(0, Math.round(at))} durationInFrames={60} name={`sfx ${name}`} layout="none">
     <Audio src={staticFile(`sfx/${name}.wav`)} volume={volume} />
   </Sequence>
