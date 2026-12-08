@@ -21,13 +21,15 @@ export type LaunchData = {
   takes: LaunchTake[];
   sampleDashboard: { file: string; cssSize: { w: number; h: number }; rects: Record<string, Rect> };
   sites: Record<'bike-hire' | 'kirihama' | 'pagestack', string>;
+  /** The bike-hire page without the widget, and where the launcher appears once the tag is added. */
+  install: { file: string; launcher: Rect };
 };
 
 const NEED = ['kirihama-en', 'bike-es', 'bike-ar', 'bike-answer', 'bike-dog', 'attack', 'owner-answer', 'bike-dog-learned', 'pagestack-answer', 'spam'];
 
 export function parseLaunch(json: unknown): LaunchData {
   const d = json as LaunchData;
-  if (!d || !Array.isArray(d.takes) || !d.sampleDashboard || !d.sites) throw new Error('launch.json: not a launch capture');
+  if (!d || !Array.isArray(d.takes) || !d.sampleDashboard || !d.sites || !d.install) throw new Error('launch.json: not a launch capture');
   for (const id of NEED) {
     const t = d.takes.find((x) => x.id === id);
     if (!t) throw new Error(`launch.json: take ${id} is missing: run npx tsx video/capture-launch.ts`);
