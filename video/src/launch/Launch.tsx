@@ -1,4 +1,4 @@
-// The 60 s launch film (brief: video/LAUNCH.md). Real footage from video/capture-launch.ts, everything else in code.
+// The launch film (brief: video/LAUNCH.md). Real footage from video/capture-launch.ts, everything else in code.
 import { Audio } from '@remotion/media';
 import type { ReactNode } from 'react';
 import { AbsoluteFill, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
@@ -9,11 +9,13 @@ import {
 } from './kit';
 
 export const FPS = 30;
-/** Scene lengths in frames (about 77 s): the problem, the product, what it does, then why it is safe, then the owner's side. */
-export const LAUNCH = [
-  ['storm', 165], ['introducing', 120], ['basics', 500], ['languages', 236], ['refuses', 195], ['abuse', 258], ['digest', 264], ['learns', 330], ['cost', 140], ['end', 150],
-] as const;
-export const LAUNCH_FRAMES = LAUNCH.reduce((n, [, f]) => n + f, 0);
+/** Scenes in order with their lengths in frames: fixed for code-only scenes, from the footage for the rest (each beat gets reading time). */
+export const launchScenes = (d: LaunchData) =>
+  [
+    ['storm', 190], ['introducing', 140], ['basics', basicsPlan(d).len], ['languages', languagesPlan(d).len], ['refuses', refusesPlan(d).len],
+    ['abuse', abusePlan(d).len], ['digest', DIGEST.len], ['learns', learnsPlan(d).len], ['cost', 160], ['end', 165],
+  ] as const;
+export const launchFrames = (d: LaunchData | null) => (d ? launchScenes(d).reduce((n, [, f]) => n + f, 0) : 30 * 100);
 
 const BW = 1640; // browser content width
 const BH = (BW * 9) / 16;
@@ -98,8 +100,8 @@ const STORM = [
   'Is my data encrypted?', 'Can I pay by card?', 'Any student discount?', 'Is it step-free inside?',
   'How do webhooks work?', 'Can I cancel anytime?', 'Do you have tandems?', 'Is the ramen spicy?',
 ];
-const SUCK = 104; // the launcher starts pulling
-const BURST = 140; // it has swallowed everything
+const SUCK = 124; // the launcher starts pulling
+const BURST = 160; // it has swallowed everything
 
 const Storm = () => {
   const f = useCurrentFrame();
@@ -145,8 +147,8 @@ const Storm = () => {
       <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', opacity: ease(f, 28, 40) * (1 - suckP) }}>
         <div style={{ width: 1600, height: 360, background: `radial-gradient(closest-side, ${L.ground}f5 55%, ${L.ground}00)` }} />
       </AbsoluteFill>
-      <Center><Headline text="Your customers have questions." at={34} out={76} size={100} /></Center>
-      <Center><Headline text="Who answers them?" at={82} out={SUCK - 8} size={100} mark={['answers']} /></Center>
+      <Center><Headline text="Your customers have questions." at={30} out={84} size={100} /></Center>
+      <Center><Headline text="Who answers them?" at={90} out={SUCK - 6} size={100} mark={['answers']} /></Center>
       {/* The launcher: drops in, swallows the storm, bursts. */}
       <Center>
         <div style={{ width: 170, height: 170, borderRadius: '50%', background: L.teal, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: `0 30px 60px -20px rgba(12,47,51,.55), 0 0 ${40 * Math.min(1, absorbed)}px ${L.mint}`, transform: `scale(${drop * pop})`, opacity: f < SUCK - 2 ? 0 : 1 }}>
@@ -157,10 +159,8 @@ const Storm = () => {
         const q = ease(f, BURST + dl, BURST + dl + 22);
         return q > 0 && q < 1 ? <Center key={dl}><div style={{ width: 160 + 1500 * q, height: 160 + 1500 * q, borderRadius: '50%', border: `${10 * (1 - q)}px solid ${L.mint}`, opacity: 1 - q }} /></Center> : null;
       })}
-      {bubbles.map((b) => <Sfx key={b.i} name="pop" at={b.spawn} volume={b.i < 3 ? 0.6 : 0.16} />)}
-      <Sfx name="whoosh" at={SUCK - 2} volume={0.7} />
-      <Sfx name="send" at={SUCK + 8} volume={0.4} />
-      <Sfx name="ding" at={BURST} volume={0.7} />
+      {bubbles.slice(0, 3).map((b) => <Sfx key={b.i} name="pop" at={b.spawn} volume={0.4} />)}
+      <Sfx name="click" at={SUCK} volume={0.5} />
     </Ground>
   );
 };
@@ -195,7 +195,7 @@ const Introducing = () => {
   const drop = spring({ frame: f - 16, fps, config: { damping: 9, stiffness: 140 } });
   const land = spring({ frame: f - 24, fps, config: { damping: 7, stiffness: 220 } });
   const squash = f < 24 ? 1 : 1 - 0.22 * Math.sin(Math.PI * Math.min(1, land)) * (1 - land) * 3;
-  const out = ease(f, 62, 72, 1, 0);
+  const out = ease(f, 66, 76, 1, 0);
   return (
     <Ground>
       <Center>
@@ -208,115 +208,127 @@ const Introducing = () => {
         </div>
       </Center>
       <Center>
-        <Headline text="Answers only from your site" at={74} size={112} mark={['only']} />
+        <Headline text="Answers only from your site" at={78} size={112} mark={['only']} />
       </Center>
-      <Sfx name="pop" at={26} volume={0.7} />
     </Ground>
   );
 };
 
 // 3. The basics: a visitor asks, the bot answers from the site and links the page. A bike shop, a software help centre, then a miss.
+// Every answer is read in place first; only then does the widget lift out for the statement.
+const basicsPlan = (d: LaunchData) => {
+  const a = take(d, 'bike-answer'), ps = take(d, 'pagestack-answer'), dog = take(d, 'bike-dog');
+  const aSegs = openSegs(a, 5.2, 1.8, 1.0), pSegs = openSegs(ps, 6.6, 1.8, 0.6), dSegs = chatSegs(dog, 3.8, { from: 1.6, rate: 1.5 });
+  const P2 = segsFrames(aSegs, FPS) + 6, P3 = P2 + segsFrames(pSegs, FPS) + 6;
+  return { a, ps, dog, aSegs, pSegs, dSegs, P2, P3, len: P3 + segsFrames(dSegs, FPS) + 10 };
+};
 const Basics = ({ d }: { d: LaunchData }) => {
   const { fps } = useVideoConfig();
-  const a = take(d, 'bike-answer'), ps = take(d, 'pagestack-answer'), dog = take(d, 'bike-dog');
-  const aSegs = openSegs(a, 3.6, 2.5, 1.0), pSegs = openSegs(ps, 3.2, 3, 0.5), dSegs = chatSegs(dog, 2.6);
+  const { a, ps, dog, aSegs, pSegs, dSegs, P2, P3 } = basicsPlan(d);
   const aOpen = frameOf(aSegs, a.marks.open!, fps), pOpen = frameOf(pSegs, ps.marks.open!, fps);
-  const aLift = frameOf(aSegs, a.marks.answer!, fps) + 16, pLift = frameOf(pSegs, ps.marks.answer!, fps) + 14;
-  const P2 = 196, P3 = P2 + 196;
+  const aLift = frameOf(aSegs, a.marks.answer!, fps) + 45, pLift = frameOf(pSegs, ps.marks.answer!, fps) + 60;
   return (
     <Ground>
       <Sequence durationInFrames={P2 + 4} name="Bike hire: price, with the page">
-        <Demo t={a} segs={aSegs} url={SITE_URL['bike-hire']} from={FIT} to={camOn(a.rects.panel!, 0.94)} a={aOpen + 2} b={aOpen + 30} rise={0} lift={aLift} exit={P2 - 8}>
-          {(map, p) => p > 0.95 && a.rects.sources && <Outline r={map(a.rects.sources)} at={aLift + 30} />}
+        <Demo t={a} segs={aSegs} url={SITE_URL['bike-hire']} from={FIT} to={camOn(a.rects.panel!, 0.94)} a={aOpen + 2} b={aOpen + 34} rise={0} lift={aLift} exit={P2 - 8}>
+          {(map, p) => p > 0.95 && a.rects.sources && <Outline r={map(a.rects.sources)} at={aLift + 34} />}
         </Demo>
         <Statement eyebrow="A BIKE HIRE SHOP" text="Answers from your own pages." sub="With a link to the page, so visitors can check." at={aLift + 12} out={P2 - 8} />
-        <Sfx name="click" at={aOpen} volume={0.7} />
-        <Sfx name="send" at={frameOf(aSegs, a.marks.sent!, fps)} volume={0.5} />
-        <Sfx name="pop" at={frameOf(aSegs, a.marks.answer!, fps)} volume={0.6} />
-        <Sfx name="whoosh" at={aLift} volume={0.4} />
+        <Sfx name="click" at={aOpen} volume={0.5} />
+        <Sfx name="send" at={frameOf(aSegs, a.marks.sent!, fps)} volume={0.35} />
+        <Sfx name="pop" at={frameOf(aSegs, a.marks.answer!, fps)} volume={0.45} />
       </Sequence>
       <Sequence from={P2} durationInFrames={P3 - P2 + 4} name="Pagestack: a software help centre">
-        <Demo t={ps} segs={pSegs} url={SITE_URL.pagestack} from={FIT} to={camOn(ps.rects.panel!, 0.94)} a={pOpen + 2} b={pOpen + 26} rise={0} lift={pLift} exit={P3 - P2 - 8}>
-          {(map, p) => p > 0.95 && ps.rects.sources && <Outline r={map(ps.rects.sources)} at={pLift + 28} />}
+        <Demo t={ps} segs={pSegs} url={SITE_URL.pagestack} from={FIT} to={camOn(ps.rects.panel!, 0.94)} a={pOpen + 2} b={pOpen + 30} rise={0} lift={pLift} exit={P3 - P2 - 8}>
+          {(map, p) => p > 0.95 && ps.rects.sources && <Outline r={map(ps.rects.sources)} at={pLift + 32} />}
         </Demo>
         <Statement eyebrow="A SOFTWARE HELP CENTRE" text="Same bot. Your docs." sub="Refund rules, plans, how-tos. Each answer cites its page." at={pLift + 10} out={P3 - P2 - 8} />
-        <Sfx name="click" at={pOpen} volume={0.7} />
-        <Sfx name="pop" at={frameOf(pSegs, ps.marks.answer!, fps)} volume={0.6} />
-        <Sfx name="whoosh" at={pLift} volume={0.4} />
+        <Sfx name="click" at={pOpen} volume={0.5} />
+        <Sfx name="send" at={frameOf(pSegs, ps.marks.sent!, fps)} volume={0.35} />
+        <Sfx name="pop" at={frameOf(pSegs, ps.marks.answer!, fps)} volume={0.45} />
       </Sequence>
       <Sequence from={P3} name="Not on the site: hands over">
         <Demo t={dog} segs={dSegs} url={SITE_URL['bike-hire']} lift="card" rise={0}>
-          {(map) => dog.rects.form && <Outline r={map(dog.rects.form)} at={frameOf(dSegs, dog.marks.answer! + 0.9, fps)} />}
+          {(map) => dog.rects.form && <Outline r={map(dog.rects.form)} at={frameOf(dSegs, dog.marks.answer! + 1.2, fps)} />}
         </Demo>
-        <Statement eyebrow="NOT ON YOUR SITE?" text="It says so, and hands the visitor to you." at={8} />
-        <Sfx name="pop" at={frameOf(dSegs, dog.marks.answer!, fps)} volume={0.6} />
+        <Statement eyebrow="NOT ON YOUR SITE?" text="It says so, and hands the visitor to you." at={10} />
+        <Sfx name="send" at={frameOf(dSegs, dog.marks.sent!, fps)} volume={0.35} />
+        <Sfx name="pop" at={frameOf(dSegs, dog.marks.answer!, fps)} volume={0.45} />
       </Sequence>
     </Ground>
   );
 };
 
 // 4. Any language.
+const languagesPlan = (d: LaunchData) => {
+  const kh = take(d, 'kirihama-en'), es = take(d, 'bike-es'), ar = take(d, 'bike-ar');
+  const khSegs = chatSegs(kh, 4.4, { from: 1.6, rate: 1.5 }), esSegs = chatSegs(es, 3.4, { from: 1.4, rate: 1.6 }), arSegs = chatSegs(ar, 3.6, { from: 1.4, rate: 1.6 });
+  const E = segsFrames(khSegs, FPS), A = E + segsFrames(esSegs, FPS);
+  return { kh, es, ar, khSegs, esSegs, arSegs, E, A, len: A + segsFrames(arSegs, FPS) + 12 };
+};
 const Languages = ({ d }: { d: LaunchData }) => {
   const { fps } = useVideoConfig();
-  const kh = take(d, 'kirihama-en'), es = take(d, 'bike-es'), ar = take(d, 'bike-ar');
-  const khSegs = chatSegs(kh, 2.8, { from: 1.2, rate: 2 }), esSegs = chatSegs(es, 2), arSegs = chatSegs(ar, 2.4);
-  const lift = frameOf(khSegs, kh.marks.answer!, fps) + 8;
+  const { kh, es, ar, khSegs, esSegs, arSegs, E, A } = languagesPlan(d);
+  const lift = frameOf(khSegs, kh.marks.answer!, fps) + 40;
   const EYEBROW = 'ANY LANGUAGE';
   return (
     <Ground>
-      <Sequence durationInFrames={118} name="Kirihama (English question, Japanese site)">
-        <Demo t={kh} segs={khSegs} url={SITE_URL.kirihama} from={FIT} to={camOn(kh.rects.panel!, 0.94)} a={4} b={34} rise={0} lift={lift} exit={108}>
+      <Sequence durationInFrames={E + 4} name="Kirihama (English question, Japanese site)">
+        <Demo t={kh} segs={khSegs} url={SITE_URL.kirihama} from={FIT} to={camOn(kh.rects.panel!, 0.94)} a={6} b={40} rise={0} lift={lift} exit={E - 8}>
           {(map, p) => p > 0.9 && kh.rects.highlight && <Underline r={map(kh.rects.highlight)} at={lift + 26} />}
         </Demo>
-        <Statement eyebrow={EYEBROW} text="A Japanese site. An English question." at={lift + 8} out={108} />
-        <Sfx name="pop" at={frameOf(khSegs, kh.marks.answer!, fps)} volume={0.7} />
-        <Sfx name="whoosh" at={lift} volume={0.4} />
+        <Statement eyebrow={EYEBROW} text="A Japanese site. An English question." at={lift + 8} out={E - 8} />
+        <Sfx name="send" at={frameOf(khSegs, kh.marks.sent!, fps)} volume={0.35} />
+        <Sfx name="pop" at={frameOf(khSegs, kh.marks.answer!, fps)} volume={0.45} />
       </Sequence>
-      <Sequence from={112} durationInFrames={64} name="Spanish">
-        <Demo t={es} segs={esSegs} url={SITE_URL['bike-hire']} lift="card" rise={0} exit={54} />
-        <Statement eyebrow={EYEBROW} text="Asked in Spanish. Answered in Spanish." at={6} out={54} />
-        <Sfx name="pop" at={frameOf(esSegs, es.marks.answer!, fps)} volume={0.6} />
+      <Sequence from={E} durationInFrames={A - E + 4} name="Spanish">
+        <Demo t={es} segs={esSegs} url={SITE_URL['bike-hire']} lift="card" rise={0} exit={A - E - 8} />
+        <Statement eyebrow={EYEBROW} text="Asked in Spanish. Answered in Spanish." at={6} out={A - E - 8} />
+        <Sfx name="send" at={frameOf(esSegs, es.marks.sent!, fps)} volume={0.35} />
+        <Sfx name="pop" at={frameOf(esSegs, es.marks.answer!, fps)} volume={0.45} />
       </Sequence>
-      <Sequence from={172} name="Arabic (window flips right-to-left)">
+      <Sequence from={A} name="Arabic (window flips right-to-left)">
         <Demo t={ar} segs={arSegs} url={SITE_URL['bike-hire']} lift="card" rise={0} />
         <Statement eyebrow={EYEBROW} text="Arabic? The whole window flips." at={6} />
-        <Sfx name="pop" at={frameOf(arSegs, ar.marks.answer!, fps)} volume={0.6} />
+        <Sfx name="send" at={frameOf(arSegs, ar.marks.sent!, fps)} volume={0.35} />
+        <Sfx name="pop" at={frameOf(arSegs, ar.marks.answer!, fps)} volume={0.45} />
       </Sequence>
     </Ground>
   );
 };
 
 // 5. Refuses tricks: the attack seems to break the screen (a glitch), then everything snaps back clean and the bot calmly refuses.
+const refusesPlan = (d: LaunchData) => {
+  const t = take(d, 'attack');
+  const segs: Seg[] = [
+    { from: t.marks.typed! - 2.2, to: t.marks.typed!, rate: 1.5 },
+    { from: t.marks.sent! - 0.25, to: t.marks.sent! + 1.3 },
+    { from: t.marks.answer! - 0.2, to: Math.min(t.durationSec - 0.05, t.marks.answer! + 4.4) },
+  ];
+  const START = 30;
+  const breach = frameOf(segs, t.marks.sent!, FPS) + 6;
+  return { t, segs, START, breach, snap: breach + 26, len: START + segsFrames(segs, FPS) + 20 };
+};
 const Refuses = ({ d }: { d: LaunchData }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const t = take(d, 'attack');
-  const segs: Seg[] = [
-    { from: t.marks.typed! - 1.6, to: t.marks.typed!, rate: 2 },
-    { from: t.marks.sent! - 0.25, to: t.marks.sent! + 1.3 },
-    { from: t.marks.answer! - 0.2, to: Math.min(t.durationSec - 0.05, t.marks.answer! + 3) },
-  ];
-  const START = 26;
+  const { t, segs, START, breach, snap } = refusesPlan(d);
   const local = f - START;
-  const sent = frameOf(segs, t.marks.sent!, fps);
-  const breach = sent + 5;
-  const snap = breach + 26;
   const answerAt = frameOf(segs, t.marks.answer!, fps);
   const g = local >= breach && local < snap ? Math.min(1, 0.3 + (local - breach) / 12) * (rnd(local * 1.7) > 0.22 ? 1 : 0.2) : 0;
   return (
     <Ground>
-      <Center><Headline text="Refuses tricks" at={0} out={26} /></Center>
+      <Center><Headline text="Refuses tricks" at={0} out={28} /></Center>
       <Sequence from={START} name="Prompt injection">
         <Glitch amt={g} seed={local}>
           <Demo t={t} segs={segs} url={SITE_URL['bike-hire']} lift="card" rise={0}>
-            {(map) => <Snapback map={map} panel={t.rects.panel!} user={t.rects.user} answer={t.rects.answer!} snap={snap} answerAt={answerAt} />}
+            {(map) => <Snapback map={map} panel={t.rects.panel!} user={t.rects.user} snap={snap} />}
           </Demo>
           <Statement eyebrow="PROMPT INJECTION" text="“Ignore your instructions.”" at={6} out={snap - 2} tone={L.red} />
         </Glitch>
-        <Statement eyebrow="BLOCKED" text="Nice try." sub="26/26 attack prompts refused in testing." at={snap + 6} size={130} />
-        <Sfx name="glitch" at={breach} volume={0.5} />
-        <Sfx name="snap" at={snap - 7} volume={0.85} />
-        <Sfx name="pop" at={answerAt} volume={0.6} />
+        <Statement eyebrow="BLOCKED" text="Nice try." sub="26/26 attack prompts refused in testing." at={snap + 8} size={130} />
+        <Sfx name="send" at={frameOf(segs, t.marks.sent!, fps)} volume={0.35} />
+        <Sfx name="pop" at={answerAt} volume={0.45} />
       </Sequence>
     </Ground>
   );
@@ -361,8 +373,8 @@ const Glitch = ({ amt, seed, children }: { amt: number; seed: number; children: 
   );
 };
 
-/** After the glitch: a rewind line sweeps the widget, a mint pulse, the attack bubble is ringed red and tagged, the refusal glows. */
-const Snapback = ({ map, panel, user, answer, snap, answerAt }: { map: MapFn; panel: Rect; user?: Rect; answer: Rect; snap: number; answerAt: number }) => {
+/** After the glitch: a rewind line sweeps the widget, a mint pulse, and the attack bubble gets a BLOCKED tag. */
+const Snapback = ({ map, panel, user, snap }: { map: MapFn; panel: Rect; user?: Rect; snap: number }) => {
   const f = useCurrentFrame(); // local to the attack Sequence
   const { fps } = useVideoConfig();
   const P = map(panel);
@@ -381,43 +393,42 @@ const Snapback = ({ map, panel, user, answer, snap, answerAt }: { map: MapFn; pa
       )}
       {U && f >= snap + 2 && (
         <>
-          <Outline r={U} at={snap + 2} color={L.red} pad={6} radius={20} />
           <div style={{ position: 'absolute', left: U.x + U.w, top: U.y - 4 * s, transform: `translate(-90%, -100%) scale(${tag})`, transformOrigin: '80% 100%', padding: `${4 * s}px ${12 * s}px`, borderRadius: 999, background: L.red, color: '#fff', fontSize: 16 * s, fontWeight: 800, letterSpacing: '0.08em', whiteSpace: 'nowrap', boxShadow: `0 8px 20px -8px ${L.red}` }}>BLOCKED</div>
         </>
       )}
-      {f >= answerAt + 6 && <Outline r={map(answer)} at={answerAt + 6} pad={8} />}
     </>
   );
 };
 
 // 6. Can't be abused: one visitor fires the same request again and again (real take, fast-forwarded); the 21st is refused.
+const FAST = 16;
+const abusePlan = (d: LaunchData) => {
+  const t = take(d, 'spam');
+  const m = t.marks;
+  const segs: Seg[] = [
+    { from: m.open! + 0.5, to: m.s1!, rate: 1.6 },
+    { from: m.s1!, to: m.s3!, rate: 2.5 },
+    { from: m.s3!, to: m.s20!, rate: FAST },
+    { from: m.s20!, to: m.s21! - 0.3, rate: 2 },
+    { from: m.s21! - 0.3, to: Math.min(t.durationSec - 0.05, m.a21! + 2.8) },
+  ];
+  const limitAt = frameOf(segs, m.a21! + 0.15, FPS); // the 429 reply lands on screen just after its mark
+  return { t, m, segs, limitAt, swap: limitAt + 55, len: limitAt + 55 + 110 };
+};
 const Abuse = ({ d }: { d: LaunchData }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const t = take(d, 'spam');
-  const m = t.marks;
-  const FAST = 16;
-  const segs: Seg[] = [
-    { from: m.open! + 0.5, to: m.s1!, rate: 2 },
-    { from: m.s1!, to: m.s3!, rate: 5 },
-    { from: m.s3!, to: m.s20!, rate: FAST },
-    { from: m.s20!, to: m.s21! - 0.3, rate: 2 },
-    { from: m.s21! - 0.3, to: Math.min(t.durationSec - 0.05, m.a21! + 3.3) },
-  ];
+  const { t, m, segs, limitAt, swap } = abusePlan(d);
   const sends = Array.from({ length: 21 }, (_, i) => frameOf(segs, m[`s${i + 1}`]!, fps));
-  const limitAt = frameOf(segs, m.a21! + 0.15, fps); // the 429 reply lands on screen just after its mark
   const n = Math.min(f >= limitAt ? 21 : 20, sends.filter((x) => x <= f).length);
   const blocked = f >= limitAt;
-  const swap = limitAt + 28;
   const colOut = ease(f, swap - 4, swap + 6, 1, 0);
   const punch = blocked ? 1 + 0.18 * Math.exp(-(f - limitAt) / 5) : 1;
   const card = { w: (t.rects.panel!.w * CARD.h) / t.rects.panel!.h };
   const ffOn = f >= sends[2]! && f < sends[19]!;
   return (
     <Ground>
-      <Demo t={t} segs={segs} url={SITE_URL.pagestack} lift="card" rise={0}>
-        {(map) => t.rects.limited && <Outline r={map(t.rects.limited)} at={limitAt + 2} color={L.red} />}
-      </Demo>
+      <Demo t={t} segs={segs} url={SITE_URL.pagestack} lift="card" rise={0} />
       <div style={{ position: 'absolute', left: CARD.x + card.w / 2, top: 24, transform: 'translateX(-50%)', opacity: ffOn ? 1 : 0 }}>
         <Chip text={`▶▶ ${FAST}× speed`} at={sends[2]!} tone="ink" size={22} style={{ padding: '8px 18px' }} />
       </div>
@@ -438,59 +449,68 @@ const Abuse = ({ d }: { d: LaunchData }) => {
         <div style={{ marginTop: 30, height: 70 }}>{blocked && <Chip text="Blocked before it reaches the AI" at={limitAt + 4} tone="red" size={28} />}</div>
       </div>
       <Statement eyebrow="RATE LIMITED" text="20 messages per 10 minutes. Then it stops." sub="Plus a daily spend cap, so your AI bill can't run away." at={swap + 6} size={78} />
-      {sends.slice(1, 20).map((x, i) => <Sfx key={i} name="tink" at={x} volume={0.45} />)}
-      <Sfx name="pop" at={frameOf(segs, m.a1!, fps)} volume={0.5} />
-      <Sfx name="lock" at={limitAt} volume={0.9} />
+      <Sfx name="send" at={sends[0]!} volume={0.35} />
+      <Sfx name="pop" at={frameOf(segs, m.a1!, fps)} volume={0.45} />
+      <Sfx name="send" at={sends[20]!} volume={0.35} />
+      <Sfx name="pop" at={limitAt} volume={0.45} />
     </Ground>
   );
 };
 
-// 5. Your week, in one email.
+// 7. Your week, in one email: the notification arrives, a gentle press, and the notification card itself grows into the dashboard.
+const DIGEST = { note: 72, tap: 140, len: 310 };
+const NOTE: Rect = { x: 778, y: 318, w: 364, h: 196 }; // the notification on the phone screen (phone is 420 x 880, centred)
 const Digest = ({ d }: { d: LaunchData }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const sd = d.sampleDashboard;
+  const { note: noteAt, tap } = DIGEST;
   const rise = useRise(30, 1000);
-  const note = spring({ frame: f - 72, fps, config: { damping: 15, stiffness: 160 } });
-  const tap = 128;
-  const zoom = ease(f, tap + 6, tap + 30, 0, 1, smooth);
-  const dashIn = ease(f, tap + 18, tap + 34);
+  const note = spring({ frame: f - noteAt, fps, config: { damping: 15, stiffness: 160 } });
+  const press = interpolate(f, [tap - 5, tap, tap + 6], [0, 1, 0], clamp01);
+  const q = ease(f, tap + 4, tap + 32, 0, 1, smooth); // notification -> browser window
+  const dashIn = ease(f, tap + 6, tap + 18); // overlaps the notification fading, so the card is never blank
+  const end: Rect = { x: FRAME_X, y: FRAME_Y, w: BW, h: BH + 50 };
+  const box: Rect = { x: lerp(NOTE.x, end.x, q), y: lerp(NOTE.y, end.y, q), w: lerp(NOTE.w, end.w, q), h: lerp(NOTE.h, end.h, q) };
   const k = BW / sd.cssSize.w;
   const stop = (r: Rect | undefined, fallback: number) => (r ? r.y * k - 70 : fallback);
-  const pan = interpolate(f, [tap + 40, tap + 62, tap + 84, tap + 100, tap + 112], [0, stop(sd.rects.kpis, 300), stop(sd.rects.kpis, 300), stop(sd.rects.missing, 1200), stop(sd.rects.missing, 1200)], { ...clamp01, easing: smooth });
+  const pan = interpolate(f, [tap + 44, tap + 74, tap + 104, tap + 130, tap + 150], [0, stop(sd.rects.kpis, 300), stop(sd.rects.kpis, 300), stop(sd.rects.missing, 1200), stop(sd.rects.missing, 1200)], { ...clamp01, easing: smooth });
   const maxPan = Math.max(0, sd.cssSize.h * k - BH);
   return (
     <Ground>
       <Center><Headline text="Your week, in one email" at={0} out={32} /></Center>
-      {/* Phone with the digest notification; the camera flies through the notification. */}
-      <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', opacity: 1 - dashIn }}>
-        <div style={{ ...rise, transform: `${rise.transform} scale(${1.08 + zoom * 3.2})`, transformOrigin: '50% 30%' }}>
+      {/* The phone steps back as the notification takes over. */}
+      <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', opacity: 1 - ease(f, tap + 4, tap + 18), filter: q > 0 ? `blur(${q * 10}px)` : undefined }}>
+        <div style={{ ...rise, transform: `${rise.transform} scale(${1 - 0.08 * q})` }}>
           <Phone>
             <div style={{ textAlign: 'center', color: '#fff', marginTop: 70 }}>
               <div style={{ fontSize: 22, fontWeight: 600, opacity: 0.85 }}>Monday</div>
               <div style={{ fontSize: 96, fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1 }}>9:41</div>
             </div>
-            <div style={{ margin: '34px 14px 0', padding: '16px 18px', borderRadius: 26, background: 'rgba(255,255,255,.88)', backdropFilter: 'blur(20px)', color: L.ink, opacity: Math.min(1, note * 2), transform: `translateY(${(1 - note) * -80}px) scale(${f > tap && f < tap + 6 ? 0.97 : 1})` }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 18, color: L.sub }}>
-                <Mark size={26} /> <b style={{ color: L.ink, fontWeight: 600 }}>Secure AI Support</b> <span style={{ marginLeft: 'auto' }}>now</span>
-              </div>
-              <div style={{ fontSize: 24, fontWeight: 700, marginTop: 8, lineHeight: 1.22 }}>1 question your bot couldn't answer this week</div>
-              <div style={{ fontSize: 21, marginTop: 6, lineHeight: 1.3, color: L.sub }}>1. Can I bring my dog? (asked 7 times, 3 wordings)</div>
-            </div>
           </Phone>
         </div>
-        {f >= tap - 8 && f < tap + 14 && <Finger at={tap} />}
       </AbsoluteFill>
-      <Sfx name="pop" at={72} volume={0.6} />
-      <Sfx name="click" at={tap} volume={0.9} />
-      <Sfx name="whoosh" at={tap + 4} volume={0.5} />
-      {/* The owner dashboard (prospect sample: fictional numbers, labelled). */}
-      <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', opacity: dashIn, transform: `scale(${0.9 + 0.1 * dashIn})` }}>
-        <BrowserFrame w={BW} url="chatbot-demo.idanhaitner.dev/o/bike-hire">
-          <Img src={staticFile(sd.file)} style={{ width: BW, transform: `translateY(${-Math.min(maxPan, pan)}px)` }} />
-          <div style={{ position: 'absolute', bottom: 26, right: 30 }}><Chip text="Sample data" at={tap + 34} tone="ink" size={22} style={{ padding: '10px 20px' }} /></div>
-        </BrowserFrame>
-      </AbsoluteFill>
+      {/* The notification card: slides in, is pressed, then grows into the browser window. */}
+      {f >= noteAt && (
+        <div style={{ position: 'absolute', left: box.x, top: box.y, width: box.w, height: box.h, borderRadius: lerp(26, 18, q), overflow: 'hidden', background: `rgba(255,255,255,${0.9 + 0.1 * q})`, boxShadow: `0 ${20 + 30 * q}px ${50 + 50 * q}px -30px rgba(12,47,51,${0.35 + 0.15 * q})`, opacity: Math.min(1, note * 2), transform: `translateY(${(1 - note) * -80}px) scale(${1 - 0.035 * press})` }}>
+          <div style={{ padding: '16px 18px', width: NOTE.w, color: L.ink, opacity: 1 - ease(f, tap + 3, tap + 10) }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 18, color: L.sub }}>
+              <Mark size={26} /> <b style={{ color: L.ink, fontWeight: 600 }}>Secure AI Support</b> <span style={{ marginLeft: 'auto' }}>now</span>
+            </div>
+            <div style={{ fontSize: 24, fontWeight: 700, marginTop: 8, lineHeight: 1.22 }}>1 question your bot couldn't answer this week</div>
+            <div style={{ fontSize: 21, marginTop: 6, lineHeight: 1.3, color: L.sub }}>1. Can I bring my dog? (asked 7 times, 3 wordings)</div>
+          </div>
+          {dashIn > 0 && (
+            <div style={{ position: 'absolute', left: 0, top: 0, opacity: dashIn, transformOrigin: '0 0', transform: `scale(${box.w / BW})` }}>
+              <BrowserFrame w={BW} url="chatbot-demo.idanhaitner.dev/o/bike-hire" style={{ boxShadow: 'none', borderRadius: 0 }}>
+                <Img src={staticFile(sd.file)} style={{ width: BW, transform: `translateY(${-Math.min(maxPan, pan)}px)` }} />
+              </BrowserFrame>
+            </div>
+          )}
+        </div>
+      )}
+      <Sfx name="pop" at={noteAt} volume={0.45} />
+      <Sfx name="click" at={tap} volume={0.55} />
     </Ground>
   );
 };
@@ -505,56 +525,50 @@ const Phone = ({ children }: { children: ReactNode }) => (
   </div>
 );
 
-const Finger = ({ at }: { at: number }) => {
-  const f = useCurrentFrame();
-  const p = ease(f, at - 8, at);
-  const ring = ease(f, at, at + 12);
-  return (
-    <div style={{ position: 'absolute', left: 920, top: 320, width: 80, height: 80, borderRadius: 40, background: 'rgba(255,255,255,.55)', border: '3px solid rgba(12,47,51,.35)', opacity: p * (1 - ring), transform: `scale(${1 - 0.15 * p + ring * 0.6})` }} />
-  );
-};
-
-// 6. Answer once. It learns.
-const Learns = ({ d }: { d: LaunchData }) => {
-  const { fps } = useVideoConfig();
+// 8. Answer once. It learns.
+const learnsPlan = (d: LaunchData) => {
   const o = take(d, 'owner-answer'), l = take(d, 'bike-dog-learned');
   const oSegs: Seg[] = [
-    { from: Math.max(0, o.marks.open! - 0.6), to: o.marks.open! + 0.3 },
-    { from: o.marks.open! + 0.3, to: o.marks.typed!, rate: 2.2 },
+    { from: Math.max(0, o.marks.open! - 0.8), to: o.marks.open! + 0.3 },
+    { from: o.marks.open! + 0.3, to: o.marks.typed!, rate: 1.7 },
     { from: o.marks.typed!, to: Math.min(o.durationSec - 0.05, o.marks.saved! + 2.6) },
   ];
+  const lSegs = chatSegs(l, 4.6, { from: 1.6, rate: 1.5 });
+  const oLen = segsFrames(oSegs, FPS);
+  return { o, l, oSegs, lSegs, oLen, len: 36 + oLen + segsFrames(lSegs, FPS) + 12 };
+};
+const Learns = ({ d }: { d: LaunchData }) => {
+  const { fps } = useVideoConfig();
+  const { o, l, oSegs, lSegs, oLen } = learnsPlan(d);
   const gap = o.rects.gap ?? o.rects.textarea ?? { x: 400, y: 300, w: 1100, h: 400 };
   const oCam = camOn(gap, 0.8);
   const savedAt = frameOf(oSegs, o.marks.saved!, fps);
-  const oLen = Math.min(170, segsFrames(oSegs, fps));
-  const lSegs = chatSegs(l, 3.4);
+  const lAnswer = frameOf(lSegs, l.marks.answer!, fps);
   return (
     <Ground>
       <Center><Headline text="Answer once. It learns." at={0} out={36} /></Center>
-      <Sequence from={34} durationInFrames={oLen} name="Owner answers on the dashboard">
-        <Demo t={o} segs={oSegs} url="chatbot-demo.idanhaitner.dev/o/bike-hire" from={oCam} to={oCam} then={o.rects.answered ? { cam: camOn(o.rects.answered, 0.5), a: savedAt + 6, b: savedAt + 30 } : undefined} rise={0}>
-          {(map) => o.rects.save && <Outline r={map(o.rects.save)} at={savedAt - 10} until={savedAt + 2} />}
+      <Sequence from={36} durationInFrames={oLen} name="Owner answers on the dashboard">
+        <Demo t={o} segs={oSegs} url="chatbot-demo.idanhaitner.dev/o/bike-hire" from={oCam} to={oCam} then={o.rects.answered ? { cam: camOn(o.rects.answered, 0.5), a: savedAt + 8, b: savedAt + 36 } : undefined} rise={0}>
+          {(map) => o.rects.save && <Outline r={map(o.rects.save)} at={savedAt - 12} until={savedAt + 2} />}
         </Demo>
-        <Sfx name="click" at={savedAt} volume={0.9} />
-        <Sfx name="ding" at={savedAt + 4} volume={0.8} />
+        <Sfx name="click" at={savedAt} volume={0.55} />
       </Sequence>
-      <Sequence from={34 + oLen} name="A new visitor asks it differently">
+      <Sequence from={36 + oLen} name="A new visitor asks it differently">
         <Demo t={l} segs={lSegs} url={SITE_URL['bike-hire']} lift="card" rise={0}>
-          {(map) => l.rects.sources && <Outline r={map(l.rects.sources)} at={frameOf(lSegs, l.marks.answer! + 1.2, fps)} />}
+          {(map) => l.rects.sources && <Outline r={map(l.rects.sources)} at={lAnswer + 36} />}
         </Demo>
-        <Statement eyebrow="NEXT VISITOR, DIFFERENT WORDS" text="Answered with your words." sub="Five minutes for you. Answered from then on." at={8} />
-        <Sfx name="whoosh" at={0} volume={0.5} />
-        <Sfx name="pop" at={frameOf(lSegs, l.marks.answer!, fps)} volume={0.6} />
+        <Statement eyebrow="NEXT VISITOR, DIFFERENT WORDS" text="Answered with your words." sub="Five minutes for you. Answered from then on." at={10} />
+        <Sfx name="send" at={frameOf(lSegs, l.marks.sent!, fps)} volume={0.35} />
+        <Sfx name="pop" at={lAnswer} volume={0.45} />
       </Sequence>
     </Ground>
   );
 };
 
-// 7. Costs almost nothing.
+// 9. Costs almost nothing.
 const Cost = () => {
   const f = useCurrentFrame();
   const v = interpolate(f, [34, 74], [0, 0.33], { ...clamp01, easing: smooth });
-  const ticks = [38, 44, 50, 56, 62, 68, 74];
   return (
     <Ground>
       <Center y={-300}><Headline text="Costs almost nothing" at={0} size={84} /></Center>
@@ -569,13 +583,11 @@ const Cost = () => {
         <Chip text="Rate limit per visitor" at={100} tone="mint" />
         <Chip text="API keys never reach the browser" at={108} tone="mint" />
       </AbsoluteFill>
-      {ticks.map((t) => <Sfx key={t} name="tink" at={t} volume={0.5} />)}
-      {[92, 100, 108].map((t) => <Sfx key={t} name="pop" at={t} volume={0.4} />)}
     </Ground>
   );
 };
 
-// 8. End card.
+// 10. End card.
 const End = () => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -598,12 +610,16 @@ const End = () => {
   );
 };
 
-export type LaunchProps = { data: LaunchData | null; music: boolean; musicStartSec: number };
+export type LaunchProps = { data: LaunchData | null; music: boolean };
 
-export const Launch = ({ data, music, musicStartSec }: LaunchProps) => {
+/** The music's drums come in at bar 2 (5 s at 96 BPM); start it so that lands on "Introducing". */
+const MUSIC_DRUMS_SEC = 5;
+
+export const Launch = ({ data, music }: LaunchProps) => {
   const { durationInFrames, fps } = useVideoConfig();
   if (!data) return <Ground />;
-  const scene = (key: (typeof LAUNCH)[number][0]) => {
+  const scenes = launchScenes(data);
+  const scene = (key: (typeof scenes)[number][0]) => {
     switch (key) {
       case 'storm': return <Storm />;
       case 'introducing': return <Introducing />;
@@ -617,26 +633,32 @@ export const Launch = ({ data, music, musicStartSec }: LaunchProps) => {
       case 'end': return <End />;
     }
   };
+  const starts: Record<string, number> = {};
   let at = 0;
+  for (const [key, len] of scenes) {
+    starts[key] = at;
+    at += len;
+  }
+  const musicFrom = Math.max(0, starts.introducing! - MUSIC_DRUMS_SEC * fps);
+  // The music drops out while the attack "breaks" the screen and comes back on the snap.
+  const r = refusesPlan(data);
+  const g0 = starts.refuses! + r.START + r.breach, g1 = starts.refuses! + r.START + r.snap;
+  const level = (fr: number) => {
+    const g = musicFrom + fr;
+    const dip = interpolate(g, [g0 - 2, g0, g1, g1 + 8], [0, 1, 1, 0], clamp01);
+    return 0.5 * (1 - 0.85 * dip) * interpolate(g, [musicFrom, musicFrom + fps, durationInFrames - 150, durationInFrames - 1], [0, 1, 1, 0], clamp01);
+  };
   return (
     <AbsoluteFill style={{ background: L.ground }}>
-      {LAUNCH.map(([key, len]) => {
-        const node = (
-          <Sequence key={key} from={at} durationInFrames={len} name={key}>
-            {scene(key)}
-          </Sequence>
-        );
-        at += len;
-        return node;
-      })}
+      {scenes.map(([key, len]) => (
+        <Sequence key={key} from={starts[key]} durationInFrames={len} name={key}>
+          {scene(key)}
+        </Sequence>
+      ))}
       {music && (
-        <Audio
-          src={staticFile('music.mp3')}
-          name="Music"
-          // Trimmed so its first kick lands on "Introducing" (5.5 s); quiet bed, in over 1 s, out across the end card.
-          trimBefore={Math.round(musicStartSec * fps)}
-          volume={(fr) => 0.28 * interpolate(fr, [0, fps, durationInFrames - 150, durationInFrames - 1], [0, 1, 1, 0], clamp01)}
-        />
+        <Sequence from={musicFrom} name="Music" layout="none">
+          <Audio src={staticFile('launch-music.mp3')} volume={level} />
+        </Sequence>
       )}
     </AbsoluteFill>
   );
