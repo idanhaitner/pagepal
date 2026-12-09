@@ -1,7 +1,7 @@
 import { SendEmailCommand, type SESv2Client } from '@aws-sdk/client-sesv2';
 import type { Db } from '../db/client.js';
 import { getTenant } from '../tenants/store.js';
-import type { Notifier } from './notifier.js';
+import { outboxSafe, type Notifier } from './notifier.js';
 import { renderEmailHtml, isPlainEmail, safeHref, type Card } from './emailTemplate.js';
 import { OWNER_LINK_DAYS } from '../gaps/ownerLinks.js';
 
@@ -85,6 +85,18 @@ function emailFor(kind: string, name: string, p: Record<string, unknown>): { sub
     });
     return { subject: `Weekly unanswered questions: ${name}`, text, html };
   }
+  if (kind === 'ownerlink') {
+    const link = safeHref(str(p.link));
+    const html = renderEmailHtml({
+      brand: name,
+      preheader: 'Your private link to answer the questions your bot could not.',
+      heading: 'Your private answer page',
+      intro: 'You asked for a new link. Open it to write answers to the questions your bot could not answer. Your bot uses them straight away.',
+      ...(link ? { button: { label: 'Open your answer page', href: link }, fallbackLink: link } : {}),
+      note: `Your answers are shown to visitors as "From ${name}". The link is private and valid for ${OWNER_LINK_DAYS} days. Treat it like a password reset email.`,
+    });
+    return { subject: `Your private answer link: ${name}`, text: plain(str(p.text)), html };
+  }
   const visitor = flat(str(p.visitorEmail));
   const question = flat(str(p.question));
   const mailto = isPlainEmail(visitor) ? `mailto:${visitor}?subject=${encodeURIComponent(`Re: your question to ${name}`.slice(0, 120))}` : null;
@@ -127,10 +139,8 @@ export function createLiveNotifier(deps: LiveNotifierDeps): Notifier {
     deps.db.query('insert into outbox(channel, tenant_id, payload) values ($1, $2, $3::jsonb)', [
       channel,
       tenantId,
-      // Postgres jsonb rejects \u0000, so NUL is dropped from recorded strings; the audit row must not fail on visitor text.
-      JSON.stringify(error ? { ...payload, sent: false, error } : { ...payload, sent: true }, (_k, v: unknown) =>
-        typeof v === 'string' ? v.replace(/\0/g, '') : v,
-      ),
+      // The email went out with the full owner link; the audit row keeps it redacted. NUL is dropped so visitor text never fails the row.
+      JSON.stringify(error ? { ...payload, sent: false, error } : { ...payload, sent: true }, outboxSafe),
     ]);
   const fromEnv = (name: unknown) => (typeof name === 'string' && ENV_NAME.test(name) ? deps.env[name] : undefined);
 

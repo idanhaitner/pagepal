@@ -5,6 +5,7 @@ import { UpstreamError } from '../ai/errors.js';
 import { applySchema as applyPgSchema } from '../db/pg.js';
 import { updateGaps } from '../gaps/cluster.js';
 import { buildGapDigest } from '../gaps/digest.js';
+import { createOwnerLink, OWNER_LINK_DAYS } from '../gaps/ownerLinks.js';
 import { ingestTenant } from '../ingest/tenant.js';
 import type { ImageIngestStats } from '../ingest/images.js';
 import { TOPIC_BATCH, updateTopics } from '../insights/topics.js';
@@ -18,6 +19,7 @@ import type { Tenant } from '../tenants/types.js';
 export type JobEvent =
   | { job: 'migrate' }
   | { job: 'ingest' | 'resync'; tenantId?: string }
+  | { job: 'ownerlink'; tenantId: string }
   | { job: 'digest' | 'purge' }
   | { job: 'prospect'; url: string };
 
@@ -132,6 +134,29 @@ export async function digestTenant(
   return { tenantId: tenant.id, status: 'queued', gaps: d.gaps.length, topicsPartial, ...(topicsError ? { topicsError } : {}), link: d.link };
 }
 
+/**
+ * Make a fresh owner link on demand and email it to the tenant's handoff recipient (the ownerlink job).
+ * The link goes only into the email; the result holds the expiry, never the link.
+ */
+export async function sendOwnerLink(
+  deps: { db: Db; notifier: Notifier },
+  tenant: Tenant,
+  opts: { baseUrl: string; now?: Date },
+): Promise<{ tenantId: string; status: 'queued'; expiresAt: string }> {
+  if (tenant.gapFixer !== true) throw new JobError('GapFixerOff');
+  if (!tenant.handoff.email && !tenant.handoff.emailEnv) throw new JobError('NoRecipient');
+  const { token, expiresAt } = await createOwnerLink(deps.db, tenant.id, opts.now ?? new Date());
+  const link = `${opts.baseUrl.replace(/\/+$/, '')}/o/${encodeURIComponent(tenant.id)}?t=${token}`;
+  await deps.notifier.send('email', tenant.id, {
+    kind: 'ownerlink',
+    to: tenant.handoff.email ?? null,
+    ...(tenant.handoff.emailEnv ? { toEnv: tenant.handoff.emailEnv } : {}),
+    text: `Here is your private link to answer the questions your bot could not (valid ${OWNER_LINK_DAYS} days):\n${link}\n`,
+    link,
+  });
+  return { tenantId: tenant.id, status: 'queued', expiresAt: expiresAt.toISOString() };
+}
+
 /** scripts/purge.ts and the purge job. */
 export function runPurge(db: Db, now: Date = new Date()): Promise<PurgeCounts> {
   return purgeExpired(db, now);
@@ -139,7 +164,8 @@ export function runPurge(db: Db, now: Date = new Date()): Promise<PurgeCounts> {
 
 // ---------------------------------------------------------------- job router
 
-const JOBS = new Set(['migrate', 'ingest', 'resync', 'digest', 'purge', 'prospect']);
+const JOBS = new Set(['migrate', 'ingest', 'resync', 'digest', 'purge', 'prospect', 'ownerlink']);
+const TENANT_ID = /^[a-z0-9-]{1,80}$/;
 
 /** Validate an untrusted invoke payload. Throws UnknownJob / BadJobInput (fixed messages, no input echoed). */
 export function parseJobEvent(e: unknown): JobEvent {
@@ -150,8 +176,12 @@ export function parseJobEvent(e: unknown): JobEvent {
     if (typeof o.url !== 'string' || o.url.length > 2048) throw new JobError('BadJobInput', 'prospect needs a url');
     return { job: 'prospect', url: o.url };
   }
+  if (o.job === 'ownerlink') {
+    if (typeof o.tenantId !== 'string' || !TENANT_ID.test(o.tenantId)) throw new JobError('BadJobInput', 'tenantId must be a tenant id');
+    return { job: 'ownerlink', tenantId: o.tenantId };
+  }
   if (o.job === 'ingest' || o.job === 'resync') {
-    if (o.tenantId !== undefined && (typeof o.tenantId !== 'string' || !/^[a-z0-9-]{1,80}$/.test(o.tenantId))) throw new JobError('BadJobInput', 'tenantId must be a tenant id');
+    if (o.tenantId !== undefined && (typeof o.tenantId !== 'string' || !TENANT_ID.test(o.tenantId))) throw new JobError('BadJobInput', 'tenantId must be a tenant id');
     return o.tenantId === undefined ? { job: o.job } : { job: o.job, tenantId: o.tenantId };
   }
   return { job: o.job as 'migrate' | 'digest' | 'purge' };
@@ -226,6 +256,13 @@ export async function runJob(event: JobEvent, deps: JobDeps): Promise<Record<str
         }
       }
       return { job: 'digest', tenants: results, failed };
+    }
+    case 'ownerlink': {
+      await seedFromFile(deps);
+      const tenant = await getTenant(deps.db, e.tenantId, now());
+      if (!tenant) throw new JobError('UnknownTenant');
+      // The link carries a token: it goes only into the email, never the result or the log.
+      return { job: 'ownerlink', ...(await sendOwnerLink(deps, tenant, { baseUrl: deps.publicBaseUrl, now: now() })) };
     }
     case 'purge':
       return { job: 'purge', ...(await runPurge(deps.db, now())) };

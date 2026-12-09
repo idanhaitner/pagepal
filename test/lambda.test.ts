@@ -12,6 +12,7 @@ import { runJob, type JobDeps } from '../src/lambda/jobs.js';
 import { createApp, UNAVAILABLE } from '../src/server/app.js';
 import { createOutboxNotifier } from '../src/notify/notifier.js';
 import { seedTenants } from '../src/tenants/store.js';
+import { checkOwnerLink } from '../src/gaps/ownerLinks.js';
 import type { Tenant } from '../src/tenants/types.js';
 
 const ORIGIN = 'https://demo.test';
@@ -411,6 +412,51 @@ describe('Lambda jobs', () => {
     const out = JSON.stringify(results);
     expectClean(out, ['/o/', '?t=', 'zebra']);
     expectClean(allLogs(), ['/o/', '?t=', 'zebra', 'loc.test/page', 'docs.test/page']);
+  });
+});
+
+describe('owner link: outbox redaction and the ownerlink job', () => {
+  const TOKEN_LINK = /https:\/\/chat\.test\/o\/loc\?t=([0-9a-f]{64})/;
+  const outboxText = async () => JSON.stringify((await db.query('select payload from outbox')).rows);
+
+  it('digest: the email carries the full owner link, the outbox row only a redacted one', async () => {
+    const h = mkHandler();
+    expect((await call(h, chatEvent())).statusCode).toBe(200); // unanswered: one open gap for loc
+    await h({ job: 'digest' });
+    const digest = sent.find((m) => m.subject === 'Weekly unanswered questions: Fictional loc');
+    const token = digest?.text.match(TOKEN_LINK)?.[1];
+    expect(token).toBeDefined();
+    const rows = await outboxText();
+    expect(rows).toContain('/o/loc?t=[redacted]');
+    expect(rows).not.toContain(token!);
+    expect(rows).not.toMatch(/[0-9a-f]{64}/);
+  });
+
+  it('ownerlink job emails a working link to the handoff recipient; result, logs and outbox never hold it', async () => {
+    const h = mkHandler();
+    const r = await h({ job: 'ownerlink', tenantId: 'loc' });
+    expect(r).toMatchObject({ job: 'ownerlink', tenantId: 'loc', status: 'queued' });
+    expect(sent).toHaveLength(1);
+    expect(sent[0]!.to).toBe(OWNER_EMAIL);
+    const token = sent[0]!.text.match(TOKEN_LINK)?.[1];
+    expect(token).toBeDefined();
+    expect(await checkOwnerLink(db, 'loc', token)).toBe(true);
+    for (const text of [JSON.stringify(r), allLogs(), await outboxText()]) {
+      expect(text).not.toContain(token!);
+      expect(text).not.toContain('?t=' + token!.slice(0, 8));
+    }
+    expectClean(JSON.stringify(r), ['/o/', '?t=']);
+  });
+
+  it('ownerlink job: needs gapFixer, a known tenant and a valid tenantId; makes no link otherwise', async () => {
+    writeFileSync(join(root, 'config', 'tenants.prod.json'), JSON.stringify([...TENANTS, { ...base('nofix', 'local', 'https://nofix.test'), gapFixer: false }]));
+    const h = mkHandler();
+    await expect(h({ job: 'ownerlink', tenantId: 'nofix' })).rejects.toMatchObject({ name: 'GapFixerOff' });
+    await expect(h({ job: 'ownerlink', tenantId: 'ghost' })).rejects.toMatchObject({ name: 'UnknownTenant' });
+    for (const bad of [{ job: 'ownerlink' }, { job: 'ownerlink', tenantId: 'Bad Id' }, { job: 'ownerlink', tenantId: 7 }])
+      await expect(h(bad as never)).rejects.toMatchObject({ name: 'BadJobInput' });
+    expect(sent).toHaveLength(0);
+    expect((await db.query('select 1 from owner_links')).rows).toHaveLength(0);
   });
 });
 
