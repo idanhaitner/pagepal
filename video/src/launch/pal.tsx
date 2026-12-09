@@ -13,26 +13,26 @@ type Eyes = 'open' | 'happy' | 'wink' | 'wide' | 'firm' | 'flat' | 'squeeze';
 type Mouth = 'smile' | 'grin' | 'flat' | 'o';
 type Pose = { l: Hand; r: Hand; eyes: Eyes; mouth: Mouth; tilt: number; lean: number; look: readonly [number, number] };
 
-const REST: Pose = { l: [30, 156, 12, 1], r: [170, 156, -12, 1], eyes: 'open', mouth: 'smile', tilt: 0, lean: 0, look: [0, 0] };
+const REST: Pose = { l: [52, 162, 9, 1], r: [148, 162, -9, 1], eyes: 'open', mouth: 'smile', tilt: 0, lean: 0, look: [0, 0] };
 const POSES: Record<PalMood, Partial<Pose>> = {
   idle: {},
-  wave: { r: [184, 92, 24, 1.1], eyes: 'happy', mouth: 'grin', tilt: -5 },
+  wave: { r: [172, 96, 24, 1.1], eyes: 'happy', mouth: 'grin', tilt: -5 },
   nod: { eyes: 'happy', mouth: 'grin' },
-  point: { r: [200, 118, 82, 1.2], l: [30, 160, 20, 1], lean: 6, look: [1, 0.15], mouth: 'grin' },
-  cite: { r: [172, 132, 14, 1.05], look: [0.8, -0.5] },
-  handoff: { l: [14, 132, -62, 1.05], r: [186, 132, 62, 1.05], eyes: 'flat', mouth: 'flat', tilt: 7 },
-  speak: { l: [22, 146, -30, 1], r: [182, 136, 40, 1], eyes: 'happy', mouth: 'o', look: [0.3, -0.2] },
-  flip: { l: [16, 116, -40, 1.05], r: [184, 116, 40, 1.05], eyes: 'happy', mouth: 'grin' },
+  point: { r: [184, 122, 82, 1.2], l: [52, 164, 16, 1], lean: 6, look: [1, 0.15], mouth: 'grin' },
+  cite: { r: [160, 136, 14, 1.05], look: [0.8, -0.5] },
+  handoff: { l: [34, 138, -58, 1.05], r: [166, 138, 58, 1.05], eyes: 'flat', mouth: 'flat', tilt: 7 },
+  speak: { l: [44, 152, -24, 1], r: [164, 140, 38, 1], eyes: 'happy', mouth: 'o', look: [0.3, -0.2] },
+  flip: { l: [32, 124, -40, 1.05], r: [168, 124, 40, 1.05], eyes: 'happy', mouth: 'grin' },
   brace: { l: [62, 92, 24, 1.05], r: [138, 92, -24, 1.05], eyes: 'squeeze', mouth: 'o' },
   shield: { l: [48, 168, 50, 1], r: [152, 168, -50, 1], eyes: 'firm', mouth: 'flat' },
   suspect: { r: [140, 132, -58, 0.95], eyes: 'firm', mouth: 'flat', look: [0.9, 0], tilt: -6 },
-  stop: { r: [194, 108, 0, 1.6], l: [30, 158, 12, 1], eyes: 'firm', mouth: 'flat', lean: 4, look: [0.5, 0] },
+  stop: { r: [182, 112, 0, 1.6], l: [52, 162, 9, 1], eyes: 'firm', mouth: 'flat', lean: 4, look: [0.5, 0] },
   proud: { l: [50, 168, 44, 1], r: [150, 168, -44, 1], eyes: 'happy', mouth: 'grin' },
-  idea: { r: [182, 90, 16, 1.05], eyes: 'wide', mouth: 'o', look: [0, -0.5] },
-  coin: { r: [166, 150, 70, 1], look: [0.6, -0.3] },
-  celebrate: { l: [18, 82, -28, 1.1], r: [182, 82, 28, 1.1], eyes: 'happy', mouth: 'grin' },
-  wink: { r: [176, 124, 34, 1.05], eyes: 'wink', mouth: 'grin', tilt: 6 },
-  gulp: { l: [24, 140, -34, 1], r: [176, 140, 34, 1], eyes: 'wide', mouth: 'o' },
+  idea: { r: [170, 94, 16, 1.05], eyes: 'wide', mouth: 'o', look: [0, -0.5] },
+  coin: { r: [156, 152, 70, 1], look: [0.6, -0.3] },
+  celebrate: { l: [32, 88, -26, 1.1], r: [168, 88, 26, 1.1], eyes: 'happy', mouth: 'grin' },
+  wink: { r: [164, 128, 34, 1.05], eyes: 'wink', mouth: 'grin', tilt: 6 },
+  gulp: { l: [40, 146, -30, 1], r: [160, 146, 30, 1], eyes: 'wide', mouth: 'o' },
 };
 /** Moods that are a beat, not a state: after this many frames Pal relaxes back to rest. */
 const DUR: Partial<Record<PalMood, number>> = { wave: 64, nod: 40, wink: 54, idea: 84, celebrate: 96, coin: 84, flip: 84, speak: 84 };
