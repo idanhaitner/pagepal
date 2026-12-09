@@ -12,8 +12,8 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
 const page = await browser.newPage();
 await page.goto(pathToFileURL(path.join(here, `${name}.html`)).href, { waitUntil: 'load' });
-const title = (await page.title()).replace(/^Secure Support Bot:\s*/, '');
-const footer = `Secure Support Bot · ${title}`.replace(/[<>&]/g, '');
+const title = (await page.title()).replace(/^PagePal:\s*/, '');
+const footer = `PagePal · ${title}`.replace(/[<>&]/g, '');
 await page.pdf({
   path: path.join(here, '..', `${name}.pdf`),
   format: 'A4',

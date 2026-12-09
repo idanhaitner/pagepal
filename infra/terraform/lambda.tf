@@ -21,7 +21,7 @@ resource "aws_cloudwatch_log_group" "lambda" {
 
 resource "aws_lambda_function" "app" {
   function_name = local.name
-  description   = "Secure support bot: HTTP API, widget, demo sites and scheduled jobs"
+  description   = "PagePal: HTTP API, widget, demo sites and scheduled jobs"
   role          = aws_iam_role.lambda.arn
 
   filename         = local.lambda_zip_path

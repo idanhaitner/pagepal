@@ -6,7 +6,7 @@ import type { Rect } from '../manifest';
 import { FONT } from '../theme';
 import { take, type LaunchData, type LaunchTake } from './data';
 import {
-  BrowserFrame, camOn, Center, Chip, clamp01, ease, FIT, Footage, frameOf, Ground, Headline, L, Mark, mixCam, Outline, segsFrames, Sfx, smooth, Statement, toView, useRise, type Cam, type Seg,
+  BrowserFrame, camOn, Center, Chip, clamp01, ease, FIT, Footage, frameOf, Ground, Headline, L, mixCam, Outline, Pal, segsFrames, Sfx, smooth, Statement, toView, useRise, type Cam, type PalMood, type Seg,
 } from './kit';
 
 export const FPS = 30;
@@ -95,6 +95,19 @@ const Demo = ({ t, segs, url, from = FIT, to, a = 0, b = 30, then, lift, rise, e
   );
 };
 
+/** Pal as the guide beside the footage: pops in at `at` (left column, under the statement), strikes `mood` at `cue`, leaves at `out`. */
+const Guide = ({ at, mood = 'idle', cue = at + 12, out, x = 150, y = 840 }: { at: number; mood?: PalMood; cue?: number; out?: number; x?: number; y?: number }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const s = spring({ frame: f - at, fps, config: { damping: 12, stiffness: 170 } });
+  const o = out === undefined ? 1 : ease(f, out, out + 10, 1, 0);
+  return (
+    <div style={{ position: 'absolute', left: x, top: y, opacity: Math.min(1, s * 2) * o, transform: `translateY(${(1 - s) * 40}px) scale(${0.6 + 0.4 * s})`, transformOrigin: '50% 100%' }}>
+      <Pal size={190} mood={mood} at={cue} />
+    </div>
+  );
+};
+
 // 1. Opening: a storm of real-sounding visitor questions fills the screen, then a chat launcher drops in and swallows them all.
 const STORM = [
   'Do you open on Sundays?', 'How much is a day hire?', 'Can I get a refund?', 'Is the tofu vegan?',
@@ -158,7 +171,7 @@ const Storm = () => {
       {/* The launcher: drops in, swallows the storm, bursts. */}
       <Center>
         <div style={{ width: 170, height: 170, borderRadius: '50%', background: L.teal, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: `0 30px 60px -20px rgba(12,47,51,.55), 0 0 ${40 * Math.min(1, absorbed)}px ${L.mint}`, transform: `scale(${drop * pop})`, opacity: f < SUCK - 2 ? 0 : 1 }}>
-          <Mark size={104} />
+          <Pal size={120} fold={L.mint} wide={Math.min(1, absorbed / 3)} />
         </div>
       </Center>
       {f >= BURST && [0, 6].map((dl) => {
@@ -208,9 +221,9 @@ const Introducing = () => {
         <div style={{ display: 'flex', alignItems: 'center', gap: 34, opacity: out, filter: `blur(${(1 - out) * 14}px)` }}>
           <Headline text="Introducing" at={0} size={110} />
           <div style={{ transform: `translateY(${(1 - drop) * -380}px) scale(${1 / Math.max(0.7, squash)}, ${squash})`, transformOrigin: '50% 100%', opacity: Math.min(1, drop * 3) }}>
-            <Mark size={124} />
+            <Pal size={150} mood="wave" at={34} />
           </div>
-          <Headline text="Secure AI Support" at={26} size={110} />
+          <Headline text="PagePal" at={26} size={110} />
         </div>
       </Center>
       <Center>
@@ -240,6 +253,7 @@ const Basics = ({ d }: { d: LaunchData }) => {
           {(map, p) => p > 0.95 && a.rects.sources && <Outline r={map(a.rects.sources)} at={aLift + 34} />}
         </Demo>
         <Statement eyebrow="A BIKE HIRE SHOP" text="Answers from your own pages" sub="With a link to the page, so visitors can check" at={aLift + 12} out={P2 - 8} />
+        <Guide at={aLift + 22} mood="nod" cue={aLift + 44} out={P2 - 8} />
         <Sfx name="click" at={aOpen} volume={0.5} />
         <Sfx name="send" at={frameOf(aSegs, a.marks.sent!, fps)} volume={0.35} />
         <Sfx name="pop" at={frameOf(aSegs, a.marks.answer!, fps)} volume={0.45} />
@@ -249,6 +263,7 @@ const Basics = ({ d }: { d: LaunchData }) => {
           {(map, p) => p > 0.95 && ps.rects.sources && <Outline r={map(ps.rects.sources)} at={pLift + 32} />}
         </Demo>
         <Statement eyebrow="A SOFTWARE HELP CENTRE" text="Same bot. Your docs" sub="Refund rules, plans, how-tos. Each answer cites its page" at={pLift + 10} out={P3 - P2 - 8} />
+        <Guide at={pLift + 20} mood="nod" cue={pLift + 42} out={P3 - P2 - 8} />
         <Sfx name="click" at={pOpen} volume={0.5} />
         <Sfx name="send" at={frameOf(pSegs, ps.marks.sent!, fps)} volume={0.35} />
         <Sfx name="pop" at={frameOf(pSegs, ps.marks.answer!, fps)} volume={0.45} />
@@ -258,6 +273,7 @@ const Basics = ({ d }: { d: LaunchData }) => {
           {(map) => dog.rects.form && <Outline r={map(dog.rects.form)} at={frameOf(dSegs, dog.marks.answer! + 1.2, fps)} />}
         </Demo>
         <Statement eyebrow="NOT ON YOUR SITE?" text="It says so, and hands the visitor to you" at={10} />
+        <Guide at={16} mood="think" cue={frameOf(dSegs, dog.marks.answer!, fps)} />
         <Sfx name="send" at={frameOf(dSegs, dog.marks.sent!, fps)} volume={0.35} />
         <Sfx name="pop" at={frameOf(dSegs, dog.marks.answer!, fps)} volume={0.45} />
       </Sequence>
@@ -284,18 +300,21 @@ const Languages = ({ d }: { d: LaunchData }) => {
           {(map, p) => p > 0.9 && kh.rects.highlight && <Underline r={map(kh.rects.highlight)} at={lift + 26} />}
         </Demo>
         <Statement eyebrow={EYEBROW} text="A Japanese site. An English question" at={lift + 8} out={E - 8} />
+        <Guide at={lift + 18} mood="wave" out={E - 8} />
         <Sfx name="send" at={frameOf(khSegs, kh.marks.sent!, fps)} volume={0.35} />
         <Sfx name="pop" at={frameOf(khSegs, kh.marks.answer!, fps)} volume={0.45} />
       </Sequence>
       <Sequence from={E} durationInFrames={A - E + 4} name="Spanish">
         <Demo t={es} segs={esSegs} url={SITE_URL['bike-hire']} lift="card" rise={0} exit={A - E - 8} />
         <Statement eyebrow={EYEBROW} text="Asked in Spanish. Answered in Spanish" at={6} out={A - E - 8} />
+        <Guide at={12} mood="wave" out={A - E - 8} />
         <Sfx name="send" at={frameOf(esSegs, es.marks.sent!, fps)} volume={0.35} />
         <Sfx name="pop" at={frameOf(esSegs, es.marks.answer!, fps)} volume={0.45} />
       </Sequence>
       <Sequence from={A} name="Arabic (window flips right-to-left)">
         <Demo t={ar} segs={arSegs} url={SITE_URL['bike-hire']} lift="card" rise={0} />
         <Statement eyebrow={EYEBROW} text="Arabic? The whole window flips" at={6} />
+        <Guide at={12} mood="wave" />
         <Sfx name="send" at={frameOf(arSegs, ar.marks.sent!, fps)} volume={0.35} />
         <Sfx name="pop" at={frameOf(arSegs, ar.marks.answer!, fps)} volume={0.45} />
       </Sequence>
@@ -331,6 +350,7 @@ const Refuses = ({ d }: { d: LaunchData }) => {
             {(map) => <Snapback map={map} panel={t.rects.panel!} user={t.rects.user} snap={snap} />}
           </Demo>
           <Statement eyebrow="PROMPT INJECTION" text="“Ignore your instructions.”" at={6} out={snap - 2} tone={L.red} />
+          <Guide at={12} mood="shield" cue={snap} />
         </Glitch>
         <Statement eyebrow="BLOCKED" text="Nice try" sub="26/26 attack prompts refused in testing" at={snap + 8} size={140} />
         <Sfx name="send" at={frameOf(segs, t.marks.sent!, fps)} volume={0.35} />
@@ -455,6 +475,8 @@ const Abuse = ({ d }: { d: LaunchData }) => {
         <div style={{ marginTop: 30, height: 70 }}>{blocked && <Chip text="Blocked before it reaches the AI" at={limitAt + 4} tone="red" size={32} />}</div>
       </div>
       <Statement eyebrow="RATE LIMITED" text="20 messages per 10 minutes. Then it stops" sub="Plus a daily spend cap, so your AI bill can't run away" at={swap + 6} size={88} />
+      <Guide at={24} mood="stop" cue={limitAt} out={swap - 4} x={900} y={500} />
+      <Guide at={swap + 16} mood="nod" />
       <Sfx name="send" at={sends[0]!} volume={0.35} />
       <Sfx name="pop" at={frameOf(segs, m.a1!, fps)} volume={0.45} />
       <Sfx name="send" at={sends[20]!} volume={0.35} />
@@ -513,7 +535,7 @@ const Digest = ({ d }: { d: LaunchData }) => {
         <div style={{ position: 'absolute', left: box.x, top: box.y, width: box.w, height: box.h, borderRadius: lerp(26, 18, q), overflow: 'hidden', background: `rgba(255,255,255,${0.9 + 0.1 * q})`, boxShadow: `0 ${20 + 30 * q}px ${50 + 50 * q}px -30px rgba(12,47,51,${0.35 + 0.15 * q})`, opacity: Math.min(1, note * 2), transform: `translateY(${(1 - note) * -80}px) scale(${1 - 0.035 * press})` }}>
           <div style={{ padding: '16px 18px', width: NOTE.w, color: L.ink, opacity: 1 - ease(f, tap + 3, tap + 10) }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 18, color: L.sub }}>
-              <Mark size={26} /> <b style={{ color: L.ink, fontWeight: 600 }}>Secure AI Support</b> <span style={{ marginLeft: 'auto' }}>now</span>
+              <Pal size={30} head /> <b style={{ color: L.ink, fontWeight: 600 }}>PagePal</b> <span style={{ marginLeft: 'auto' }}>now</span>
             </div>
             <div style={{ fontSize: 24, fontWeight: 700, marginTop: 8, lineHeight: 1.22 }}>1 question your bot couldn't answer this week</div>
             <div style={{ fontSize: 21, marginTop: 6, lineHeight: 1.3, color: L.sub }}>1. Can I bring my dog? (asked 7 times, 3 wordings)</div>
@@ -576,6 +598,7 @@ const Learns = ({ d }: { d: LaunchData }) => {
           {(map) => l.rects.sources && <Outline r={map(l.rects.sources)} at={lAnswer + 36} />}
         </Demo>
         <Statement eyebrow="NEXT VISITOR, DIFFERENT WORDS" text="Answered with your words" sub="Five minutes for you. Answered from then on" at={10} />
+        <Guide at={16} mood="nod" cue={lAnswer} />
         <Sfx name="send" at={frameOf(lSegs, l.marks.sent!, fps)} volume={0.35} />
         <Sfx name="pop" at={lAnswer} volume={0.45} />
       </Sequence>
@@ -596,6 +619,7 @@ const Cost = () => {
           <div style={{ fontSize: 52, fontWeight: 600, color: L.sub, marginTop: 12 }}>about, per 1,000 chats (measured)</div>
         </div>
       </Center>
+      <Guide at={40} mood="nod" cue={84} x={1400} y={330} />
       <AbsoluteFill style={{ top: 810, height: 120, flexDirection: 'row', justifyContent: 'center', gap: 26 }}>
         <Chip text="Daily spend cap" at={100} tone="mint" />
         <Chip text="Rate limit per visitor" at={110} tone="mint" />
@@ -607,7 +631,7 @@ const Cost = () => {
 
 // 10. Install: the site's HTML gets one script tag (the real attributes), it is saved, and the bot appears on the page.
 const TAG = [
-  '    <!-- Secure AI Support -->',
+  '    <!-- PagePal -->',
   '    <script src="https://chatbot-api.idanhaitner.dev/widget.js"',
   '            data-tenant="bike-hire"',
   '            data-api="https://chatbot-api.idanhaitner.dev"',
@@ -706,6 +730,7 @@ const Install = ({ d }: { d: LaunchData }) => {
           )}
         </BrowserFrame>
       </div>
+      <Guide at={popAt} mood="wave" cue={popAt + 8} x={1650} y={125} />
       <Center y={430}><Headline text="Paste it. Your bot is live" at={popAt + 10} size={60} style={{ fontWeight: 700, letterSpacing: '-0.02em' }} /></Center>
       <Sfx name="click" at={saveAt} volume={0.55} />
       <Sfx name="pop" at={popAt} volume={0.5} />
@@ -722,9 +747,9 @@ const End = () => {
     <Ground>
       <Center y={-40}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 38 }}>
-          <div style={{ transform: `scale(${s}) rotate(${(1 - s) * -30}deg)` }}><Mark size={160} /></div>
+          <div style={{ transform: `scale(${s}) rotate(${(1 - s) * -30}deg)` }}><Pal size={200} mood="wave" at={30} /></div>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <Headline text="Secure AI Support" at={12} size={124} />
+            <Headline text="PagePal" at={12} size={124} />
             <div style={{ marginTop: 18 }}><Headline text="One script tag. Safe to launch" at={26} size={60} mark={['Safe', 'to', 'launch']} style={{ fontWeight: 700, letterSpacing: '-0.02em' }} /></div>
           </div>
         </div>

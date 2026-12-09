@@ -21,7 +21,7 @@ provider "aws" {
 
   default_tags {
     tags = {
-      Project   = "secure-support-bot"
+      Project   = "pagepal"
       ManagedBy = "terraform"
     }
   }
