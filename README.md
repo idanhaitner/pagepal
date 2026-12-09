@@ -196,7 +196,7 @@ On the SaaS tier this re-sync runs on a schedule, so the bot follows changes to 
 | Spend cap | A daily cap per tenant: $1.00 by default, $0.50 for prospect demos. The Anthropic workspace itself is capped at $10 a month. |
 | Input limits | Messages up to 500 characters and at most 10 turns of history. Bad input gets a 400 and no AI call. |
 | Prompt-injection defences | A hardened system prompt, answers based on retrieved sources only, a link filter, a prompt canary, and an "I'm not sure" path with human handoff. |
-| Privacy | No raw IP addresses are stored. Visitors are identified by an HMAC hash. Logs are kept minimal, and handoff emails are deleted after 30 days. |
+| Privacy | No raw IP addresses are stored. Visitors are identified by an HMAC hash. Logs are kept minimal, handoff emails are deleted after 30 days, and chat messages after 365 days (a per-tenant setting). |
 | Upstream failures | A timeout, 429 or 529 from Voyage or Anthropic gets a friendly 503 and a handoff offer, never a 500. |
 
 ### Where each control lives and is tested
@@ -209,7 +209,7 @@ On the SaaS tier this re-sync runs on a schedule, so the bot follows changes to 
 | Prompt-injection, prompt-leak, foreign-link and off-topic attacks | `src/rag/`, `src/security/links.ts` | `evals/` attack suite (OWASP LLM Top 10), live check |
 | Link filter: only allowlisted domains survive | `src/security/links.ts` | `test/` |
 | SSRF guard on every crawl fetch | `src/security/ssrf.ts` | `test/` |
-| Owner links: random 256-bit token, hashed at rest, 14 days; sessions HttpOnly + SameSite=Strict | `src/gaps/ownerLinks.ts`, `src/server/ownerPage.ts` | `test/`, `e2e/` |
+| Owner links: random 256-bit token, hashed at rest and redacted in the email audit log, 14 days, a fresh one on request; sessions HttpOnly + SameSite=Strict | `src/gaps/ownerLinks.ts`, `src/server/ownerPage.ts` | `test/`, `e2e/` |
 | Secrets only in SSM, never in the bundle | `src/config/secrets.ts` | `test/build-lambda.test.ts`, live check scans responses |
 | CSP, HSTS, nosniff, no-store on private pages | `src/server/app.ts` | `test/`, live check |
 | Secret scanning and dependency audit | CI | gitleaks on every push, `npm audit` 0 |

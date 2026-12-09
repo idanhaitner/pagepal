@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { openDb, type Db } from '../src/db/client.js';
-import { seedTenants } from '../src/tenants/store.js';
+import { parseTenant, seedTenants } from '../src/tenants/store.js';
 import type { Tenant } from '../src/tenants/types.js';
 import { createOutboxNotifier } from '../src/notify/notifier.js';
 import { handleHandoff } from '../src/notify/handoff.js';
@@ -41,6 +41,12 @@ describe('handoff', () => {
   it('saas tier without slackWebhookEnv: no slack', async () => {
     await handleHandoff({ db, notifier: createOutboxNotifier(db) }, { ...saas, handoff: { email: 't@s.test' } }, 'v@x.co', 'q');
     expect((await outbox()).map((r) => r.channel)).toEqual(['email']);
+  });
+  it('outbox notifier redacts an owner-link token from every recorded string', async () => {
+    const link = `https://chat.test/o/loc?t=${'ab'.repeat(32)}`;
+    await createOutboxNotifier(db).send('email', 'loc', { kind: 'digest', text: `go: ${link}\n`, markdown: link, link });
+    const p = (await outbox())[0]!.payload;
+    expect(p).toEqual({ kind: 'digest', text: 'go: https://chat.test/o/loc?t=[redacted]\n', markdown: 'https://chat.test/o/loc?t=[redacted]', link: 'https://chat.test/o/loc?t=[redacted]' });
   });
   it('handoff row has delete_after 30 days out', async () => {
     const now = new Date('2026-03-01T00:00:00Z');
@@ -109,6 +115,28 @@ describe('purge', () => {
     expect((await db.query('select label from gaps order by label')).rows).toEqual([{ label: 'open' }, { label: 'recent answered' }]);
     expect((await db.query('select tenant_id from owner_answers')).rows).toEqual([{ tenant_id: 'live' }]);
     expect((await db.query('select tenant_id from page_suggestions')).rows).toEqual([{ tenant_id: 'live' }]);
+  });
+  it('removes chat messages past the tenant retention (default 365 days), keeps newer ones and their gap/topic links', async () => {
+    await seedTenants(db, [{ ...base, id: 'dflt' }, { ...base, id: 'short', messageRetentionDays: 30 }]);
+    const iso = (d: number) => new Date(+now - d * DAY).toISOString();
+    const msg = (t: string, q: string, age: number) =>
+      db.query(`insert into messages(tenant_id,question,answer,created_at,topic_id,gap_id) values ($1,$2,'a',$3,1,1)`, [t, q, iso(age)]);
+    await msg('dflt', 'dflt old', 366);
+    await msg('dflt', 'dflt kept', 364);
+    await msg('short', 'short old', 31);
+    await msg('short', 'short kept', 29);
+    await msg('gone', 'orphan old', 400); // tenant row already gone: default applies
+    const r = await purgeExpired(db, now);
+    expect(r.messages).toBe(3);
+    expect((await db.query('select question, topic_id, gap_id from messages order by question')).rows).toEqual([
+      { question: 'dflt kept', topic_id: 1, gap_id: 1 },
+      { question: 'short kept', topic_id: 1, gap_id: 1 },
+    ]);
+  });
+  it('parseTenant accepts messageRetentionDays 1..3650 whole days only', () => {
+    expect(parseTenant({ ...base, messageRetentionDays: 90 }).messageRetentionDays).toBe(90);
+    expect(parseTenant(base).messageRetentionDays).toBeUndefined();
+    for (const bad of [0, -1, 1.5, 3651, '30']) expect(() => parseTenant({ ...base, messageRetentionDays: bad })).toThrow(/messageRetentionDays/);
   });
   it('removes stale rate_limits rows and keeps current ones', async () => {
     await db.query(`insert into rate_limits(tenant_id,visitor_key,window_start,count) values ('loc','old',$1,1),('loc','new',$2,1)`, [

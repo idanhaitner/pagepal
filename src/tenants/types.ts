@@ -26,9 +26,14 @@ export type Tenant = {
   answerModel?: 'haiku' | 'sonnet';
   /** Premium: read images on ingest with Claude vision. parseTenant fills false. */
   imageIngest?: boolean;
+  /** Days a chat message (question, answer, sources) is kept before purge deletes it. Default DEFAULT_MESSAGE_RETENTION_DAYS. */
+  messageRetentionDays?: number;
   /** Site look read at crawl time (prospect demos), every field validated; see src/ingest/brand.ts. */
   brand?: TenantBrand;
 };
+
+/** Chat messages are purged after this many days unless the tenant sets `messageRetentionDays`. */
+export const DEFAULT_MESSAGE_RETENTION_DAYS = 365;
 
 export type TenantBrand = {
   accent?: string;

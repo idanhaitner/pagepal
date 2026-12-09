@@ -140,6 +140,11 @@ export function parseTenant(x: unknown): Tenant {
     if (typeof o.imageIngest !== 'boolean') fail('imageIngest', 'must be a boolean');
     tenant.imageIngest = o.imageIngest;
   }
+  if (o.messageRetentionDays !== undefined) {
+    const d = o.messageRetentionDays;
+    if (typeof d !== 'number' || !Number.isInteger(d) || d < 1 || d > 3650) fail('messageRetentionDays', 'must be a whole number of days from 1 to 3650');
+    tenant.messageRetentionDays = d;
+  }
   if (o.brand !== undefined) {
     // Untrusted (read from a site): invalid fields are dropped, never stored.
     const b = cleanBrand(o.brand);
