@@ -38,3 +38,8 @@ docs/video-script.md
 docs/guide/*.html
 docs/*.pdf
 .impeccable/
+REPORT.md
+PRODUCT.md
+DESIGN.md
+report/security-scan.md
+report/live-check*.md

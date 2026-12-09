@@ -32,7 +32,3 @@ In production the same app runs in one AWS Lambda behind an API Gateway HTTP API
 - About $0.25 to $0.33 per 1,000 answered chats.
 - A vibe-security scan of the code: 0 Critical and 0 High findings; `npm audit` clean.
 - Live check against the deployed hosts: 9/9.
-
-## What I would do next
-
-Match each client's site design automatically, add a foreign-language restaurant demo, and move the Terraform state to S3 if anyone else ever deploys. Known gaps are listed honestly in `REPORT.md`.
