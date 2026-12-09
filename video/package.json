@@ -1,7 +1,7 @@
 {
-  "name": "secure-support-bot-video",
+  "name": "pagepal-video",
   "version": "1.0.0",
-  "description": "Launch film for the Secure AI support chatbot (see README.md)",
+  "description": "Launch film for PagePal, the secure AI support chatbot (see README.md)",
   "repository": {},
   "license": "UNLICENSED",
   "engines": {

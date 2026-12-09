@@ -94,7 +94,7 @@ ${cards ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="
 ${button}${fallback}
 ${v.note ? `<div style="${font}font-size:14px;line-height:1.55;color:${MUTED};padding-top:18px">${esc(v.note)}</div>` : ''}
 </td></tr>
-<tr><td style="${font}padding:18px 32px;font-size:12px;line-height:1.5;color:#8792a2;text-align:center">Sent by the Secure Support Bot assistant on ${esc(v.brand)}'s website.<br>Private to you. Please don't forward this message.</td></tr>
+<tr><td style="${font}padding:18px 32px;font-size:12px;line-height:1.5;color:#8792a2;text-align:center">Sent by the PagePal assistant on ${esc(v.brand)}'s website.<br>Private to you. Please don't forward this message.</td></tr>
 </table></td></tr></table></body></html>`;
 }
 

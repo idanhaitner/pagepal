@@ -13,11 +13,15 @@ From the repo root:
 
 Scene lengths come from the footage (`launchScenes` in `src/launch/Launch.tsx`): each answer gets time to be read in place before the widget lifts out (when the clip ends first, its last frame is held), so a new capture can change the total by a second or two.
 
+## Pal, the mascot
+
+Pal is the PagePal robot: a head with a mint screen face on a body shaped like a page with a folded corner. It is drawn in code (`Pal` in `src/launch/kit.tsx`) and lives only in the film; the real widget launcher is unchanged. It is the logo in the opening, "Introducing", the phone notification and the end card, and the guide (`Guide` in `Launch.tsx`) beside the footage: it nods at answers, thinks on the miss, waves at each language, raises a shield when the attack is blocked and a hand at the rate limit.
+
 ## Scenes
 
 | Order | Scene | Footage |
 |---|---|---|
-| 1 | Opening: a storm of visitor questions, a chat launcher swallows them | code (fictional questions for the three demo sites) |
+| 1 | Opening: a storm of visitor questions; Pal, in the chat launcher, swallows them | code (fictional questions for the three demo sites) |
 | 2 | Introducing / "Answers only from your site" | code |
 | 3 | The basics: answers from your pages, with links | bike-answer, pagestack-answer (source cards outlined), bike-dog ("I'm not sure" + email handoff) |
 | 4 | Any language | kirihama-en, bike-es, bike-ar (Arabic browser, so the window is right-to-left) |

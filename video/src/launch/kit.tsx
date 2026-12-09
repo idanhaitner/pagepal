@@ -58,14 +58,61 @@ export const Center = ({ children, y = 0 }: { children: ReactNode; y?: number })
   <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', transform: `translateY(${y}px)` }}>{children}</AbsoluteFill>
 );
 
-/** The product mark: a teal chat bubble with a mint shield inside. */
-export const Mark = ({ size = 120 }: { size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 120 120" style={{ display: 'block', overflow: 'visible' }}>
-    <path d="M60 8C30 8 8 27 8 53c0 14 7 27 18 35l-4 22 23-12c5 1 10 2 15 2 30 0 52-20 52-47S90 8 60 8z" fill={L.ink} />
-    <path d="M60 30l20 7v15c0 13-8 22-20 27-12-5-20-14-20-27V37z" fill={L.mint} />
-    <path d="M51 54l7 7 13-14" fill="none" stroke={L.ink} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
+export type PalMood = 'idle' | 'nod' | 'think' | 'shield' | 'stop' | 'wave';
+/**
+ * Pal, the PagePal mascot: a robot whose body is a page with a folded corner. It blinks and floats on its own; from frame `at`
+ * it strikes `mood`. `head` crops to the head (app icon); `wide` 0..1 opens the eyes; `fold` recolours the page corner (for teal grounds).
+ */
+export const Pal = ({ size = 120, mood = 'idle', at = 0, head = false, wide = 0, fold = L.teal }: { size?: number; mood?: PalMood; at?: number; head?: boolean; wide?: number; fold?: string }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = Math.max(0, f - at);
+  const m = mood === 'idle' ? 0 : Math.min(1, spring({ frame: f - at, fps, config: { damping: 14, stiffness: 160 } }));
+  const blink = f % 96 < 4 ? 0.15 : 1;
+  const nod = mood === 'nod' ? 6 * Math.abs(Math.sin(t / 5)) * Math.exp(-t / 22) * m : 0;
+  const waving = mood === 'wave' ? m * ease(t, 54, 66, 1, 0) : 0; // waves for about two seconds, then rests
+  const arm = mood === 'wave' ? waving * (-115 + 20 * Math.sin(t / 3.2)) : mood === 'stop' ? m * -100 : mood === 'shield' ? m * -40 : 0;
+  const firm = mood === 'think' || mood === 'stop' || mood === 'shield' ? m : 0;
+  const look = mood === 'think' ? m : 0;
+  const eye = 1 + 0.3 * wide;
+  const limb = { stroke: L.ink, strokeWidth: 8, strokeLinecap: 'round' } as const;
+  return (
+    <svg width={size} height={size} viewBox={head ? '16 0 88 72' : '0 0 120 120'} style={{ display: 'block', overflow: 'visible' }}>
+      <g transform={`translate(0 ${head ? 0 : Math.sin(f / 14) * 1.5})`}>
+        {!head && (
+          <>
+            <line x1={36} y1={86} x2={24} y2={98} {...limb} />
+            <g transform={`rotate(${arm} 84 86)`}>
+              <line x1={84} y1={86} x2={97} y2={98} {...limb} />
+              {mood === 'stop' && <circle cx={98} cy={99} r={4 + 4 * m} fill={L.red} />}
+            </g>
+            <path d="M42 70H72L84 82V106a6 6 0 0 1-6 6H42a6 6 0 0 1-6-6V76a6 6 0 0 1 6-6z" fill={L.ink} />
+            <path d="M72 70v8a4 4 0 0 0 4 4h8z" fill={fold} />
+            <path d="M45 91h24M45 100h30" stroke={L.mint} strokeWidth={4} strokeLinecap="round" opacity={0.85} />
+            {mood === 'shield' && (
+              <g transform={`translate(96 86) scale(${0.85 * m}) translate(-60 -54)`}>
+                <path d="M60 30l20 7v15c0 13-8 22-20 27-12-5-20-14-20-27V37z" fill={L.mint} stroke={L.ink} strokeWidth={4} strokeLinejoin="round" />
+                <path d="M51 54l7 7 13-14" fill="none" stroke={L.ink} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
+              </g>
+            )}
+          </>
+        )}
+        <g transform={`translate(0 ${nod}) rotate(${look * -6} 60 66)`}>
+          <line x1={60} y1={22} x2={60} y2={12} stroke={L.ink} strokeWidth={4} strokeLinecap="round" />
+          <circle cx={60} cy={9} r={5.5} fill={L.mint} stroke={L.ink} strokeWidth={3} />
+          <rect x={19} y={35} width={10} height={16} rx={4} fill={fold} />
+          <rect x={91} y={35} width={10} height={16} rx={4} fill={fold} />
+          <rect x={26} y={20} width={68} height={46} rx={17} fill={L.ink} />
+          <rect x={33} y={27} width={54} height={32} rx={11} fill={L.mint} />
+          <ellipse cx={48 + 2 * look} cy={41 - 3 * look} rx={4.5 * eye} ry={5.5 * eye * blink} fill={L.ink} />
+          <ellipse cx={72 + 2 * look} cy={41 - 3 * look} rx={4.5 * eye} ry={5.5 * eye * blink} fill={L.ink} />
+          <path d={`M52 51q8 ${6 * (1 - firm)} 16 0`} fill="none" stroke={L.ink} strokeWidth={3} strokeLinecap="round" />
+        </g>
+        {mood === 'think' && <text x={98} y={24} fontSize={30} fontWeight={800} fontFamily={FONT} fill={L.teal} opacity={m} transform={`rotate(12 98 24)`}>?</text>}
+      </g>
+    </svg>
+  );
+};
 
 /** A real-looking browser window. Content area is w x (w * 9/16). */
 export const BrowserFrame = ({ w, url, children, style }: { w: number; url: string; children: ReactNode; style?: CSSProperties }) => {

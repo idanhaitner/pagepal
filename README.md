@@ -1,6 +1,6 @@
-# Secure Support Bot
+# PagePal
 
-![Secure Support Bot: an AI support widget that answers from a business's own pages](report/cover.png)
+![PagePal: an AI support widget that answers from a business's own pages](report/cover.png)
 
 An AI support chat widget that answers website visitors from a business's own pages and documents, and is protected against abuse: prompt injection, runaway AI bills, key leaks and spam. One script tag adds it to a site.
 
@@ -71,7 +71,7 @@ flowchart LR
     V --- W
   end
 
-  subgraph HOST["Support bot service (AWS)"]
+  subgraph HOST["PagePal service (AWS)"]
     GW["API Gateway<br/>HTTPS endpoint"]
     API["Chat API on Lambda (Hono)<br/>origin check, rate limit,<br/>spend cap, input limits,<br/>link filter, answer pipeline"]
     ING["Ingest and re-sync job<br/>crawl, chunk, embed,<br/>read images (premium)"]
