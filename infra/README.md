@@ -1,6 +1,6 @@
 # infra
 
-Terraform for the live (Gate C) deployment: one Lambda behind an API Gateway HTTP API,
+Terraform for the live deployment: one Lambda behind an API Gateway HTTP API,
 EventBridge Scheduler jobs, CloudWatch logs, least-privilege IAM, the custom domains
 `chatbot-api.idanhaitner.dev` and `chatbot-demo.idanhaitner.dev` with one ACM certificate, the SES sending
 domain, and (optionally) the DNS records in Cloudflare. Region `eu-north-1`.
@@ -27,7 +27,7 @@ near the free tier; logs are small and kept 14 days; no NAT, VPC, X-Ray or KMS C
 adds no fixed cost: public ACM certificates and API Gateway custom domains are free, SES is
 $0.10 per 1,000 emails, and Cloudflare DNS is on the free plan.
 
-## Order of operations (Idan, on the Mac)
+## Order of operations
 
 In short: `./scripts/put-secrets.sh --profile ssb`, then `./scripts/deploy.sh --profile ssb`
 (build, tests, `terraform plan`/`apply` with a confirmation, the two-step DNS path below when

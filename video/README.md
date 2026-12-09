@@ -25,7 +25,7 @@ Scene lengths come from the footage (`launchScenes` in `src/launch/Launch.tsx`):
 | 6 | API abuse: rate limit | spam: 21 real sends from one visitor, fast-forwarded and labelled; the 21st gets the widget's real "too fast" reply (the server refuses it before any AI call) |
 | 7 | Your week, in one email | phone notification (real digest subject format) that grows into the sample dashboard (fictional numbers; the page itself says so) |
 | 8 | Answer once. It learns. | owner-answer (real dashboard, real save), bike-dog-learned ("From Port Alder Bike Hire") |
-| 9 | Costs almost nothing | code: $0.33 per 1,000 chats (REPORT.md, measured), limits from config/tenants.json |
+| 9 | Costs almost nothing | code: $0.33 per 1,000 chats (measured), limits from config/tenants.json |
 | 10 | The whole install: one tag | code: an editor types the real embed tag (`data-tenant`, `data-api`, `data-title`, `data-accent`) into a page, saves, and the browser reloads the bare bike-hire still with the real launcher crop popping in |
 | 11 | End card | code |
 
