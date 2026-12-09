@@ -73,6 +73,15 @@ describe('live notifier: email', () => {
     expect(mails[0]).toMatchObject({ to: 'owner@a.test', subject: 'Weekly unanswered questions: Fictional Bikes', text: '1. where?\n' });
     expect(mails[0]!.html).toContain('Fictional Bikes');
   });
+  it('ownerlink email: own subject, link in text and HTML button; the audit row keeps it redacted', async () => {
+    const link = `https://chat.test/o/loc?t=${'cd'.repeat(32)}`;
+    await live().send('email', 'loc', { kind: 'ownerlink', to: 'owner@a.test', text: `Your link:\n${link}\n`, link });
+    expect(mails[0]).toMatchObject({ to: 'owner@a.test', subject: 'Your private answer link: Fictional Bikes' });
+    expect(mails[0]!.text).toContain(link);
+    expect(mails[0]!.html).toContain(link);
+    expect(mails[0]!.html).not.toContain('A visitor needs a human');
+    expect(JSON.stringify(await outbox())).not.toContain('cd'.repeat(32));
+  });
   it('successful send writes an outbox audit row with the payload', async () => {
     const p = { kind: 'handoff', to: 'owner@a.test', visitorEmail: 'v@x.co', question: 'q' };
     await live().send('email', 'loc', p);

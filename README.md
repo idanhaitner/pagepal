@@ -208,7 +208,7 @@ On the SaaS tier this re-sync runs weekly on a schedule, so the bot follows chan
 | Spend cap | A daily cap per tenant: $1.00 by default, $0.50 for prospect demos. A monthly budget across all tenants ($4 by default) sits inside a $5 limit on the AI provider's workspace, and embeddings have their own monthly budget. |
 | Input limits | Request bodies up to 32 KB, messages up to 500 characters and at most 10 turns of history. Bad input gets a 400 (or 413) and no AI call. |
 | Prompt-injection defences | A hardened system prompt, answers based on retrieved sources only, a link filter, a prompt canary, and an "I'm not sure" path with human handoff. |
-| Privacy | No raw IP addresses are stored or logged. Visitors are identified by an HMAC hash (IPv6 by its /64). Questions and answers are kept for the owner dashboard; handoff emails are deleted after 30 days, and an expired demo is deleted with all its data. The widget sets no cookies and keeps the chat only in the tab's sessionStorage. |
+| Privacy | No raw IP addresses are stored or logged. Visitors are identified by an HMAC hash (IPv6 by its /64). Questions and answers are kept for the owner dashboard and deleted after 365 days (a per-tenant setting); handoff emails are deleted after 30 days, and an expired demo is deleted with all its data. The widget sets no cookies and keeps the chat only in the tab's sessionStorage. |
 | Upstream failures | A timeout, 429 or 529 from Voyage or Anthropic gets a friendly 503 and a handoff offer, never a 500. |
 
 ### Where each control lives and is tested
@@ -221,7 +221,7 @@ On the SaaS tier this re-sync runs weekly on a schedule, so the bot follows chan
 | Prompt-injection, prompt-leak, foreign-link and off-topic attacks | `src/rag/`, `src/security/links.ts` | `evals/` attack suite (OWASP LLM Top 10), live check |
 | Link filter: only allowlisted domains survive | `src/security/links.ts` | `test/` |
 | SSRF guard on every crawl fetch | `src/security/ssrf.ts` | `test/` |
-| Owner links: random 256-bit token, hashed at rest, 14 days; sessions HttpOnly + SameSite=Strict | `src/gaps/ownerLinks.ts`, `src/server/ownerPage.ts` | `test/`, `e2e/` |
+| Owner links: random 256-bit token, hashed at rest and redacted in the email audit log, 14 days, a fresh one on request; sessions HttpOnly + SameSite=Strict | `src/gaps/ownerLinks.ts`, `src/server/ownerPage.ts` | `test/`, `e2e/` |
 | Secrets only in SSM, never in the bundle | `src/config/secrets.ts` | `test/build-lambda.test.ts`, live check scans responses |
 | CSP, HSTS, nosniff, no-store on private pages | `src/server/app.ts`, `ownerPage.ts` | `test/`, live check |
 | Allergy note and dietary-label rules | `src/rag/dietary.ts`, `src/rag/prompt.ts` | `test/`, restaurant eval set |
