@@ -12,7 +12,7 @@ Terraform holds **no secret values**. Secrets live in SSM SecureString parameter
 
 | File | Resources |
 | --- | --- |
-| `lambda.tf` | Function `ssb` (`nodejs24.x`, arm64, 512 MB, timeout 300 s, reserved concurrency 5, handler `index.handler`), log group `/aws/lambda/ssb` (14 days), async invoke config (no automatic retries), API Gateway invoke permission |
+| `lambda.tf` | Function `ssb` (`nodejs24.x`, arm64, 512 MB, timeout 300 s, reserved concurrency from `reserved_concurrency` (default none: a new account's limit of 10 leaves no room; set 5 once the quota is raised), handler `index.handler`), log group `/aws/lambda/ssb` (14 days), async invoke config (no automatic retries), API Gateway invoke permission |
 | `iam.tf` | Role `ssb-lambda` (own log streams, `ssm:GetParametersByPath` on `/ssb` and `/ssb/*`, `kms:Decrypt` on the `aws/ssm` key via SSM only, `ses:SendEmail` on the domain identity from `ses_from` only); role `ssb-scheduler` (`lambda:InvokeFunction` on `ssb` only) |
 | `api.tf` | HTTP API `ssb`, `$default` route to the Lambda, `$default` stage with throttling rate 10 / burst 20, access log group `/aws/apigateway/ssb` (14 days; no IP, user agent or query string) |
 | `schedules.tf` | `ssb-purge` daily 03:00 UTC, `ssb-digest` Mondays 07:00 UTC, `ssb-resync` Sundays 04:00 UTC, each sending `{"job":"<name>"}` |
