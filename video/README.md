@@ -15,7 +15,7 @@ Scene lengths come from the footage (`launchScenes` in `src/launch/Launch.tsx`):
 
 ## Pal, the mascot
 
-Pal is the PagePal robot: a head with a mint screen face on a body shaped like a page with a folded corner. It is drawn in code (`Pal` in `src/launch/kit.tsx`) and lives only in the film; the real widget launcher is unchanged. It is the logo in the opening, "Introducing", the phone notification and the end card, and the guide (`Guide` in `Launch.tsx`) beside the footage: it nods at answers, thinks on the miss, waves at each language, raises a shield when the attack is blocked and a hand at the rate limit.
+Pal is the PagePal robot: a glossy floating head with an LED face on a dark visor, two floating hands, and a body that is a page with a folded corner. It is drawn in code (`src/launch/pal.tsx`: SVG gradients, a glow, a ground shadow) and lives only in the film and on the cover; the real widget launcher is unchanged. Every gesture is a pose it springs into (`POSES`), and each scene gives it cues (`Guide` in `Launch.tsx`): it swallows the question storm, winks on "Introducing", points at the cited page, holds up a page, shrugs and sends an envelope on the miss, greets in each language and spins when the window flips to Arabic, braces through the attack and slams a shield down, puts a hand up at the rate limit, lights up when the bot learns, flips a coin on cost, and celebrates the install.
 
 ## Scenes
 
@@ -33,7 +33,7 @@ Pal is the PagePal robot: a head with a mint screen face on a body shaped like a
 | 10 | The whole install: one tag | code: an editor types the real embed tag (`data-tenant`, `data-api`, `data-title`, `data-accent`) into a page, saves, and the browser reloads the bare bike-hire still with the real launcher crop popping in |
 | 11 | End card | code |
 
-Each cut has its own transition, matched to what it joins: the launcher bursts into "Introducing", a chat bubble mask opens the first site, a "Hello" card runs through 26 languages, faster and faster, and lands on Japanese just before the Japanese site, a scan line wipes into the attack, stripe bars (like rapid messages) wipe into the rate limit, the chat card flies up off the digest stack, a zoom dives into the dashboard, a roll into cost, an editor caret selection opens the install, and the installed launcher grows into the end card. Scenes overlap by each transition's length (`TR` in `Launch.tsx`).
+Each cut has its own transition, matched to what it joins: the launcher bursts into "Introducing"; Pal pops up and the camera dives into his visor, and the first site opens out of it; a "Hello" card runs through 26 languages, faster and faster, and lands on Japanese just before the Japanese site; a scan line wipes into the attack; stripe bars (like rapid messages) wipe into the rate limit; Pal turns the whole scene over like a page (his own folded corner) to reach the digest; a zoom dives into the dashboard; Pal flies across the frame pulling the price in behind him; an editor caret selection opens the install; and the installed launcher grows into the end card. Scenes overlap by each transition's length (`TR` in `Launch.tsx`).
 
 ## Brief changes
 
