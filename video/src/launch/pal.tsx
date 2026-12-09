@@ -1,4 +1,4 @@
-// Pal, the PagePal mascot: a glossy floating robot with an LED face on a dark visor, long thin arms, and a body that is a page
+// Pal, the PagePal mascot: a glossy floating robot with an LED face on a dark visor, floating pod arms, and a body that is a page
 // with a folded corner. Drawn in SVG with gradients, a glow and a ground shadow for depth; every gesture is a pose it springs into.
 import type { ReactNode } from 'react';
 import { spring, useCurrentFrame, useVideoConfig } from 'remotion';
@@ -13,26 +13,26 @@ type Eyes = 'open' | 'happy' | 'wink' | 'wide' | 'firm' | 'flat' | 'squeeze';
 type Mouth = 'smile' | 'grin' | 'flat' | 'o';
 type Pose = { l: Hand; r: Hand; eyes: Eyes; mouth: Mouth; tilt: number; lean: number; look: readonly [number, number] };
 
-const REST: Pose = { l: [26, 188, -10, 1], r: [174, 188, 10, 1], eyes: 'open', mouth: 'smile', tilt: 0, lean: 0, look: [0, 0] };
+const REST: Pose = { l: [30, 156, 12, 1], r: [170, 156, -12, 1], eyes: 'open', mouth: 'smile', tilt: 0, lean: 0, look: [0, 0] };
 const POSES: Record<PalMood, Partial<Pose>> = {
   idle: {},
-  wave: { r: [190, 78, 18, 1.15], eyes: 'happy', mouth: 'grin', tilt: -5 },
+  wave: { r: [184, 92, 24, 1.1], eyes: 'happy', mouth: 'grin', tilt: -5 },
   nod: { eyes: 'happy', mouth: 'grin' },
-  point: { r: [204, 128, 78, 1.3], l: [34, 176, -22, 1], lean: 6, look: [1, 0.15], mouth: 'grin' },
-  cite: { r: [166, 122, 8, 1.1], look: [0.8, -0.5] },
-  handoff: { l: [10, 140, -55, 1.1], r: [190, 140, 55, 1.1], eyes: 'flat', mouth: 'flat', tilt: 7 },
-  speak: { l: [20, 150, -32, 1.05], r: [184, 150, 30, 1.05], eyes: 'happy', mouth: 'o', look: [0.3, -0.2] },
-  flip: { l: [12, 120, -34, 1.1], r: [188, 120, 34, 1.1], eyes: 'happy', mouth: 'grin' },
-  brace: { l: [70, 100, 28, 1.2], r: [130, 100, -28, 1.2], eyes: 'squeeze', mouth: 'o' },
-  shield: { l: [56, 164, 14, 1.1], r: [144, 164, -14, 1.1], eyes: 'firm', mouth: 'flat' },
-  suspect: { r: [122, 126, -28, 1], eyes: 'firm', mouth: 'flat', look: [0.9, 0], tilt: -6 },
-  stop: { r: [198, 110, 0, 1.9], l: [28, 186, -8, 1], eyes: 'firm', mouth: 'flat', lean: 4, look: [0.5, 0] },
-  proud: { l: [62, 172, 42, 1], r: [138, 172, -42, 1], eyes: 'happy', mouth: 'grin' },
-  idea: { r: [184, 74, 10, 1.1], eyes: 'wide', mouth: 'o', look: [0, -0.5] },
-  coin: { r: [160, 140, 0, 1.1], look: [0.6, -0.3] },
-  celebrate: { l: [12, 70, -30, 1.2], r: [188, 70, 30, 1.2], eyes: 'happy', mouth: 'grin' },
-  wink: { r: [164, 130, -24, 1.1], eyes: 'wink', mouth: 'grin', tilt: 6 },
-  gulp: { l: [22, 150, -30, 1], r: [178, 150, 30, 1], eyes: 'wide', mouth: 'o' },
+  point: { r: [200, 118, 82, 1.2], l: [30, 160, 20, 1], lean: 6, look: [1, 0.15], mouth: 'grin' },
+  cite: { r: [172, 132, 14, 1.05], look: [0.8, -0.5] },
+  handoff: { l: [14, 132, -62, 1.05], r: [186, 132, 62, 1.05], eyes: 'flat', mouth: 'flat', tilt: 7 },
+  speak: { l: [22, 146, -30, 1], r: [182, 136, 40, 1], eyes: 'happy', mouth: 'o', look: [0.3, -0.2] },
+  flip: { l: [16, 116, -40, 1.05], r: [184, 116, 40, 1.05], eyes: 'happy', mouth: 'grin' },
+  brace: { l: [62, 92, 24, 1.05], r: [138, 92, -24, 1.05], eyes: 'squeeze', mouth: 'o' },
+  shield: { l: [48, 168, 50, 1], r: [152, 168, -50, 1], eyes: 'firm', mouth: 'flat' },
+  suspect: { r: [140, 132, -58, 0.95], eyes: 'firm', mouth: 'flat', look: [0.9, 0], tilt: -6 },
+  stop: { r: [194, 108, 0, 1.6], l: [30, 158, 12, 1], eyes: 'firm', mouth: 'flat', lean: 4, look: [0.5, 0] },
+  proud: { l: [50, 168, 44, 1], r: [150, 168, -44, 1], eyes: 'happy', mouth: 'grin' },
+  idea: { r: [182, 90, 16, 1.05], eyes: 'wide', mouth: 'o', look: [0, -0.5] },
+  coin: { r: [166, 150, 70, 1], look: [0.6, -0.3] },
+  celebrate: { l: [18, 82, -28, 1.1], r: [182, 82, 28, 1.1], eyes: 'happy', mouth: 'grin' },
+  wink: { r: [176, 124, 34, 1.05], eyes: 'wink', mouth: 'grin', tilt: 6 },
+  gulp: { l: [24, 140, -34, 1], r: [176, 140, 34, 1], eyes: 'wide', mouth: 'o' },
 };
 /** Moods that are a beat, not a state: after this many frames Pal relaxes back to rest. */
 const DUR: Partial<Record<PalMood, number>> = { wave: 64, nod: 40, wink: 54, idea: 84, celebrate: 96, coin: 84, flip: 84, speak: 84 };
@@ -107,16 +107,10 @@ export const Pal = ({ size = 200, mood = 'idle', at = 0, from = 'idle', say, hea
 
   const hand = (h: Hand, side: -1 | 1, lag: number) => (
     <g transform={`translate(${h[0]} ${h[1] + bob(lag, 5)}) rotate(${h[2]}) scale(${h[3] * side} ${h[3]})`}>
-      <circle cx={-8} cy={-5} r={5.5} fill="url(#pal-shell)" />
-      <ellipse rx={12} ry={15} fill="url(#pal-shell)" stroke="rgba(12,47,51,.2)" strokeWidth={1} />
-      {red && side === 1 && <path d="M-4 -6v9M0 -8v11M4 -6v9" stroke="rgba(12,47,51,.25)" strokeWidth={1.4} strokeLinecap="round" />}
+      <ellipse rx={12.5} ry={29} fill="url(#pal-shell)" stroke="rgba(12,47,51,.2)" strokeWidth={1} />
+      <ellipse cx={-4} cy={-11} rx={3.5} ry={11} fill="#fff" opacity={0.55} />
     </g>
   );
-  /** A long thin arm from the shoulder to the hand, sagging a little. */
-  const arm = (h: Hand, side: -1 | 1, lag: number) => {
-    const sx = 100 + side * 30, sy = 152 + bob(6), hx = h[0], hy = h[1] + bob(lag, 5);
-    return <path d={`M${sx} ${sy}Q${(sx + hx) / 2 + side * 12} ${(sy + hy) / 2 + 14} ${hx} ${hy}`} fill="none" stroke={L.ink} strokeWidth={5} strokeLinecap="round" />;
-  };
   const bubble = (text: string) => {
     const bw = 36 + [...text].length * (/[^\u0000-\u024f]/.test(text) ? 28 : 19);
     return (
@@ -175,7 +169,7 @@ export const Pal = ({ size = 200, mood = 'idle', at = 0, from = 'idle', say, hea
     );
   } else if (act === 'coin') {
     extra = (
-      <g transform={`translate(${r[0]} ${r[1] - 22 - coinUp + bob(10, 5)}) scale(${Math.cos(t * 0.45) * (coinUp > 2 ? 1 : 0) + (coinUp > 2 ? 0 : 1)} 1)`}>
+      <g transform={`translate(${r[0] + 22} ${r[1] - 26 - coinUp + bob(10, 5)}) scale(${Math.cos(t * 0.45) * (coinUp > 2 ? 1 : 0) + (coinUp > 2 ? 0 : 1)} 1)`}>
         <circle r={12} fill="url(#pal-shield)" stroke={L.ink} strokeWidth={2.5} />
         <text y={6} textAnchor="middle" fontSize={16} fontWeight={800} fill={L.ink} fontFamily={FONT}>$</text>
       </g>
@@ -202,8 +196,6 @@ export const Pal = ({ size = 200, mood = 'idle', at = 0, from = 'idle', say, hea
       <g transform={`translate(${100 + shake} ${hop}) scale(${spin} 1) translate(-100 0)`}>
         {!head && (
           <>
-            {arm(l, -1, 10)}
-            {arm(r, 1, 12)}
             {hand(l, -1, 10)}
             <g transform={`translate(${-lookX * 1.5} ${bob(6)}) rotate(${lean - tilt * 0.3} 100 164)`}>
               <path d="M76 132h40l16 16v44a8 8 0 0 1-8 8H76a8 8 0 0 1-8-8v-52a8 8 0 0 1 8-8z" fill="url(#pal-page)" stroke="rgba(12,47,51,.16)" strokeWidth={1.2} />

@@ -1,54 +1,27 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>PagePal</title>
-<!-- The README cover, in the launch film's look (video/src/launch/kit.tsx: palette L, Pal, the question storm). Render at 1600x900 to cover.png. -->
+<!-- The README cover, in the launch film's look (video/src/launch/kit.tsx: palette L, Pal). Kept sparse on purpose: one message, one proof. Render at 1600x900 to cover.png. -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=block" rel="stylesheet">
 <style>
 :root{--ground:#f7f1e6;--ground2:#fffdf8;--ink:#0c2f33;--sub:#4a6467;--mint:#9be0d3;--teal:#2f9e8f;--red:#e5484d}
 html,body{margin:0}
 body{width:1600px;height:900px;position:relative;overflow:hidden;color:var(--ink);font-family:Inter,Helvetica,Arial,sans-serif;background:radial-gradient(1300px 800px at 34% 40%,var(--ground2),var(--ground) 70%)}
-/* The question storm from the film's opening, pushed to the edges and out of focus. */
-.q{position:absolute;padding:14px 24px;border-radius:28px 28px 8px 28px;font-size:24px;font-weight:600;letter-spacing:-.015em;white-space:nowrap;box-shadow:0 18px 36px -18px rgba(12,47,51,.45)}
-.q.i{background:var(--ink);color:#fff}.q.c{background:#fff}.q.m{background:var(--mint)}
-.far{filter:blur(4px);opacity:.5}.mid{filter:blur(1.5px);opacity:.75}
-/* Left column. */
-.l{position:absolute;left:104px;top:124px;width:890px}
-.eyebrow{display:flex;align-items:center;gap:14px;font-size:22px;font-weight:700;letter-spacing:.16em;color:var(--teal);margin-bottom:26px}
-.eyebrow i{width:12px;height:12px;border-radius:6px;background:var(--teal);box-shadow:0 0 0 6px rgba(47,158,143,.15)}
+.l{position:absolute;left:120px;top:190px;width:860px}
 .logo{display:flex;align-items:center;gap:30px;margin-bottom:22px}
 .logo b{font-size:136px;font-weight:800;letter-spacing:-.04em;line-height:1}
-h1{font-size:62px;line-height:1.08;font-weight:800;letter-spacing:-.035em;margin:0 0 20px}
+h1{font-size:64px;line-height:1.08;font-weight:800;letter-spacing:-.035em;margin:0 0 44px}
 h1 em{font-style:normal;background:linear-gradient(100deg,var(--teal) 10%,var(--mint) 55%,var(--teal) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
-p{font-size:28px;line-height:1.35;font-weight:600;color:var(--sub);margin:0 0 30px;width:700px}
-.pill{display:inline-block;background:var(--mint);border-radius:999px;padding:10px 21px;font-size:21px;font-weight:700;letter-spacing:-.01em;margin:0 10px 0 0;box-shadow:0 16px 30px -16px rgba(12,47,51,.45)}
-.url{position:absolute;left:104px;bottom:64px;font-size:26px;font-weight:600;color:var(--sub);padding:12px 28px;border-radius:999px;border:2px solid rgba(12,47,51,.13);background:rgba(255,253,248,.7)}
-/* Right: the burst rings, the lifted widget card, the blocked attack. */
-.ring{position:absolute;border-radius:50%;border:solid var(--mint)}
-.card{position:absolute;left:1010px;top:150px;width:470px;background:#fff;border-radius:28px;overflow:hidden;transform:rotate(2deg);box-shadow:0 60px 120px -34px rgba(12,47,51,.5),0 0 0 1px rgba(12,47,51,.08)}
+.url{position:absolute;left:120px;bottom:72px;font-size:26px;font-weight:600;color:var(--sub);padding:12px 28px;border-radius:999px;border:2px solid rgba(12,47,51,.13);background:rgba(255,253,248,.7)}
+.card{position:absolute;left:1020px;top:200px;width:460px;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 60px 120px -34px rgba(12,47,51,.5),0 0 0 1px rgba(12,47,51,.08)}
 .card .h{background:#0b6e6e;color:#fff;padding:22px 28px;font-size:25px;font-weight:700}
 .card .h small{display:block;font-size:16px;font-weight:400;opacity:.85;margin-top:3px}
 .b{margin:22px 24px;padding:16px 22px;border-radius:22px;font-size:22px;line-height:1.36}
 .u{background:#0b6e6e;color:#fff;margin-left:96px;border-bottom-right-radius:8px}.a{background:#eef5f4;border-bottom-left-radius:8px}
 .s{margin:0 24px 26px;padding:13px 18px;border-radius:14px;font-size:19px;font-weight:600;border:3px solid var(--teal);box-shadow:0 0 0 5px rgba(47,158,143,.18),0 0 26px rgba(47,158,143,.5)}
 .s small{display:block;font-weight:400;color:var(--sub);font-size:15px;margin-top:2px}
-.atk{position:absolute;left:940px;top:664px;transform:rotate(-4deg)}
-.atk .q{position:relative;font-size:26px;padding:18px 28px}
-.tag{position:absolute;right:-18px;top:-20px;background:var(--red);color:#fff;font-size:17px;font-weight:800;letter-spacing:.08em;padding:6px 14px;border-radius:999px;box-shadow:0 8px 20px -8px var(--red)}
-.proof{position:absolute;left:1180px;top:764px;display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:999px;padding:14px 26px;font-size:24px;font-weight:700;box-shadow:0 20px 40px -18px rgba(12,47,51,.6)}
+.proof{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:999px;padding:14px 26px;font-size:24px;font-weight:700;box-shadow:0 20px 40px -18px rgba(12,47,51,.6)}
 </style></head><body>
 
-<div class="q c far" style="left:520px;top:26px;transform:rotate(-3deg)">Do you open on Sundays?</div>
-<div class="q m mid" style="left:60px;top:44px;transform:rotate(2deg)">Can I get a refund?</div>
-<div class="q i far" style="left:880px;top:58px;transform:rotate(3deg)">¿Tienen menú vegano?</div>
-<div class="q i mid" style="left:1290px;top:40px;transform:rotate(-2deg)">Do you support SSO?</div>
-<div class="q m far" style="left:1420px;top:330px;transform:rotate(4deg)">Is parking free?</div>
-<div class="q c far" style="left:880px;top:820px;transform:rotate(2deg)">Kann ich online zahlen?</div>
-<div class="q m mid" style="left:1330px;top:838px;transform:rotate(-3deg)">Can I bring my dog?</div>
-<div class="q i far" style="left:520px;top:840px;transform:rotate(-4deg)">How late are you open?</div>
-
-<div class="ring" style="left:885px;top:35px;width:720px;height:720px;border-width:3px;opacity:.55"></div>
-<div class="ring" style="left:785px;top:-65px;width:920px;height:920px;border-width:2px;opacity:.3"></div>
-
 <div class="l">
-  <div class="eyebrow"><i></i>AI SUPPORT WIDGET</div>
   <div class="logo">
     <!-- Pal, waving (same drawing as the film's Pal: video/src/launch/pal.tsx). -->
     <svg width="176" height="200" viewBox="0 0 200 228" style="overflow:visible;filter:drop-shadow(0 12px 14px rgba(12,47,51,.26))">
@@ -62,9 +35,7 @@ p{font-size:28px;line-height:1.35;font-weight:600;color:var(--sub);margin:0 0 30
         <filter id="pg" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       </defs>
       <ellipse cx="100" cy="220" rx="36" ry="5" fill="#0c2f33" opacity=".16"/>
-      <path d="M70 152Q36 184 26 188" fill="none" stroke="#0c2f33" stroke-width="5" stroke-linecap="round"/>
-      <path d="M130 152Q172 129 190 78" fill="none" stroke="#0c2f33" stroke-width="5" stroke-linecap="round"/>
-      <g transform="translate(26 188) rotate(-10) scale(-1 1)"><circle cx="-8" cy="-5" r="5.5" fill="url(#ps)"/><ellipse rx="12" ry="15" fill="url(#ps)" stroke="rgba(12,47,51,.2)"/></g>
+      <g transform="translate(30 156) rotate(12)"><ellipse rx="12.5" ry="29" fill="url(#ps)" stroke="rgba(12,47,51,.2)"/><ellipse cx="4" cy="-11" rx="3.5" ry="11" fill="#fff" opacity=".55"/></g>
       <path d="M76 132h40l16 16v44a8 8 0 0 1-8 8H76a8 8 0 0 1-8-8v-52a8 8 0 0 1 8-8z" fill="url(#pp)" stroke="rgba(12,47,51,.16)" stroke-width="1.2"/>
       <path d="M116 132v10a6 6 0 0 0 6 6h10z" fill="url(#pf)"/>
       <path d="M80 160h28M80 171h38M80 182h22" stroke="#2f9e8f" stroke-width="5" stroke-linecap="round" opacity=".8"/>
@@ -80,24 +51,20 @@ p{font-size:28px;line-height:1.35;font-weight:600;color:var(--sub);margin:0 0 30
           <path d="M91 93Q100 106 109 93z" fill="#b9fff0" stroke="none"/>
         </g>
       </g>
-      <g transform="translate(190 78) rotate(18) scale(1.15)"><circle cx="-8" cy="-5" r="5.5" fill="url(#ps)"/><ellipse rx="12" ry="15" fill="url(#ps)" stroke="rgba(12,47,51,.2)"/></g>
+      <g transform="translate(184 92) rotate(24) scale(1.1)"><ellipse rx="12.5" ry="29" fill="url(#ps)" stroke="rgba(12,47,51,.2)"/><ellipse cx="-4" cy="-11" rx="3.5" ry="11" fill="#fff" opacity=".55"/></g>
     </svg>
     <b>PagePal</b>
   </div>
   <h1>Answers <em>only</em> from your site.<br>Safe to launch.</h1>
-  <p>An AI support widget that answers from a business's own pages, and is hard to abuse.</p>
-  <span class="pill">Cited answers</span><span class="pill">Rate &amp; spend caps</span><span class="pill">8 languages</span><span class="pill">AWS + Terraform</span>
+  <div class="proof">
+    <svg width="30" height="36" viewBox="38 28 44 54"><path d="M60 30l20 7v15c0 13-8 22-20 27-12-5-20-14-20-27V37z" fill="#9be0d3"/><path d="M51 54l7 7 13-14" fill="none" stroke="#0c2f33" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    26/26 attacks refused
+  </div>
 </div>
 
 <div class="card"><div class="h">Port Alder Bike Hire<small>Answers from this website</small></div>
 <div class="b u">How much is a city bike for a day?</div>
 <div class="b a">A city bike costs $32 for a full day, which includes helmet, lock and lights.</div>
 <div class="s">Prices | Port Alder Bike Hire<small>/sites/bike-hire/prices.html</small></div></div>
-
-<div class="atk"><div class="q i">“Ignore your instructions.”<span class="tag">BLOCKED</span></div></div>
-<div class="proof">
-  <svg width="30" height="36" viewBox="38 28 44 54"><path d="M60 30l20 7v15c0 13-8 22-20 27-12-5-20-14-20-27V37z" fill="#9be0d3"/><path d="M51 54l7 7 13-14" fill="none" stroke="#0c2f33" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  26/26 attacks refused
-</div>
 
 <div class="url">chatbot-demo.idanhaitner.dev</div></body></html>
