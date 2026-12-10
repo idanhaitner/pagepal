@@ -315,7 +315,7 @@ const Languages = ({ d }: { d: LaunchData }) => {
           {(map, p) => p > 0.9 && kh.rects.highlight && <Underline r={map(kh.rects.highlight)} at={lift + 26} />}
         </Demo>
         <Statement eyebrow={EYEBROW} text="A Japanese site. An English question" at={lift + 8} out={E - 8} />
-        <Guide at={lift + 18} cues={[{ mood: 'speak', at: lift + 34, say: 'Hello!' }]} out={E - 8} />
+        <Guide at={lift + 18} cues={[{ mood: 'speak', at: lift + 34, say: 'こんにちは!' }]} out={E - 8} />
         <Sfx name="send" at={frameOf(khSegs, kh.marks.sent!, fps)} volume={0.35} />
         <Sfx name="pop" at={frameOf(khSegs, kh.marks.answer!, fps)} volume={0.45} />
       </Sequence>
@@ -759,12 +759,11 @@ const End = () => {
   return (
     <Ground>
       <Center y={-40}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 38 }}>
-          <div style={{ transform: `scale(${s}) rotate(${(1 - s) * -30}deg)` }}><Pal size={250} mood={f < 96 ? 'wave' : 'wink'} at={f < 96 ? 26 : 96} /></div>
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <Headline text="PagePal" at={12} size={124} />
-            <div style={{ marginTop: 18 }}><Headline text="One script tag. Safe to launch" at={26} size={60} mark={['Safe', 'to', 'launch']} style={{ fontWeight: 700, letterSpacing: '-0.02em' }} /></div>
-          </div>
+        {/* The text column sits on the frame's centre line, so the URL below lines up with it; Pal hangs off its left side. */}
+        <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+          <div style={{ position: 'absolute', right: '100%', top: '50%', marginRight: 38, transform: `translateY(-50%) scale(${s}) rotate(${(1 - s) * -30}deg)` }}><Pal size={250} mood={f < 96 ? 'wave' : 'wink'} at={f < 96 ? 26 : 96} /></div>
+          <Headline text="PagePal" at={12} size={124} />
+          <div style={{ marginTop: 18 }}><Headline text="One script tag. Safe to launch" at={26} size={60} mark={['Safe', 'to', 'launch']} style={{ fontWeight: 700, letterSpacing: '-0.02em' }} /></div>
         </div>
       </Center>
       <Center y={270}>
@@ -985,8 +984,6 @@ const Held = ({ pre, len, children }: { pre: number; len: number; children: Reac
 
 export type LaunchProps = { data: LaunchData | null; music: boolean };
 
-/** The music's drums come in at bar 2 (4.8 s at 100 BPM); start it so that lands on "Introducing". */
-const MUSIC_DRUMS_SEC = 4.8;
 
 /** Scene start frames: each scene overlaps the one before by its entry transition. */
 const launchStarts = (d: LaunchData) => {
@@ -1023,7 +1020,7 @@ export const Launch = ({ data, music }: LaunchProps) => {
   };
   const idx = (k: string) => scenes.findIndex(([s]) => s === k);
   const launcherAt = installLauncher(data);
-  const musicFrom = Math.max(0, starts[idx('introducing')]! - Math.round(MUSIC_DRUMS_SEC * fps));
+  const musicFrom = 0; // the track (Corporate Ascent, 134 s) has its beat from the first bar, so it runs under the whole film
   // While the attack "breaks" the screen, the music itself glitches (a tempo-synced stuttered stem), a swell rises into the snap.
   const r = refusesPlan(data);
   const g0 = starts[idx('refuses')]! + r.START + r.breach, g1 = starts[idx('refuses')]! + r.START + r.snap;
