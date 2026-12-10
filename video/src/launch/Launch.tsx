@@ -288,7 +288,7 @@ const Basics = ({ d }: { d: LaunchData }) => {
           {(map) => dog.rects.form && <Outline r={map(dog.rects.form)} at={frameOf(dSegs, dog.marks.answer! + 1.2, fps)} />}
         </Demo>
         <Statement eyebrow="NOT ON YOUR SITE?" text="It says so, and hands the visitor to you" at={10} />
-        <Guide at={16} enter="drop" cues={[{ mood: 'suspect', at: 34 }, { mood: 'handoff', at: frameOf(dSegs, dog.marks.answer!, fps) + 6 }]} />
+        <Guide at={16} enter="drop" cues={[{ mood: 'suspect', at: 34 }, { mood: 'shrug', at: frameOf(dSegs, dog.marks.answer!, fps) + 6 }]} />
         <Sfx name="send" at={frameOf(dSegs, dog.marks.sent!, fps)} volume={0.35} />
         <Sfx name="pop" at={frameOf(dSegs, dog.marks.answer!, fps)} volume={0.45} />
       </Sequence>
@@ -299,14 +299,14 @@ const Basics = ({ d }: { d: LaunchData }) => {
 // 4. Any language.
 const languagesPlan = (d: LaunchData) => {
   const kh = take(d, 'kirihama-en'), es = take(d, 'bike-es'), ar = take(d, 'bike-ar');
-  const khSegs = chatSegs(kh, 5.6, { from: 2.0, rate: 1.2 }), esSegs = chatSegs(es, 4.4, { from: 1.8, rate: 1.2 }), arSegs = chatSegs(ar, 4.6, { from: 1.8, rate: 1.2 });
+  const khSegs = chatSegs(kh, 4.2, { from: 1.4, rate: 1.2 }), esSegs = chatSegs(es, 3.2, { from: 1.2, rate: 1.2 }), arSegs = chatSegs(ar, 3.4, { from: 1.2, rate: 1.2 });
   const E = segsFrames(khSegs, FPS), A = E + segsFrames(esSegs, FPS);
   return { kh, es, ar, khSegs, esSegs, arSegs, E, A, len: A + segsFrames(arSegs, FPS) + 12 };
 };
 const Languages = ({ d }: { d: LaunchData }) => {
   const { fps } = useVideoConfig();
   const { kh, es, ar, khSegs, esSegs, arSegs, E, A } = languagesPlan(d);
-  const lift = frameOf(khSegs, kh.marks.answer!, fps) + 70;
+  const lift = frameOf(khSegs, kh.marks.answer!, fps) + 40;
   const EYEBROW = 'ANY LANGUAGE';
   return (
     <Ground>
@@ -322,14 +322,12 @@ const Languages = ({ d }: { d: LaunchData }) => {
       <Sequence from={E} durationInFrames={A - E + 4} name="Spanish">
         <Demo t={es} segs={esSegs} url={SITE_URL['bike-hire']} lift="card" rise={0} exit={A - E - 8} />
         <Statement eyebrow={EYEBROW} text="Asked in Spanish. Answered in Spanish" at={6} out={A - E - 8} />
-        <Guide at={10} enter="fly" cues={[{ mood: 'speak', at: 26, say: '¡Hola!' }, { mood: 'nod', at: frameOf(esSegs, es.marks.answer!, fps) + 4 }]} out={A - E - 8} />
         <Sfx name="send" at={frameOf(esSegs, es.marks.sent!, fps)} volume={0.35} />
         <Sfx name="pop" at={frameOf(esSegs, es.marks.answer!, fps)} volume={0.45} />
       </Sequence>
       <Sequence from={A} name="Arabic (window flips right-to-left)">
         <Demo t={ar} segs={arSegs} url={SITE_URL['bike-hire']} lift="card" rise={0} />
         <Statement eyebrow={EYEBROW} text="Arabic? The whole window flips" at={6} />
-        <Guide at={10} enter="peek" cues={[{ mood: 'flip', at: 26, say: 'مرحبا' }, { mood: 'proud', at: frameOf(arSegs, ar.marks.answer!, fps) + 10 }]} />
         <Sfx name="send" at={frameOf(arSegs, ar.marks.sent!, fps)} volume={0.35} />
         <Sfx name="pop" at={frameOf(arSegs, ar.marks.answer!, fps)} volume={0.45} />
       </Sequence>
@@ -785,8 +783,8 @@ const End = () => {
 type Tr = 'burst' | 'visor' | 'hello' | 'scan' | 'bars' | 'page' | 'dive' | 'fly' | 'caret' | 'launcher';
 /** "Hello" in ever more languages, each shown for less time than the last, until it lands on Japanese (the next site is Japanese). */
 const HELLO = ['Hello', 'Hola', 'Bonjour', 'Ciao', 'Hallo', 'Olá', 'Привет', 'Merhaba', 'Γειά σου', 'Hej', 'שלום', 'مرحبا', 'नमस्ते', '안녕하세요', '你好', 'Xin chào', 'Cześć', 'Sawubona', 'Kia ora', 'Halo', 'Ahoj', 'Habari', 'Szia', 'Tere', 'Salam', 'こんにちは'];
-const HELLO_IN = 12, HELLO_LAND = 32, HELLO_OUT = 16; // card fade in; how long Japanese stays; card fade out
-const HELLO_D = HELLO.slice(0, -1).map((_, i) => Math.max(2, Math.round(20 * 0.83 ** i)));
+const HELLO_IN = 10, HELLO_LAND = 22, HELLO_OUT = 14; // card fade in; how long Japanese stays; card fade out
+const HELLO_D = HELLO.slice(0, -1).map((_, i) => Math.max(2, Math.round(14 * 0.8 ** i)));
 const HELLO_LEN = HELLO_IN + HELLO_D.reduce((a, b) => a + b, 0) + HELLO_LAND + HELLO_OUT;
 const TR: Record<Tr, number> = { burst: 26, visor: 48, hello: HELLO_LEN, scan: 36, bars: 34, page: 42, dive: 32, fly: 38, caret: 36, launcher: 36 };
 /** Held frames added to both scenes around a transition whose card covers the screen, so the card's time costs no content. */
@@ -879,8 +877,8 @@ const TransitOverlay = ({ type, at }: { type: Tr; at?: { x: number; y: number } 
     const pop = spring({ frame: f, fps, config: { damping: 11, stiffness: 190 } });
     const zoom = 17 ** ease(f, VISOR_ZOOM, VISOR_DARK, 0, 1, (t) => t * t * t);
     const dark = ease(f, VISOR_DARK - 5, VISOR_DARK);
-    const q = ease(f, VISOR_DARK, TR.visor, 0, 1, smooth);
-    const w = 150 + 2300 * q, h = 100 + 1400 * q;
+    const q = ease(f, VISOR_DARK, TR.visor, 0, 1, (t) => 1 - (1 - t) ** 3); // opens fast, then settles: no stall at the start
+    const w = 240 + 2210 * q, h = 160 + 1340 * q;
     return (
       <>
         {f < VISOR_DARK && (

@@ -3,10 +3,10 @@
 import type { ReactNode } from 'react';
 import { spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { FONT } from '../theme';
-import { ease, L, smooth } from './kit';
+import { ease, L } from './kit';
 
 export type PalMood =
-  | 'idle' | 'wave' | 'nod' | 'point' | 'cite' | 'handoff' | 'speak' | 'flip' | 'brace' | 'shield' | 'suspect' | 'stop' | 'proud' | 'idea' | 'coin' | 'celebrate' | 'wink' | 'gulp';
+  | 'idle' | 'wave' | 'nod' | 'point' | 'cite' | 'shrug' | 'speak' | 'brace' | 'shield' | 'suspect' | 'stop' | 'proud' | 'idea' | 'coin' | 'celebrate' | 'wink' | 'gulp';
 
 type Hand = readonly [x: number, y: number, rot: number, scale: number];
 type Eyes = 'open' | 'happy' | 'wink' | 'wide' | 'firm' | 'flat' | 'squeeze';
@@ -16,26 +16,25 @@ type Pose = { l: Hand; r: Hand; eyes: Eyes; mouth: Mouth; tilt: number; lean: nu
 const REST: Pose = { l: [52, 162, 9, 1], r: [148, 162, -9, 1], eyes: 'open', mouth: 'smile', tilt: 0, lean: 0, look: [0, 0] };
 const POSES: Record<PalMood, Partial<Pose>> = {
   idle: {},
-  wave: { r: [172, 96, 24, 1.1], eyes: 'happy', mouth: 'grin', tilt: -5 },
+  wave: { r: [162, 106, 26, 1.05], eyes: 'happy', mouth: 'grin', tilt: -5 },
   nod: { eyes: 'happy', mouth: 'grin' },
-  point: { r: [184, 122, 82, 1.2], l: [52, 164, 16, 1], lean: 6, look: [1, 0.15], mouth: 'grin' },
+  point: { r: [166, 136, 68, 1.05], l: [52, 164, 12, 1], lean: 6, look: [1, 0.15], mouth: 'grin' },
   cite: { r: [160, 136, 14, 1.05], look: [0.8, -0.5] },
-  handoff: { l: [34, 138, -58, 1.05], r: [166, 138, 58, 1.05], eyes: 'flat', mouth: 'flat', tilt: 7 },
+  shrug: { l: [46, 150, -34, 1], r: [154, 150, 34, 1], eyes: 'flat', mouth: 'flat', tilt: 7 },
   speak: { l: [44, 152, -24, 1], r: [164, 140, 38, 1], eyes: 'happy', mouth: 'o', look: [0.3, -0.2] },
-  flip: { l: [32, 124, -40, 1.05], r: [168, 124, 40, 1.05], eyes: 'happy', mouth: 'grin' },
-  brace: { l: [62, 92, 24, 1.05], r: [138, 92, -24, 1.05], eyes: 'squeeze', mouth: 'o' },
+  brace: { l: [78, 104, 20, 1], r: [122, 104, -20, 1], eyes: 'squeeze', mouth: 'o' },
   shield: { l: [48, 168, 50, 1], r: [152, 168, -50, 1], eyes: 'firm', mouth: 'flat' },
   suspect: { r: [140, 132, -58, 0.95], eyes: 'firm', mouth: 'flat', look: [0.9, 0], tilt: -6 },
-  stop: { r: [182, 112, 0, 1.6], l: [52, 162, 9, 1], eyes: 'firm', mouth: 'flat', lean: 4, look: [0.5, 0] },
+  stop: { l: [114, 160, 42, 1], r: [86, 160, -42, 1], eyes: 'firm', mouth: 'flat', look: [0.5, 0] },
   proud: { l: [50, 168, 44, 1], r: [150, 168, -44, 1], eyes: 'happy', mouth: 'grin' },
-  idea: { r: [170, 94, 16, 1.05], eyes: 'wide', mouth: 'o', look: [0, -0.5] },
+  idea: { r: [160, 104, 18, 1], eyes: 'wide', mouth: 'o', look: [0, -0.5] },
   coin: { r: [156, 152, 70, 1], look: [0.6, -0.3] },
-  celebrate: { l: [32, 88, -26, 1.1], r: [168, 88, 26, 1.1], eyes: 'happy', mouth: 'grin' },
+  celebrate: { l: [42, 100, -24, 1.05], r: [158, 100, 24, 1.05], eyes: 'happy', mouth: 'grin' },
   wink: { r: [164, 128, 34, 1.05], eyes: 'wink', mouth: 'grin', tilt: 6 },
   gulp: { l: [40, 146, -30, 1], r: [160, 146, 30, 1], eyes: 'wide', mouth: 'o' },
 };
 /** Moods that are a beat, not a state: after this many frames Pal relaxes back to rest. */
-const DUR: Partial<Record<PalMood, number>> = { wave: 64, nod: 40, wink: 54, idea: 84, celebrate: 96, coin: 84, flip: 84, speak: 84 };
+const DUR: Partial<Record<PalMood, number>> = { wave: 64, nod: 40, wink: 54, idea: 84, celebrate: 96, coin: 84, speak: 84 };
 
 const mixN = (a: number, b: number, t: number) => a + (b - a) * t;
 const mixH = (a: Hand, b: Hand, t: number): Hand => [mixN(a[0], b[0], t), mixN(a[1], b[1], t), mixN(a[2], b[2], t), mixN(a[3], b[3], t)];
@@ -67,8 +66,11 @@ const Defs = () => (
   </defs>
 );
 
+/** Poses whose hands cross in front of the body, so the left one is drawn on top too. */
+const FRONT: PalMood[] = ['stop', 'brace'];
+
 /**
- * From frame `at` Pal springs from the `from` pose into `mood`. `say` fills the speech bubble (speak, flip). `head` crops to the head
+ * From frame `at` Pal springs from the `from` pose into `mood`. `say` fills the speech bubble (speak). `head` crops to the head
  * (app icon); `wide` 0..1 opens the eyes and mouth; `ground` draws the floor shadow.
  */
 export const Pal = ({ size = 200, mood = 'idle', at = 0, from = 'idle', say, head = false, wide = 0, ground = true }: {
@@ -81,7 +83,7 @@ export const Pal = ({ size = 200, mood = 'idle', at = 0, from = 'idle', say, hea
   const dur = DUR[mood];
   const hold = dur === undefined ? 1 : ease(t, dur, dur + 14, 1, 0);
   const A: Pose = { ...REST, ...(DUR[from] === undefined ? POSES[from] : {}) }, B: Pose = { ...REST, ...POSES[mood] };
-  const w = Math.min(1.15, raw);
+  const w = Math.min(1.06, raw);
   const rest = 1 - hold; // 0 while the mood holds, 1 once it has relaxed
   const num = (a: number, b: number, r: number) => mixN(mixN(a, b, w), r, rest);
   let l = mixH(mixH(A.l, B.l, w), REST.l, rest), r = mixH(mixH(A.r, B.r, w), REST.r, rest);
@@ -98,15 +100,14 @@ export const Pal = ({ size = 200, mood = 'idle', at = 0, from = 'idle', say, hea
   const nod = mood === 'nod' ? 8 * Math.abs(Math.sin(t / 5)) * Math.exp(-t / 22) : 0;
   const lookX = num(A.look[0], B.look[0], 0) + Math.sin(f / 47) * 0.22, lookY = num(A.look[1], B.look[1], 0) + Math.sin(f / 61) * 0.12;
   const tilt = num(A.tilt, B.tilt, 0) + Math.sin(f / 33) * 1.2, lean = num(A.lean, B.lean, 0);
-  const spin = act === 'flip' || (mood === 'flip' && t < 30) ? Math.cos(2 * Math.PI * ease(t, 2, 28, 0, 1, smooth)) : 1;
-  if (act === 'wave') r = [r[0] + Math.sin(t / 3) * 5, r[1], r[2] + Math.sin(t / 3) * 24, r[3]];
+  if (act === 'wave') r = [r[0] + Math.sin(t / 3) * 3, r[1], r[2] + Math.sin(t / 3) * 18, r[3]];
   if (act === 'celebrate') { l = [l[0], l[1] + Math.sin(t / 3) * 5, l[2], l[3]]; r = [r[0], r[1] - Math.sin(t / 3) * 5, r[2], r[3]]; }
   const coinUp = act === 'coin' ? 78 * Math.abs(Math.sin((Math.PI * Math.min(t, 72)) / 36)) : 0;
   const red = act === 'stop';
   const sway = Math.sin((f - 5) / 9) * 2 - tilt * 0.35;
 
   const hand = (h: Hand, side: -1 | 1, lag: number) => (
-    <g transform={`translate(${h[0]} ${h[1] + bob(lag, 5)}) rotate(${h[2]}) scale(${h[3] * side} ${h[3]})`}>
+    <g transform={`translate(${h[0]} ${h[1] + bob(lag, 4)}) rotate(${h[2]}) scale(${h[3] * side} ${h[3]})`}>
       <ellipse rx={12.5} ry={29} fill="url(#pal-shell)" stroke="rgba(12,47,51,.2)" strokeWidth={1} />
       <ellipse cx={-4} cy={-11} rx={3.5} ry={11} fill="#fff" opacity={0.55} />
     </g>
@@ -136,7 +137,7 @@ export const Pal = ({ size = 200, mood = 'idle', at = 0, from = 'idle', say, hea
     );
   } else if (act === 'stop') {
     const ring = (t % 30) / 30;
-    extra = <circle cx={r[0]} cy={r[1]} r={24 + 30 * ring} fill="none" stroke={L.red} strokeWidth={4 * (1 - ring)} opacity={1 - ring} />;
+    extra = <circle cx={100} cy={160 + bob(6)} r={40 + 40 * ring} fill="none" stroke={L.red} strokeWidth={4 * (1 - ring)} opacity={(1 - ring) * pop} />;
   } else if (act === 'cite') {
     extra = (
       <g transform={`translate(168 ${82 + bob(12, 5)}) rotate(8) scale(${pop})`}>
@@ -147,16 +148,7 @@ export const Pal = ({ size = 200, mood = 'idle', at = 0, from = 'idle', say, hea
         <path d="M8 18l3 3 6-6" fill="none" stroke="#fff" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />
       </g>
     );
-  } else if (act === 'handoff') {
-    const go = ease(t, 16, 46, 0, 1, smooth);
-    extra = (
-      <g transform={`translate(${100 + 104 * go} ${150 - 56 * Math.sin(Math.PI * go * 0.7) + bob(10, 4)}) rotate(${-10 + 14 * go}) scale(${Math.min(1, t / 14) * (0.7 + 0.5 * go)})`}>
-        <rect x={-18} y={-13} width={36} height={26} rx={4} fill="#fff" stroke={L.ink} strokeWidth={2.5} />
-        <path d="M-17 -11l17 13 17-13" fill="none" stroke={L.ink} strokeWidth={2.5} strokeLinejoin="round" />
-        <circle cx={16} cy={-12} r={6} fill={L.teal} />
-      </g>
-    );
-  } else if ((act === 'speak' || act === 'flip') && say) {
+  } else if (act === 'speak' && say) {
     extra = bubble(say);
   } else if (act === 'idea') {
     extra = (
@@ -193,10 +185,10 @@ export const Pal = ({ size = 200, mood = 'idle', at = 0, from = 'idle', say, hea
     <svg width={size} height={head ? size : size * 1.14} viewBox={head ? '30 0 140 132' : '0 0 200 228'} style={{ display: 'block', overflow: 'visible', filter: head ? undefined : 'drop-shadow(0 12px 14px rgba(12,47,51,.26))' }}>
       <Defs />
       {ground && !head && <ellipse cx={100} cy={220} rx={36 + bob(0, 3) + hop * 0.5} ry={5} fill={L.ink} opacity={0.16 + hop * 0.004} />}
-      <g transform={`translate(${100 + shake} ${hop}) scale(${spin} 1) translate(-100 0)`}>
+      <g transform={`translate(${shake} ${hop})`}>
         {!head && (
           <>
-            {hand(l, -1, 10)}
+            {!FRONT.includes(act) && hand(l, -1, 8)}
             <g transform={`translate(${-lookX * 1.5} ${bob(6)}) rotate(${lean - tilt * 0.3} 100 164)`}>
               <path d="M76 132h40l16 16v44a8 8 0 0 1-8 8H76a8 8 0 0 1-8-8v-52a8 8 0 0 1 8-8z" fill="url(#pal-page)" stroke="rgba(12,47,51,.16)" strokeWidth={1.2} />
               <path d="M116 132v10a6 6 0 0 0 6 6h10z" fill="url(#pal-fold)" />
@@ -227,7 +219,8 @@ export const Pal = ({ size = 200, mood = 'idle', at = 0, from = 'idle', say, hea
           </g>
         </g>
         {!head && extra}
-        {!head && hand(r, 1, 12)}
+        {!head && FRONT.includes(act) && hand(l, -1, 8)}
+        {!head && hand(r, 1, 8)}
       </g>
     </svg>
   );
