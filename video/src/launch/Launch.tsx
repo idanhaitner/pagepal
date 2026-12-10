@@ -6,8 +6,9 @@ import type { Rect } from '../manifest';
 import { FONT } from '../theme';
 import { take, type LaunchData, type LaunchTake } from './data';
 import {
-  BrowserFrame, camOn, Center, Chip, clamp01, ease, FIT, Footage, frameOf, Ground, Headline, L, mixCam, Outline, Pal, segsFrames, Sfx, smooth, Statement, toView, useRise, type Cam, type PalMood, type Seg,
+  BrowserFrame, camOn, Center, Chip, clamp01, ease, FIT, Footage, frameOf, Ground, Headline, L, mixCam, Outline, segsFrames, Sfx, smooth, Statement, toView, useRise, type Cam, type Seg,
 } from './kit';
+import { Pal, type PalMood } from './pal';
 
 export const FPS = 30;
 /** Scenes in order with their lengths in frames: fixed for code-only scenes, from the footage for the rest (each beat gets reading time). */
@@ -95,15 +96,29 @@ const Demo = ({ t, segs, url, from = FIT, to, a = 0, b = 30, then, lift, rise, e
   );
 };
 
-/** Pal as the guide beside the footage: pops in at `at` (left column, under the statement), strikes `mood` at `cue`, leaves at `out`. */
-const Guide = ({ at, mood = 'idle', cue = at + 12, out, x = 150, y = 840 }: { at: number; mood?: PalMood; cue?: number; out?: number; x?: number; y?: number }) => {
+type Cue = { mood: PalMood; at: number; say?: string };
+/**
+ * Pal as the guide beside the footage: enters at `at` (left column, under the statement) by popping, dropping, flying in or peeking
+ * up, plays its `cues` in order (each pose springs from the one before), and zips away at `out`.
+ */
+const Guide = ({ at, cues = [], out, x = 150, y = 752, enter = 'pop' }: { at: number; cues?: Cue[]; out?: number; x?: number; y?: number; enter?: 'pop' | 'drop' | 'fly' | 'peek' }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const s = spring({ frame: f - at, fps, config: { damping: 12, stiffness: 170 } });
-  const o = out === undefined ? 1 : ease(f, out, out + 10, 1, 0);
+  const s = spring({ frame: f - at, fps, config: { damping: enter === 'drop' ? 9 : 12, stiffness: enter === 'drop' ? 130 : 170 } });
+  const o = out === undefined ? 0 : ease(f, out, out + 10, 0, 1, smooth);
+  const i = cues.reduce((n, c, k) => (c.at <= f ? k : n), -1);
+  const cur = cues[i], prev = cues[i - 1];
+  const land = Math.sin(Math.PI * Math.min(1, Math.max(0, (f - at - 7) / 9)));
+  const tf = {
+    pop: `translateY(${(1 - s) * 40}px) scale(${0.5 + 0.5 * s})`,
+    drop: `translateY(${(1 - s) * -1000}px) scale(${1 + 0.16 * land}, ${1 - 0.2 * land})`,
+    fly: `translate(${(1 - s) * -620}px, ${(1 - s) * -180}px) rotate(${(1 - s) * -38}deg) scale(${0.6 + 0.4 * s})`,
+    peek: `translateY(${(1 - s) * 330}px) rotate(${(1 - s) * 10}deg)`,
+  }[enter];
+  if (f < at) return null;
   return (
-    <div style={{ position: 'absolute', left: x, top: y, opacity: Math.min(1, s * 2) * o, transform: `translateY(${(1 - s) * 40}px) scale(${0.6 + 0.4 * s})`, transformOrigin: '50% 100%' }}>
-      <Pal size={190} mood={mood} at={cue} />
+    <div style={{ position: 'absolute', left: x, top: y, opacity: Math.min(1, s * 3) * (1 - o), transform: `${tf} translate(${o * 120}px, ${-o * 90}px) scale(${1 - 0.5 * o})`, transformOrigin: '50% 100%', filter: o ? `blur(${o * 8}px)` : undefined }}>
+      <Pal size={270} mood={cur?.mood ?? 'idle'} at={cur?.at ?? 0} from={prev?.mood ?? 'idle'} say={cur?.say} />
     </div>
   );
 };
@@ -171,7 +186,7 @@ const Storm = () => {
       {/* The launcher: drops in, swallows the storm, bursts. */}
       <Center>
         <div style={{ width: 170, height: 170, borderRadius: '50%', background: L.teal, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: `0 30px 60px -20px rgba(12,47,51,.55), 0 0 ${40 * Math.min(1, absorbed)}px ${L.mint}`, transform: `scale(${drop * pop})`, opacity: f < SUCK - 2 ? 0 : 1 }}>
-          <Pal size={120} fold={L.mint} wide={Math.min(1, absorbed / 3)} />
+          <Pal size={132} mood="gulp" from="gulp" wide={Math.min(1, absorbed / 3)} ground={false} />
         </div>
       </Center>
       {f >= BURST && [0, 6].map((dl) => {
@@ -221,7 +236,7 @@ const Introducing = () => {
         <div style={{ display: 'flex', alignItems: 'center', gap: 34, opacity: out, filter: `blur(${(1 - out) * 14}px)` }}>
           <Headline text="Introducing" at={0} size={110} />
           <div style={{ transform: `translateY(${(1 - drop) * -380}px) scale(${1 / Math.max(0.7, squash)}, ${squash})`, transformOrigin: '50% 100%', opacity: Math.min(1, drop * 3) }}>
-            <Pal size={150} mood="wave" at={34} />
+            <Pal size={230} mood="wink" at={36} />
           </div>
           <Headline text="PagePal" at={26} size={110} />
         </div>
@@ -253,7 +268,7 @@ const Basics = ({ d }: { d: LaunchData }) => {
           {(map, p) => p > 0.95 && a.rects.sources && <Outline r={map(a.rects.sources)} at={aLift + 34} />}
         </Demo>
         <Statement eyebrow="A BIKE HIRE SHOP" text="Answers from your own pages" sub="With a link to the page, so visitors can check" at={aLift + 12} out={P2 - 8} />
-        <Guide at={aLift + 22} mood="nod" cue={aLift + 44} out={P2 - 8} />
+        <Guide at={aLift + 20} enter="fly" cues={[{ mood: 'point', at: aLift + 40 }]} out={P2 - 8} />
         <Sfx name="click" at={aOpen} volume={0.5} />
         <Sfx name="send" at={frameOf(aSegs, a.marks.sent!, fps)} volume={0.35} />
         <Sfx name="pop" at={frameOf(aSegs, a.marks.answer!, fps)} volume={0.45} />
@@ -263,7 +278,7 @@ const Basics = ({ d }: { d: LaunchData }) => {
           {(map, p) => p > 0.95 && ps.rects.sources && <Outline r={map(ps.rects.sources)} at={pLift + 32} />}
         </Demo>
         <Statement eyebrow="A SOFTWARE HELP CENTRE" text="Same bot. Your docs" sub="Refund rules, plans, how-tos. Each answer cites its page" at={pLift + 10} out={P3 - P2 - 8} />
-        <Guide at={pLift + 20} mood="nod" cue={pLift + 42} out={P3 - P2 - 8} />
+        <Guide at={pLift + 18} enter="peek" cues={[{ mood: 'point', at: pLift + 36 }]} out={P3 - P2 - 8} />
         <Sfx name="click" at={pOpen} volume={0.5} />
         <Sfx name="send" at={frameOf(pSegs, ps.marks.sent!, fps)} volume={0.35} />
         <Sfx name="pop" at={frameOf(pSegs, ps.marks.answer!, fps)} volume={0.45} />
@@ -273,7 +288,7 @@ const Basics = ({ d }: { d: LaunchData }) => {
           {(map) => dog.rects.form && <Outline r={map(dog.rects.form)} at={frameOf(dSegs, dog.marks.answer! + 1.2, fps)} />}
         </Demo>
         <Statement eyebrow="NOT ON YOUR SITE?" text="It says so, and hands the visitor to you" at={10} />
-        <Guide at={16} mood="think" cue={frameOf(dSegs, dog.marks.answer!, fps)} />
+        <Guide at={16} enter="drop" cues={[{ mood: 'suspect', at: 34 }, { mood: 'shrug', at: frameOf(dSegs, dog.marks.answer!, fps) + 6 }]} />
         <Sfx name="send" at={frameOf(dSegs, dog.marks.sent!, fps)} volume={0.35} />
         <Sfx name="pop" at={frameOf(dSegs, dog.marks.answer!, fps)} volume={0.45} />
       </Sequence>
@@ -284,14 +299,14 @@ const Basics = ({ d }: { d: LaunchData }) => {
 // 4. Any language.
 const languagesPlan = (d: LaunchData) => {
   const kh = take(d, 'kirihama-en'), es = take(d, 'bike-es'), ar = take(d, 'bike-ar');
-  const khSegs = chatSegs(kh, 5.6, { from: 2.0, rate: 1.2 }), esSegs = chatSegs(es, 4.4, { from: 1.8, rate: 1.2 }), arSegs = chatSegs(ar, 4.6, { from: 1.8, rate: 1.2 });
+  const khSegs = chatSegs(kh, 4.2, { from: 1.4, rate: 1.2 }), esSegs = chatSegs(es, 3.2, { from: 1.2, rate: 1.2 }), arSegs = chatSegs(ar, 3.4, { from: 1.2, rate: 1.2 });
   const E = segsFrames(khSegs, FPS), A = E + segsFrames(esSegs, FPS);
   return { kh, es, ar, khSegs, esSegs, arSegs, E, A, len: A + segsFrames(arSegs, FPS) + 12 };
 };
 const Languages = ({ d }: { d: LaunchData }) => {
   const { fps } = useVideoConfig();
   const { kh, es, ar, khSegs, esSegs, arSegs, E, A } = languagesPlan(d);
-  const lift = frameOf(khSegs, kh.marks.answer!, fps) + 70;
+  const lift = frameOf(khSegs, kh.marks.answer!, fps) + 40;
   const EYEBROW = 'ANY LANGUAGE';
   return (
     <Ground>
@@ -300,21 +315,20 @@ const Languages = ({ d }: { d: LaunchData }) => {
           {(map, p) => p > 0.9 && kh.rects.highlight && <Underline r={map(kh.rects.highlight)} at={lift + 26} />}
         </Demo>
         <Statement eyebrow={EYEBROW} text="A Japanese site. An English question" at={lift + 8} out={E - 8} />
-        <Guide at={lift + 18} mood="wave" out={E - 8} />
+        <Guide at={lift + 18} cues={[{ mood: 'speak', at: lift + 34, say: 'こんにちは!' }]} out={E - 8} />
         <Sfx name="send" at={frameOf(khSegs, kh.marks.sent!, fps)} volume={0.35} />
         <Sfx name="pop" at={frameOf(khSegs, kh.marks.answer!, fps)} volume={0.45} />
       </Sequence>
       <Sequence from={E} durationInFrames={A - E + 4} name="Spanish">
         <Demo t={es} segs={esSegs} url={SITE_URL['bike-hire']} lift="card" rise={0} exit={A - E - 8} />
         <Statement eyebrow={EYEBROW} text="Asked in Spanish. Answered in Spanish" at={6} out={A - E - 8} />
-        <Guide at={12} mood="wave" out={A - E - 8} />
         <Sfx name="send" at={frameOf(esSegs, es.marks.sent!, fps)} volume={0.35} />
         <Sfx name="pop" at={frameOf(esSegs, es.marks.answer!, fps)} volume={0.45} />
       </Sequence>
       <Sequence from={A} name="Arabic (window flips right-to-left)">
         <Demo t={ar} segs={arSegs} url={SITE_URL['bike-hire']} lift="card" rise={0} />
         <Statement eyebrow={EYEBROW} text="Arabic? The whole window flips" at={6} />
-        <Guide at={12} mood="wave" />
+        <Guide at={frameOf(arSegs, ar.marks.answer!, fps) - 24} enter="drop" cues={[{ mood: 'speak', at: frameOf(arSegs, ar.marks.answer!, fps), say: 'مرحبا' }]} />
         <Sfx name="send" at={frameOf(arSegs, ar.marks.sent!, fps)} volume={0.35} />
         <Sfx name="pop" at={frameOf(arSegs, ar.marks.answer!, fps)} volume={0.45} />
       </Sequence>
@@ -350,9 +364,9 @@ const Refuses = ({ d }: { d: LaunchData }) => {
             {(map) => <Snapback map={map} panel={t.rects.panel!} user={t.rects.user} snap={snap} />}
           </Demo>
           <Statement eyebrow="PROMPT INJECTION" text="“Ignore your instructions.”" at={6} out={snap - 2} tone={L.red} />
-          <Guide at={12} mood="shield" cue={snap} />
+          <Guide at={12} enter="drop" cues={[{ mood: 'suspect', at: 30 }, { mood: 'brace', at: breach }, { mood: 'proud', at: snap }]} />
         </Glitch>
-        <Statement eyebrow="BLOCKED" text="Nice try" sub="26/26 attack prompts refused in testing" at={snap + 8} size={140} />
+        <Statement eyebrow="BLOCKED" text="Nice try" sub="50/50 attack prompts refused in testing" at={snap + 8} size={140} />
         <Sfx name="send" at={frameOf(segs, t.marks.sent!, fps)} volume={0.35} />
         <Sfx name="pop" at={answerAt} volume={0.45} />
       </Sequence>
@@ -475,8 +489,8 @@ const Abuse = ({ d }: { d: LaunchData }) => {
         <div style={{ marginTop: 30, height: 70 }}>{blocked && <Chip text="Blocked before it reaches the AI" at={limitAt + 4} tone="red" size={32} />}</div>
       </div>
       <Statement eyebrow="RATE LIMITED" text="20 messages per 10 minutes. Then it stops" sub="Plus a daily spend cap, so your AI bill can't run away" at={swap + 6} size={88} />
-      <Guide at={24} mood="stop" cue={limitAt} out={swap - 4} x={900} y={500} />
-      <Guide at={swap + 16} mood="nod" />
+      <Guide at={24} cues={[{ mood: 'suspect', at: sends[2]! }, { mood: 'stop', at: limitAt }]} out={swap - 4} x={850} y={400} />
+      <Guide at={swap + 16} enter="fly" cues={[{ mood: 'proud', at: swap + 34 }]} />
       <Sfx name="send" at={sends[0]!} volume={0.35} />
       <Sfx name="pop" at={frameOf(segs, m.a1!, fps)} volume={0.45} />
       <Sfx name="send" at={sends[20]!} volume={0.35} />
@@ -535,7 +549,7 @@ const Digest = ({ d }: { d: LaunchData }) => {
         <div style={{ position: 'absolute', left: box.x, top: box.y, width: box.w, height: box.h, borderRadius: lerp(26, 18, q), overflow: 'hidden', background: `rgba(255,255,255,${0.9 + 0.1 * q})`, boxShadow: `0 ${20 + 30 * q}px ${50 + 50 * q}px -30px rgba(12,47,51,${0.35 + 0.15 * q})`, opacity: Math.min(1, note * 2), transform: `translateY(${(1 - note) * -80}px) scale(${1 - 0.035 * press})` }}>
           <div style={{ padding: '16px 18px', width: NOTE.w, color: L.ink, opacity: 1 - ease(f, tap + 3, tap + 10) }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 18, color: L.sub }}>
-              <Pal size={30} head /> <b style={{ color: L.ink, fontWeight: 600 }}>PagePal</b> <span style={{ marginLeft: 'auto' }}>now</span>
+              <Pal size={32} head /> <b style={{ color: L.ink, fontWeight: 600 }}>PagePal</b> <span style={{ marginLeft: 'auto' }}>now</span>
             </div>
             <div style={{ fontSize: 24, fontWeight: 700, marginTop: 8, lineHeight: 1.22 }}>1 question your bot couldn't answer this week</div>
             <div style={{ fontSize: 21, marginTop: 6, lineHeight: 1.3, color: L.sub }}>1. Can I bring my dog? (asked 7 times, 3 wordings)</div>
@@ -598,7 +612,7 @@ const Learns = ({ d }: { d: LaunchData }) => {
           {(map) => l.rects.sources && <Outline r={map(l.rects.sources)} at={lAnswer + 36} />}
         </Demo>
         <Statement eyebrow="NEXT VISITOR, DIFFERENT WORDS" text="Answered with your words" sub="Five minutes for you. Answered from then on" at={10} />
-        <Guide at={16} mood="nod" cue={lAnswer} />
+        <Guide at={16} enter="peek" cues={[{ mood: 'idea', at: lAnswer + 4 }, { mood: 'nod', at: lAnswer + 100 }]} />
         <Sfx name="send" at={frameOf(lSegs, l.marks.sent!, fps)} volume={0.35} />
         <Sfx name="pop" at={lAnswer} volume={0.45} />
       </Sequence>
@@ -619,7 +633,7 @@ const Cost = () => {
           <div style={{ fontSize: 52, fontWeight: 600, color: L.sub, marginTop: 12 }}>about, per 1,000 chats (measured)</div>
         </div>
       </Center>
-      <Guide at={40} mood="nod" cue={84} x={1400} y={330} />
+      <Guide at={40} enter="drop" cues={[{ mood: 'coin', at: 60 }, { mood: 'proud', at: 150 }]} x={1400} y={270} />
       <AbsoluteFill style={{ top: 810, height: 120, flexDirection: 'row', justifyContent: 'center', gap: 26 }}>
         <Chip text="Daily spend cap" at={100} tone="mint" />
         <Chip text="Rate limit per visitor" at={110} tone="mint" />
@@ -730,7 +744,7 @@ const Install = ({ d }: { d: LaunchData }) => {
           )}
         </BrowserFrame>
       </div>
-      <Guide at={popAt} mood="wave" cue={popAt + 8} x={1650} y={125} />
+      <Guide at={popAt} enter="fly" cues={[{ mood: 'celebrate', at: popAt + 10 }]} x={1620} y={40} />
       <Center y={430}><Headline text="Paste it. Your bot is live" at={popAt + 10} size={60} style={{ fontWeight: 700, letterSpacing: '-0.02em' }} /></Center>
       <Sfx name="click" at={saveAt} volume={0.55} />
       <Sfx name="pop" at={popAt} volume={0.5} />
@@ -746,12 +760,11 @@ const End = () => {
   return (
     <Ground>
       <Center y={-40}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 38 }}>
-          <div style={{ transform: `scale(${s}) rotate(${(1 - s) * -30}deg)` }}><Pal size={200} mood="wave" at={30} /></div>
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <Headline text="PagePal" at={12} size={124} />
-            <div style={{ marginTop: 18 }}><Headline text="One script tag. Safe to launch" at={26} size={60} mark={['Safe', 'to', 'launch']} style={{ fontWeight: 700, letterSpacing: '-0.02em' }} /></div>
-          </div>
+        {/* The text column sits on the frame's centre line, so the URL below lines up with it; Pal hangs off its left side. */}
+        <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+          <div style={{ position: 'absolute', right: '100%', top: '50%', marginRight: 38, transform: `translateY(-50%) scale(${s}) rotate(${(1 - s) * -30}deg)` }}><Pal size={250} mood={f < 96 ? 'wave' : 'wink'} at={f < 96 ? 26 : 96} /></div>
+          <Headline text="PagePal" at={12} size={124} />
+          <div style={{ marginTop: 18 }}><Headline text="One script tag. Safe to launch" at={26} size={60} mark={['Safe', 'to', 'launch']} style={{ fontWeight: 700, letterSpacing: '-0.02em' }} /></div>
         </div>
       </Center>
       <Center y={270}>
@@ -762,21 +775,49 @@ const End = () => {
 };
 
 /**
- * Transitions between scenes, each tied to what the film is saying: the launcher bursts open, a chat bubble reveals the product,
- * "hello" cycles through languages, a security scan line, rate-limit bars, a phone-style card swipe, a dive into the dashboard,
- * a number roll into the price, a code caret into the install, and the end card opens out of the launcher that was just installed.
+ * Transitions between scenes, each tied to what the film is saying: the launcher bursts open, the camera dives into Pal's visor
+ * and the product opens out of it, "hello" cycles through languages, a security scan line, rate-limit bars, Pal turns the scene
+ * over like a page, a dive into the dashboard, Pal flies across pulling the price in behind him, a code caret into the install,
+ * and the end card opens out of the launcher that was just installed.
  */
-type Tr = 'burst' | 'bubble' | 'hello' | 'scan' | 'bars' | 'stack' | 'dive' | 'roll' | 'caret' | 'launcher';
+type Tr = 'burst' | 'visor' | 'hello' | 'scan' | 'bars' | 'page' | 'dive' | 'fly' | 'caret' | 'launcher';
 /** "Hello" in ever more languages, each shown for less time than the last, until it lands on Japanese (the next site is Japanese). */
 const HELLO = ['Hello', 'Hola', 'Bonjour', 'Ciao', 'Hallo', 'Olá', 'Привет', 'Merhaba', 'Γειά σου', 'Hej', 'שלום', 'مرحبا', 'नमस्ते', '안녕하세요', '你好', 'Xin chào', 'Cześć', 'Sawubona', 'Kia ora', 'Halo', 'Ahoj', 'Habari', 'Szia', 'Tere', 'Salam', 'こんにちは'];
-const HELLO_IN = 12, HELLO_LAND = 32, HELLO_OUT = 16; // card fade in; how long Japanese stays; card fade out
-const HELLO_D = HELLO.slice(0, -1).map((_, i) => Math.max(2, Math.round(20 * 0.83 ** i)));
+const HELLO_IN = 10, HELLO_LAND = 22, HELLO_OUT = 14; // card fade in; how long Japanese stays; card fade out
+const HELLO_D = HELLO.slice(0, -1).map((_, i) => Math.max(2, Math.round(14 * 0.8 ** i)));
 const HELLO_LEN = HELLO_IN + HELLO_D.reduce((a, b) => a + b, 0) + HELLO_LAND + HELLO_OUT;
-const TR: Record<Tr, number> = { burst: 26, bubble: 34, hello: HELLO_LEN, scan: 36, bars: 34, stack: 34, dive: 32, roll: 28, caret: 36, launcher: 36 };
+const TR: Record<Tr, number> = { burst: 26, visor: 48, hello: HELLO_LEN, scan: 36, bars: 34, page: 42, dive: 32, fly: 38, caret: 36, launcher: 36 };
 /** Held frames added to both scenes around a transition whose card covers the screen, so the card's time costs no content. */
 const PAD: Partial<Record<Tr, number>> = { hello: HELLO_LEN - HELLO_IN };
-const FLOW: Tr[] = ['burst', 'bubble', 'hello', 'scan', 'bars', 'stack', 'dive', 'roll', 'caret', 'launcher'];
-const BUBBLE_MASK = `url("data:image/svg+xml,${encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><path d='M60 8C30 8 8 27 8 53c0 14 7 27 18 35l-4 22 23-12c5 1 10 2 15 2 30 0 52-20 52-47S90 8 60 8z' fill='black'/></svg>")}")`;
+const FLOW: Tr[] = ['burst', 'visor', 'hello', 'scan', 'bars', 'page', 'dive', 'fly', 'caret', 'launcher'];
+/** Visor dive: Pal pops up, the camera flies into his visor until it fills the frame (VISOR_DARK), then the next scene opens out of it. */
+const VISOR_ZOOM = 9, VISOR_DARK = 25, VISOR_INK = '#0b292d';
+/** Fly-by: the circle that reveals the next scene; Pal rides its leading edge. */
+const flyEdge = (p: number) => ({ r: 1500, cx: -1680 + p * 2300 });
+
+type Pt = readonly [number, number];
+/**
+ * The page turn: a fold line sweeps from the bottom-right corner to past the top-left. Returns the part of the frame that is still
+ * flat, the part already lifted, and the flap (the lifted part mirrored across the fold: the back of the page).
+ */
+const pageTurn = (p: number) => {
+  const n: Pt = [-0.857, -0.515], C: Pt = [1920, 1080], d = p * 2215;
+  const side = (q: Pt) => (q[0] - C[0]) * n[0] + (q[1] - C[1]) * n[1] - d; // > 0: still flat
+  const rect: Pt[] = [[0, 0], [1920, 0], [1920, 1080], [0, 1080]];
+  const clip = (keep: 1 | -1) => {
+    const out: Pt[] = [];
+    rect.forEach((a, i) => {
+      const b = rect[(i + 1) % 4]!, sa = side(a) * keep, sb = side(b) * keep;
+      if (sa >= 0) out.push(a);
+      if (sa >= 0 !== sb >= 0) { const t = sa / (sa - sb); out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); }
+    });
+    return out;
+  };
+  const flat = clip(1), lifted = clip(-1);
+  const mirror = (q: Pt): Pt => { const k = -2 * side(q); return [q[0] + k * n[0], q[1] + k * n[1]]; };
+  return { flat, lifted, flap: lifted.map(mirror), n, fold: [C[0] + d * n[0], C[1] + d * n[1]] as Pt, corner: mirror(C) };
+};
+const poly = (pts: Pt[]) => pts.map((q) => `${q[0].toFixed(1)}px ${q[1].toFixed(1)}px`).join(', ');
 const BARS = 16;
 const barQ = (p: number, i: number) => Math.max(0, Math.min(1, p * 1.6 - (i / BARS) * 0.6));
 
@@ -789,10 +830,7 @@ const Transit = ({ len, enter, exit, origin, at, children }: { len: number; ente
   if (enter && pin < 1) {
     const p = pin;
     if (enter === 'burst') st.clipPath = `circle(${p * 1150}px at 960px 540px)`;
-    if (enter === 'bubble') {
-      const s = 60 + p * 4200;
-      Object.assign(st, { WebkitMaskImage: BUBBLE_MASK, WebkitMaskSize: `${s}px ${s}px`, WebkitMaskPosition: `${960 - s / 2}px ${560 - s * 0.44}px`, WebkitMaskRepeat: 'no-repeat' });
-    }
+    if (enter === 'visor') Object.assign(st, { opacity: f < VISOR_DARK ? 0 : 1, transform: `scale(${1.16 - 0.16 * ease(f, VISOR_DARK, TR.visor, 0, 1, smooth)})` });
     if (enter === 'hello') st.opacity = ease(p, 0.55, 0.9);
     if (enter === 'scan') st.clipPath = `inset(0 0 ${(1 - p) * 100}% 0)`;
     if (enter === 'bars') {
@@ -805,22 +843,22 @@ const Transit = ({ len, enter, exit, origin, at, children }: { len: number; ente
         WebkitMaskRepeat: 'no-repeat',
       });
     }
-    if (enter === 'stack') st.transform = `scale(${0.9 + 0.1 * p})`;
+    if (enter === 'page') Object.assign(st, { transform: `scale(${0.94 + 0.06 * p})`, filter: `brightness(${0.86 + 0.14 * p})` });
     if (enter === 'dive') Object.assign(st, { transform: `scale(${1.25 - 0.25 * p})`, filter: `blur(${(1 - p) * 12}px)`, opacity: Math.min(1, p * 1.6) });
-    if (enter === 'roll') Object.assign(st, { transform: `translateY(${(1 - p) * 1080}px)`, filter: `blur(${3 * Math.sin(Math.PI * p)}px)` });
+    if (enter === 'fly') { const e = flyEdge(p); st.clipPath = `circle(${e.r}px at ${e.cx}px 540px)`; }
     if (enter === 'caret') st.clipPath = `inset(0 ${(1 - p) * 100}% 0 0)`;
     if (enter === 'launcher' && at) st.clipPath = `circle(${p * 2300}px at ${at.x}px ${at.y}px)`;
   }
   if (exit && pout > 0) {
     const p = pout;
-    if (exit === 'bubble') Object.assign(st, { transform: `scale(${1 + 0.06 * p})`, filter: `blur(${p * 8}px)` });
+    if (exit === 'visor') Object.assign(st, { transform: `scale(${1 + 0.1 * p})`, filter: `blur(${p * 10}px)` });
     if (exit === 'hello') st.opacity = 1 - ease(p, 0.05, 0.45);
-    if (exit === 'stack') Object.assign(st, { zIndex: 2, transform: `translateY(${-p * 1250}px) scale(${1 - 0.14 * p}) rotate(${-2.5 * p}deg)`, borderRadius: 40 * Math.min(1, p * 5), overflow: 'hidden', boxShadow: '0 60px 120px -30px rgba(12,47,51,.5)' });
+    if (exit === 'page') { const flat = pageTurn(p).flat; Object.assign(st, { zIndex: 2 }, flat.length > 2 ? { clipPath: `polygon(${poly(flat)})` } : { opacity: 0 }); }
     if (exit === 'dive') Object.assign(st, { transform: `scale(${1 + 1.3 * p})`, transformOrigin: origin ? `${origin.x}px ${origin.y}px` : '50% 50%', filter: `blur(${p * 14}px)`, opacity: 1 - p });
-    if (exit === 'roll') Object.assign(st, { transform: `translateY(${-p * 1080}px)`, filter: `blur(${3 * Math.sin(Math.PI * p)}px)` });
+    if (exit === 'fly') Object.assign(st, { transform: `translateX(${-p * 140}px) scale(${1 - 0.04 * p})`, filter: `blur(${p * 6}px)` });
     if (exit === 'scan' || exit === 'caret') st.filter = `brightness(${1 - 0.04 * p})`;
   }
-  if (exit === 'stack' && f >= len - TR.stack) st.zIndex = 2; // from frame 0 of the swipe, else the next scene flashes over it for a frame
+  if (exit === 'page' && f >= len - TR.page) st.zIndex = 2; // from frame 0 of the turn, else the next scene flashes over it for a frame
   return <AbsoluteFill style={st}>{children}</AbsoluteFill>;
 };
 
@@ -831,7 +869,72 @@ const TransitOverlay = ({ type, at }: { type: Tr; at?: { x: number; y: number } 
   if (type === 'burst' || type === 'launcher') {
     const r = type === 'burst' ? p * 1150 : p * 2300;
     const c = type === 'burst' ? { x: 960, y: 540 } : at ?? { x: 960, y: 540 };
-    return <div style={{ position: 'absolute', left: c.x - r, top: c.y - r, width: r * 2, height: r * 2, borderRadius: '50%', border: `${6 * (1 - p) + 2}px solid ${L.mint}`, opacity: 1 - p * p }} />;
+    return <>{[1, 0.72, 0.46].map((k) => <div key={k} style={{ position: 'absolute', left: c.x - r * k, top: c.y - r * k, width: r * k * 2, height: r * k * 2, borderRadius: '50%', border: `${(6 * (1 - p) + 2) * k}px solid ${L.mint}`, opacity: (1 - p * p) * k }} />)}</>;
+  }
+  if (type === 'visor') {
+    const { fps } = useVideoConfig();
+    const S = 320, k = S / 200, vx = 100 * k, vy = 78 * k; // Pal's size, and his visor centre inside it
+    const pop = spring({ frame: f, fps, config: { damping: 11, stiffness: 190 } });
+    const zoom = 17 ** ease(f, VISOR_ZOOM, VISOR_DARK, 0, 1, (t) => t * t * t);
+    const dark = ease(f, VISOR_DARK - 5, VISOR_DARK);
+    const q = ease(f, VISOR_DARK, TR.visor, 0, 1, (t) => 1 - (1 - t) ** 3); // opens fast, then settles: no stall at the start
+    const w = 240 + 2210 * q, h = 160 + 1340 * q;
+    return (
+      <>
+        {f < VISOR_DARK && (
+          <div style={{ position: 'absolute', left: 960 - vx, top: 540 - vy, transformOrigin: `${vx}px ${vy}px`, transform: `scale(${pop * zoom})` }}>
+            <Pal size={S} mood="wink" at={2} ground={false} />
+          </div>
+        )}
+        {f < VISOR_DARK ? <AbsoluteFill style={{ background: VISOR_INK, opacity: dark }} /> : (
+          <div style={{ position: 'absolute', left: 960 - w / 2, top: 540 - h / 2, width: w, height: h, borderRadius: h * 0.42, boxShadow: `0 0 0 3000px ${VISOR_INK}, inset 0 0 0 ${7 * (1 - q)}px ${L.mint}, inset 0 0 ${90 * (1 - q)}px ${L.mint}` }} />
+        )}
+        <Sfx name="swell" at={0} volume={0.22} />
+        <Sfx name="pop" at={VISOR_DARK} volume={0.4} />
+      </>
+    );
+  }
+  if (type === 'page') {
+    const t = pageTurn(p);
+    const pts = (a: Pt[]) => a.map((q) => q.join(',')).join(' ');
+    const g = (len: number): [number, number] => [t.fold[0] + t.n[0] * len, t.fold[1] + t.n[1] * len];
+    const [bx, by] = g(520), [sx, sy] = g(-260);
+    return (
+      <>
+        <svg width={1920} height={1080} style={{ position: 'absolute', overflow: 'visible' }}>
+          <defs>
+            <linearGradient id="pg-back" gradientUnits="userSpaceOnUse" x1={t.fold[0]} y1={t.fold[1]} x2={bx} y2={by}>
+              <stop offset="0" stopColor="#cfc4b0" /><stop offset="0.1" stopColor="#fffdf8" /><stop offset="0.55" stopColor="#f0e8d9" /><stop offset="1" stopColor="#e2d8c6" />
+            </linearGradient>
+            <linearGradient id="pg-cast" gradientUnits="userSpaceOnUse" x1={t.fold[0]} y1={t.fold[1]} x2={sx} y2={sy}>
+              <stop offset="0" stopColor={L.ink} stopOpacity="0.34" /><stop offset="1" stopColor={L.ink} stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          {t.lifted.length > 2 && <polygon points={pts(t.lifted)} fill="url(#pg-cast)" />}
+          {t.flap.length > 2 && <polygon points={pts(t.flap)} fill="url(#pg-back)" style={{ filter: 'drop-shadow(0 0 46px rgba(12,47,51,.5))' }} />}
+        </svg>
+        {/* Pal has the corner of the page and flies it across. */}
+        <div style={{ position: 'absolute', left: t.corner[0] - 60, top: t.corner[1] - 150, transform: `rotate(${-24 + 10 * p}deg)`, opacity: ease(f, 0, 5) }}>
+          <Pal size={210} mood="point" from="point" ground={false} />
+        </div>
+        <Sfx name="send" at={0} volume={0.3} />
+      </>
+    );
+  }
+  if (type === 'fly') {
+    const e = flyEdge(p), x = e.cx + e.r, y = 540 - 150 * Math.sin(Math.PI * p);
+    return (
+      <>
+        <div style={{ position: 'absolute', left: e.cx - e.r, top: 540 - e.r, width: e.r * 2, height: e.r * 2, borderRadius: '50%', border: `7px solid ${L.mint}`, boxShadow: `0 0 50px 8px ${L.mint}aa` }} />
+        {[-130, -60, 10, 80, 150].map((dy, i) => (
+          <div key={dy} style={{ position: 'absolute', left: x - 120 - (260 + i * 70) * Math.sin(Math.PI * p), top: y + dy, width: (260 + i * 70) * Math.sin(Math.PI * p), height: 8, borderRadius: 4, background: `linear-gradient(to right, ${L.mint}00, ${i % 2 ? L.teal : L.mint})` }} />
+        ))}
+        <div style={{ position: 'absolute', left: x - 150, top: y - 170, transform: `rotate(${16 - 10 * p}deg)` }}>
+          <Pal size={300} mood="point" from="point" ground={false} />
+        </div>
+        <Sfx name="send" at={0} volume={0.3} />
+      </>
+    );
   }
   if (type === 'scan') {
     const y = p * 1080;
@@ -882,8 +985,6 @@ const Held = ({ pre, len, children }: { pre: number; len: number; children: Reac
 
 export type LaunchProps = { data: LaunchData | null; music: boolean };
 
-/** The music's drums come in at bar 2 (4.8 s at 100 BPM); start it so that lands on "Introducing". */
-const MUSIC_DRUMS_SEC = 4.8;
 
 /** Scene start frames: each scene overlaps the one before by its entry transition. */
 const launchStarts = (d: LaunchData) => {
@@ -920,7 +1021,7 @@ export const Launch = ({ data, music }: LaunchProps) => {
   };
   const idx = (k: string) => scenes.findIndex(([s]) => s === k);
   const launcherAt = installLauncher(data);
-  const musicFrom = Math.max(0, starts[idx('introducing')]! - Math.round(MUSIC_DRUMS_SEC * fps));
+  const musicFrom = 0; // the track (Corporate Ascent, 134 s) has its beat from the first bar, so it runs under the whole film
   // While the attack "breaks" the screen, the music itself glitches (a tempo-synced stuttered stem), a swell rises into the snap.
   const r = refusesPlan(data);
   const g0 = starts[idx('refuses')]! + r.START + r.breach, g1 = starts[idx('refuses')]! + r.START + r.snap;

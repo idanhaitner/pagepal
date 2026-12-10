@@ -1,18 +1,75 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>PagePal</title>
+<!-- The README cover, in the launch film's look (video/src/launch/kit.tsx: palette L, Pal). Kept sparse on purpose: one message, one proof. Render at 1600x900 to cover.png. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=block" rel="stylesheet">
 <style>
-html,body{margin:0}body{width:1600px;height:900px;background:#0c2f33;color:#f7f1e6;font-family:Inter,Helvetica,Arial,sans-serif;display:flex;position:relative;overflow:hidden}
-.l{padding:110px 0 0 110px;width:820px}h1{font-size:92px;line-height:1.02;margin:0 0 28px;font-weight:800}
-p{font-size:34px;line-height:1.35;margin:0 0 36px;color:#cfe3df}.pill{display:inline-block;border:2px solid #4fb7a9;color:#9be0d3;border-radius:40px;padding:8px 22px;font-size:26px;margin:0 14px 14px 0}
-.url{position:absolute;left:110px;bottom:70px;font-size:30px;color:#9be0d3}
-.card{position:absolute;right:110px;top:130px;width:520px;background:#fff;border-radius:28px;box-shadow:0 30px 80px #0008;color:#17323a;overflow:hidden}
-.card .h{background:#0b6d6d;color:#fff;padding:26px 30px;font-size:28px;font-weight:700}
-.b{margin:24px 28px;padding:18px 24px;border-radius:22px;font-size:25px;line-height:1.35}.u{background:#0b6d6d;color:#fff;margin-left:90px}.a{background:#eef5f4}
-.s{margin:0 28px 28px;padding:14px 20px;border-radius:14px;background:#eaf3f2;font-size:21px}
+:root{--ground:#f7f1e6;--ground2:#fffdf8;--ink:#0c2f33;--sub:#4a6467;--mint:#9be0d3;--teal:#2f9e8f;--red:#e5484d}
+html,body{margin:0}
+body{width:1600px;height:900px;position:relative;overflow:hidden;color:var(--ink);font-family:Inter,Helvetica,Arial,sans-serif;background:radial-gradient(1300px 800px at 34% 40%,var(--ground2),var(--ground) 70%)}
+.l{position:absolute;left:120px;top:190px;width:860px}
+.logo{display:flex;align-items:center;gap:30px;margin-bottom:22px}
+.logo b{font-size:136px;font-weight:800;letter-spacing:-.04em;line-height:1}
+h1{font-size:64px;line-height:1.08;font-weight:800;letter-spacing:-.035em;margin:0 0 44px}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--teal) 10%,var(--mint) 55%,var(--teal) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.url{position:absolute;left:120px;bottom:72px;font-size:26px;font-weight:600;color:var(--sub);padding:12px 28px;border-radius:999px;border:2px solid rgba(12,47,51,.13);background:rgba(255,253,248,.7)}
+.card{position:absolute;left:1020px;top:200px;width:460px;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 60px 120px -34px rgba(12,47,51,.5),0 0 0 1px rgba(12,47,51,.08)}
+.card .h{background:#0b6e6e;color:#fff;padding:22px 28px;font-size:25px;font-weight:700}
+.card .h small{display:block;font-size:16px;font-weight:400;opacity:.85;margin-top:3px}
+.b{margin:22px 24px;padding:16px 22px;border-radius:22px;font-size:22px;line-height:1.36}
+.u{background:#0b6e6e;color:#fff;margin-left:96px;border-bottom-right-radius:8px}.a{background:#eef5f4;border-bottom-left-radius:8px}
+.s{margin:0 24px 26px;padding:13px 18px;border-radius:14px;font-size:19px;font-weight:600;border:3px solid var(--teal);box-shadow:0 0 0 5px rgba(47,158,143,.18),0 0 26px rgba(47,158,143,.5)}
+.s small{display:block;font-weight:400;color:var(--sub);font-size:15px;margin-top:2px}
+.proof{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:999px;padding:14px 26px;font-size:24px;font-weight:700;box-shadow:0 20px 40px -18px rgba(12,47,51,.6)}
 </style></head><body>
-<div class="l"><h1>PagePal</h1><p>An AI support widget that answers from a business's own pages, and is hard to abuse.</p>
-<span class="pill">Cited answers</span><span class="pill">Rate &amp; spend caps</span><span class="pill">8 languages</span><span class="pill">AWS + Terraform</span></div>
-<div class="card"><div class="h">Port Alder Bike Hire</div>
+
+<div class="l">
+  <div class="logo">
+    <!-- Pal, waving (same drawing as the film's Pal: video/src/launch/pal.tsx). -->
+    <svg width="176" height="200" viewBox="0 0 200 228" style="overflow:visible;filter:drop-shadow(0 12px 14px rgba(12,47,51,.26))">
+      <defs>
+        <radialGradient id="ps" cx=".32" cy=".24" r=".95"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#deefea"/><stop offset="1" stop-color="#86bdb1"/></radialGradient>
+        <linearGradient id="pv" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#1c4d53"/><stop offset="1" stop-color="#051a1d"/></linearGradient>
+        <linearGradient id="pe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb9a9"/><stop offset="1" stop-color="#1d6e63"/></linearGradient>
+        <radialGradient id="pb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f0fffb"/><stop offset=".5" stop-color="#9be0d3"/><stop offset="1" stop-color="#2f9e8f"/></radialGradient>
+        <linearGradient id="pp" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfe8e1"/></linearGradient>
+        <linearGradient id="pf" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5fb8aa"/><stop offset="1" stop-color="#c9efe6"/></linearGradient>
+        <filter id="pg" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <ellipse cx="100" cy="220" rx="36" ry="5" fill="#0c2f33" opacity=".16"/>
+      <g transform="translate(52 162) rotate(9)"><ellipse rx="12.5" ry="29" fill="url(#ps)" stroke="rgba(12,47,51,.2)"/><ellipse cx="4" cy="-11" rx="3.5" ry="11" fill="#fff" opacity=".55"/></g>
+      <g transform="rotate(1.5 100 164)">
+        <path d="M76 132h40l16 16v44a8 8 0 0 1-8 8H76a8 8 0 0 1-8-8v-52a8 8 0 0 1 8-8z" fill="url(#pp)" stroke="rgba(12,47,51,.16)" stroke-width="1.2"/>
+        <path d="M116 132v10a6 6 0 0 0 6 6h10z" fill="url(#pf)"/>
+        <path d="M116 148h16l-4 5h-9z" fill="#0c2f33" opacity=".1"/>
+        <path d="M80 160h28M80 171h38M80 182h22" stroke="#2f9e8f" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+        <ellipse cx="98" cy="134" rx="22" ry="4" fill="#0c2f33" opacity=".12"/>
+      </g>
+      <g transform="rotate(-5 100 126)">
+        <line x1="100" y1="30" x2="101" y2="12" stroke="#0c2f33" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="101" cy="8" r="12" fill="#9be0d3" opacity=".35"/><circle cx="101" cy="8" r="7" fill="url(#pb)" stroke="#0c2f33" stroke-width="2"/>
+        <rect x="26" y="62" width="16" height="30" rx="8" fill="url(#pe)"/><rect x="158" y="62" width="16" height="30" rx="8" fill="url(#pe)"/>
+        <rect x="36" y="28" width="128" height="98" rx="47" fill="url(#ps)" stroke="rgba(12,47,51,.24)" stroke-width="1.2"/>
+        <rect x="52" y="46" width="96" height="64" rx="27" fill="url(#pv)"/>
+        <path d="M64 66q3 -11 17 -13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".32"/>
+        <ellipse cx="126" cy="98" rx="14" ry="4" fill="#fff" opacity=".06"/>
+        <g filter="url(#pg)" fill="none" stroke="#b9fff0" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M74 82Q82 69 90 82" stroke-width="5.5"/><path d="M110 82Q118 69 126 82" stroke-width="5.5"/>
+          <path d="M91 93Q100 106 109 93z" fill="#b9fff0" stroke="none"/>
+        </g>
+      </g>
+      <g transform="translate(162 106) rotate(26) scale(1.05)"><ellipse rx="12.5" ry="29" fill="url(#ps)" stroke="rgba(12,47,51,.2)"/><ellipse cx="-4" cy="-11" rx="3.5" ry="11" fill="#fff" opacity=".55"/></g>
+    </svg>
+    <b>PagePal</b>
+  </div>
+  <h1>Answers <em>only</em> from your site.<br>Safe to launch.</h1>
+  <div class="proof">
+    <svg width="30" height="36" viewBox="38 28 44 54"><path d="M60 30l20 7v15c0 13-8 22-20 27-12-5-20-14-20-27V37z" fill="#9be0d3"/><path d="M51 54l7 7 13-14" fill="none" stroke="#0c2f33" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Hardened against prompt injection
+  </div>
+</div>
+
+<div class="card"><div class="h">Port Alder Bike Hire<small>Answers from this website</small></div>
 <div class="b u">How much is a city bike for a day?</div>
 <div class="b a">A city bike costs $32 for a full day, which includes helmet, lock and lights.</div>
-<div class="s">Prices | Port Alder Bike Hire</div></div>
+<div class="s">Prices | Port Alder Bike Hire<small>/sites/bike-hire/prices.html</small></div></div>
+
 <div class="url">chatbot-demo.idanhaitner.dev</div></body></html>
