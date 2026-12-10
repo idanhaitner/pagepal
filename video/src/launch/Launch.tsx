@@ -278,7 +278,7 @@ const Basics = ({ d }: { d: LaunchData }) => {
           {(map, p) => p > 0.95 && ps.rects.sources && <Outline r={map(ps.rects.sources)} at={pLift + 32} />}
         </Demo>
         <Statement eyebrow="A SOFTWARE HELP CENTRE" text="Same bot. Your docs" sub="Refund rules, plans, how-tos. Each answer cites its page" at={pLift + 10} out={P3 - P2 - 8} />
-        <Guide at={pLift + 18} enter="peek" cues={[{ mood: 'cite', at: pLift + 36 }]} out={P3 - P2 - 8} />
+        <Guide at={pLift + 18} enter="peek" cues={[{ mood: 'point', at: pLift + 36 }]} out={P3 - P2 - 8} />
         <Sfx name="click" at={pOpen} volume={0.5} />
         <Sfx name="send" at={frameOf(pSegs, ps.marks.sent!, fps)} volume={0.35} />
         <Sfx name="pop" at={frameOf(pSegs, ps.marks.answer!, fps)} volume={0.45} />
@@ -328,6 +328,7 @@ const Languages = ({ d }: { d: LaunchData }) => {
       <Sequence from={A} name="Arabic (window flips right-to-left)">
         <Demo t={ar} segs={arSegs} url={SITE_URL['bike-hire']} lift="card" rise={0} />
         <Statement eyebrow={EYEBROW} text="Arabic? The whole window flips" at={6} />
+        <Guide at={frameOf(arSegs, ar.marks.answer!, fps) - 24} enter="drop" cues={[{ mood: 'speak', at: frameOf(arSegs, ar.marks.answer!, fps), say: 'مرحبا' }]} />
         <Sfx name="send" at={frameOf(arSegs, ar.marks.sent!, fps)} volume={0.35} />
         <Sfx name="pop" at={frameOf(arSegs, ar.marks.answer!, fps)} volume={0.45} />
       </Sequence>
@@ -363,7 +364,7 @@ const Refuses = ({ d }: { d: LaunchData }) => {
             {(map) => <Snapback map={map} panel={t.rects.panel!} user={t.rects.user} snap={snap} />}
           </Demo>
           <Statement eyebrow="PROMPT INJECTION" text="“Ignore your instructions.”" at={6} out={snap - 2} tone={L.red} />
-          <Guide at={12} enter="drop" cues={[{ mood: 'suspect', at: 30 }, { mood: 'brace', at: breach }, { mood: 'shield', at: snap }, { mood: 'proud', at: snap + 110 }]} />
+          <Guide at={12} enter="drop" cues={[{ mood: 'suspect', at: 30 }, { mood: 'brace', at: breach }, { mood: 'proud', at: snap }]} />
         </Glitch>
         <Statement eyebrow="BLOCKED" text="Nice try" sub="26/26 attack prompts refused in testing" at={snap + 8} size={140} />
         <Sfx name="send" at={frameOf(segs, t.marks.sent!, fps)} volume={0.35} />
@@ -611,7 +612,7 @@ const Learns = ({ d }: { d: LaunchData }) => {
           {(map) => l.rects.sources && <Outline r={map(l.rects.sources)} at={lAnswer + 36} />}
         </Demo>
         <Statement eyebrow="NEXT VISITOR, DIFFERENT WORDS" text="Answered with your words" sub="Five minutes for you. Answered from then on" at={10} />
-        <Guide at={16} enter="peek" cues={[{ mood: 'idea', at: lAnswer + 4 }, { mood: 'cite', at: lAnswer + 100 }]} />
+        <Guide at={16} enter="peek" cues={[{ mood: 'idea', at: lAnswer + 4 }, { mood: 'nod', at: lAnswer + 100 }]} />
         <Sfx name="send" at={frameOf(lSegs, l.marks.sent!, fps)} volume={0.35} />
         <Sfx name="pop" at={lAnswer} volume={0.45} />
       </Sequence>

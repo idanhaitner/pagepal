@@ -15,7 +15,7 @@ Scene lengths come from the footage (`launchScenes` in `src/launch/Launch.tsx`):
 
 ## Pal, the mascot
 
-Pal is the PagePal robot: a glossy floating head with an LED face on a dark visor, two floating pod arms, and a body that is a page with a folded corner. It is drawn in code (`src/launch/pal.tsx`: SVG gradients, a glow, a ground shadow) and lives only in the film and on the cover; the real widget launcher is unchanged. Every gesture is a pose it springs into (`POSES`), and each scene gives it cues (`Guide` in `Launch.tsx`): it swallows the question storm, winks on "Introducing", points at the cited page, holds up a page, shrugs on the miss, says hello on the first language demo, braces through the attack and slams a shield down, crosses its arms at the rate limit, lights up when the bot learns, flips a coin on cost, and celebrates the install.
+Pal is the PagePal robot: a glossy floating head with an LED face on a dark visor, two floating pod arms, and a body that is a page with a folded corner. It is drawn in code (`src/launch/pal.tsx`: SVG gradients, a glow, a ground shadow) and lives only in the film and on the cover; the real widget launcher is unchanged. Every gesture is a pose it springs into (`POSES`), and each scene gives it cues (`Guide` in `Launch.tsx`): it swallows the question storm, winks on "Introducing", points at the cited pages, shrugs on the miss, says hello in Japanese and Arabic on those sites, braces through the attack and stands proud when it is refused, crosses its arms at the rate limit, lights up and nods when the bot learns, flips a coin on cost, and celebrates the install.
 
 ## Scenes
 

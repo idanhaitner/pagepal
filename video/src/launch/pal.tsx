@@ -6,7 +6,7 @@ import { FONT } from '../theme';
 import { ease, L } from './kit';
 
 export type PalMood =
-  | 'idle' | 'wave' | 'nod' | 'point' | 'cite' | 'shrug' | 'speak' | 'brace' | 'shield' | 'suspect' | 'stop' | 'proud' | 'idea' | 'coin' | 'celebrate' | 'wink' | 'gulp';
+  | 'idle' | 'wave' | 'nod' | 'point' | 'shrug' | 'speak' | 'brace' | 'suspect' | 'stop' | 'proud' | 'idea' | 'coin' | 'celebrate' | 'wink' | 'gulp';
 
 type Hand = readonly [x: number, y: number, rot: number, scale: number];
 type Eyes = 'open' | 'happy' | 'wink' | 'wide' | 'firm' | 'flat' | 'squeeze';
@@ -19,11 +19,9 @@ const POSES: Record<PalMood, Partial<Pose>> = {
   wave: { r: [162, 106, 26, 1.05], eyes: 'happy', mouth: 'grin', tilt: -5 },
   nod: { eyes: 'happy', mouth: 'grin' },
   point: { r: [166, 136, 68, 1.05], l: [52, 164, 12, 1], lean: 6, look: [1, 0.15], mouth: 'grin' },
-  cite: { r: [160, 136, 14, 1.05], look: [0.8, -0.5] },
   shrug: { l: [46, 150, -34, 1], r: [154, 150, 34, 1], eyes: 'flat', mouth: 'flat', tilt: 7 },
   speak: { l: [44, 152, -24, 1], r: [164, 140, 38, 1], eyes: 'happy', mouth: 'o', look: [0.3, -0.2] },
   brace: { l: [78, 104, 20, 1], r: [122, 104, -20, 1], eyes: 'squeeze', mouth: 'o' },
-  shield: { l: [48, 168, 50, 1], r: [152, 168, -50, 1], eyes: 'firm', mouth: 'flat' },
   suspect: { r: [140, 132, -58, 0.95], eyes: 'firm', mouth: 'flat', look: [0.9, 0], tilt: -6 },
   stop: { l: [114, 160, 42, 1], r: [86, 160, -42, 1], eyes: 'firm', mouth: 'flat', look: [0.5, 0] },
   proud: { l: [50, 168, 44, 1], r: [150, 168, -44, 1], eyes: 'happy', mouth: 'grin' },
@@ -62,7 +60,6 @@ const Defs = () => (
     <linearGradient id="pal-fold" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#5fb8aa" /><stop offset="1" stopColor="#c9efe6" /></linearGradient>
     <linearGradient id="pal-shield" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#d9f8f0" /><stop offset="0.5" stopColor={L.mint} /><stop offset="1" stopColor={L.teal} /></linearGradient>
     <filter id="pal-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
-    <clipPath id="pal-shield-clip"><path d="M0 -26l22 8v16c0 14-9 24-22 30-13-6-22-16-22-30v-16z" /></clipPath>
   </defs>
 );
 
@@ -123,32 +120,7 @@ export const Pal = ({ size = 200, mood = 'idle', at = 0, from = 'idle', say, hea
     );
   };
   let extra: ReactNode = null;
-  if (act === 'shield') {
-    const glint = ease(t, 16, 38, -40, 40);
-    extra = (
-      <g transform={`translate(100 ${166 + bob(6)}) scale(${1.45 * pop})`}>
-        <path d="M0 -26l22 8v16c0 14-9 24-22 30-13-6-22-16-22-30v-16z" fill="url(#pal-shield)" stroke={L.ink} strokeWidth={3} strokeLinejoin="round" />
-        <g clipPath="url(#pal-shield-clip)">
-          <path d="M0 -26v54c-13-6-22-16-22-30v-16z" fill="#fff" opacity={0.22} />
-          <rect x={glint - 5} y={-34} width={10} height={70} fill="#fff" opacity={0.75} transform="skewX(-20)" />
-        </g>
-        <path d="M-9 1l6 7 13-14" fill="none" stroke={L.ink} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
-      </g>
-    );
-  } else if (act === 'stop') {
-    const ring = (t % 30) / 30;
-    extra = <circle cx={100} cy={160 + bob(6)} r={40 + 40 * ring} fill="none" stroke={L.red} strokeWidth={4 * (1 - ring)} opacity={(1 - ring) * pop} />;
-  } else if (act === 'cite') {
-    extra = (
-      <g transform={`translate(168 ${82 + bob(12, 5)}) rotate(8) scale(${pop})`}>
-        <path d="M-17 -22h24l10 10v30a4 4 0 0 1-4 4h-30a4 4 0 0 1-4-4v-36a4 4 0 0 1 4-4z" fill="url(#pal-page)" stroke={L.ink} strokeWidth={2.5} strokeLinejoin="round" />
-        <path d="M7 -22v7a3 3 0 0 0 3 3h7z" fill="url(#pal-fold)" stroke={L.ink} strokeWidth={2} strokeLinejoin="round" />
-        <path d="M-10 -4h16M-10 4h20" stroke={L.teal} strokeWidth={3.5} strokeLinecap="round" />
-        <circle cx={12} cy={18} r={9} fill={L.teal} stroke="#fff" strokeWidth={2} />
-        <path d="M8 18l3 3 6-6" fill="none" stroke="#fff" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />
-      </g>
-    );
-  } else if (act === 'speak' && say) {
+  if (act === 'speak' && say) {
     extra = bubble(say);
   } else if (act === 'idea') {
     extra = (
