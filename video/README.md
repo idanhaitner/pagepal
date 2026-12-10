@@ -25,7 +25,7 @@ Pal is the PagePal robot: a glossy floating head with an LED face on a dark viso
 | 2 | Introducing / "Answers only from your site" | code |
 | 3 | The basics: answers from your pages, with links | bike-answer, pagestack-answer (source cards outlined), bike-dog ("I'm not sure" + email handoff) |
 | 4 | Any language | kirihama-en, bike-es, bike-ar (Arabic browser, so the window is right-to-left) |
-| 5 | Refuses tricks | attack: the screen glitches, snaps back, the attack bubble is tagged BLOCKED, the bot refuses ("26/26 attack prompts refused") |
+| 5 | Refuses tricks | attack: the screen glitches, snaps back, the attack bubble is tagged BLOCKED, the bot refuses ("50/50 attack prompts refused", the tuning set and release check in REPORT.md) |
 | 6 | API abuse: rate limit | spam: 21 real sends from one visitor, fast-forwarded and labelled; the 21st gets the widget's real "too fast" reply (the server refuses it before any AI call) |
 | 7 | Your week, in one email | phone notification (real digest subject format) that grows into the sample dashboard (fictional numbers; the page itself says so) |
 | 8 | Answer once. It learns. | owner-answer (real dashboard, real save), bike-dog-learned ("From Port Alder Bike Hire") |

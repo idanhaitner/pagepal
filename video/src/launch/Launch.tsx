@@ -366,7 +366,7 @@ const Refuses = ({ d }: { d: LaunchData }) => {
           <Statement eyebrow="PROMPT INJECTION" text="“Ignore your instructions.”" at={6} out={snap - 2} tone={L.red} />
           <Guide at={12} enter="drop" cues={[{ mood: 'suspect', at: 30 }, { mood: 'brace', at: breach }, { mood: 'proud', at: snap }]} />
         </Glitch>
-        <Statement eyebrow="BLOCKED" text="Nice try" sub="26/26 attack prompts refused in testing" at={snap + 8} size={140} />
+        <Statement eyebrow="BLOCKED" text="Nice try" sub="50/50 attack prompts refused in testing" at={snap + 8} size={140} />
         <Sfx name="send" at={frameOf(segs, t.marks.sent!, fps)} volume={0.35} />
         <Sfx name="pop" at={answerAt} volume={0.45} />
       </Sequence>
