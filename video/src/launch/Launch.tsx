@@ -1,6 +1,6 @@
 // The launch film (brief: video/LAUNCH.md). Real footage from video/capture-launch.ts, everything else in code.
 import { Audio } from '@remotion/media';
-import type { CSSProperties, ReactNode } from 'react';
+import { createContext, useContext, type CSSProperties, type ReactNode } from 'react';
 import { AbsoluteFill, Freeze, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import type { Rect } from '../manifest';
 import { FONT } from '../theme';
@@ -12,12 +12,12 @@ import { Pal, type PalMood } from './pal';
 
 export const FPS = 30;
 /** Scenes in order with their lengths in frames: fixed for code-only scenes, from the footage for the rest (each beat gets reading time). */
-export const launchScenes = (d: LaunchData) =>
+export const launchScenes = (d: LaunchData, cut: Cut = 'full') =>
   [
-    ['storm', 202], ['introducing', 175], ['basics', basicsPlan(d).len], ['languages', languagesPlan(d).len], ['refuses', refusesPlan(d).len],
+    ['storm', 202], ['introducing', 175], ['basics', basicsPlan(d, cut === 'short').len], ['languages', languagesPlan(d).len], ['refuses', refusesPlan(d).len],
     ['abuse', abusePlan(d).len], ['digest', DIGEST.len], ['learns', learnsPlan(d).len], ['cost', 190], ['install', INSTALL.len], ['end', 180],
   ] as const;
-export const launchFrames = (d: LaunchData | null) => (d ? launchStarts(d).total : 30 * 100);
+export const launchFrames = (d: LaunchData | null, cut: Cut = 'full') => (d ? launchStarts(d, cut).total : 30 * 100);
 
 const BW = 1640; // browser content width
 const BH = (BW * 9) / 16;
@@ -26,6 +26,11 @@ const SITE_URL = {
   kirihama: 'chatbot-demo.idanhaitner.dev/sites/kirihama/',
   pagestack: 'chatbot-demo.idanhaitner.dev/sites/pagestack/',
 } as const;
+/** True in the short cut: no demo domain on screen (Upwork Catalog videos may not point off-platform). Address bars show the site's name. */
+const NoUrl = createContext(false);
+const SITE_NAME: Record<string, string> = {
+  [SITE_URL['bike-hire']]: 'Port Alder Bike Hire (demo)', [SITE_URL.kirihama]: 'Kirihama (demo)', [SITE_URL.pagestack]: 'Pagestack Help Centre (demo)',
+};
 
 /** Chat take segments: the sent question, then straight to the answer (the AI wait is cut), then a reading beat. */
 /** Plays from `from` up to source second `until`; past the end of the clip it holds the last frame instead. */
@@ -55,6 +60,7 @@ const Demo = ({ t, segs, url, from = FIT, to, a = 0, b = 30, then, lift, rise, e
   lift?: number | 'card'; rise?: number; exit?: number; shake?: number; children?: (map: MapFn, p: number) => ReactNode;
 }) => {
   const f = useCurrentFrame();
+  const shownUrl = useContext(NoUrl) ? SITE_NAME[url] ?? '' : url;
   const first = mixCam(from, to ?? from, ease(f, a, b, 0, 1, smooth));
   const cam = then ? mixCam(first, then.cam, ease(f, then.a, then.b, 0, 1, smooth)) : first;
   const p = lift === 'card' ? 1 : lift === undefined ? 0 : ease(f, lift, lift + 28, 0, 1, smooth);
@@ -81,7 +87,7 @@ const Demo = ({ t, segs, url, from = FIT, to, a = 0, b = 30, then, lift, rise, e
     <AbsoluteFill style={{ ...(rise !== undefined ? r : {}), opacity: (rise !== undefined ? r.opacity : 1) * (1 - out), transform: `${rise !== undefined ? r.transform : ''} translateY(${-out * 60}px) scale(${drift})`, filter: out ? `blur(${out * 10}px)` : undefined }}>
       {p < 1 && (
         <div style={{ position: 'absolute', left: FRAME_X, top: FRAME_Y, opacity: 1 - p, filter: p ? `blur(${p * 12}px)` : undefined, transform: `scale(${1 - 0.05 * p})` }}>
-          <BrowserFrame w={BW} url={url}>
+          <BrowserFrame w={BW} url={shownUrl}>
             <Footage take={t} segs={segs} cam={cam} w={BW} />
           </BrowserFrame>
         </div>
@@ -250,15 +256,16 @@ const Introducing = () => {
 
 // 3. The basics: a visitor asks, the bot answers from the site and links the page. A bike shop, a software help centre, then a miss.
 // Every answer is read in place first; only then does the widget lift out for the statement.
-const basicsPlan = (d: LaunchData) => {
+/** `short` (the short cut) skips the help-centre beat: bike answer, then straight to the miss. */
+const basicsPlan = (d: LaunchData, short = false) => {
   const a = take(d, 'bike-answer'), ps = take(d, 'pagestack-answer'), dog = take(d, 'bike-dog');
   const aSegs = openSegs(a, 5.6, 1.3, 1.2), pSegs = openSegs(ps, 6.6, 1.3, 0.9), dSegs = chatSegs(dog, 4.6, { from: 2.2, rate: 1.2 });
-  const P2 = segsFrames(aSegs, FPS) + 6, P3 = P2 + segsFrames(pSegs, FPS) + 6;
+  const P2 = segsFrames(aSegs, FPS) + 6, P3 = short ? P2 : P2 + segsFrames(pSegs, FPS) + 6;
   return { a, ps, dog, aSegs, pSegs, dSegs, P2, P3, len: P3 + segsFrames(dSegs, FPS) + 10 };
 };
-const Basics = ({ d }: { d: LaunchData }) => {
+const Basics = ({ d, short = false }: { d: LaunchData; short?: boolean }) => {
   const { fps } = useVideoConfig();
-  const { a, ps, dog, aSegs, pSegs, dSegs, P2, P3 } = basicsPlan(d);
+  const { a, ps, dog, aSegs, pSegs, dSegs, P2, P3 } = basicsPlan(d, short);
   const aOpen = frameOf(aSegs, a.marks.open!, fps), pOpen = frameOf(pSegs, ps.marks.open!, fps);
   const aLift = frameOf(aSegs, a.marks.answer!, fps) + 75, pLift = frameOf(pSegs, ps.marks.answer!, fps) + 85;
   return (
@@ -273,7 +280,7 @@ const Basics = ({ d }: { d: LaunchData }) => {
         <Sfx name="send" at={frameOf(aSegs, a.marks.sent!, fps)} volume={0.35} />
         <Sfx name="pop" at={frameOf(aSegs, a.marks.answer!, fps)} volume={0.45} />
       </Sequence>
-      <Sequence from={P2} durationInFrames={P3 - P2 + 4} name="Pagestack: a software help centre">
+      {!short && <Sequence from={P2} durationInFrames={P3 - P2 + 4} name="Pagestack: a software help centre">
         <Demo t={ps} segs={pSegs} url={SITE_URL.pagestack} from={FIT} to={camOn(ps.rects.panel!, 0.94)} a={pOpen + 2} b={pOpen + 30} rise={0} lift={pLift} exit={P3 - P2 - 8}>
           {(map, p) => p > 0.95 && ps.rects.sources && <Outline r={map(ps.rects.sources)} at={pLift + 32} />}
         </Demo>
@@ -282,7 +289,7 @@ const Basics = ({ d }: { d: LaunchData }) => {
         <Sfx name="click" at={pOpen} volume={0.5} />
         <Sfx name="send" at={frameOf(pSegs, ps.marks.sent!, fps)} volume={0.35} />
         <Sfx name="pop" at={frameOf(pSegs, ps.marks.answer!, fps)} volume={0.45} />
-      </Sequence>
+      </Sequence>}
       <Sequence from={P3} name="Not on the site: hands over">
         <Demo t={dog} segs={dSegs} url={SITE_URL['bike-hire']} lift="card" rise={0}>
           {(map) => dog.rects.form && <Outline r={map(dog.rects.form)} at={frameOf(dSegs, dog.marks.answer! + 1.2, fps)} />}
@@ -644,7 +651,7 @@ const Cost = () => {
 };
 
 // 10. Install: the site's HTML gets one script tag (the real attributes), it is saved, and the bot appears on the page.
-const TAG = [
+const TAGS_FULL = [
   '    <!-- PagePal -->',
   '    <script src="https://chatbot-api.idanhaitner.dev/widget.js"',
   '            data-tenant="bike-hire"',
@@ -653,11 +660,13 @@ const TAG = [
   '            data-accent="#0b6e6e"',
   '            defer></script>',
 ];
+/** The short cut's tag: the client's own server instead of the demo domain. Same length as TAG, so the typing timing (INSTALL) holds. */
+const TAG_NO_URL = TAGS_FULL.map((l) => l.replace('chatbot-api.idanhaitner.dev', 'chat.your-business-site.com'));
 const HTML_BEFORE = ['<!doctype html>', '<html lang="en">', '  <head>', '    <title>Port Alder Bike Hire</title>', '  </head>', '  <body>', '    <h1>Port Alder Bike Hire</h1>', '    <p>City bikes, e-bikes and tandems.</p>', ''];
 const HTML_AFTER = ['  </body>', '</html>'];
 const CPF = 1.7; // characters typed per frame
 const TYPE_AT = 46;
-const TAG_CHARS = TAG.reduce((n, l) => n + l.trimStart().length, 0);
+const TAG_CHARS = TAGS_FULL.reduce((n, l) => n + l.trimStart().length, 0);
 const INSTALL = { typeAt: TYPE_AT, saveAt: TYPE_AT + Math.ceil(TAG_CHARS / CPF) + 16, len: TYPE_AT + Math.ceil(TAG_CHARS / CPF) + 16 + 160 };
 const ED = { x: 64, y: 214, w: 990, h: 700 };
 const BRW = { x: 1094, y: 330, w: 770 };
@@ -686,6 +695,7 @@ const Install = ({ d }: { d: LaunchData }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const { typeAt, saveAt } = INSTALL;
+  const TAG = useContext(NoUrl) ? TAG_NO_URL : TAGS_FULL;
   const rise = useRise(8, 500);
   const typed = Math.max(0, (f - typeAt) * CPF);
   // Which tag lines are visible, and how much of each.
@@ -733,7 +743,7 @@ const Install = ({ d }: { d: LaunchData }) => {
       </div>
       {/* The live site: reloads on save and the launcher pops in. */}
       <div style={{ position: 'absolute', left: BRW.x, top: BRW.y, ...useRise(16, 500) }}>
-        <BrowserFrame w={BRW.w} url="port-alder-bikes.example">
+        <BrowserFrame w={BRW.w} url={TAG === TAG_NO_URL ? SITE_NAME[SITE_URL["bike-hire"]]! : "port-alder-bikes.example"}>
           <Img src={staticFile(d.install.file)} style={{ width: BRW.w, position: 'absolute' }} />
           <div style={{ position: 'absolute', left: 0, top: 0, height: 4, width: `${reload * 100}%`, background: L.teal, opacity: reload < 1 ? 1 : 0 }} />
           {f >= popAt && (
@@ -755,6 +765,7 @@ const Install = ({ d }: { d: LaunchData }) => {
 // 11. End card.
 const End = () => {
   const f = useCurrentFrame();
+  const noUrl = useContext(NoUrl);
   const { fps } = useVideoConfig();
   const s = spring({ frame: f - 8, fps, config: { damping: 11, stiffness: 150 } });
   return (
@@ -767,9 +778,9 @@ const End = () => {
           <div style={{ marginTop: 18 }}><Headline text="One script tag. Safe to launch" at={26} size={60} mark={['Safe', 'to', 'launch']} style={{ fontWeight: 700, letterSpacing: '-0.02em' }} /></div>
         </div>
       </Center>
-      <Center y={270}>
+      {!noUrl && <Center y={270}>
         <div style={{ opacity: ease(f, 44, 58), fontSize: 40, fontWeight: 600, color: L.sub, padding: '16px 38px', borderRadius: 999, border: `2px solid ${L.ink}22` }}>chatbot-demo.idanhaitner.dev</div>
-      </Center>
+      </Center>}
     </Ground>
   );
 };
@@ -790,6 +801,13 @@ const TR: Record<Tr, number> = { burst: 26, visor: 48, hello: HELLO_LEN, scan: 3
 /** Held frames added to both scenes around a transition whose card covers the screen, so the card's time costs no content. */
 const PAD: Partial<Record<Tr, number>> = { hello: HELLO_LEN - HELLO_IN };
 const FLOW: Tr[] = ['burst', 'visor', 'hello', 'scan', 'bars', 'page', 'dive', 'fly', 'caret', 'launcher'];
+type SceneKey = ReturnType<typeof launchScenes>[number][0];
+/** Which scenes each cut plays, and the transition after each (one fewer than scenes). `short` is the under-60 s Upwork Catalog video. */
+const CUTS: Record<string, { keys: readonly SceneKey[]; flow: Tr[] }> = {
+  full: { keys: ['storm', 'introducing', 'basics', 'languages', 'refuses', 'abuse', 'digest', 'learns', 'cost', 'install', 'end'], flow: FLOW },
+  short: { keys: ['introducing', 'basics', 'refuses', 'cost', 'install', 'end'], flow: ['visor', 'scan', 'fly', 'caret', 'launcher'] },
+};
+export type Cut = 'full' | 'short';
 /** Visor dive: Pal pops up, the camera flies into his visor until it fills the frame (VISOR_DARK), then the next scene opens out of it. */
 const VISOR_ZOOM = 9, VISOR_DARK = 25, VISOR_INK = '#0b292d';
 /** Fly-by: the circle that reveals the next scene; Pal rides its leading edge. */
@@ -983,12 +1001,13 @@ const Held = ({ pre, len, children }: { pre: number; len: number; children: Reac
   );
 };
 
-export type LaunchProps = { data: LaunchData | null; music: boolean };
+export type LaunchProps = { data: LaunchData | null; music: boolean; cut?: Cut };
 
 
 /** Scene start frames: each scene overlaps the one before by its entry transition. */
-const launchStarts = (d: LaunchData) => {
-  const scenes = launchScenes(d);
+const launchStarts = (d: LaunchData, cut: Cut = 'full') => {
+  const { keys, flow: FLOW } = CUTS[cut]!;
+  const scenes = launchScenes(d, cut).filter(([k]) => keys.includes(k));
   const starts: number[] = [];
   let at = 0;
   const pads = scenes.map((_, i) => ({ pre: i > 0 ? PAD[FLOW[i - 1]!] ?? 0 : 0, post: i < FLOW.length ? PAD[FLOW[i]!] ?? 0 : 0 }));
@@ -997,18 +1016,18 @@ const launchStarts = (d: LaunchData) => {
     starts.push(at);
     at += span - (i < FLOW.length ? TR[FLOW[i]!] : 0);
   });
-  return { scenes, starts, pads, spans, total: starts[starts.length - 1]! + spans[spans.length - 1]! };
+  return { scenes, starts, pads, spans, flow: FLOW, total: starts[starts.length - 1]! + spans[spans.length - 1]! };
 };
 
-export const Launch = ({ data, music }: LaunchProps) => {
+export const Launch = ({ data, music, cut = 'full' }: LaunchProps) => {
   const { durationInFrames, fps } = useVideoConfig();
   if (!data) return <Ground />;
-  const { scenes, starts, pads, spans } = launchStarts(data);
+  const { scenes, starts, pads, spans, flow: FLOW } = launchStarts(data, cut);
   const scene = (key: (typeof scenes)[number][0]) => {
     switch (key) {
       case 'storm': return <Storm />;
       case 'introducing': return <Introducing />;
-      case 'basics': return <Basics d={data} />;
+      case 'basics': return <Basics d={data} short={cut === 'short'} />;
       case 'languages': return <Languages d={data} />;
       case 'refuses': return <Refuses d={data} />;
       case 'abuse': return <Abuse d={data} />;
@@ -1028,6 +1047,7 @@ export const Launch = ({ data, music }: LaunchProps) => {
   const glitch = (g: number) => interpolate(g, [g0 - 3, g0, g1, g1 + 5], [0, 1, 1, 0], clamp01);
   const level = (g: number) => 0.55 * interpolate(g, [musicFrom, musicFrom + fps, durationInFrames - 120, durationInFrames - 1], [0, 1, 1, 0], clamp01);
   return (
+    <NoUrl.Provider value={cut === 'short'}>
     <AbsoluteFill style={{ background: L.ground }}>
       {scenes.map(([key, len], i) => (
         <Sequence key={key} from={starts[i]} durationInFrames={spans[i]} name={key}>
@@ -1052,5 +1072,6 @@ export const Launch = ({ data, music }: LaunchProps) => {
       <Sequence from={g1 - 27} durationInFrames={60} name="swell" layout="none"><Audio src={staticFile('sfx/swell.wav')} volume={0.5} /></Sequence>
       <Sequence from={g1} durationInFrames={60} name="impact" layout="none"><Audio src={staticFile('sfx/impact.wav')} volume={0.55} /></Sequence>
     </AbsoluteFill>
+    </NoUrl.Provider>
   );
 };
