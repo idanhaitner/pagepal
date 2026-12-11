@@ -651,22 +651,25 @@ const Cost = () => {
 };
 
 // 10. Install: the site's HTML gets one script tag (the real attributes), it is saved, and the bot appears on the page.
+// The host is a client copy's address (<client>.pagepalchat.com, hosting model B), not the demo's.
 const TAGS_FULL = [
   '    <!-- PagePal -->',
-  '    <script src="https://chatbot-api.idanhaitner.dev/widget.js"',
+  '    <script src="https://bikehire.pagepalchat.com/widget.js"',
   '            data-tenant="bike-hire"',
-  '            data-api="https://chatbot-api.idanhaitner.dev"',
+  '            data-api="https://bikehire.pagepalchat.com"',
   '            data-title="Port Alder Bike Hire"',
   '            data-accent="#0b6e6e"',
   '            defer></script>',
 ];
-/** The short cut's tag: the client's own server instead of the demo domain. Same length as TAG, so the typing timing (INSTALL) holds. */
-const TAG_NO_URL = TAGS_FULL.map((l) => l.replace('chatbot-api.idanhaitner.dev', 'chat.your-business-site.com'));
+/** The short cut's tag: a host on the client's own domain (no off-platform domain on Upwork media). */
+const TAG_NO_URL = TAGS_FULL.map((l) => l.replace('bikehire.pagepalchat.com', 'chat.your-business-site.com'));
 const HTML_BEFORE = ['<!doctype html>', '<html lang="en">', '  <head>', '    <title>Port Alder Bike Hire</title>', '  </head>', '  <body>', '    <h1>Port Alder Bike Hire</h1>', '    <p>City bikes, e-bikes and tandems.</p>', ''];
 const HTML_AFTER = ['  </body>', '</html>'];
 const CPF = 1.7; // characters typed per frame
 const TYPE_AT = 46;
-const TAG_CHARS = TAGS_FULL.reduce((n, l) => n + l.trimStart().length, 0);
+// From the short cut's tag, the longer of the two: the full cut types a few characters fewer and
+// waits, and the short cut (already on Upwork) keeps its exact timing.
+const TAG_CHARS = TAG_NO_URL.reduce((n, l) => n + l.trimStart().length, 0);
 const INSTALL = { typeAt: TYPE_AT, saveAt: TYPE_AT + Math.ceil(TAG_CHARS / CPF) + 16, len: TYPE_AT + Math.ceil(TAG_CHARS / CPF) + 16 + 160 };
 const ED = { x: 64, y: 214, w: 990, h: 700 };
 const BRW = { x: 1094, y: 330, w: 770 };
