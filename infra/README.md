@@ -110,6 +110,11 @@ identity and the Cloudflare zone.
 | Secrets (SSM) | `/ssb/` | `/ssb-acme/` (the role can read only its own path) |
 | URL (script tag `src`) | `https://chatbot-api.idanhaitner.dev` (+ `chatbot-demo`) | `https://acme.<product domain>` by default, or the client's own `api_host` |
 | AI cap | `anthropic_monthly_budget_usd` (default 4) | the cap agreed with the client |
+| Cost tag | `Client = demo` | `Client = acme` |
+
+**Cost per client.** Every resource carries a `Client` tag (`demo` for the demo). Once per AWS
+account, activate `Client` under Billing > Cost allocation tags; it shows up in Cost Explorer
+within about 24 hours, for costs from then on only.
 
 **URL.** Each client copy has its own address. By default it is `<id>.<domain>`, where `domain`
 in the client's tfvars is a **neutral product domain**, never `idanhaitner.dev` (which stays the

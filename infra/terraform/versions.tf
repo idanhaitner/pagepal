@@ -23,6 +23,8 @@ provider "aws" {
     tags = {
       Project   = "pagepal"
       ManagedBy = "terraform"
+      # Splits the shared AWS bill per client copy once activated as a cost allocation tag.
+      Client = var.client == "" ? "demo" : var.client
     }
   }
 }
