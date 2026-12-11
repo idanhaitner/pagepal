@@ -1,17 +1,18 @@
 locals {
-  name            = "ssb"
+  # "ssb" for the demo, "ssb-<client>" for a client copy: every resource name and the SSM path.
+  name            = var.client == "" ? "ssb" : "ssb-${var.client}"
   lambda_zip_path = "${path.module}/${var.lambda_zip}"
-  # Non-secret config only. Secrets are read from SSM (/ssb/*) at cold start.
-  lambda_env = {
-    PUBLIC_BASE_URL           = "https://chatbot-api.${var.domain}"
-    DEMO_BASE_URL             = "https://chatbot-demo.${var.domain}"
-    TENANTS_FILE              = "config/tenants.prod.json"
-    SES_FROM                  = var.ses_from
-    VOYAGE_MODEL              = "voyage-3.5-lite"
-    EMBED_DIM                 = "1024"
-    VOYAGE_MONTHLY_BUDGET_USD = "5"
-    SSM_PREFIX                = "/ssb/"
-  }
+  # Non-secret config only. Secrets are read from SSM (/<name>/*) at cold start.
+  lambda_env = merge({
+    PUBLIC_BASE_URL              = "https://${local.hosts.chat}"
+    TENANTS_FILE                 = "config/tenants.prod.json"
+    SES_FROM                     = var.ses_from
+    VOYAGE_MODEL                 = "voyage-3.5-lite"
+    EMBED_DIM                    = "1024"
+    VOYAGE_MONTHLY_BUDGET_USD    = "5"
+    ANTHROPIC_MONTHLY_BUDGET_USD = tostring(var.anthropic_monthly_budget_usd)
+    SSM_PREFIX                   = "/${local.name}/"
+  }, contains(keys(local.hosts), "demo") ? { DEMO_BASE_URL = "https://${local.hosts.demo}" } : {})
 }
 
 resource "aws_cloudwatch_log_group" "lambda" {
@@ -50,6 +51,19 @@ resource "aws_lambda_function" "app" {
     aws_cloudwatch_log_group.lambda,
     aws_iam_role_policy.lambda,
   ]
+
+  lifecycle {
+    # One state per deployment: the demo in the default workspace, each client in its own.
+    # Stops a client's tfvars from being planned against the demo's state, and the reverse.
+    precondition {
+      condition     = terraform.workspace == (var.client == "" ? "default" : var.client)
+      error_message = "Workspace and client do not match: the demo (client = \"\") uses the default workspace, a client uses the workspace named after it. Use scripts/deploy.sh --client <id>."
+    }
+    precondition {
+      condition     = var.cloudflare_zone_id == "" || alltrue([for h in values(local.hosts) : endswith(h, ".${var.domain}")])
+      error_message = "cloudflare_zone_id is set but api_host is outside var.domain: set cloudflare_zone_id = \"\" and have the client add the records from the dns_records output."
+    }
+  }
 }
 
 # Scheduler invokes asynchronously. No automatic Lambda retry, so a failed

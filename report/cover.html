@@ -1,17 +1,17 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>PagePal</title>
-<!-- The README cover, in the launch film's look (video/src/launch/kit.tsx: palette L, Pal). Kept sparse on purpose: one message, one proof. Render at 1600x900 to cover.png. -->
+<!-- The README cover, in the launch film's look (video/src/launch/kit.tsx: palette L, Pal). Kept sparse on purpose: one message, one proof. Render at 1600x900 to cover.png (README) and at 1600x1200 to cover-4x3.png (Upwork thumbnail, 4:3). -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=block" rel="stylesheet">
 <style>
 :root{--ground:#f7f1e6;--ground2:#fffdf8;--ink:#0c2f33;--sub:#4a6467;--mint:#9be0d3;--teal:#2f9e8f;--red:#e5484d}
 html,body{margin:0}
-body{width:1600px;height:900px;position:relative;overflow:hidden;color:var(--ink);font-family:Inter,Helvetica,Arial,sans-serif;background:radial-gradient(1300px 800px at 34% 40%,var(--ground2),var(--ground) 70%)}
-.l{position:absolute;left:120px;top:190px;width:860px}
+body{width:1600px;height:100vh;position:relative;overflow:hidden;color:var(--ink);font-family:Inter,Helvetica,Arial,sans-serif;background:radial-gradient(1300px 800px at 34% 40%,var(--ground2),var(--ground) 70%)}
+.l{position:absolute;left:120px;top:calc(50vh - 260px);width:860px}
 .logo{display:flex;align-items:center;gap:30px;margin-bottom:22px}
 .logo b{font-size:136px;font-weight:800;letter-spacing:-.04em;line-height:1}
 h1{font-size:64px;line-height:1.08;font-weight:800;letter-spacing:-.035em;margin:0 0 44px}
 h1 em{font-style:normal;background:linear-gradient(100deg,var(--teal) 10%,var(--mint) 55%,var(--teal) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .url{position:absolute;left:120px;bottom:72px;font-size:26px;font-weight:600;color:var(--sub);padding:12px 28px;border-radius:999px;border:2px solid rgba(12,47,51,.13);background:rgba(255,253,248,.7)}
-.card{position:absolute;left:1020px;top:200px;width:460px;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 60px 120px -34px rgba(12,47,51,.5),0 0 0 1px rgba(12,47,51,.08)}
+.card{position:absolute;left:1020px;top:calc(50vh - 250px);width:460px;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 60px 120px -34px rgba(12,47,51,.5),0 0 0 1px rgba(12,47,51,.08)}
 .card .h{background:#0b6e6e;color:#fff;padding:22px 28px;font-size:25px;font-weight:700}
 .card .h small{display:block;font-size:16px;font-weight:400;opacity:.85;margin-top:3px}
 .b{margin:22px 24px;padding:16px 22px;border-radius:22px;font-size:22px;line-height:1.36}
@@ -72,4 +72,6 @@ h1 em{font-style:normal;background:linear-gradient(100deg,var(--teal) 10%,var(--
 <div class="b a">A city bike costs $32 for a full day, which includes helmet, lock and lights.</div>
 <div class="s">Prices | Port Alder Bike Hire<small>/sites/bike-hire/prices.html</small></div></div>
 
-<div class="url">chatbot-demo.idanhaitner.dev</div></body></html>
+<div class="url">chatbot-demo.idanhaitner.dev</div>
+<!-- ?nourl hides the demo URL (Upwork Catalog images may not point off-platform). -->
+<script>if (location.search.includes("nourl")) document.querySelector(".url").remove()</script></body></html>

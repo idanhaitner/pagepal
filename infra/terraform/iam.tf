@@ -1,7 +1,7 @@
 data "aws_caller_identity" "current" {}
 data "aws_partition" "current" {}
 
-# AWS-managed key that encrypts the /ssb/* SecureString parameters. It exists
+# AWS-managed key that encrypts the /<name>/* SecureString parameters. It exists
 # once the first SecureString is written, so put-secrets.sh runs before apply.
 data "aws_kms_key" "ssm" {
   key_id = "alias/aws/ssm"
@@ -41,8 +41,8 @@ data "aws_iam_policy_document" "lambda" {
     sid     = "ReadSecrets"
     actions = ["ssm:GetParametersByPath"]
     resources = [
-      "${local.ssm_arn}/ssb",
-      "${local.ssm_arn}/ssb/*", # the loader reads the whole /ssb/ path
+      "${local.ssm_arn}/${local.name}",
+      "${local.ssm_arn}/${local.name}/*", # the loader reads the whole /<name>/ path, never another deployment's
     ]
   }
 
@@ -60,7 +60,7 @@ data "aws_iam_policy_document" "lambda" {
   statement {
     sid       = "SendMailFromDomain"
     actions   = ["ses:SendEmail"]
-    resources = [aws_sesv2_email_identity.domain.arn]
+    resources = [local.ses_identity_arn]
     condition {
       test     = "StringEquals"
       variable = "ses:FromAddress"

@@ -1,15 +1,18 @@
 locals {
-  # Host label => FQDN. chat serves the API, widget and owner pages; demo serves the demo sites.
-  hosts = {
-    chat = "chatbot-api.${var.domain}"
+  # Host label => FQDN. chat serves the API, widget and owner pages; demo serves the demo
+  # sites and exists only in the demo deployment.
+  hosts = var.client == "" ? {
+    chat = coalesce(var.api_host, "chatbot-api.${var.domain}")
     demo = "chatbot-demo.${var.domain}"
+    } : {
+    chat = coalesce(var.api_host, "${var.client}.${var.domain}")
   }
 }
 
-# One regional certificate (eu-north-1, same region as the HTTP API) for both hosts.
+# One regional certificate (eu-north-1, same region as the HTTP API) for every host.
 resource "aws_acm_certificate" "api" {
   domain_name               = local.hosts.chat
-  subject_alternative_names = [local.hosts.demo]
+  subject_alternative_names = [for k, h in local.hosts : h if k != "chat"]
   validation_method         = "DNS"
 
   lifecycle {

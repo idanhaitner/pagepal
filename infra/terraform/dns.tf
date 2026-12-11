@@ -13,13 +13,14 @@ locals {
 
   # SES records: depend only on the SES identity, so they are known after the bootstrap
   # step of the no-Cloudflare path (README "DNS").
-  mail_records = merge(
+  # None when this deployment reuses another deployment's identity (create_ses_identity = false).
+  mail_records = var.create_ses_identity ? merge(
     {
       # Easy DKIM always issues three tokens.
       for i in range(3) : "dkim-${i}" => {
-        name  = "${aws_sesv2_email_identity.domain.dkim_signing_attributes[0].tokens[i]}._domainkey.${var.domain}"
+        name  = "${aws_sesv2_email_identity.domain[0].dkim_signing_attributes[0].tokens[i]}._domainkey.${var.domain}"
         type  = "CNAME"
-        value = "${aws_sesv2_email_identity.domain.dkim_signing_attributes[0].tokens[i]}.dkim.amazonses.com"
+        value = "${aws_sesv2_email_identity.domain[0].dkim_signing_attributes[0].tokens[i]}.dkim.amazonses.com"
       }
     },
     {
@@ -40,9 +41,9 @@ locals {
         value = "10 feedback-smtp.${var.region}.amazonses.com"
       }
     },
-  )
+  ) : {}
 
-  # chat/demo CNAMEs: need the API domain names, which need an ISSUED certificate.
+  # Host CNAMEs (chat, plus demo in the demo deployment): need the API domain names, which need an ISSUED certificate.
   host_records = {
     for k, host in local.hosts : "host-${k}" => {
       name  = host

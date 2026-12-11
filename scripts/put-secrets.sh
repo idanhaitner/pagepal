@@ -5,7 +5,8 @@
 # SecureString is written). See infra/README.md.
 #
 #   aws login --profile ssb
-#   ./scripts/put-secrets.sh --profile ssb
+#   ./scripts/put-secrets.sh --profile ssb                 # the demo: /ssb/
+#   ./scripts/put-secrets.sh --profile ssb --client acme   # a client copy: /ssb-acme/
 #
 # Prompts never echo what you type, values never appear on a command line, in output or in a
 # log: each value goes through a private temporary file (mode 600, deleted on exit) passed to
@@ -17,9 +18,10 @@ set -euo pipefail
 REGION="eu-north-1"
 PREFIX="/ssb"
 PROFILE=""
+CLIENT=""
 
 usage() {
-  echo "usage: $0 --profile <aws-profile>" >&2
+  echo "usage: $0 --profile <aws-profile> [--client <id>]" >&2
   exit 2
 }
 
@@ -28,6 +30,11 @@ while [ $# -gt 0 ]; do
     --profile)
       [ $# -ge 2 ] || usage
       PROFILE="$2"
+      shift 2
+      ;;
+    --client)
+      [ $# -ge 2 ] || usage
+      CLIENT="$2"
       shift 2
       ;;
     -h | --help) usage ;;
@@ -40,6 +47,12 @@ die() {
   echo "put-secrets: $*" >&2
   exit 1
 }
+
+# Same rule as the Terraform variable `client`: it names resources and the SSM path.
+if [ -n "$CLIENT" ]; then
+  [[ "$CLIENT" =~ ^[a-z][a-z0-9]{1,19}$ ]] || die "client must be 2-20 lowercase letters and digits, starting with a letter"
+  PREFIX="/ssb-$CLIENT"
+fi
 
 for cmd in aws openssl; do
   command -v "$cmd" >/dev/null 2>&1 || die "$cmd is not installed"
@@ -99,11 +112,20 @@ SLACK_URL=""
 
 keep_hint() { if exists "$1"; then echo " (empty keeps the stored value)"; fi; }
 
-ask "Anthropic API key, ssb-demo workspace$(keep_hint CHATBOT_ANTHROPIC_API_KEY)" ANTHROPIC_KEY
-ask "Voyage API key, ssb-prod$(keep_hint VOYAGE_API_KEY)" VOYAGE_KEY
-ask "Neon pooled connection string$(keep_hint DATABASE_URL)" DB_URL
-ask "Demo owner email (handoffs and digests)$(keep_hint DEMO_OWNER_EMAIL)" OWNER_EMAIL
-ask "Slack webhook for pagestack (optional, empty skips)" SLACK_URL
+if [ -z "$CLIENT" ]; then
+  ask "Anthropic API key, ssb-demo workspace$(keep_hint CHATBOT_ANTHROPIC_API_KEY)" ANTHROPIC_KEY
+  ask "Voyage API key, ssb-prod$(keep_hint VOYAGE_API_KEY)" VOYAGE_KEY
+  ask "Neon pooled connection string$(keep_hint DATABASE_URL)" DB_URL
+  ask "Demo owner email (handoffs and digests)$(keep_hint DEMO_OWNER_EMAIL)" OWNER_EMAIL
+  ask "Slack webhook for pagestack (optional, empty skips)" SLACK_URL
+else
+  # Model B: the client's own Anthropic key (their account, their card) and a database of its own.
+  # DEMO_OWNER_EMAIL is the name the app reads for the owner address in every deployment.
+  ask "Anthropic API key from $CLIENT's own account$(keep_hint CHATBOT_ANTHROPIC_API_KEY)" ANTHROPIC_KEY
+  ask "Voyage API key$(keep_hint VOYAGE_API_KEY)" VOYAGE_KEY
+  ask "Neon pooled connection string of $CLIENT's own database$(keep_hint DATABASE_URL)" DB_URL
+  ask "$CLIENT's owner email (handoffs and digests)$(keep_hint DEMO_OWNER_EMAIL)" OWNER_EMAIL
+fi
 
 # Validate everything before writing anything. Messages never include the values.
 need() {
@@ -168,4 +190,4 @@ else
   put_from_tmp VISITOR_HASH_SECRET
 fi
 
-echo "Done. Next: ./scripts/deploy.sh --profile $PROFILE"
+echo "Done. Next: ./scripts/deploy.sh --profile $PROFILE${CLIENT:+ --client $CLIENT}"

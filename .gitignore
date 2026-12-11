@@ -43,3 +43,6 @@ PRODUCT.md
 DESIGN.md
 report/security-scan.md
 report/live-check*.md
+# Client deployments (infra/README.md "Client deployments"): names, sites and settings stay private
+/clients/*
+!/clients/example/

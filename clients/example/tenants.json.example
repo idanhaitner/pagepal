@@ -1,0 +1,14 @@
+[
+  {
+    "id": "example",
+    "name": "Example Client Ltd",
+    "tier": "local",
+    "allowedOrigins": ["https://www.client-site.example"],
+    "allowedLinkDomains": ["www.client-site.example"],
+    "sources": { "sitemapUrl": "https://www.client-site.example/sitemap.xml" },
+    "rateLimit": { "max": 20, "windowSec": 600 },
+    "dailySpendCapUsd": 1.0,
+    "language": "en",
+    "handoff": { "emailEnv": "DEMO_OWNER_EMAIL" }
+  }
+]

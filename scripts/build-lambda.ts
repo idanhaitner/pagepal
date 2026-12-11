@@ -7,8 +7,11 @@ import { dirname, join, resolve } from 'node:path';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = resolve(root, 'dist-lambda');
 
-/** Build `dist-lambda/lambda.zip`: index.mjs + schema.sql + config/tenants.prod.json + dist/widget.js + demo-sites (no NOTES.md). */
-export async function buildLambda(): Promise<string> {
+/**
+ * Build `dist-lambda/lambda.zip`: index.mjs + schema.sql + config/tenants.prod.json + dist/widget.js + demo-sites (no NOTES.md).
+ * `tenantsFile` (a client copy, `--tenants clients/<id>/tenants.json`) is bundled as config/tenants.prod.json instead.
+ */
+export async function buildLambda(tenantsFile = resolve(root, 'config/tenants.prod.json')): Promise<string> {
   const widget = resolve(root, 'dist/widget.js');
   if (!existsSync(widget)) {
     execFileSync('npm', ['run', '--silent', 'build:widget'], { cwd: root, stdio: 'inherit' });
@@ -34,7 +37,7 @@ export async function buildLambda(): Promise<string> {
 
   copyFileSync(resolve(root, 'src/db/schema.sql'), join(stage, 'schema.sql'));
   mkdirSync(join(stage, 'config'));
-  copyFileSync(resolve(root, 'config/tenants.prod.json'), join(stage, 'config/tenants.prod.json'));
+  copyFileSync(tenantsFile, join(stage, 'config/tenants.prod.json'));
   mkdirSync(join(stage, 'dist'));
   copyFileSync(widget, join(stage, 'dist/widget.js'));
   cpSync(resolve(root, 'demo-sites'), join(stage, 'demo-sites'), {
@@ -48,5 +51,7 @@ export async function buildLambda(): Promise<string> {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  buildLambda().then((f) => console.log(`built ${f} (${(statSync(f).size / 1024).toFixed(0)} KB)`));
+  const i = process.argv.indexOf('--tenants');
+  if (i !== -1 && !process.argv[i + 1]) throw new Error('--tenants needs a path');
+  buildLambda(i === -1 ? undefined : resolve(process.argv[i + 1])).then((f) => console.log(`built ${f} (${(statSync(f).size / 1024).toFixed(0)} KB)`));
 }

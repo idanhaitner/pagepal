@@ -1,0 +1,5 @@
+# Copy to terraform.tfvars (gitignored). The neutral product domain client copies live on.
+region             = "eu-north-1"
+domain             = "your-product-domain.example"
+cloudflare_zone_id = ""
+# dmarc_rua_email  = "dmarc@your-product-domain.example"

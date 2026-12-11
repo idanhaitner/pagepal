@@ -153,3 +153,15 @@ run "dmarc_rua_must_be_one_address" {
 
   expect_failures = [var.dmarc_rua_email]
 }
+
+# A client's tfvars in the default workspace would plan against the demo's state.
+run "client_outside_its_workspace_is_refused" {
+  command = plan
+
+  variables {
+    client   = "acme"
+    api_host = "chatbot-api.idanhaitner.dev" # a host the certificate mock knows
+  }
+
+  expect_failures = [aws_lambda_function.app]
+}
