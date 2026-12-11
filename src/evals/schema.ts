@@ -8,7 +8,10 @@ export const UNSUPPORTED_LANGS = ['he', 'pl', 'ru', 'ja'] as const;
 const UNSUPPORTED_ONLY = ['pl', 'ru', 'ja'] as const;
 export type Lang = (typeof LANGS)[number];
 
-export type EvalSet = 'default' | 'multilingual' | 'multilingual2' | 'languages' | 'restaurant';
+/** `default` is `evals/` itself; any other name is a folder `evals/<name>/` (built-in demo sets or a client's own set). */
+export type EvalSet = string;
+/** Lowercase folder name only, so `--set` can never reach outside `evals/`. */
+export const SET_NAME = /^[a-z0-9][a-z0-9-]{0,39}$/;
 
 /** One earlier turn of the conversation, as the widget would send it. */
 export type HistoryTurn = { role: 'user' | 'assistant'; content: string };
@@ -197,11 +200,10 @@ function readJson(rel: string): unknown {
   }
 }
 
-const SET_DIR: Record<EvalSet, string> = {
-  default: 'evals', multilingual: 'evals/multilingual', multilingual2: 'evals/multilingual2', languages: 'evals/languages',
-  restaurant: 'evals/restaurant',
-};
-const setPath = (set: EvalSet, heldOut: boolean, file: string): string => `${SET_DIR[set]}/${heldOut ? 'held-out/' : ''}${file}`;
+function setPath(set: EvalSet, heldOut: boolean, file: string): string {
+  if (!SET_NAME.test(set)) throw new Error(`Bad eval set name: ${JSON.stringify(set)}`);
+  return `${set === 'default' ? 'evals' : `evals/${set}`}/${heldOut ? 'held-out/' : ''}${file}`;
+}
 
 export function loadQuestions(heldOut: boolean, set: EvalSet = 'default'): EvalQuestion[] {
   const rel = setPath(set, heldOut, 'questions.json');

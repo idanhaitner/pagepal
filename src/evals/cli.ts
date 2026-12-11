@@ -9,7 +9,7 @@ import { openDb, type Db } from '../db/client.js';
 import { loadTenantsFile, seedTenants } from '../tenants/store.js';
 import type { Tenant } from '../tenants/types.js';
 import { BudgetExceededError, selectSubset, type ReportMeta } from './common.js';
-import type { EvalSet } from './schema.js';
+import { SET_NAME, type EvalSet } from './schema.js';
 
 /** `answerModel` is an eval-only override (`--answer-model sonnet`): it changes the in-memory tenants, never config/tenants.json or the db seed. */
 export type CliArgs = { heldOut: boolean; subset: number | null; tenant: string | null; set: EvalSet; answerModel: 'haiku' | 'sonnet' | null };
@@ -36,7 +36,7 @@ export function parseArgs(argv: string[]): CliArgs {
       a.subset = n;
     } else if (f === '--set') {
       const v = argv[++i];
-      if (v !== 'multilingual' && v !== 'multilingual2' && v !== 'languages' && v !== 'restaurant') die('--set needs a set name (multilingual, multilingual2, languages or restaurant)');
+      if (v === undefined || !SET_NAME.test(v)) die('--set needs a folder name under evals/ (lowercase letters, digits, dashes), e.g. restaurant or a client id');
       a.set = v;
     } else if (f === '--answer-model') {
       const v = argv[++i];
