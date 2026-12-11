@@ -15,8 +15,8 @@ writeFileSync(
       { title: 'Do you offer a student discount?', meta: 'Asked 2 times' },
       { title: 'Is there a Python SDK?', meta: 'Asked 1 time' },
     ],
-    button: { label: 'Answer these questions', href: 'https://chatbot-api.idanhaitner.dev/o/pagestack?t=0000' },
-    fallbackLink: 'https://chatbot-api.idanhaitner.dev/o/pagestack?t=0000',
+    button: { label: 'Answer these questions', href: 'https://pagestack.pagepalchat.com/o/pagestack?t=0000' },
+    fallbackLink: 'https://pagestack.pagepalchat.com/o/pagestack?t=0000',
     note: 'Your answers are shown to visitors as "From Pagestack". The link is private and valid for 14 days.',
   }),
 );
