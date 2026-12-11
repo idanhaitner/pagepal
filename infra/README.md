@@ -5,6 +5,9 @@ EventBridge Scheduler jobs, CloudWatch logs, least-privilege IAM, the custom dom
 `chatbot-api.idanhaitner.dev` and `chatbot-demo.idanhaitner.dev` with one ACM certificate, the SES sending
 domain, and (optionally) the DNS records in Cloudflare. Region `eu-north-1`.
 
+The same Terraform also deploys one **dedicated copy per client** (hosting model B): see
+[Client deployments](#client-deployments).
+
 Terraform holds **no secret values**. Secrets live in SSM SecureString parameters under
 `/ssb/`, written by `scripts/put-secrets.sh`; the Lambda reads them at cold start.
 
@@ -92,10 +95,60 @@ verified *recipient* identity. If sends fail with AccessDenied on a recipient id
 leave the sandbox (production access) or add that identity's ARN to the `SendMailFromDomain`
 statement in `iam.tf` locally.
 
+## Client deployments
+
+Every paying client gets their own copy of the stack (hosting model B): their own Lambda, API,
+certificate, URL, database, secrets and Terraform state, and AI on **their own Anthropic
+account**. Nothing is shared with the demo or another client except the AWS account, its SES
+identity and the Cloudflare zone.
+
+| | Demo | Client `acme` |
+| --- | --- | --- |
+| Terraform workspace (own state) | `default` | `acme` (`terraform.tfstate.d/acme/`) |
+| Settings | `infra/terraform/terraform.tfvars`, `config/tenants.prod.json` | `clients/acme/terraform.tfvars`, `clients/acme/tenants.json` (gitignored; templates in `clients/example/`) |
+| Resource names | `ssb`, `ssb-lambda`, ... | `ssb-acme`, `ssb-acme-lambda`, ... |
+| Secrets (SSM) | `/ssb/` | `/ssb-acme/` (the role can read only its own path) |
+| URL (script tag `src`) | `https://chatbot-api.<domain>` (+ `chatbot-demo`) | `https://acme.<domain>` by default, or the client's own `api_host` |
+| AI cap | `anthropic_monthly_budget_usd` (default 4) | the cap agreed with the client |
+
+**URL.** Each client copy has its own address. By default it is `<id>.<domain>`: with
+`cloudflare_zone_id` set, Terraform writes its two records (ACM validation and the host CNAME)
+and the client does nothing. For the client's own domain (`chat.client-site.com`), set
+`api_host` and `cloudflare_zone_id = ""` in their tfvars; `deploy.sh` then prints the two
+records for the client to add, in two runs like "Without Cloudflare" above.
+
+**Email.** Handoff and digest emails come from `ses_from` on `<domain>`, through the SES identity
+the demo created (`create_ses_identity = false`), so a client copy adds no SES or DNS mail records.
+
+**Steps for a new client `acme`:**
+
+1. A new Neon database for `acme` (pooled connection string), and the client's Anthropic API
+   key from their own account, with its spend limit set to the agreed cap.
+2. `cp -r clients/example clients/acme`, rename the two `.example` files, fill in
+   `tenants.json` (their site, allowed origins, sources) and the cap in `terraform.tfvars`.
+3. `./scripts/put-secrets.sh --profile ssb --client acme`
+4. `./scripts/deploy.sh --profile ssb --client acme` (selects or creates workspace `acme`, builds
+   the bundle with `clients/acme/tenants.json`, plans, asks, applies, runs `migrate` and
+   `ingest`, prints the URL).
+5. Send the client their script tag with the printed URL.
+
+Run Terraform by hand only with `terraform workspace select acme` and
+`-var-file=../../clients/acme/terraform.tfvars -var=client=acme`. A precondition refuses a plan
+whose `client` does not match the workspace, so a client's settings can never be planned
+against the demo's state or another client's.
+
+**Hosted in the client's own AWS (on request):** the same steps with an AWS profile for their
+account, and in their tfvars `create_ses_identity = true` plus `domain`/`ses_from` on a domain
+whose DNS they control (the SES records then come in the same `dns_records` output).
+
+**Removing a client:** `terraform workspace select acme`, then
+`terraform destroy -var-file=../../clients/acme/terraform.tfvars -var=client=acme`, then delete
+`/ssb-acme/*` in SSM, their Neon database and the workspace.
+
 ## CI
 
 The `infra` job in `.github/workflows/ci.yml` runs `terraform fmt -check -recursive`,
-`terraform init -backend=false`, `terraform validate`, `terraform test` and a Trivy config
+`terraform init -backend=false`, `terraform validate`, `terraform test` (plus `tests/client/` in workspace `acme`) and a Trivy config
 scan (HIGH/CRITICAL fails the build). It needs no AWS or Cloudflare credentials and never
 plans or applies against a real account: `terraform test` mocks both providers (and points
 `lambda_zip` at an existing file, so no bundle is needed).
@@ -113,7 +166,7 @@ Region `eu-north-1`, account `<acct>`.
 | KMS | `kms:DescribeKey` | `arn:aws:kms:eu-north-1:<acct>:key/*` (the `aws/ssm` key) |
 | IAM | `iam:CreateRole`, `iam:GetRole`, `iam:DeleteRole`, `iam:UpdateRole`, `iam:UpdateAssumeRolePolicy`, `iam:TagRole`, `iam:UntagRole`, `iam:ListRolePolicies`, `iam:ListAttachedRolePolicies`, `iam:ListInstanceProfilesForRole`, `iam:PutRolePolicy`, `iam:GetRolePolicy`, `iam:DeleteRolePolicy` | `arn:aws:iam::<acct>:role/ssb-*` |
 | IAM | `iam:PassRole` (condition `iam:PassedToService` = `lambda.amazonaws.com` or `scheduler.amazonaws.com`) | `arn:aws:iam::<acct>:role/ssb-*` |
-| Lambda | `lambda:CreateFunction`, `lambda:GetFunction`, `lambda:GetFunctionConfiguration`, `lambda:UpdateFunctionCode`, `lambda:UpdateFunctionConfiguration`, `lambda:DeleteFunction`, `lambda:ListVersionsByFunction`, `lambda:GetFunctionCodeSigningConfig`, `lambda:GetRuntimeManagementConfig`, `lambda:PutFunctionConcurrency`, `lambda:DeleteFunctionConcurrency`, `lambda:GetFunctionConcurrency`, `lambda:PutFunctionEventInvokeConfig`, `lambda:UpdateFunctionEventInvokeConfig`, `lambda:GetFunctionEventInvokeConfig`, `lambda:DeleteFunctionEventInvokeConfig`, `lambda:AddPermission`, `lambda:RemovePermission`, `lambda:GetPolicy`, `lambda:TagResource`, `lambda:UntagResource`, `lambda:ListTags` | `arn:aws:lambda:eu-north-1:<acct>:function:ssb` |
+| Lambda | `lambda:CreateFunction`, `lambda:GetFunction`, `lambda:GetFunctionConfiguration`, `lambda:UpdateFunctionCode`, `lambda:UpdateFunctionConfiguration`, `lambda:DeleteFunction`, `lambda:ListVersionsByFunction`, `lambda:GetFunctionCodeSigningConfig`, `lambda:GetRuntimeManagementConfig`, `lambda:PutFunctionConcurrency`, `lambda:DeleteFunctionConcurrency`, `lambda:GetFunctionConcurrency`, `lambda:PutFunctionEventInvokeConfig`, `lambda:UpdateFunctionEventInvokeConfig`, `lambda:GetFunctionEventInvokeConfig`, `lambda:DeleteFunctionEventInvokeConfig`, `lambda:AddPermission`, `lambda:RemovePermission`, `lambda:GetPolicy`, `lambda:TagResource`, `lambda:UntagResource`, `lambda:ListTags` | `arn:aws:lambda:eu-north-1:<acct>:function:ssb`, `arn:aws:lambda:eu-north-1:<acct>:function:ssb-*` (client copies) |
 | CloudWatch Logs | `logs:CreateLogGroup`, `logs:DeleteLogGroup`, `logs:PutRetentionPolicy`, `logs:DeleteRetentionPolicy`, `logs:ListTagsForResource`, `logs:TagResource`, `logs:UntagResource` | `arn:aws:logs:eu-north-1:<acct>:log-group:/aws/lambda/ssb*`, `arn:aws:logs:eu-north-1:<acct>:log-group:/aws/apigateway/ssb*` |
 | CloudWatch Logs | `logs:DescribeLogGroups` | `*` |
 | CloudWatch Logs (API access-log delivery) | `logs:CreateLogDelivery`, `logs:GetLogDelivery`, `logs:UpdateLogDelivery`, `logs:DeleteLogDelivery`, `logs:ListLogDeliveries`, `logs:PutResourcePolicy`, `logs:DescribeResourcePolicies` | `*` |
@@ -125,4 +178,5 @@ Region `eu-north-1`, account `<acct>`.
 | EventBridge Scheduler | `scheduler:CreateSchedule`, `scheduler:GetSchedule`, `scheduler:UpdateSchedule`, `scheduler:DeleteSchedule` | `arn:aws:scheduler:eu-north-1:<acct>:schedule/default/ssb-*` |
 
 Outside Terraform, the deploy and job scripts also need `lambda:InvokeFunction` on the function
-and the `ssm:PutParameter`/`ssm:GetParameter` calls of `put-secrets.sh` (Task 42).
+and the `ssm:PutParameter`/`ssm:GetParameter` calls of `put-secrets.sh` (Task 42) on `/ssb/*`
+and `/ssb-*/*`.

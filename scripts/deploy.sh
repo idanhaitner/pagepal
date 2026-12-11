@@ -6,6 +6,12 @@
 #   export CLOUDFLARE_API_TOKEN=...             # only if cloudflare_zone_id is set
 #   ./scripts/deploy.sh --profile ssb
 #
+# A dedicated client copy (hosting model B, infra/README.md "Client deployments"):
+#   ./scripts/put-secrets.sh --profile ssb --client acme
+#   ./scripts/deploy.sh --profile ssb --client acme
+# reads clients/acme/terraform.tfvars and clients/acme/tenants.json (gitignored), uses the
+# Terraform workspace "acme" (its own state) and the SSM path /ssb-acme/.
+#
 # Steps: npm ci, npm test, build the widget and the Lambda bundle, terraform plan -out,
 # "Apply? [y/N]", terraform apply of that plan, then `aws lambda invoke` of the `migrate` job
 # and one `ingest` job per tenant in config/tenants.prod.json, printing each job's result
@@ -19,9 +25,10 @@ set -euo pipefail
 
 REGION="eu-north-1"
 PROFILE=""
+CLIENT=""
 
 usage() {
-  echo "usage: $0 --profile <aws-profile>" >&2
+  echo "usage: $0 --profile <aws-profile> [--client <id>]" >&2
   exit 2
 }
 
@@ -30,6 +37,11 @@ while [ $# -gt 0 ]; do
     --profile)
       [ $# -ge 2 ] || usage
       PROFILE="$2"
+      shift 2
+      ;;
+    --client)
+      [ $# -ge 2 ] || usage
+      CLIENT="$2"
       shift 2
       ;;
     -h | --help) usage ;;
@@ -45,13 +57,34 @@ die() {
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 TF_DIR="$ROOT/infra/terraform"
-TENANTS_FILE="$ROOT/config/tenants.prod.json"
+
+# Demo: infra/terraform/terraform.tfvars, config/tenants.prod.json, default workspace, /ssb/.
+# Client: clients/<id>/ files on top (Terraform still loads infra/terraform/terraform.tfvars
+# first; the client file overrides it), workspace <id>, /ssb-<id>/.
+TF_ARGS=()
+if [ -z "$CLIENT" ]; then
+  TFVARS_FILE="$TF_DIR/terraform.tfvars"
+  TENANTS_FILE="$ROOT/config/tenants.prod.json"
+  WORKSPACE="default"
+  SSM_PREFIX="/ssb"
+  [ -f "$TFVARS_FILE" ] ||
+    die "missing infra/terraform/terraform.tfvars; copy terraform.tfvars.example and adjust it"
+else
+  [[ "$CLIENT" =~ ^[a-z][a-z0-9]{1,19}$ ]] || die "client must be 2-20 lowercase letters and digits, starting with a letter"
+  TFVARS_FILE="$ROOT/clients/$CLIENT/terraform.tfvars"
+  TENANTS_FILE="$ROOT/clients/$CLIENT/tenants.json"
+  WORKSPACE="$CLIENT"
+  SSM_PREFIX="/ssb-$CLIENT"
+  for f in "$TFVARS_FILE" "$TENANTS_FILE"; do
+    [ -f "$f" ] || die "missing ${f#"$ROOT"/}; copy it from clients/example/ and adjust it"
+  done
+  TF_ARGS=("-var-file=$TFVARS_FILE" "-var=client=$CLIENT")
+fi
+REDEPLOY="./scripts/deploy.sh --profile $PROFILE${CLIENT:+ --client $CLIENT}"
 
 for cmd in npm node aws terraform; do
   command -v "$cmd" >/dev/null 2>&1 || die "$cmd is not installed"
 done
-[ -f "$TF_DIR/terraform.tfvars" ] ||
-  die "missing infra/terraform/terraform.tfvars; copy terraform.tfvars.example and adjust it"
 
 AWS=(aws --profile "$PROFILE" --region "$REGION")
 
@@ -65,16 +98,20 @@ trap 'exit 130' INT TERM HUP
 
 # Every required secret must exist before Terraform runs (names only, nothing decrypted).
 MISSING="$("${AWS[@]}" ssm get-parameters \
-  --names /ssb/CHATBOT_ANTHROPIC_API_KEY /ssb/VOYAGE_API_KEY /ssb/DATABASE_URL \
-  /ssb/VISITOR_HASH_SECRET /ssb/DEMO_OWNER_EMAIL \
+  --names "$SSM_PREFIX/CHATBOT_ANTHROPIC_API_KEY" "$SSM_PREFIX/VOYAGE_API_KEY" "$SSM_PREFIX/DATABASE_URL" \
+  "$SSM_PREFIX/VISITOR_HASH_SECRET" "$SSM_PREFIX/DEMO_OWNER_EMAIL" \
   --query 'InvalidParameters' --output text)"
 if [ -n "$MISSING" ] && [ "$MISSING" != "None" ]; then
-  die "missing SSM parameters: $MISSING; run ./scripts/put-secrets.sh --profile $PROFILE first"
+  die "missing SSM parameters: $MISSING; run ./scripts/put-secrets.sh --profile $PROFILE${CLIENT:+ --client $CLIENT} first"
 fi
 
-# Cloudflare mode when terraform.tfvars sets a non-empty cloudflare_zone_id.
+# Cloudflare mode when the effective cloudflare_zone_id is non-empty: the client file's own
+# setting if it has one, else infra/terraform/terraform.tfvars (which Terraform loads first).
+ZONE_LINE='^[[:space:]]*cloudflare_zone_id[[:space:]]*='
+ZONE_FILE="$TFVARS_FILE"
+if ! grep -Eq "$ZONE_LINE" "$ZONE_FILE"; then ZONE_FILE="$TF_DIR/terraform.tfvars"; fi
 CLOUDFLARE=0
-if grep -Eq '^[[:space:]]*cloudflare_zone_id[[:space:]]*=[[:space:]]*"[^"]+"' "$TF_DIR/terraform.tfvars"; then
+if [ -f "$ZONE_FILE" ] && grep -Eq "$ZONE_LINE"'[[:space:]]*"[^"]+"' "$ZONE_FILE"; then
   CLOUDFLARE=1
   [ -n "${CLOUDFLARE_API_TOKEN:-}" ] ||
     die "cloudflare_zone_id is set: export CLOUDFLARE_API_TOKEN (Zone DNS Edit, this zone only) first"
@@ -89,7 +126,7 @@ cd "$ROOT"
   npm ci
   npm test
   npm run build:widget
-  npm run build:lambda
+  npm run build:lambda -- --tenants "$TENANTS_FILE"
 )
 
 # From here on, Terraform's AWS provider and the AWS CLI both use this profile and region.
@@ -99,11 +136,13 @@ export AWS_REGION="$REGION"
 echo "== terraform"
 cd "$TF_DIR"
 terraform init -input=false
+# -or-create: a client's first deploy makes its workspace (its own local state file).
+terraform workspace select -or-create "$WORKSPACE"
 
 # Plans (with any extra args, e.g. -target=...), shows the plan, asks, applies that plan file.
 # Any answer but yes ends the script without changes.
 plan_and_apply() {
-  terraform plan -input=false -out tf.plan "$@"
+  terraform plan -input=false -out tf.plan ${TF_ARGS[@]+"${TF_ARGS[@]}"} "$@"
   local answer=""
   read -r -p "Apply? [y/N] " answer || true
   case "$answer" in
@@ -128,7 +167,7 @@ if [ "$CLOUDFLARE" = 0 ]; then
   CERT_STATUS=""
   STATE_LIST=" $(terraform state list 2>/dev/null | tr '\n' ' ' || true) "
   if [[ "$STATE_LIST" == *" aws_acm_certificate.api "* ]]; then
-    terraform apply -refresh-only -auto-approve -input=false -target=aws_acm_certificate.api >/dev/null
+    terraform apply -refresh-only -auto-approve -input=false ${TF_ARGS[@]+"${TF_ARGS[@]}"} -target=aws_acm_certificate.api >/dev/null
     CERT_STATUS="$(terraform output -raw certificate_status 2>/dev/null || true)"
   fi
   case "$CERT_STATUS" in
@@ -150,7 +189,7 @@ if [ "$CLOUDFLARE" = 0 ]; then
     print_dns_records dns_records_bootstrap
     echo
     echo "When the certificate is ISSUED (ACM validates within minutes of the records appearing),"
-    echo "re-run: ./scripts/deploy.sh --profile $PROFILE"
+    echo "re-run: $REDEPLOY"
     exit 0
   fi
   echo "Certificate ISSUED: step 2 of 2, full apply."
@@ -160,7 +199,7 @@ plan_and_apply
 FUNCTION_NAME="$(terraform output -raw function_name)"
 if [ "$CLOUDFLARE" = 0 ]; then
   echo
-  echo "Make sure these records exist at your DNS host, including the chat and demo CNAMEs:"
+  echo "Make sure these records exist at the DNS host, including the host CNAMEs:"
   print_dns_records dns_records
 fi
 
@@ -190,7 +229,7 @@ run_job() {
 }
 
 TENANTS="$(node -e 'for(const t of JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"))){if(!/^[a-z0-9-]{1,80}$/.test(t.id))process.exit(1);console.log(t.id)}' "$TENANTS_FILE")" ||
-  die "config/tenants.prod.json has an invalid tenant id"
+  die "${TENANTS_FILE#"$ROOT"/} has an invalid tenant id"
 
 run_job migrate '{"job":"migrate"}'
 for tenant in $TENANTS; do
@@ -198,5 +237,5 @@ for tenant in $TENANTS; do
 done
 
 echo
-echo "Deployed."
-echo "Next: npm run live-check"
+echo "Deployed: $(terraform output -raw public_base_url)"
+if [ -z "$CLIENT" ]; then echo "Next: npm run live-check"; fi
