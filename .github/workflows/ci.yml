@@ -105,6 +105,9 @@ jobs:
       - run: terraform test -test-directory=tests/client
         env:
           TF_WORKSPACE: acme
+      # The product domain's email identity (infra/mail-domain), same checks.
+      - run: terraform fmt -check -recursive && terraform init -backend=false -input=false && terraform validate && terraform test
+        working-directory: infra/mail-domain
       - name: trivy config scan
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:

@@ -93,3 +93,13 @@ run "client_domain_with_cloudflare_zone_is_refused" {
 
   expect_failures = [aws_lambda_function.app]
 }
+
+run "client_id_on_a_taken_name_is_refused" {
+  command = plan
+
+  variables {
+    client = "mail"
+  }
+
+  expect_failures = [var.client]
+}

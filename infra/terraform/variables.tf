@@ -67,6 +67,11 @@ variable "client" {
     condition     = can(regex("^([a-z][a-z0-9]{1,19})?$", var.client))
     error_message = "client must be empty or 2-20 lowercase letters and digits, starting with a letter."
   }
+  validation {
+    # <client>.<domain> must not land on mail.<domain> (SES MAIL FROM records) or the product's www.
+    condition     = !contains(["mail", "www"], var.client)
+    error_message = "client must not be mail or www: those names on the domain are taken."
+  }
 }
 
 variable "api_host" {

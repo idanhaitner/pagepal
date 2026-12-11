@@ -108,24 +108,39 @@ identity and the Cloudflare zone.
 | Settings | `infra/terraform/terraform.tfvars`, `config/tenants.prod.json` | `clients/acme/terraform.tfvars`, `clients/acme/tenants.json` (gitignored; templates in `clients/example/`) |
 | Resource names | `ssb`, `ssb-lambda`, ... | `ssb-acme`, `ssb-acme-lambda`, ... |
 | Secrets (SSM) | `/ssb/` | `/ssb-acme/` (the role can read only its own path) |
-| URL (script tag `src`) | `https://chatbot-api.<domain>` (+ `chatbot-demo`) | `https://acme.<domain>` by default, or the client's own `api_host` |
+| URL (script tag `src`) | `https://chatbot-api.idanhaitner.dev` (+ `chatbot-demo`) | `https://acme.<product domain>` by default, or the client's own `api_host` |
 | AI cap | `anthropic_monthly_budget_usd` (default 4) | the cap agreed with the client |
 
-**URL.** Each client copy has its own address. By default it is `<id>.<domain>`: with
-`cloudflare_zone_id` set, Terraform writes its two records (ACM validation and the host CNAME)
-and the client does nothing. For the client's own domain (`chat.client-site.com`), set
+**URL.** Each client copy has its own address. By default it is `<id>.<domain>`, where `domain`
+in the client's tfvars is a **neutral product domain**, never `idanhaitner.dev` (which stays the
+demo's). With that domain's `cloudflare_zone_id` set, Terraform writes the copy's two records
+(ACM validation and the host CNAME) and the client does nothing. Client ids `mail` and `www`
+are refused (those names on the domain are taken). For the client's own domain (`chat.client-site.com`), set
 `api_host` and `cloudflare_zone_id = ""` in their tfvars; `deploy.sh` then prints the two
 records for the client to add, in two runs like "Without Cloudflare" above.
 
-**Email.** Handoff and digest emails come from `ses_from` on `<domain>`, through the SES identity
-the demo created (`create_ses_identity = false`), so a client copy adds no SES or DNS mail records.
+**Email.** Handoff and digest emails come from `ses_from` on the product domain, through its SES
+identity. That identity belongs to no deployment: `infra/mail-domain/` creates it once per
+domain (with `prevent_destroy`), and every client copy reuses it (`create_ses_identity = false`),
+so removing a client never breaks the others' email.
+
+**Once per product domain** (after buying it and adding it to Cloudflare, free plan):
+
+1. A Cloudflare API token with *Zone - DNS - Edit* on that zone only;
+   `export CLOUDFLARE_API_TOKEN=...` (or one token covering both zones).
+2. `cd infra/mail-domain && cp terraform.tfvars.example terraform.tfvars`, set `domain` and
+   `cloudflare_zone_id`, then `AWS_PROFILE=ssb terraform init && AWS_PROFILE=ssb terraform apply`.
+   SES verifies the domain within minutes of the DKIM records appearing.
+3. Put the same `domain`, `ses_from` and `cloudflare_zone_id` in each client's tfvars
+   (`clients/example/terraform.tfvars.example` shows them).
 
 **Steps for a new client `acme`:**
 
 1. A new Neon database for `acme` (pooled connection string), and the client's Anthropic API
    key from their own account, with its spend limit set to the agreed cap.
 2. `cp -r clients/example clients/acme`, rename the two `.example` files, fill in
-   `tenants.json` (their site, allowed origins, sources) and the cap in `terraform.tfvars`.
+   `tenants.json` (their site, allowed origins, sources), and the cap and product domain in
+   `terraform.tfvars`.
 3. `./scripts/put-secrets.sh --profile ssb --client acme`
 4. `./scripts/deploy.sh --profile ssb --client acme` (selects or creates workspace `acme`, builds
    the bundle with `clients/acme/tenants.json`, plans, asks, applies, runs `migrate` and

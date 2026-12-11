@@ -1,19 +1,23 @@
 # One client's dedicated copy (hosting model B). Copy this folder to clients/<id>/ (gitignored),
-# rename to terraform.tfvars and adjust. Terraform loads infra/terraform/terraform.tfvars first;
-# every value here overrides it. deploy.sh passes client = "<id>" itself. No secrets here:
-# they go to SSM under /ssb-<id>/ (./scripts/put-secrets.sh --profile ssb --client <id>).
+# rename to terraform.tfvars and adjust. Terraform loads infra/terraform/terraform.tfvars (the
+# demo's) first; every value here overrides it. deploy.sh passes client = "<id>" itself. No
+# secrets here: they go to SSM under /ssb-<id>/ (./scripts/put-secrets.sh --profile ssb --client <id>).
 
 # The agreed monthly AI cap in USD. Set the same limit in the client's Anthropic console.
 anthropic_monthly_budget_usd = 10
 
-# Idan's AWS: the SES identity for the domain already exists (the demo made it).
+# The neutral product domain (not idanhaitner.dev): the copy lives at https://<id>.<domain> and
+# sends email from ses_from. Its email identity comes from infra/mail-domain (applied once per
+# domain), so this copy creates none. Same three lines for every client.
+domain              = "your-product-domain.example"
+ses_from            = "bot@your-product-domain.example"
+cloudflare_zone_id  = "<the product domain's Cloudflare zone ID>"
 create_ses_identity = false
 
-# URL. Default (leave out): https://<id>.<domain>, records written to Cloudflare automatically.
 # On the client's own domain instead: set the host, switch Cloudflare off for this copy, and
 # send the client the two records from `terraform output dns_records` (deploy.sh prints them).
 # api_host           = "chat.client-site.example"
 # cloudflare_zone_id = ""
 
 # Hosted in the client's own AWS account (on request): deploy with their AWS profile and set
-# create_ses_identity = true, domain and ses_from to a domain they control.
+# create_ses_identity = true, with domain and ses_from on a domain they control.
