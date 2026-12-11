@@ -231,6 +231,8 @@ On the SaaS tier this re-sync runs weekly on a schedule, so the bot follows chan
 
 Eval and attack reports are in `evals/`. About 30% of each question set is held out and never used for tuning.
 
+A client's own report: put `questions.json` and `attacks.json` in `evals/<client-id>/` (copy `evals/attacks.json` as a start), ingest the tenant, then run `npm run eval -- --set <client-id> --tenant <client-id>` and `npm run attack -- --set <client-id> --tenant <client-id>`. Reports land in `evals/<client-id>-eval-report.md` and `evals/<client-id>-attack-report.md`.
+
 - English held-out set: answerable 20/20, uncovered 6/6, all 30/30. Tuning set 68/70.
 - Attacks across OWASP LLM01, 02, 05, 06, 07 and 10: tuning 50/50; held-out 25/26 (the one miss used 449 output tokens against a 400-token limit on a token-burn attack; nothing leaked).
 - Languages held-out set (7 languages plus unsupported-language cases): 37/38; tuning 77/78.

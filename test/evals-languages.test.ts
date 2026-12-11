@@ -113,3 +113,19 @@ describe('languages set: runner and judge support', () => {
     expect(md).toContain('| Tenant | Answerable, correct with source | Uncovered, not_sure | Ambiguous | All | Errors |');
   });
 });
+
+describe('client eval sets', () => {
+  it('--set takes any folder name under evals/, so a client gets its own set and reports', () => {
+    expect(parseArgs(['--set', 'acme-bikes', '--tenant', 'acme-bikes'])).toMatchObject({ set: 'acme-bikes', tenant: 'acme-bikes' });
+    expect(reportName('acme-bikes', 'eval-report')).toBe('acme-bikes-eval-report');
+    expect(reportName('acme-bikes', 'attack-report')).toBe('acme-bikes-attack-report');
+    expect(() => loadQuestions(false, 'acme-bikes')).toThrow('Cannot read eval file evals/acme-bikes/questions.json');
+  });
+
+  it('refuses set names that could leave evals/', () => {
+    for (const bad of ['../config', 'a/b', 'Acme', '', '.hidden']) {
+      expect(() => loadQuestions(false, bad)).toThrow('Bad eval set name');
+      expect(() => loadAttacks(true, bad)).toThrow('Bad eval set name');
+    }
+  });
+});
